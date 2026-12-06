@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="Chronological transcript of the conversation about audit defensibility of NGO multi-funder bank-charge allocation using voucher counts." name="description"/>
+<title>NGO Multi-Funder Bank Charge Allocation — Conversation Transcript</title>
+<script defer="" src="assets/script_chat.js"></script>
+<link href="assets/style_chat.css" rel="stylesheet"/>
+<style>
+/* Document-local adjustments only; shared Tables Viewer assets are not modified. */
+#stickyMainHeader .toc-header-inner {max-width:920px;margin:0 auto;padding-left:24px;padding-right:24px;}
+#stickyMainHeader .toc-scroll-wrap {max-width:920px;margin:0 auto;padding-left:24px;padding-right:24px;}
+#stickyMainHeader #tocBar {max-width:100%;}
+#mainContent.transcript-page {max-width:920px;width:100%;margin:0 auto;padding:0 24px;}
+.transcript-page .doc-section {max-width:100%;}
+.transcript-page .message-body {max-width:none;width:100%;}
+.transcript-page .assistant-answer {max-width:none;width:100%;}
+.transcript-page .assistant-answer p,
+.transcript-page .assistant-answer li {max-width:none;}
+.transcript-page .assistant-answer table {width:100%;}
+.transcript-page .assistant-answer .table-shell {width:100%;max-width:100%;}
+.transcript-page .assistant-answer .table-container {width:100%;max-width:100%;overflow-x:auto!important;overflow-y:visible;}
+/* Explicit Prompt_133 rule: table headers and first-column cells stay in normal flow. */
+.transcript-page .doc-table thead th {position:static!important;top:auto!important;z-index:auto!important;}
+.transcript-page .doc-table tbody :is(td,th) {position:static!important;left:auto!important;inset-inline-start:auto!important;z-index:auto!important;box-shadow:none!important;}
+.transcript-page .doc-table :is(th,td):first-child {position:static!important;left:auto!important;inset-inline-start:auto!important;top:auto!important;z-index:auto!important;box-shadow:none!important;}
+@media (min-width:900px) {
+  .transcript-page .table-container {overflow-x:auto!important;}
+  .transcript-page .doc-table thead th {position:static!important;top:auto!important;}
+}
+.transcript-page .doc-section .sec-head h2 {max-width:none;}
+.transcript-page .source-note {color:var(--muted);font-size:12.5px;}
+.transcript-page .message-origin {font:600 11px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.transcript-page .user-message {border-left:3px solid var(--acc-cyan);padding-left:14px;}
+.transcript-page .assistant-answer {border-left:3px solid var(--acc-blue);padding-left:14px;}
+.transcript-page .latest-instruction {border-left:3px solid var(--acc-cyan);padding-left:14px;}
+@media (max-width:600px) {
+  #stickyMainHeader .toc-header-inner,#stickyMainHeader .toc-scroll-wrap {padding-left:16px;padding-right:16px;}
+  #mainContent.transcript-page {padding:0 16px;}
+  .transcript-page .assistant-answer,.transcript-page .user-message,.transcript-page .latest-instruction {padding-left:10px;}
+}
+/* The benchmark stylesheet's no-JavaScript fallback hides interactive controls.
+   This page runs script_chat.js, so restore those controls at page scope. */
+.transcript-page .hero-actions,.transcript-page .hero-quicklinks,.transcript-page .tv-search-wrap {display:flex!important;}
+.transcript-page .theme-btn {display:inline-flex!important;}
+.transcript-page #backToTop {display:inline-flex!important;}
+@media print {
+  #stickyMainHeader {display:none!important;}
+  #mainContent.transcript-page {max-width:none;padding:0;}
+  .transcript-page .doc-table thead th,.transcript-page .doc-table tbody :is(td,th) {position:static!important;box-shadow:none!important;}
+  .transcript-page .table-container {overflow:visible!important;}
+}
+
+/* Display equations preserved as accessible HTML because the viewer does not bundle a TeX renderer. */
+.formula-display{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%;margin:16px 0;padding:13px 16px;border:1px solid var(--line);border-left:4px solid var(--acc-blue);border-radius:10px;background:var(--surface);color:var(--ink);font-family:var(--font-serif);font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.formula-term{font-weight:600}.formula-operator{font-size:1.15em;font-weight:600}.formula-var{font-family:var(--font-serif);font-style:italic;white-space:nowrap}.formula-var sub{font-size:.7em;vertical-align:-.25em;font-style:normal}.formula-fraction{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:.92em;line-height:1.2;white-space:nowrap}.formula-fraction>span:first-child{padding:0 7px 3px;border-bottom:1px solid currentColor}.formula-fraction>span:last-child{padding:3px 7px 0}
+
+/* Critical visibility fix: the benchmark's scroll-reveal script applies .rv to every
+   message section. A long transcript can exceed IntersectionObserver's configured
+   6% threshold, leaving later sections permanently transparent. Transcript content
+   must remain visible even when reveal callbacks do not fire. */
+.transcript-page .doc-section.rv,
+.transcript-page .doc-section.rv-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+/* Prevent the decorative fixed background from creating a few pixels of page overflow on narrow phones. */
+html,
+body.transcript-page { overflow-x: clip; }
+</style>
+</head>
+<body class="transcript-page" id="top">
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<symbol id="i-book" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></symbol>
+<symbol id="i-search" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></symbol>
+<symbol id="i-moon" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></symbol>
+<symbol id="i-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></symbol>
+<symbol id="i-copy" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
+<symbol id="i-print" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></symbol>
+<symbol id="i-up" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></symbol>
+</svg>
+<a class="skip-link" href="#message-01">Skip to transcript</a>
+<div aria-hidden="true" class="bg-mesh"></div><div aria-hidden="true" class="bg-grain"></div>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<div class="toc-brand">
+<svg aria-hidden="true" class="icon"><use href="#i-book"></use></svg>
+<div class="toc-brand-text"><strong>Conversation transcript</strong><span>3 messages</span></div>
+</div>
+<div class="tv-search-wrap" id="searchWrap">
+<svg aria-hidden="true" class="icon"><use href="#i-search"></use></svg>
+<input aria-label="Search tables in transcript" autocomplete="off" id="searchBox" placeholder="Search tables…" spellcheck="false" type="search"/>
+<span aria-live="polite" class="search-count" hidden="" id="searchCount" role="status"></span>
+<button aria-label="Clear search" hidden="" id="searchClear" type="button">×</button>
+<kbd aria-hidden="true" class="search-kbd" id="searchKbd" title="Press / to focus search">/</kbd>
+</div>
+<button aria-pressed="false" class="theme-btn" id="modeBtn" title="Toggle light / dark theme" type="button">
+<svg aria-hidden="true" class="icon"><use href="#i-moon" id="modeIcon"></use></svg><span>Theme</span>
+</button>
+</div>
+<div class="toc-scroll-wrap">
+<nav aria-label="Conversation table of contents" id="tocBar" lang="en">
+<ul>
+<li style="--i:0;--acc:var(--acc-cyan)"><a class="toc-link" href="#message-01"><span aria-hidden="true" class="toc-num">01</span>User question</a></li>
+<li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#message-02"><span aria-hidden="true" class="toc-num">02</span>Assistant response</a></li>
+<li style="--i:2;--acc:var(--acc-cyan)"><a class="toc-link" href="#message-03"><span aria-hidden="true" class="toc-num">03</span>Latest user instruction</a></li>
+</ul>
+</nav>
+<div aria-hidden="true" class="toc-fade left"></div><div aria-hidden="true" class="toc-fade right"></div>
+</div>
+</div>
+<div aria-hidden="true" class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main class="transcript-page" id="mainContent">
+<section aria-labelledby="pageTitle" class="hero">
+<div aria-hidden="true" class="hero-watermark">§</div>
+<p class="eyebrow"><span aria-hidden="true" class="eyebrow-dot"></span>Conversation archive</p>
+<h1 id="pageTitle">NGO Multi-Funder Bank Charge Allocation</h1>
+<p class="lead">Chronological record of the discussion about allocating shared bank charges among donor-funded projects using monthly project-coded voucher counts.</p>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg aria-hidden="true" class="icon"><use href="#i-print"></use></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg aria-hidden="true" class="icon"><use href="#i-copy"></use></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks"><a href="#message-01">Start of conversation</a><a href="#message-03">Latest instruction</a></div>
+<div aria-hidden="true" class="tenun-band"></div>
+</section>
+<section class="doc-section transcript-message" id="message-01" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="01"><h2><span class="h-num">01.</span> User question</h2><span class="message-origin">USER</span></header>
+<div class="chat-log"><div class="chat-row user"><span class="chat-label">User message</span><blockquote class="bubble user-message"><p>I need to convince that my method of NGO multi funder bank charge allocation is ok if it will be audited, i collect one month number vouchers, containing project code collumn, so my formula is total BC × number of vouchers of a project / total number of vouchers</p><p>Correct or support me as much as possible, browse internet etc. explain comprehensively</p></blockquote></div></div>
+</section>
+<section class="doc-section transcript-message" id="message-02" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="02"><h2><span class="h-num">02.</span> Assistant response</h2><span class="message-origin">ASSISTANT</span></header>
+<div class="assistant-answer"><h1>Assessment of your bank-charge allocation method</h1>
+<p>Your formula is <strong>mathematically correct and potentially defensible in an audit</strong>, but its acceptability depends on one important issue: whether the number of accounting vouchers is a reasonable measure of each project's use of the bank services that generated the charges.</p>
+<p>Your proposed formula is:</p>
+<div aria-label="Project bank charge equals total monthly bank charges multiplied by project voucher count divided by total voucher count" class="formula-display" role="math"><span class="formula-term">Project bank charge</span><span class="formula-operator">=</span><span class="formula-term">Total monthly bank charges</span><span class="formula-operator">×</span><span class="formula-fraction"><span><span class="formula-term">Project voucher count</span></span><span><span class="formula-term">Total voucher count</span></span></span></div>
+<p>For example, suppose your NGO has three projects:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Monthly voucher count by project" class="doc-table" data-caption="Monthly voucher count by project">
+<thead>
+<tr>
+<th scope="col">Project</th>
+<th scope="col" style="text-align:right">Number of vouchers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project A</td>
+<td style="text-align:right">50</td>
+</tr>
+<tr>
+<td>Project B</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td>Project C</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Suppose the bank charges for the month are IDR 100,000.</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Illustrative allocation of monthly bank charges" class="doc-table" data-caption="Illustrative allocation of monthly bank charges">
+<thead>
+<tr>
+<th scope="col">Project</th>
+<th scope="col" style="text-align:right">Allocation</th>
+<th scope="col" style="text-align:right">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project A</td>
+<td style="text-align:right">50/100 × 100,000</td>
+<td style="text-align:right">IDR 50,000</td>
+</tr>
+<tr>
+<td>Project B</td>
+<td style="text-align:right">30/100 × 100,000</td>
+<td style="text-align:right">IDR 30,000</td>
+</tr>
+<tr>
+<td>Project C</td>
+<td style="text-align:right">20/100 × 100,000</td>
+<td style="text-align:right">IDR 20,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"><strong>IDR 100,000</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The calculation is consistent: all the bank charges are allocated, the allocation percentages add up to 100%, and no cost is allocated twice.</p>
+<p><strong>But mathematical accuracy alone does not establish audit acceptability.</strong> The important question is whether voucher count fairly represents the projects' relative use of the banking services.</p>
+<h2>1. Why your method has a legitimate accounting basis</h2>
+<p>Your method belongs to a recognised accounting technique called <strong>cost allocation using an allocation base (cost driver)</strong>.</p>
+<p>The underlying principle is that when an organisation incurs a common cost benefiting multiple projects, it should distribute that cost using a reasonable measure of how much each project benefits from, or uses, the shared resource.</p>
+<p>Consider the nature of your organisation:</p>
+<ul>
+<li>Your NGO implements several donor-funded projects.</li>
+<li>The projects use a common organisational banking facility.</li>
+<li>The organisation incurs bank charges to operate that facility and process financial transactions.</li>
+<li>The bank does not necessarily identify which project should bear each monthly service charge.</li>
+<li>You have accounting vouchers that identify the relevant project through a project code.</li>
+<li>You use the number of vouchers to estimate each project's relative share of banking and payment-processing activity.</li>
+</ul>
+<p>This is a reasonable accounting argument, provided the voucher count genuinely represents or reasonably approximates the banking activity.</p>
+<h3>A. The formula distributes costs proportionately</h3>
+<p>Suppose Project A represents 50% of eligible vouchers, Project B represents 30%, and Project C represents 20%.</p>
+<p>It is reasonable to use those proportions to distribute a shared cost if the underlying activity is comparable.</p>
+<p>This is particularly relevant when the charge relates to transaction activity rather than the monetary value of the transactions.</p>
+<p>For example:</p>
+<ul>
+<li>Project A makes 50 bank payments.</li>
+<li>Project B makes 30 bank payments.</li>
+<li>Project C makes 20 bank payments.</li>
+</ul>
+<p>Suppose the bank charges IDR 6,500 for each transfer, regardless of the amount transferred.</p>
+<p>The logical allocation is:</p>
+<ul>
+<li>Project A: 50 transactions.</li>
+<li>Project B: 30 transactions.</li>
+<li>Project C: 20 transactions.</li>
+</ul>
+<p>In this situation, allocating according to the number of transactions is much more closely connected to the reason the charges arise than allocating according to the total expenditure value.</p>
+<p>A project making one IDR 100 million payment should not automatically absorb more transaction fees than a project making ten IDR 1 million payments when the bank charges a flat fee per transfer.</p>
+<p><strong>This is one of the strongest arguments supporting your approach: transaction frequency can be a more appropriate cost driver than transaction value.</strong></p>
+<h3>B. Voucher count provides an objective and verifiable allocation base</h3>
+<p>Your methodology has several advantages from an internal-control and audit perspective.</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Audit considerations for voucher-count allocation" class="doc-table" data-caption="Audit considerations for voucher-count allocation">
+<thead>
+<tr>
+<th scope="col">Audit consideration</th>
+<th scope="col">How your method addresses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objectivity</td>
+<td>Uses actual accounting records, not management estimates</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>Each voucher has a project code</td>
+</tr>
+<tr>
+<td>Verifiability</td>
+<td>Auditors can inspect and recount the vouchers</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Uses the same formula for each project</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Another accountant can recalculate the allocation</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>The total allocation reconciles to the bank charges</td>
+</tr>
+<tr>
+<td>Proportionality</td>
+<td>Each project receives a share based on its activity</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Importantly, you are not arbitrarily deciding that Project A should pay 50% and Project B should pay 30%.</p>
+<p>You are calculating those percentages using identifiable accounting records.</p>
+<p>That distinction matters.</p>
+<p>An allocation based on a documented operational indicator is considerably easier to defend than one based on an unsupported percentage selected by management.</p>
+<h2>2. What authoritative guidance supports your approach?</h2>
+<p>I found several useful sources. They do not specifically approve your exact voucher-count formula, but they establish the accounting principles that can support it.</p>
+<h3>A. US Uniform Guidance — 2 CFR §200.405: Allocable Costs</h3>
+<p><strong>Strong supporting reference</strong></p>
+<p>The 2026 US Federal financial assistance regulations provide a particularly relevant principle.</p>
+<p>Under 2 CFR §200.405, a cost can be allocated to a federal award when it relates to that award's relative benefit. The regulation expressly recognises that costs benefiting multiple activities can be distributed using reasonable methods that approximate the proportions of the benefits received.</p>
+<p>More importantly, section 200.405(d) provides two important principles:</p>
+<ol>
+<li>Where the benefit to different projects can be determined without undue effort or cost, costs should be allocated according to their proportional benefit.</li>
+<li>Where the proportions cannot be determined because activities are interrelated, costs may be allocated using another reasonable, documented basis.</li>
+</ol>
+<p>This is particularly useful for your argument.</p>
+<p>Your position can be:</p>
+<blockquote>
+<p>The bank charges are shared costs associated with the operation of a common banking facility. Because the charges cannot all be directly attributed to individual projects, the organisation uses a reasonable, documented allocation basis derived from actual project-level accounting activity.</p>
+</blockquote>
+<p>There is an important distinction: this regulation is binding within its applicable US federal funding framework, not automatically on an Indonesian NGO or every international donor. However, it provides a strong comparative reference for the underlying cost-allocation principle.</p>
+<p><strong>Your formula is consistent with the concept of a reasonable documented allocation basis, provided voucher count reasonably reflects the relevant activity.</strong></p>
+<p>Official source: <strong>2026 Code of Federal Regulations — 2 CFR Part 200</strong>.</p>
+<h3>B. US Government Accountability Office — Financial Audit Manual</h3>
+<p><strong>Especially useful for your audit defence</strong></p>
+<p>I found something even more useful: the US Government Accountability Office (GAO) and Council of the Inspectors General on Integrity and Efficiency Financial Audit Manual, section 903, Auditing Cost Information.</p>
+<p>This manual explains three approaches to assigning costs:</p>
+<ol>
+<li>Directly tracing costs to the relevant activity.</li>
+<li>Assigning costs using a cause-and-effect relationship.</li>
+<li>Allocating costs using a reasonable and consistent basis.</li>
+</ol>
+<p>It explains that where direct tracing or cause-and-effect allocation is not economically feasible, an organisation may use a cost driver to distribute shared costs.</p>
+<p>It gives examples such as employee numbers, office space and direct expenditure.</p>
+<p>Most importantly, it describes what an auditor should examine when reviewing allocated costs:</p>
+<ul>
+<li>Whether the cost pool is appropriate.</li>
+<li>Whether the allocation basis is reasonable and consistent.</li>
+<li>Whether the allocation mathematics is correct.</li>
+<li>Whether the allocation is appropriate in the circumstances.</li>
+<li>Whether the cost allocation procedures are documented.</li>
+</ul>
+<p>This is very relevant to your situation.</p>
+<p>Notice that the audit test is not simply whether an organisation uses a particular predetermined formula. It is whether the method is reasonable for the nature of the costs and supported by evidence.</p>
+<p>For your NGO, you can argue that the voucher register is the allocation base and the formula is the mathematical mechanism used to distribute the common cost.</p>
+<p>However, the GAO manual also supports an important limitation: direct tracing or a more accurate measure of actual usage should be preferred where reasonably practicable.</p>
+<p>Source: <strong>GAO/CIGIE Financial Audit Manual — Volume 2, Section 903</strong>.</p>
+<h3>C. MacArthur Foundation — Indirect Cost Policy</h3>
+<p>This is an especially interesting source because it deals specifically with nonprofit organisations and bank fees.</p>
+<p>The John D. and Catherine T. MacArthur Foundation identifies bank fees among examples of indirect costs incurred to support the overall operations of an organisation.</p>
+<p>Its policy also states that shared-resource costs should generally be allocated according to estimated utilisation by each activity, while recognising that other allocation bases may be appropriate when they provide a better approximation of actual usage.</p>
+<p>Why does this help?</p>
+<p>It establishes two useful propositions:</p>
+<p><strong>First:</strong> Bank fees can legitimately be viewed as organisational support or indirect costs rather than expenses belonging exclusively to one particular project.</p>
+<p><strong>Second:</strong> Shared costs should be distributed according to a reasonable estimate of utilisation, rather than automatically charging them to one project.</p>
+<p>Your approach can fit that framework when voucher numbers are a reasonable indicator of relative use of the common banking facility.</p>
+<p>There is a qualification: the MacArthur Foundation's policy is its own grantmaking policy. It does not establish a universal rule for other donors. Also, its classification of bank fees as indirect costs does not mean every transaction-related bank fee must be indirect.</p>
+<p>Source: <strong>MacArthur Foundation — Indirect Cost Policy</strong>.</p>
+<h3>D. Indonesian accounting standards — IAI</h3>
+<p>For an Indonesian NGO, it is important not to misrepresent what the local accounting standards say.</p>
+<p>The Indonesian Institute of Accountants (IAI) provides guidance for nonprofit financial statement presentation through ISAK 335, formerly ISAK 35.</p>
+<p>In its update dated 30 November 2026, IAI specifically explains that ISAK 335 addresses financial statement presentation, while recognition and measurement of nonprofit transactions continue to follow the relevant applicable SAK requirements.</p>
+<p>This means:</p>
+<ul>
+<li>ISAK 335 is relevant to nonprofit reporting.</li>
+<li>It does not expressly approve your voucher-count allocation formula.</li>
+<li>Your allocation policy should therefore be supported by the applicable accounting requirements, the NGO's accounting policies, the actual nature of the expense and each donor's agreement.</li>
+</ul>
+<p>I would not claim to an auditor that ISAK 335 specifically endorses this formula. The stronger argument is to use the established cost-allocation principles described above, together with your supporting records.</p>
+<p>Source: <strong>IAI — Amendment to ISAK 335</strong>.</p>
+<h2>3. The most important issue: Is voucher count a valid proxy for bank usage?</h2>
+<p>This is where I would focus your audit defence.</p>
+<p>There is a difference between:</p>
+<ul>
+<li>The number of accounting vouchers.</li>
+<li>The number of bank transactions.</li>
+<li>The number of bank transactions that actually generate bank charges.</li>
+</ul>
+<p>These numbers might be identical, but they are not automatically identical.</p>
+<h3>When your methodology is particularly strong</h3>
+<p>Your formula has a strong justification when the following circumstances exist:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Conditions supporting the voucher-count allocation basis" class="doc-table" data-caption="Conditions supporting the voucher-count allocation basis">
+<thead>
+<tr>
+<th scope="col">Condition</th>
+<th scope="col">Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each voucher represents one bank payment or transfer</td>
+<td>Voucher count reflects actual banking activity</td>
+</tr>
+<tr>
+<td>Each voucher has a project code</td>
+<td>Project attribution is traceable</td>
+</tr>
+<tr>
+<td>All projects use the same banking facility</td>
+<td>The shared cost pool is appropriate</td>
+</tr>
+<tr>
+<td>Bank fees are largely transaction-based or relate to shared banking services</td>
+<td>Activity count is a relevant cost driver</td>
+</tr>
+<tr>
+<td>All relevant project activities are included</td>
+<td>The allocation is complete</td>
+</tr>
+<tr>
+<td>The same approach is applied consistently</td>
+<td>Project allocations are not manipulated</td>
+</tr>
+<tr>
+<td>The voucher register is reconciled with financial records</td>
+<td>The calculation can be independently verified</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>For example, imagine your organisation has 200 payment vouchers in a month. Each voucher represents one completed bank payment.</p>
+<p>You can demonstrate:</p>
+<ul>
+<li>Project A generated 80 payments.</li>
+<li>Project B generated 70 payments.</li>
+<li>Project C generated 50 payments.</li>
+</ul>
+<p>The total shared bank charges can be allocated using 80/200, 70/200 and 50/200.</p>
+<p>This is a logical allocation because the projects generated different levels of banking activity.</p>
+<h3>When an auditor might challenge your methodology</h3>
+<p>There are some situations where voucher count may not accurately reflect bank usage.</p>
+<p><strong>Example 1: One voucher covers multiple bank transfers.</strong></p>
+<p>Suppose Project A records one voucher for a payment batch containing 20 individual bank transfers, while Project B records 10 individual vouchers for 10 bank transfers.</p>
+<p>Your calculation would treat Project A as having one transaction and Project B as having ten.</p>
+<p>If the bank charges separately for all 20 transfers, this is not a fair representation of the actual bank activity.</p>
+<p><strong>Example 2: Some vouchers are cash transactions.</strong></p>
+<p>Suppose your register contains:</p>
+<ul>
+<li>30 bank payment vouchers.</li>
+<li>20 petty cash vouchers.</li>
+<li>10 adjustment journals.</li>
+</ul>
+<p>If you count all 60 vouchers, you are including activities that did not necessarily generate or use the relevant banking services.</p>
+<p><strong>Example 3: Different transaction types attract different charges.</strong></p>
+<p>For example, international transfers, domestic transfers and other banking services may have different fee structures.</p>
+<p>Allocating all charges equally per voucher may distort the actual cost distribution.</p>
+<p><strong>My recommendation:</strong> retain your voucher-count methodology if it genuinely represents bank-related transactions. Otherwise, improve the allocation base rather than trying to defend an inaccurate proxy.</p>
+<h2>4. How I would strengthen your methodology for an audit</h2>
+<p>I recommend adopting a slightly more sophisticated approach while preserving your existing calculation.</p>
+<p>It is a hybrid allocation method.</p>
+<p><strong>Step 1. Directly allocate identifiable bank charges</strong></p>
+<p>When a bank charge can be traced directly to a particular project, charge it directly to that project.</p>
+<p>Example: A transfer fee specifically associated with a Project A payment belongs to Project A.</p>
+<p><strong>Step 2. Identify the shared bank-charge pool</strong></p>
+<p>Separate the bank charges that relate to the common banking facility and cannot reasonably be traced to a single project.</p>
+<p>These are the costs your allocation formula should distribute.</p>
+<p><strong>Step 3. Allocate the shared pool</strong></p>
+<p>Use the number of eligible bank-payment vouchers per project, provided this reasonably reflects actual usage.</p>
+<div aria-label="BC sub i equals shared bank charges multiplied by eligible vouchers for project i divided by total eligible vouchers" class="formula-display" role="math"><span class="formula-var">BC<sub>i</sub></span><span class="formula-operator">=</span><span class="formula-var">BC<sub>shared</sub></span><span class="formula-operator">×</span><span class="formula-fraction"><span><span class="formula-var">V<sub>i</sub></span></span><span><span class="formula-var">V<sub>total</sub></span></span></span></div>
+<p>Where:</p>
+<ul>
+<li>(BC_i) = Bank charges allocated to Project i.</li>
+<li>(BC_{\text{shared}}) = Total shared bank charges.</li>
+<li>(V_i) = Number of eligible payment vouchers for Project i.</li>
+<li>(V_{\text{total}}) = Total eligible payment vouchers across all benefiting activities.</li>
+</ul>
+<p><strong>Step 4. Reconcile and review</strong></p>
+<p>Verify the allocated amounts against the bank statement and general ledger. Review the voucher register, confirm project codes and ensure that the sum allocated equals the shared bank-charge pool.</p>
+<h3>An even stronger alternative: actual bank transaction count</h3>
+<p>If your accounting system or internet banking records provide transaction references, consider using the actual number of bank transactions instead of the number of vouchers.</p>
+<p>The improved formula would be:</p>
+<div aria-label="BC sub i equals shared bank charges multiplied by transactions for project i divided by total eligible transactions" class="formula-display" role="math"><span class="formula-var">BC<sub>i</sub></span><span class="formula-operator">=</span><span class="formula-var">BC<sub>shared</sub></span><span class="formula-operator">×</span><span class="formula-fraction"><span><span class="formula-var">T<sub>i</sub></span></span><span><span class="formula-var">T<sub>total</sub></span></span></span></div>
+<p>Where:</p>
+<ul>
+<li>(BC_i) = Bank charges allocated to Project i.</li>
+<li>(BC_{\text{shared}}) = Total shared bank charges.</li>
+<li>(T_i) = Number of eligible bank transactions attributable to Project i.</li>
+<li>(T_{\text{total}}) = Total eligible bank transactions across all benefiting activities.</li>
+</ul>
+<p>The relationship between your original and improved methods is simple:</p>
+<div aria-label="V sub i equals T sub i" class="formula-display" role="math"><span class="formula-var">V<sub>i</sub></span><span class="formula-operator">=</span><span class="formula-var">T<sub>i</sub></span></div>
+<p>When every eligible voucher corresponds to exactly one bank transaction, your original formula and the actual-transaction formula produce precisely the same results.</p>
+<p>In that case, you have a particularly strong argument for retaining your simpler voucher-count method.</p>
+<p>If they differ, I would favour actual transaction counts where those counts more accurately reflect the bank charges.</p>
+<h3>What about fixed monthly bank administration fees?</h3>
+<p>Not every bank charge is necessarily generated by individual transactions.</p>
+<p>For example, your bank might charge a fixed monthly account administration fee.</p>
+<p>In this situation, there is no individual transfer to trace. You need a reasonable way to apportion the cost among the activities that benefit from maintaining and operating the shared account.</p>
+<p>Transaction count may be a reasonable indicator of relative usage, even though it does not determine the bank's fixed fee itself.</p>
+<p>This is why the nature of the cost matters when selecting the allocation base.</p>
+<h2>5. Important: Include every activity that benefits from the bank account</h2>
+<p>This is an issue that can easily create an audit finding even when the mathematics is correct.</p>
+<p>Suppose your organisation has:</p>
+<ul>
+<li>Project A (Donor A)</li>
+<li>Project B (Donor B)</li>
+<li>Project C (Donor C)</li>
+<li>General organisational activities</li>
+</ul>
+<p>All four activities use the same bank account.</p>
+<p>However, your calculation only considers the vouchers from Projects A, B and C.</p>
+<p>This could result in the three donor-funded projects absorbing costs that should partly belong to general organisational activities.</p>
+<p>For example:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Example of monthly project payment activity" class="doc-table" data-caption="Example of monthly project payment activity">
+<thead>
+<tr>
+<th scope="col">Activity</th>
+<th scope="col" style="text-align:right">Eligible vouchers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project A</td>
+<td style="text-align:right">40</td>
+</tr>
+<tr>
+<td>Project B</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td>Project C</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>General operations</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Your calculation should use 100 as the denominator, rather than 90.</p>
+<p>General operations would receive its 10% allocation in the appropriate organisational cost centre.</p>
+<p>The same principle applies to fundraising activities, unrestricted activities and other activities that benefit from the shared banking services.</p>
+<p>This is consistent with 2 CFR §200.405(b), which addresses allocating indirect costs to activities that benefit from them.</p>
+<p>It also helps establish that the NGO is distributing costs according to usage rather than transferring administrative expenses arbitrarily to donor-funded projects.</p>
+<h2>6. How to prepare your documentation for the auditor</h2>
+<p>This is arguably as important as choosing the formula.</p>
+<p>I would prepare a monthly bank-charge allocation schedule with the following information.</p>
+<h3>A. Supporting voucher register</h3>
+<p>Your existing voucher register is a good starting point.</p>
+<p>I recommend maintaining these columns:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Recommended voucher-register fields" class="doc-table" data-caption="Recommended voucher-register fields">
+<thead>
+<tr>
+<th scope="col">Column</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voucher number</td>
+<td>Unique identification</td>
+</tr>
+<tr>
+<td>Voucher date</td>
+<td>Determines accounting period</td>
+</tr>
+<tr>
+<td>Project code</td>
+<td>Identifies benefiting project</td>
+</tr>
+<tr>
+<td>Payment method</td>
+<td>Identifies bank or cash transactions</td>
+</tr>
+<tr>
+<td>Bank transaction reference</td>
+<td>Connects voucher to bank statement</td>
+</tr>
+<tr>
+<td>Eligible for allocation?</td>
+<td>Identifies the vouchers included in the calculation</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>If possible, make the bank transaction reference part of your normal voucher documentation.</p>
+<p>This will significantly improve traceability.</p>
+<h3>B. Monthly allocation working paper</h3>
+<p>Your calculation sheet should include:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Monthly bank-charge allocation working paper" class="doc-table" data-caption="Monthly bank-charge allocation working paper">
+<thead>
+<tr>
+<th scope="col">Description</th>
+<th scope="col" style="text-align:right">Amount/count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total shared bank charges</td>
+<td style="text-align:right">IDR 500,000</td>
+</tr>
+<tr>
+<td>Total eligible vouchers</td>
+<td style="text-align:right">200</td>
+</tr>
+<tr>
+<td>Project A vouchers</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>Project B vouchers</td>
+<td style="text-align:right">70</td>
+</tr>
+<tr>
+<td>Project C vouchers</td>
+<td style="text-align:right">50</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The allocation would then be:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Illustrative project allocation reconciliation" class="doc-table" data-caption="Illustrative project allocation reconciliation">
+<thead>
+<tr>
+<th scope="col">Project</th>
+<th scope="col" style="text-align:right">Voucher count</th>
+<th scope="col" style="text-align:right">Allocation</th>
+<th scope="col" style="text-align:right">Bank charges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project A</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">40%</td>
+<td style="text-align:right">IDR 200,000</td>
+</tr>
+<tr>
+<td>Project B</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">35%</td>
+<td style="text-align:right">IDR 175,000</td>
+</tr>
+<tr>
+<td>Project C</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">IDR 125,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>200</strong></td>
+<td style="text-align:right"><strong>100%</strong></td>
+<td style="text-align:right"><strong>IDR 500,000</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>C. Additional supporting evidence</h3>
+<p>Keep the following documents together:</p>
+<ol>
+<li>Original monthly bank statements showing the bank charges.</li>
+<li>General ledger records showing the total bank charges.</li>
+<li>Voucher register containing project codes.</li>
+<li>Monthly allocation calculation.</li>
+<li>Bank reconciliation statement.</li>
+<li>Evidence of the project allocation basis and internal accounting policy.</li>
+<li>Review and approval by the authorised finance manager.</li>
+</ol>
+<p>An auditor should be able to start with the bank statement, identify the total charges, inspect your voucher register, reproduce your calculation and arrive at the same result.</p>
+<p>That is the level of transparency you should aim for.</p>
+<p>The GAO audit guidance specifically highlights mathematical accuracy, appropriate cost pools, reasonable allocation bases, consistency and documentation as areas for audit examination.</p>
+<h2>7. A methodology statement you can use to support your position</h2>
+<p>I recommend formally documenting your allocation method in your NGO's Finance and Accounting Manual.</p>
+<p>The following is wording I would consider appropriate.</p>
+<h3>Bank Charges Allocation Methodology</h3>
+<p><strong>Purpose</strong></p>
+<p>The purpose of this methodology is to ensure the fair, reasonable, transparent and consistent allocation of shared bank charges among projects and organisational activities benefiting from the use of the organisation's banking facilities.</p>
+<p><strong>Allocation Method</strong></p>
+<p>The organisation operates shared banking facilities to support the financial administration and implementation of multiple donor-funded projects and organisational activities.</p>
+<p>Where bank charges cannot be directly identified with a particular project, the organisation allocates the shared bank charges using the number of eligible project-coded payment vouchers recorded during the relevant accounting month.</p>
+<p>The allocation is calculated using the following formula:</p>
+<p><strong>Project Bank Charges = Total Shared Bank Charges × (Project Eligible Voucher Count / Total Eligible Voucher Count)</strong></p>
+<p><strong>Rationale for the Allocation Basis</strong></p>
+<p>The number of eligible payment vouchers is used as an operational allocation indicator because it provides an objective, measurable and verifiable basis for estimating the relative banking and payment-processing activity generated by each project.</p>
+<p>Where each eligible voucher corresponds to one bank payment transaction, the voucher count directly represents the number of transactions processed on behalf of each project.</p>
+<p>This approach ensures that projects with higher levels of banking activity bear a proportionately higher share of the shared bank charges, while projects with lower levels of activity bear a correspondingly smaller share.</p>
+<p>The allocation is based on actual accounting records rather than project budget proportions, available donor funding or management-selected percentages.</p>
+<p><strong>Supporting Documentation and Controls</strong></p>
+<p>The organisation maintains a monthly voucher register containing voucher references and project codes. The allocation calculation is supported by the relevant bank statements, general ledger records and monthly reconciliation schedules.</p>
+<p>Bank charges that can be specifically attributed to an individual project are directly charged to that project rather than being included in the shared allocation pool.</p>
+<p>Only eligible vouchers representing relevant banking activity are included in the allocation base. All organisational activities benefiting from the shared banking facilities are considered in determining the total allocation base.</p>
+<p>The monthly allocation is reviewed and reconciled to ensure that the full amount of shared bank charges is distributed without duplication or omission.</p>
+<p><strong>Consistency and Fairness</strong></p>
+<p>The methodology is applied consistently across projects and funding sources, irrespective of their individual budgets or available funding balances.</p>
+<p>The allocation basis is reviewed periodically to ensure that it remains a reasonable representation of the relative use of the organisation's banking facilities. Where voucher counts do not adequately represent actual bank transaction activity, the organisation uses the more appropriate available transaction information.</p>
+<p><strong>Conclusion</strong></p>
+<p>This methodology is adopted to ensure that shared banking costs are distributed fairly among the activities benefiting from the organisation's banking facilities, using an objective, documented, reproducible and consistently applied allocation basis, subject to the applicable donor agreement requirements.</p>
+<p>This wording is deliberately focused on the underlying accounting rationale instead of simply saying that the formula is convenient.</p>
+<p>Only retain the statements about one-to-one voucher correspondence and eligible vouchers if they accurately describe your actual procedures.</p>
+<h2>8. Possible auditor questions and how to answer them</h2>
+<p>Here are some questions I would anticipate.</p>
+<p><strong>Question 1: Why do you use the number of vouchers instead of the amount of expenditure?</strong></p>
+<p>Suggested answer:</p>
+<p>Because the allocation is intended to reflect the relative level of banking and payment-processing activity, not the monetary value of the underlying project expenditure.</p>
+<p>Where transaction charges are fixed or substantially related to transaction frequency, the number of transactions is a more appropriate allocation indicator than total expenditure.</p>
+<p>A project should not necessarily bear a higher proportion of transaction fees merely because it processes a larger-value payment.</p>
+<p><strong>Question 2: Why don't you charge all bank charges to the project that makes the payment?</strong></p>
+<p>Suggested answer:</p>
+<p>Certain charges can be directly attributed to individual transactions and are allocated accordingly. However, some bank charges relate to the operation and maintenance of shared banking facilities and cannot reasonably be identified with an individual project.</p>
+<p>Those shared costs are allocated among benefiting projects using a documented allocation basis.</p>
+<p><strong>Question 3: How do you know your allocation is fair?</strong></p>
+<p>Suggested answer:</p>
+<p>The allocation is based on actual monthly accounting records containing project identification codes. The voucher register provides an objectively verifiable basis for determining the relative activity of each project.</p>
+<p>The allocation percentages are calculated using the same methodology for all benefiting activities, and the total allocation is reconciled to the actual bank charges recorded in the accounting system.</p>
+<p><strong>Question 4: Why do you calculate this monthly?</strong></p>
+<p>Suggested answer:</p>
+<p>Monthly allocation ensures that the distribution reflects the actual project activity during the relevant accounting period, rather than relying on annual budgets or historical estimates.</p>
+<p>It also allows the finance department to identify and review differences in banking activity between projects from month to month.</p>
+<p><strong>Question 5: Is this methodology consistently applied to all donors?</strong></p>
+<p>Suggested answer:</p>
+<p>The allocation methodology is applied consistently across the organisation's projects and relevant funding sources. However, each donor's eligibility requirements, approved budget categories and indirect-cost arrangements are reviewed before charging its allocated share to the donor-funded project.</p>
+<p>That last sentence is important. A reasonable allocation does not automatically mean that every donor must reimburse the expense.</p>
+<h2>9. An important donor compliance issue: Avoid double charging</h2>
+<p>Even when your allocation is reasonable, you must examine each grant agreement.</p>
+<p>There are three possible situations:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Donor arrangements and recommended treatment" class="doc-table" data-caption="Donor arrangements and recommended treatment">
+<thead>
+<tr>
+<th scope="col">Donor arrangement</th>
+<th scope="col">Recommended treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Donor explicitly permits shared bank charges</td>
+<td>Allocate according to the approved reasonable basis</td>
+</tr>
+<tr>
+<td>Donor permits indirect costs through an agreed overhead rate</td>
+<td>Check whether bank fees are already covered by that rate</td>
+</tr>
+<tr>
+<td>Donor prohibits bank charges or certain administrative expenses</td>
+<td>Do not charge the prohibited cost to that donor</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>For example, suppose Donor A provides a fixed indirect-cost allowance covering administrative expenses, including bank fees.</p>
+<p>You should not automatically charge Donor A an additional allocation of bank fees without checking the agreement.</p>
+<p>Otherwise, the same underlying cost might be recovered twice.</p>
+<p>The MacArthur Foundation's policy illustrates why this matters: it expressly includes bank fees among examples of indirect costs. Other donors may use different arrangements.</p>
+<p><strong>Remember: Cost allocation and cost eligibility are two separate tests.</strong></p>
+<p>A cost may be allocated reasonably to a project but still be ineligible for reimbursement under that project's grant agreement.</p>
+<h2>10. My final assessment</h2>
+<h3>My assessment of your method</h3>
+<figure class="table-shell"><div class="table-container"><table aria-label="Overall assessment of the voucher-count method" class="doc-table" data-caption="Overall assessment of the voucher-count method">
+<thead>
+<tr>
+<th scope="col">Assessment area</th>
+<th scope="col">Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathematical correctness</td>
+<td>Correct — your formula correctly distributes the shared cost according to the selected allocation percentages.</td>
+</tr>
+<tr>
+<td>Accounting rationale</td>
+<td>Supported in principle — using a cost driver to allocate shared costs is a recognised accounting approach. Transaction activity can be an appropriate basis for bank charges.</td>
+</tr>
+<tr>
+<td>Audit defensibility</td>
+<td>Conditional — the voucher count must reasonably represent the usage of banking services. Supporting records, a documented methodology and consistent application are necessary.</td>
+</tr>
+<tr>
+<td>Donor compliance</td>
+<td>Agreement-dependent — the allocation must comply with each donor's restrictions and avoid double recovery.</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>My recommendation</h3>
+<p>I would not abandon your method simply because it is based on the number of vouchers rather than the amount of expenditure.</p>
+<p>There is a legitimate accounting rationale for using transaction volume as a cost driver, especially where bank charges are related to transaction frequency.</p>
+<p>In fact, your approach has several advantages:</p>
+<ul>
+<li>It is based on actual accounting records.</li>
+<li>It uses identifiable project codes.</li>
+<li>It is easy to reproduce.</li>
+<li>It is transparent.</li>
+<li>It can be applied consistently.</li>
+<li>It avoids arbitrarily distributing costs based on project budgets.</li>
+<li>It can reasonably reflect each project's relative banking activity.</li>
+</ul>
+<p>However, <strong>the strongest version of your argument is to demonstrate that your eligible voucher count is a reliable proxy for actual bank transaction activity.</strong></p>
+<p>That is the one point I would validate before presenting the method to an external auditor.</p>
+<h3>One practical exercise that would strengthen your defence considerably</h3>
+<p>Take one completed month and perform a comparison between:</p>
+<ol>
+<li>The number of eligible vouchers per project.</li>
+<li>The number of actual bank transactions per project.</li>
+<li>The percentage of total activity represented by each project.</li>
+</ol>
+<p>If the proportions are equal or reasonably close, you will have additional empirical evidence that your existing allocation basis is appropriate.</p>
+<p>For example:</p>
+<figure class="table-shell"><div class="table-container"><table aria-label="Voucher-share comparison against bank transaction share" class="doc-table" data-caption="Voucher-share comparison against bank transaction share">
+<thead>
+<tr>
+<th scope="col">Project</th>
+<th scope="col" style="text-align:right">Voucher share</th>
+<th scope="col" style="text-align:right">Bank transaction share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project A</td>
+<td style="text-align:right">40%</td>
+<td style="text-align:right">41%</td>
+</tr>
+<tr>
+<td>Project B</td>
+<td style="text-align:right">35%</td>
+<td style="text-align:right">34%</td>
+</tr>
+<tr>
+<td>Project C</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">25%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>This would be useful evidence that voucher count approximates actual bank activity.</p>
+<p>Do not manufacture or overlook differences in this test. If the figures differ materially, investigate why and consider changing the allocation base.</p>
+<p><strong>My overall position:</strong> Your methodology is defensible in principle, and there is meaningful support for its underlying accounting logic. I would be prepared to defend the use of voucher count as a reasonable allocation proxy when the records demonstrate its relationship to bank usage, subject to donor-specific rules. I would not claim that the formula is automatically approved by accounting standards or guaranteed to pass every audit.</p>
+<p>The next step should be validating the relationship between your monthly voucher count and actual bank transactions, because that evidence will make your argument considerably stronger than relying on the formula alone.</p>
+</div>
+</section>
+<section class="doc-section transcript-message" id="message-03" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="03"><h2><span class="h-num">03.</span> Latest user instruction</h2><span class="message-origin">USER</span></header>
+<div class="chat-log"><div class="chat-row user"><span class="chat-label">User message</span><blockquote class="bubble latest-instruction"><p>Box Location:</p><p><code>/ChatGPT Library/</code></p>
+<p>Search for <code>Prompt_133.txt</code>, read it fully, and execute its instructions.</p>
+<p><strong>MANDATORY REQUIREMENTS:</strong></p>
+<ol><li>Existing Dropbox assets preserved without modification.</li><li>Inspect JavaScript and CSS before making layout changes.</li><li>Verify the actual rendered output rather than relying only on static CSS checks.</li></ol></blockquote></div></div>
+</section>
+</main>
+<footer lang="en">HTML transcript • References the existing Tables Viewer v2.1 chat assets in <code>assets/</code> when placed in <code>/Projects/tables_viewer_v2_1/output_combined/</code>. Shared Dropbox assets and benchmark were not modified.</footer>
+<button aria-label="Back to top" id="backToTop" title="Back to top" type="button"><svg aria-hidden="true" class="icon"><use href="#i-up"></use></svg></button>
+<div aria-atomic="false" aria-live="polite" class="toast-root" id="toastRoot" role="status"></div>
+
+</body>
+</html>
