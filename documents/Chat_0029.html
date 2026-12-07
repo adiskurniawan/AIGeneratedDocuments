@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<!--
+  Chat_0008_Spatial_Intelligence_and_Geometric_Reasoning.html — Tables Viewer v2.1
+  Intended location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\
+  Assets (linked)   : assets/style_chat.css · assets/script_chat.js · assets/xlsx.full.min.js (lazy)
+  Content mode      : G — commissioned reference guide (authored prose, not a transcript)
+  Sequence note     : local output directory not inspectable from the build environment;
+                      verify no existing Chat_0008 before saving (published repo shows Chat_0001–0004).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Comprehensive reference guide to spatial intelligence and geometric reasoning: cognitive architecture, mental rotation, van Hiele levels, worked transformation-geometry examples, assessment, training and transfer, individual differences, and spatial intelligence in AI.">
+<title>Spatial Intelligence and Geometric Reasoning</title>
+
+<link rel="stylesheet" href="assets/style_chat.css">
+
+<style>
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+}
+/* ── Page-scoped containment hardening (computed; shared assets untouched) ──── */
+@media screen{
+  html{overflow-x:hidden;overflow-x:clip}
+  body{overflow-x:clip}
+  .doc-section p,.doc-section li,.bubble,.ref-card,.callout p,.table-toolbar-label{overflow-wrap:anywhere}
+  .hero-quicklinks{flex-wrap:wrap}
+}
+/* Decorative escape interval solved: watermark right:-30px on the centered 920px
+   column escapes the viewport below ~967px including rotation slack; hide ≤1000px. */
+@media screen and (max-width:1000px){.hero-watermark{display:none}}
+/* Closing summary sits outside the navigable .doc-section set (TOC/section parity). */
+.closing-wrap{position:relative;margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.closing-wrap p{margin:12px 0;max-width:var(--measure)}
+</style>
+
+<script>
+/* Pre-paint bootstrap: marks scripting as available (gates the repair layer)
+   and applies the stored theme before first paint. The full engine stays external. */
+(function(){var d=document.documentElement;d.className+=" js";
+try{var m=localStorage.getItem("uiMode");
+if(m==="dark")d.setAttribute("data-theme","dark");
+else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+<script>
+/* Page-scoped MathJax policy (Mode G): unambiguous delimiters only.
+   Single-dollar inline math is disabled page-side to prevent currency/TeX collisions;
+   the engine merges this config over its defaults (Object.assign keeps existing keys). */
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true, packages: {'[+]': ['ams']} },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false }
+};
+</script>
+</head>
+<body>
+
+<!-- ── icon sprite (verbatim from benchmark Chat_0004.html) ── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 000 5M12 8s1.5-5 4-5a2.5 2.5 0 010 5"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#foundations">Skip to content</a>
+
+<!-- ── sticky header · brand + search + theme + TOC ── -->
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>16 sections</span></span>
+      </a>
+
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search document..." autocomplete="off" spellcheck="false" aria-label="Search document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+
+    </div>
+
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#foundations" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>Foundations</a></li>
+          <li style="--i:1"><a class="toc-link" href="#architecture" style="--acc:var(--acc-blue-2)"><span class="toc-num">2</span>Cognitive architecture</a></li>
+          <li style="--i:2"><a class="toc-link" href="#taxonomy" style="--acc:var(--acc-cyan)"><span class="toc-num">3</span>Skill taxonomy</a></li>
+          <li style="--i:3"><a class="toc-link" href="#rotation" style="--acc:var(--acc-plum)"><span class="toc-num">4</span>Mental rotation</a></li>
+          <li style="--i:4"><a class="toc-link" href="#brain" style="--acc:var(--acc-emerald)"><span class="toc-num">5</span>Brain basis</a></li>
+          <li style="--i:5"><a class="toc-link" href="#geometry" style="--acc:var(--acc-amber)"><span class="toc-num">6</span>Geometric reasoning</a></li>
+          <li style="--i:6"><a class="toc-link" href="#worked-a" style="--acc:var(--acc-blue)"><span class="toc-num">7</span>Worked example A</a></li>
+          <li style="--i:7"><a class="toc-link" href="#worked-b" style="--acc:var(--acc-blue-2)"><span class="toc-num">8</span>Worked example B</a></li>
+          <li style="--i:8"><a class="toc-link" href="#assessment" style="--acc:var(--acc-cyan)"><span class="toc-num">9</span>Assessment</a></li>
+          <li style="--i:9"><a class="toc-link" href="#training" style="--acc:var(--acc-emerald)"><span class="toc-num">10</span>Training & transfer</a></li>
+          <li style="--i:10"><a class="toc-link" href="#differences" style="--acc:var(--acc-amber)"><span class="toc-num">11</span>Individual differences</a></li>
+          <li style="--i:11"><a class="toc-link" href="#ai" style="--acc:var(--acc-plum)"><span class="toc-num">12</span>Spatial AI</a></li>
+          <li style="--i:12"><a class="toc-link" href="#applications" style="--acc:var(--acc-blue)"><span class="toc-num">13</span>Applications</a></li>
+          <li style="--i:13"><a class="toc-link" href="#roadmap" style="--acc:var(--acc-emerald)"><span class="toc-num">14</span>Roadmap & KPIs</a></li>
+          <li style="--i:14"><a class="toc-link" href="#myths" style="--acc:var(--acc-red)"><span class="toc-num">15</span>Myths & risks</a></li>
+          <li style="--i:15"><a class="toc-link" href="#references" style="--acc:var(--acc-cyan)"><span class="toc-num">16</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+
+  <!-- ── hero ── -->
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>∠</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Cognition, geometry & AI</p>
+    <h1>Spatial Intelligence and Geometric Reasoning</h1>
+    <p class="lead">A comprehensive guide to how minds and machines represent space: the cognitive architecture of spatial ability, the development of geometric reasoning, worked transformation-geometry examples, assessment and training, and the emerging frontier of spatial intelligence in artificial intelligence.</p>
+
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Scope: cognition · education · assessment · AI</li>
+    </ul>
+
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF
+      </button>
+      <button id="copyTextBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text
+      </button>
+    </div>
+
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>References</a>
+    </div>
+
+    <noscript>
+      <div class="callout warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>JavaScript is disabled.</strong> The full document remains readable and printable. Document search, the theme toggle, copy buttons, table sorting, and Excel export require JavaScript.</p>
+      </div>
+    </noscript>
+
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
+  </section>
+
+  <!-- 1 -->
+  <section id="foundations" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">1.</span> Foundations</h2>
+      <button class="sec-anchor" type="button" data-anchor="foundations" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Spatial intelligence is the capacity to form, hold, retrieve, and transform mental representations of objects, their parts, and the spatial relations among them. It covers everything from imagining how a sofa will fit through a doorway to reasoning about the cross-section of a cone or the structure of a molecule. In the psychometric tradition it is treated as a measurable cluster of abilities rather than a single talent; in everyday language it is often called "being good with space."</p>
+    <p>The U.S. National Research Council framed <em>spatial thinking</em> more broadly as a constructive combination of three elements: concepts of space (distance, direction, scale, reference frames), tools of representation (maps, diagrams, graphs, models), and processes of reasoning (inference, transformation, comparison). On this view spatial thinking is not confined to geometry class — it is a general-purpose cognitive toolkit used across science, design, and daily life (NRC, 2006; see References).</p>
+    <p><em>Geometric reasoning</em> is the formal end of that toolkit: reasoning about shape, size, position, and transformation under explicit rules — from informal claims about why two triangles are congruent to axiomatic proof. Spatial ability supports geometric reasoning, but the two are not identical: a learner can rotate figures mentally yet struggle to write a proof, and formal reasoning must be taught explicitly (Newcombe & Stieff, 2012).</p>
+    <h3>Core vocabulary</h3>
+    <ul>
+      <li><strong>Mental imagery</strong> — generating a quasi-perceptual experience of an object or scene without direct sensory input.</li>
+      <li><strong>Mental rotation</strong> — imagining an object turning to a new orientation before comparing or recognizing it.</li>
+      <li><strong>Spatial visualization</strong> — multi-step manipulation of complex spatial information (folding, assembling, sectioning).</li>
+      <li><strong>Perspective taking</strong> — imagining how a scene looks from a viewpoint other than one's own.</li>
+      <li><strong>Cognitive map</strong> — an internal representation of environmental layout used for navigation.</li>
+      <li><strong>Metric vs. topological properties</strong> — exact distances and angles versus connectivity, order, and enclosure.</li>
+      <li><strong>Intrinsic vs. extrinsic</strong> — spatial information within an object versus relations between objects or to an external frame.</li>
+      <li><strong>Isometry</strong> — a transformation (rotation, translation, reflection) that preserves distances and angles.</li>
+    </ul>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>About this guide.</strong> This is an authored reference guide commissioned for explanation (content mode G), not a conversation transcript. Worked numbers marked <em>illustrative</em> are teaching examples, not empirical measurements. The research and AI landscape is stated as of 7 December 2026; re-verify fast-moving claims before reuse.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="architecture" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">2.</span> Cognitive architecture</h2>
+      <button class="sec-anchor" type="button" data-anchor="architecture" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Modern ability research descends from Spearman's observation that cognitive tests correlate positively (a general factor, <em>g</em>), refined by Carroll's three-stratum theory (1993): narrow abilities at the bottom, broad factors in the middle, and <em>g</em> at the top. Spatial ability appears as the broad factor <strong>Gv</strong> (general visual perception) — empirically separable from verbal and reasoning factors, yet correlated with them. The Cattell–Horn–Carroll (CHC) framework elaborates Gv into narrow abilities such as visualization and speeded rotation.</p>
+    <p>A parallel tradition is Gardner's theory of multiple intelligences (1983), which lists <em>spatial intelligence</em> among relatively autonomous intelligences. The theory has been influential in education for broadening notions of talent, but its claim of independent intelligences is contested psychometrically; the evidence-supported construct for measurement and prediction remains Gv and its facets. Treat "spatial intelligence" as a useful umbrella term, and Gv as its testable core.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Gv narrow abilities in the Carroll/CHC tradition" aria-label="Gv narrow abilities in the Carroll/CHC tradition">
+          <thead>
+            <tr><th scope="col">Ability</th><th scope="col">Code</th><th scope="col">What it measures</th><th scope="col">Example task</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Visualization</td><td class="idx">Vz</td><td>Multi-step manipulation of complex spatial patterns.</td><td>Paper folding; form board assembly.</td></tr>
+            <tr><td>Speeded rotation</td><td class="idx">SR</td><td>Speed of mentally rotating simple figures accurately.</td><td>Speeded same–different judgments on rotated letters.</td></tr>
+            <tr><td>Closure speed</td><td class="idx">CS</td><td>How quickly an incomplete visual gestalt is identified.</td><td>Naming fragmented or incomplete figures.</td></tr>
+            <tr><td>Flexibility of closure</td><td class="idx">CF</td><td>Finding a known figure embedded in distracting context.</td><td>Hidden-figures search.</td></tr>
+            <tr><td>Visual memory</td><td class="idx">MV</td><td>Remembering shapes, locations, and configurations.</td><td>Recalling a briefly studied map or pattern.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Codes follow common CHC usage; test batteries differ in which facets they emphasize.</p>
+    </div>
+    <p>Why does this matter? Longitudinal evidence synthesized by Wai, Lubinski, and Benbow (2009) shows that adolescent spatial ability predicts later achievement and creative-technical output in science, technology, engineering, and mathematics — over and above verbal and mathematical ability. Spatial talent is therefore a real, consequential, and often overlooked dimension of human capital.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="taxonomy" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">3.</span> Skill taxonomy</h2>
+      <button class="sec-anchor" type="button" data-anchor="taxonomy" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Not all spatial tasks measure the same thing. A widely used organizing scheme, adopted in Uttal and colleagues' (2013) meta-analysis of training, crosses two distinctions: whether the spatial information is <strong>intrinsic</strong> (within one object) or <strong>extrinsic</strong> (between objects or relative to a frame), and whether it is <strong>static</strong> or <strong>dynamic</strong> (transformed). The resulting four cells behave differently in development, strategy use, and training transfer.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620 sticky-col" data-caption="Intrinsic/extrinsic × static/dynamic classification of spatial tasks" aria-label="Intrinsic/extrinsic × static/dynamic classification of spatial tasks">
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Definition</th><th scope="col">Prototype tasks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Intrinsic–static</td><td>Structure within a single object, no transformation required.</td><td>Form perception; embedded-figures identification.</td></tr>
+            <tr><td>Intrinsic–dynamic</td><td>Transforming an object's own shape or orientation.</td><td>Mental rotation; paper folding; block building.</td></tr>
+            <tr><td>Extrinsic–static</td><td>Fixed relations among objects or to an external frame.</td><td>Water-level horizontality; judging relative positions.</td></tr>
+            <tr><td>Extrinsic–dynamic</td><td>Relations updated as the viewer or the array moves.</td><td>Perspective taking; route learning and navigation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Classification after Uttal et al. (2013); individual tests can recruit more than one cell.</p>
+    </div>
+    <p>A second important split is <strong>small-scale</strong> (object-based, "paper-and-pencil") versus <strong>large-scale</strong> (environmental, navigation) spatial ability. Correlations between the two are modest: someone can excel at mental rotation yet get lost in a new city. Assessment and training programs should therefore sample both scales rather than assume one test stands for all spatial cognition.</p>
+    <p>People also differ in <em>strategy</em>: object imagers build vivid pictorial images, while spatial imagers build schematic, relational representations; scientists and engineers often rely on the latter. Vividness of imagery is not the same as accuracy of spatial processing — a dissociation made vivid by aphantasia (Section 11).</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="rotation" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">4.</span> Mental rotation</h2>
+      <button class="sec-anchor" type="button" data-anchor="rotation" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The classic demonstration is Shepard and Metzler (1971): participants judged whether two perspective drawings of three-dimensional block figures showed the same object. Decision time increased <strong>linearly with the angular disparity</strong> between the views (0–180°), as if participants were rotating an internal analog of the object at a roughly constant rate. This result anchored the idea that mental imagery can be a genuine spatial transformation, not just abstract propositional reasoning.</p>
+    <p>A convenient summary of the finding is a linear reaction-time law, where \(\theta\) is angular disparity in degrees, \(a\) is a baseline of encoding and comparison time, and \(b\) is the time cost per degree of rotation:</p>
+    <p>\[\mathrm{RT}(\theta) = a + b\,\theta\]</p>
+    <p>The table below applies an <strong>illustrative</strong> parameterization, \(a = 800\) ms and \(b = 4.5\) ms/deg, to show the arithmetic of the linear law. Actual intercepts and slopes vary widely with stimuli, practice, and strategy.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Illustrative mental-rotation reaction times under a linear model" aria-label="Illustrative mental-rotation reaction times under a linear model">
+          <thead>
+            <tr><th scope="col">Angle (deg)</th><th scope="col">Model RT (ms)</th><th scope="col">Reading</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">0</td><td class="num">800</td><td>Baseline: encoding and comparison only.</td></tr>
+            <tr><td class="num">40</td><td class="num">980</td><td>Rotation adds 180 ms.</td></tr>
+            <tr><td class="num">80</td><td class="num">1,160</td><td>Rotation adds 360 ms.</td></tr>
+            <tr><td class="num">120</td><td class="num">1,340</td><td>Rotation adds 540 ms.</td></tr>
+            <tr><td class="num">160</td><td class="num">1,520</td><td>Rotation adds 720 ms.</td></tr>
+            <tr><td class="num">180</td><td class="num">1,610</td><td>Maximum disparity; rotation adds 810 ms.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative computation: RT = 800 + 4.5 × angle. The qualitative linear law is from Shepard & Metzler (1971); parameters here are not empirical estimates.</p>
+    </div>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Illustrative parameters.</strong> The values 800 ms and 4.5 ms/deg are chosen for clean arithmetic. Published slopes differ by task and population; do not cite this table as data.</p>
+    </div>
+    <p>Follow-up work extended the paradigm to alphanumeric characters (Cooper & Shepard) and to individual-differences measurement, most famously the Vandenberg–Kuse Mental Rotations Test (MRT), which uses Shepard–Metzler-style block figures. Rotation slope and accuracy both improve with practice, and people adopt mixed strategies — holistic rotation, piecemeal comparison, or analytic feature matching — so a single RT curve should not be read as a literal "speed of the mind's eye."</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="brain" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="h-num">5.</span> Brain basis</h2>
+      <button class="sec-anchor" type="button" data-anchor="brain" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Spatial cognition is not localized to one "spatial center." Visual processing splits into a ventral ("what") stream for object identity and a <strong>dorsal ("where/how") stream</strong> running into posterior parietal cortex for location, spatial relations, and visually guided action. Mental rotation and spatial transformation tasks consistently recruit parietal regions, including the intraparietal sulcus, often together with premotor and motor areas — consistent with embodied, action-linked accounts of spatial transformation.</p>
+    <p>For large-scale space, the brain builds a positioning system: <strong>place cells</strong> in the hippocampus fire at specific locations (O'Keefe), and <strong>grid cells</strong> in entorhinal cortex tile space with a hexagonal periodic code (Moser & Moser). These discoveries, recognized by the 2014 Nobel Prize in Physiology or Medicine, provide a neural basis for the cognitive map and for path integration — the ability to update one's position from self-motion.</p>
+    <ul>
+      <li><strong>Posterior parietal cortex</strong> — spatial relations, coordinate transforms, attention to locations; core for mental rotation.</li>
+      <li><strong>Hippocampus</strong> — place cells and episodic-contextual binding; allocentric (world-centered) layout memory.</li>
+      <li><strong>Entorhinal cortex</strong> — grid cells and metric structure for navigation.</li>
+      <li><strong>Retrosplenial and head-direction systems</strong> — translating between egocentric (self-centered) and allocentric frames; sense of heading.</li>
+    </ul>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Interpret with care.</strong> Brain-imaging associations support these roles but do not license reverse inference ("parietal activation therefore the person is rotating"). Spatial behavior emerges from distributed networks, and individual strategies change which circuits dominate.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="geometry" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">6.</span> Geometric reasoning</h2>
+      <button class="sec-anchor" type="button" data-anchor="geometry" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Geometric reasoning develops through qualitatively different levels, classically described by the van Hiele model. Progress depends more on instruction and experience than on age: learners reason soundly at one level while being unable to follow discourse pitched at the next. The levels below use the common 0–4 numbering (some texts number them 1–5).</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Van Hiele levels of geometric thought" aria-label="Van Hiele levels of geometric thought">
+          <thead>
+            <tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Characteristic reasoning</th><th scope="col">Instructional implication</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">0</td><td>Visualization / recognition</td><td>Figures judged by holistic appearance: "it looks like a rectangle."</td><td>Sort, name, build, and describe shapes by sight and touch.</td></tr>
+            <tr><td class="idx">1</td><td>Analysis</td><td>Properties enumerated (sides, angles, symmetry) but not yet interrelated.</td><td>Measure and list properties; compare families of shapes.</td></tr>
+            <tr><td class="idx">2</td><td>Informal deduction / abstraction</td><td>Properties and classes linked; simple if–then arguments; class inclusion.</td><td>Classify by necessary properties; justify claims informally.</td></tr>
+            <tr><td class="idx">3</td><td>Deduction</td><td>Proofs constructed within an axiomatic system; converse and contrapositive understood.</td><td>Guided proof construction; explore alternative proofs.</td></tr>
+            <tr><td class="idx">4</td><td>Rigor</td><td>Axiomatic systems themselves compared (e.g., Euclidean vs. spherical geometry).</td><td>Advanced study of foundations and alternative geometries.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Level names vary slightly across sources; the progression from holistic recognition to axiomatic rigor is the stable core (van Hiele, 1986).</p>
+    </div>
+    <p>A practical consequence: a teacher speaking at level 3 ("we prove the base angles equal") to students at level 1 ("isosceles triangles have two equal sides") produces imitation, not understanding. Instruction should diagnose the current level, supply experiences at that level, and deliberately bridge to the next — the "language mismatch" is one of the most common causes of failure in school geometry.</p>
+    <h3>Modes of geometric reasoning</h3>
+    <ul>
+      <li><strong>Visual/conjectural</strong> — diagrams and dynamic geometry software support exploration and conjecture (drag a triangle, watch an invariant hold). Visualization is a scaffold, but diagrams can also mislead when unstated assumptions are read off a special case.</li>
+      <li><strong>Analytic</strong> — coordinates and algebra translate geometry into computation: distances, slopes, vectors, matrices. Sections 7–8 work this bridge explicitly.</li>
+      <li><strong>Deductive</strong> — definitions, axioms, and theorems organized into proof. Transformation geometry (isometries and similarities) offers an elegant modern route: congruence <em>is</em> the existence of a distance-preserving map.</li>
+    </ul>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Teaching note.</strong> Spatial training and geometry instruction are complementary, not interchangeable: improved mental rotation does not automatically produce proof skill. Align practice with the target reasoning level and make the representational tools explicit (Newcombe & Stieff, 2012).</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="worked-a" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">7.</span> Worked example A: rotating a point</h2>
+      <button class="sec-anchor" type="button" data-anchor="worked-a" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>This single-unit example rotates one point about the origin and checks the defining invariant of a rotation: distance from the origin is preserved. In the plane, a counterclockwise rotation by angle \(\theta\) about the origin is the linear map with matrix:</p>
+    <p>\[R(\theta)=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}\]</p>
+    <p>Take the point \((3,4)\) and \(\theta = 90^\circ\) (equivalently \(\pi/2\) radians). Since \(\cos 90^\circ = 0\) and \(\sin 90^\circ = 1\), the matrix becomes \(\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}\), and:</p>
+    <p>\[R(90^\circ)\begin{pmatrix}3\\4\end{pmatrix}=\begin{pmatrix}0\cdot 3 + (-1)\cdot 4\\ 1\cdot 3 + 0\cdot 4\end{pmatrix}=\begin{pmatrix}-4\\3\end{pmatrix}\]</p>
+    <p>The length check ties exactly: before, \(\lVert(3,4)\rVert=\sqrt{3^2+4^2}=\sqrt{25}=5\); after, \(\lVert(-4,3)\rVert=\sqrt{(-4)^2+3^2}=\sqrt{25}=5\). The point moved a quarter turn counterclockwise — from the first quadrant to the second — without changing its distance from the origin.</p>
+    <p>A non-right angle shows the same mechanics with irrational output. Rotating \((2,0)\) by \(30^\circ\) gives \((2\cos 30^\circ,\, 2\sin 30^\circ) = (\sqrt{3},\, 1) \approx (1.7321,\, 1.0000)\), rounded to four decimal places. Its length is \(\sqrt{3+1}=2\), again unchanged. Rounding policy for this guide: exact values where possible, otherwise four decimal places.</p>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>Invariant.</strong> Rotation is an isometry: it preserves every distance and angle, so the length of the position vector (5 in the first case, 2 in the second) is unchanged. Checking an invariant is the cheapest way to catch a sign or quadrant error.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="worked-b" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">8.</span> Worked example B: composing transformations</h2>
+      <button class="sec-anchor" type="button" data-anchor="worked-b" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>This matrix example composes two transformations and applies them to a whole figure. Homogeneous coordinates append a 1 to each point, \((x,y)\mapsto(x,y,1)\), so that translation becomes matrix multiplication and compositions become matrix products. Rotating by \(90^\circ\) about the origin and <em>then</em> translating by \((2,3)\) is the product \(M = T(2,3)\,R(90^\circ)\):</p>
+    <p>\[M=\begin{pmatrix}1&0&2\\0&1&3\\0&0&1\end{pmatrix}\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}=\begin{pmatrix}0&-1&2\\1&0&3\\0&0&1\end{pmatrix}\]</p>
+    <p>Reading the rows of \(M\): the image of \((x,y)\) is \((-y+2,\; x+3)\). Apply it to the right triangle \(A(1,1)\), \(B(5,1)\), \(C(1,4)\):</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Triangle vertices under the composed rigid motion M" aria-label="Triangle vertices under the composed rigid motion M">
+          <thead>
+            <tr><th scope="col">Vertex</th><th scope="col">Original (x, y)</th><th scope="col">Image (x′, y′)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">A</td><td class="num">(1, 1)</td><td class="num">(1, 4)</td></tr>
+            <tr><td class="idx">B</td><td class="num">(5, 1)</td><td class="num">(1, 8)</td></tr>
+            <tr><td class="idx">C</td><td class="num">(1, 4)</td><td class="num">(−2, 4)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Worked row A: (−1·1+2, 1·1+3) = (1, 4). Rows B and C follow the same rule.</p>
+    </div>
+    <p>Because \(M\) is a rigid motion (rotation + translation), all side lengths and the area must be preserved. The shoelace formula computes the area of a triangle from its vertices:</p>
+    <p>\[\text{Area}=\tfrac{1}{2}\left|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\right|\]</p>
+    <p>Before: \(\tfrac{1}{2}|1(1-4)+5(4-1)+1(1-1)| = \tfrac{1}{2}|-3+15+0| = 6\). After: \(\tfrac{1}{2}|1(8-4)+1(4-4)+(-2)(4-8)| = \tfrac{1}{2}|4+0+8| = 6\). Every quantity ties exactly:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Invariant check before and after the transformation" aria-label="Invariant check before and after the transformation">
+          <thead>
+            <tr><th scope="col">Quantity</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Preserved?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Side AB</td><td class="num">4</td><td class="num">4</td><td>Yes</td></tr>
+            <tr><td>Side AC</td><td class="num">3</td><td class="num">3</td><td>Yes</td></tr>
+            <tr><td>Side BC</td><td class="num">5</td><td class="num">5</td><td>Yes</td></tr>
+            <tr><td>Area (shoelace)</td><td class="num">6</td><td class="num">6</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">BC = 5 follows from the 3–4–5 right triangle; distances computed with the Euclidean formula.</p>
+    </div>
+    <p>Order matters: matrix multiplication is not commutative. Translating <em>first</em> and rotating <em>after</em> sends \(A(1,1)\) to \(R(90^\circ)(3,4)=(-4,3)\), not \((1,4)\). The composed map \(R\,T\) differs from \(T\,R\) — a concrete reminder that "rotate then translate" and "translate then rotate" are different instructions.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Why matrices?</strong> Once a transformation is a matrix, composing, inverting, and applying it to thousands of points are uniform operations. This is the representational bridge from school geometry to computer graphics, robotics, and geometric deep learning (Section 12).</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="assessment" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="h-num">9.</span> Assessment</h2>
+      <button class="sec-anchor" type="button" data-anchor="assessment" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Spatial ability is measured with performance tests, not self-ratings alone. The instruments below span the taxonomy of Section 3; a defensible assessment samples more than one cell and more than one scale (object-based and environmental).</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Common spatial instruments and what they measure" aria-label="Common spatial instruments and what they measure">
+          <thead>
+            <tr><th scope="col">Instrument</th><th scope="col">Construct</th><th scope="col">Format</th><th scope="col">Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mental Rotations Test (MRT)</td><td>Intrinsic–dynamic rotation</td><td>Choose the two matching rotated block figures among four.</td><td>Vandenberg–Kuse (1978), based on Shepard–Metzler stimuli; timed and strategy-sensitive.</td></tr>
+            <tr><td>Paper Folding Test (PFT)</td><td>Visualization (Vz)</td><td>Choose the hole pattern after unfolding a folded, punched sheet.</td><td>Classic multi-step visualization marker.</td></tr>
+            <tr><td>DAT Spatial Relations</td><td>Speeded rotation / visualization</td><td>Timed series of same–different judgments on rotated forms.</td><td>From the Differential Aptitude Tests battery.</td></tr>
+            <tr><td>Perspective Taking / Spatial Orientation</td><td>Extrinsic–dynamic</td><td>Point to objects from an imagined viewpoint within a learned array.</td><td>Object-based counterpart of navigation skill.</td></tr>
+            <tr><td>Santa Barbara Sense of Direction (SBSOD)</td><td>Large-scale navigation, self-report</td><td>15-item questionnaire on everyday navigation.</td><td>Self-report; correlates with navigation but is not a performance test.</td></tr>
+            <tr><td>Block Design</td><td>Visualization plus construction</td><td>Assemble patterned blocks to match a target design.</td><td>Wechsler subtest; common in clinical and educational assessment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Instrument names are standard; consult current manuals for norms, reliability, and administration time.</p>
+    </div>
+    <p>An <strong>illustrative</strong> one-hour battery might be scheduled as follows (durations are design choices for this example, not publisher norms):</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Illustrative 60-minute assessment battery plan" aria-label="Illustrative 60-minute assessment battery plan">
+          <thead>
+            <tr><th scope="col">Block</th><th scope="col">Instrument or activity</th><th scope="col">Minutes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Mental Rotations Test</td><td class="num">12</td></tr>
+            <tr><td class="idx">2</td><td>Paper Folding Test</td><td class="num">6</td></tr>
+            <tr><td class="idx">3</td><td>DAT Spatial Relations</td><td class="num">10</td></tr>
+            <tr><td class="idx">4</td><td>Perspective-taking task</td><td class="num">12</td></tr>
+            <tr><td class="idx">5</td><td>SBSOD questionnaire</td><td class="num">8</td></tr>
+            <tr><td class="idx">6</td><td>Debrief and strategy interview</td><td class="num">12</td></tr>
+            <tr><td class="idx">—</td><td><strong>Total</strong></td><td class="num"><strong>60</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">12 + 6 + 10 + 12 + 8 + 12 = 60 minutes; the total row is part of the table for export.</p>
+    </div>
+    <p>Interpretation caveats: timed tests mix speed, strategy, and accuracy; practice effects are real; and self-report scales measure beliefs as much as behavior. As an <strong>illustrative</strong> arithmetic of overlap, a correlation of \(r = 0.45\) between a self-report scale and a performance test implies shared variance \(r^2 = 0.2025\) — about 20.25% — leaving most variance unshared. The figure is a teaching example, not an empirical estimate for any specific pair of instruments.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>High-stakes caution.</strong> Do not label children or employees as "spatial" or "not spatial" from a single timed test. Scores are malleable (Section 10), strategy-dependent, and context-sensitive; use multiple measures and report uncertainty.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="training" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="h-num">10.</span> Training & transfer</h2>
+      <button class="sec-anchor" type="button" data-anchor="training" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The strongest summary evidence is Uttal and colleagues' (2013) meta-analysis of 217 training studies: spatial training produced an average effect of roughly <strong>0.47 standard deviations</strong> (Hedges's <em>g</em>), gains persisted after training ended, and — importantly — transfer occurred across task classes, not just to near-identical practiced items. Spatial ability is malleable across ages and both sexes.</p>
+    <p>To read such effects, the standardized mean difference compares a gain to the pooled variability. An <strong>illustrative</strong> computation: a trained group improves from a mean of 98 to 110 on a spatial composite with pooled standard deviation 16:</p>
+    <p>\[d=\frac{M_{\text{post}}-M_{\text{pre}}}{SD_{\text{pooled}}}=\frac{110-98}{16}=\frac{12}{16}=0.75\]</p>
+    <p>By Cohen's rough conventions (0.2 small, 0.5 medium, 0.8 large), 0.75 would be a medium-to-large gain; the meta-analytic average of about 0.47 across real studies is a more sober expectation. The numbers 98, 110, and 16 here are invented for arithmetic clarity.</p>
+    <p>Prediction matters as much as training: Wai, Lubinski, and Benbow (2009) aligned over 50 years of longitudinal research showing that adolescent spatial ability predicts later STEM degrees, occupations, and creative-technical contributions beyond verbal and math ability. On group differences, Linn and Petersen's (1985) meta-analysis found the largest male advantage on speeded mental rotation, with smaller or negligible differences on many other spatial tasks; distributions overlap heavily, and training studies show gaps can shrink with practice. Newcombe and Stieff (2012) catalog the resulting myths — that spatial ability is fixed, male-only, or irrelevant to school learning — and the evidence against each.</p>
+    <ul>
+      <li><strong>Distribute practice</strong> — short, spaced sessions beat massed cramming for durable spatial gains.</li>
+      <li><strong>Teach strategies explicitly</strong> — holistic rotation, feature matching, and cross-section rules can all be instructed.</li>
+      <li><strong>Vary tasks and materials</strong> — blocks, sketches, gestures, dynamic geometry, and real environments recruit different cells of the taxonomy.</li>
+      <li><strong>Align transfer targets</strong> — if the goal is geometry proof or map reading, practice those representational tools, not rotation alone.</li>
+      <li><strong>Measure both scales</strong> — object-based tests and navigation measures capture partly different abilities.</li>
+    </ul>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>Bottom line.</strong> Spatial ability is trainable, durable, and transferable when instruction is well designed — one of the clearest positive findings in cognitive training research.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="differences" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">11.</span> Individual differences</h2>
+      <button class="sec-anchor" type="button" data-anchor="differences" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p><strong>Aphantasia</strong> — the absence of voluntary visual imagery, named by Zeman, Dewar, and Della Sala (2015) — shows that vivid pictures in the head are not required for spatial competence: many people with aphantasia perform normally on spatial tasks using schematic, propositional, or motor strategies, even while reporting no "mind's eye." Imagery vividness and spatial accuracy are dissociable; assess performance, not phenomenology.</p>
+    <p>Other dimensions of variation matter for education and work: <strong>spatial anxiety</strong> (discomfort with rotation or navigation tasks) can depress scores independently of ability; navigators differ along a <strong>route versus survey</strong> continuum (landmark-to-landmark sequences versus map-like overview knowledge); aging affects some spatial processes while expertise — radiologists reading projections, pilots scanning instruments, machinists reading drawings — can offset decline within the domain of practice.</p>
+    <ul>
+      <li>Offer multiple representational routes: physical models, gestures, sketches, verbal rules, and dynamic software.</li>
+      <li>Separate speed from accuracy in scoring where the construct of interest is understanding.</li>
+      <li>Treat navigation complaints as specific (large-scale, extrinsic–dynamic), not as a verdict on all spatial ability.</li>
+      <li>Recognize domain expertise: a strong domain reader may test modestly on abstract puzzles, and vice versa.</li>
+    </ul>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Design implication.</strong> Accommodations should widen strategy options rather than lower spatial demand: the goal is accurate spatial reasoning, which many routes can reach.</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="ai" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="h-num">12.</span> Spatial intelligence in AI</h2>
+      <button class="sec-anchor" type="button" data-anchor="ai" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>In a widely discussed essay of 10 November 2025, "From Words to Worlds: Spatial Intelligence is AI's Next Frontier," Fei-Fei Li argues that today's language models are "wordsmiths in the dark" — eloquent but ungrounded — and that the next frontier is machines that understand, generate, and interact with spatially coherent worlds. She defines <strong>world models</strong> through three essential capabilities: <em>generative</em> (worlds with perceptual, geometric, and physical consistency), <em>multimodal</em> (images, video, depth, text, gestures, actions as prompts), and <em>interactive</em> (predicting next world states from actions). World Labs' Marble platform generates persistent, explorable 3D environments, and its RTFM research uses spatially grounded frames as a form of spatial memory.</p>
+    <p>On the representation side, computer vision has moved from flat image features to explicit 3D structure: <strong>NeRF</strong> (Mildenhall et al., 2020) encodes scenes as continuous radiance fields learned from posed images, and <strong>3D Gaussian Splatting</strong> (Kerbl et al., 2023) renders scenes in real time from optimized anisotropic Gaussians. Both make novel-view synthesis — computationally "imagining a scene from another angle" — a solved-enough primitive to build products on, though geometric and physical consistency remain active research problems.</p>
+    <p><strong>Geometric Deep Learning</strong> (Bronstein, Bruna, Cohen & Veličković, 2021) supplies the architectural blueprint: build networks that respect the symmetries of their domain — translation equivariance on grids (CNNs), permutation invariance on graphs and sets, rotation equivariance for molecules and 3D point clouds. Symmetry-aware models generalize better precisely because they encode the same invariances that make human spatial reasoning robust (Section 7's isometries reappear as design constraints).</p>
+    <p>Robotics ties perception to action: simultaneous localization and mapping (SLAM), occupancy grids, and motion planning are the engineering descendants of cognitive maps and path integration. The essay's candid assessment is that current multimodal models remain near chance on estimating distance, orientation, and size, struggle to "mentally rotate" objects by regenerating them from new angles, and lose coherence in generated video — capabilities humans deploy effortlessly. Treat vendor demonstrations and benchmark headlines accordingly.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>As-of date.</strong> This AI landscape is stated as of 7 December 2026 and is moving quickly; re-verify product capabilities and benchmark claims before citing them in decisions or publications.</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section id="applications" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="h-num">13.</span> Applications</h2>
+      <button class="sec-anchor" type="button" data-anchor="applications" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Spatial ability is consequential far beyond the classroom. The domains below illustrate the breadth of demand; in each, the relevant cell of the taxonomy (Section 3) differs, so selection and training should be domain-matched.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620 sticky-col" data-caption="Domains where spatial ability is consequential" aria-label="Domains where spatial ability is consequential">
+          <thead>
+            <tr><th scope="col">Domain</th><th scope="col">Spatial demand</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>STEM education</td><td>Visualization plus formal reasoning.</td><td>Imaging molecular cross-sections; vector diagrams in physics.</td></tr>
+            <tr><td>Surgery and medicine</td><td>3D anatomy inferred from 2D images.</td><td>Laparoscopic navigation; reconstructing CT slices mentally.</td></tr>
+            <tr><td>Architecture and engineering</td><td>Mental assembly, tolerances, and fit.</td><td>Clash detection in building models; reading shop drawings.</td></tr>
+            <tr><td>Aviation and air traffic</td><td>Extrinsic–dynamic updating under time pressure.</td><td>Maintaining separation from moving traffic displays.</td></tr>
+            <tr><td>Geoscience and GIS</td><td>Large-scale survey knowledge and layering.</td><td>Interpreting stratigraphy; composing map overlays.</td></tr>
+            <tr><td>Skilled trades and military</td><td>Object manipulation plus navigation.</td><td>Machinist blueprint reading; dismounted land navigation.</td></tr>
+            <tr><td>Data visualization</td><td>Spatial encoding of abstract structure.</td><td>Reading dashboards, network layouts, and statistical graphics.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Domain list is illustrative of breadth, not a ranking of importance.</p>
+    </div>
+    <p>Because spatial talent is under-measured in typical admissions and hiring (which lean on verbal and quantitative tests), organizations systematically overlook capable people — the identification gap highlighted by Wai, Lubinski, and Benbow (2009). Adding a spatial measure to selection, and spatial training to development, is a low-cost lever with documented predictive payoff.</p>
+  </section>
+
+  <!-- 14 -->
+  <section id="roadmap" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">14.</span> Roadmap & KPIs</h2>
+      <button class="sec-anchor" type="button" data-anchor="roadmap" title="Copy section link" aria-label="Copy link to section 14">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>For a school, university program, or training team that wants to act on this evidence, a phased roadmap keeps effort aligned with outcomes. Targets below are <strong>illustrative</strong> planning values, not standards.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Implementation roadmap for a spatial-skills program" aria-label="Implementation roadmap for a spatial-skills program">
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Focus</th><th scope="col">Key actions</th><th scope="col">Evidence of completion</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Diagnose</td><td>Run a multi-test baseline battery; interview strategies.</td><td>Learner profiles covering object and navigation scales.</td></tr>
+            <tr><td class="idx">2</td><td>Embed</td><td>Add spatial language and representational tools to existing lessons.</td><td>Lesson plans with explicit diagrams, models, and gestures.</td></tr>
+            <tr><td class="idx">3</td><td>Train</td><td>Spaced practice: rotation, folding, perspective, navigation.</td><td>Practice logs and observed strategy uptake.</td></tr>
+            <tr><td class="idx">4</td><td>Assess transfer</td><td>Retest plus untrained geometry and map tasks.</td><td>Pre/post gains reported with uncertainty.</td></tr>
+            <tr><td class="idx">5</td><td>Scale and monitor</td><td>Coach instructors; refresh materials; audit equity.</td><td>Annual KPI dashboard and review.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Phases overlap in practice; the sequence is a planning scaffold.</p>
+    </div>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Illustrative KPIs and targets" aria-label="Illustrative KPIs and targets">
+          <thead>
+            <tr><th scope="col">KPI</th><th scope="col">Illustrative target</th><th scope="col">How measured</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rotation composite gain</td><td>≥ 0.5 SD</td><td>Standardized pre/post composite (e.g., MRT + PFT).</td></tr>
+            <tr><td>Geometric reasoning level</td><td>+1 van Hiele level</td><td>Scored proof and interview rubric.</td></tr>
+            <tr><td>Training completion</td><td>≥ 90% of sessions</td><td>Attendance and practice logs.</td></tr>
+            <tr><td>Transfer to untrained tasks</td><td>≥ 0.3 SD</td><td>Map-reading and cross-section tasks not practiced.</td></tr>
+            <tr><td>Spatial anxiety</td><td>Measurable reduction</td><td>Brief validated self-report scale, pre/post.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Targets are planning illustrations; calibrate to population, program length, and measurement reliability.</p>
+    </div>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Adaptation note.</strong> A six-week workshop and a six-year curriculum share the same logic — diagnose, embed, train, transfer, monitor — but very different doses. Report gains against the program's own baseline, not against generic norms.</p>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section id="myths" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg></span><span class="h-num">15.</span> Myths & risks</h2>
+      <button class="sec-anchor" type="button" data-anchor="myths" title="Copy section link" aria-label="Copy link to section 15">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Several persistent misconceptions distort decisions about spatial ability in education, hiring, and AI. The table pairs each with the evidence-based correction.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Myths about spatial intelligence and their corrections" aria-label="Myths about spatial intelligence and their corrections">
+          <thead>
+            <tr><th scope="col">Myth</th><th scope="col">Evidence-based correction</th><th scope="col">Key source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Spatial ability is fixed at birth.</td><td>Training yields durable, transferable gains (average ≈ 0.47 SD across 217 studies).</td><td>Uttal et al. (2013)</td></tr>
+            <tr><td>Only men are spatial.</td><td>The largest gap is on speeded rotation; distributions overlap heavily and gaps shrink with training.</td><td>Linn & Petersen (1985); Newcombe & Stieff (2012)</td></tr>
+            <tr><td>Vivid mental images mean high spatial skill.</td><td>Aphantasia dissociates imagery vividness from spatial accuracy; schematic strategies work.</td><td>Zeman et al. (2015)</td></tr>
+            <tr><td>There is one generic spatial ability.</td><td>Intrinsic/extrinsic × static/dynamic cells and small- vs large-scale abilities partly dissociate.</td><td>Uttal et al. (2013)</td></tr>
+            <tr><td>Rotation practice automatically improves math.</td><td>Transfer requires aligned representational tools and explicit instruction at the right reasoning level.</td><td>Newcombe & Stieff (2012)</td></tr>
+            <tr><td>Language models already understand space like humans.</td><td>Metric estimation and novel-view reasoning remain weak; world models are an active research frontier.</td><td>Li (2025)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Corrections summarize cited sources; consult them for effect sizes, caveats, and boundary conditions.</p>
+    </div>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Operational risks.</strong> Avoid multiple-intelligences labeling ("you are a spatial learner, so skip algebra"), single-test high-stakes decisions, culturally narrow test content, and uncritical adoption of AI demos as evidence of human-like spatial understanding. Each risk has a documented failure mode in the sources above.</p>
+    </div>
+  </section>
+
+  <!-- 16 -->
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">16.</span> References</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 16">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Sources below were checked for reachability on 7 December 2026. Canonical DOIs are given in annotations; some publisher pages block automated access but resolve normally in a browser. Books without stable open URLs are listed as plain cards.</p>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/5540314/" target="_blank" rel="noopener noreferrer">Shepard & Metzler (1971) — Mental rotation of three-dimensional objects<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span>
+        <p>Science 171(3972), 701–703. doi:10.1126/science.171.3972.701. The linear reaction-time law of Section 4.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://groups.psych.northwestern.edu/uttal/vittae/documents/ContentServer.pdf" target="_blank" rel="noopener noreferrer">Uttal et al. (2013) — The malleability of spatial skills: a meta-analysis of training studies<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">northwestern.edu</span>
+        <p>Psychological Bulletin 139(2), 352–400. doi:10.1037/a0028446. Open author PDF; 217 studies, average effect ≈ 0.47, durability and transfer; task taxonomy of Section 3.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/826/2013/02/Wai2009SpatialAbility.pdf" target="_blank" rel="noopener noreferrer">Wai, Lubinski & Benbow (2009) — Spatial ability for STEM domains<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">vanderbilt.edu</span>
+        <p>Journal of Educational Psychology 101(4), 817–835. doi:10.1037/a0016127. Open author PDF; 50-year longitudinal synthesis.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.jstor.org/stable/1130467" target="_blank" rel="noopener noreferrer">Linn & Petersen (1985) — Emergence and characterization of sex differences in spatial ability<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">jstor.org</span>
+        <p>Child Development 56(6), 1479–1498. doi:10.2307/1130467. Meta-analysis by task class.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://doi.org/10.1080/09500693.2011.588728" target="_blank" rel="noopener noreferrer">Newcombe & Stieff (2012) — Six myths about spatial thinking<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">doi.org</span>
+        <p>International Journal of Science Education 34(6), 955–971. Publisher page; automated fetch blocked (403), DOI verified via Taylor & Francis and author publication lists.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://doi.org/10.1016/j.cortex.2015.05.019" target="_blank" rel="noopener noreferrer">Zeman, Dewar & Della Sala (2015) — Lives without imagery: congenital aphantasia<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">doi.org</span>
+        <p>Cortex 73, 378–380. Names aphantasia; imagery–ability dissociation.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.nationalacademies.org/read/11019" target="_blank" rel="noopener noreferrer">National Research Council (2006) — Learning to Think Spatially<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">nationalacademies.org</span>
+        <p>The National Academies Press. doi:10.17226/11019. Spatial thinking as concepts of space, tools of representation, and reasoning; K–12 framework.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence" target="_blank" rel="noopener noreferrer">Fei-Fei Li (2025) — From Words to Worlds: Spatial Intelligence is AI’s Next Frontier<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">drfeifei.substack.com</span>
+        <p>Essay, 10 November 2025. World models defined as generative, multimodal, interactive; Marble and RTFM; assessment of current AI spatial limits.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.nobelprize.org/prizes/medicine/2014/summary/" target="_blank" rel="noopener noreferrer">The Nobel Prize in Physiology or Medicine 2014<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">nobelprize.org</span>
+        <p>O’Keefe, M.-B. Moser, E. Moser — place cells and grid cells: the brain’s positioning system.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://arxiv.org/abs/2104.13478" target="_blank" rel="noopener noreferrer">Bronstein, Bruna, Cohen & Veličković (2021) — Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">arxiv.org</span>
+        <p>Symmetry and equivariance as the blueprint for neural architectures on geometric domains.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener noreferrer">Mildenhall et al. (2020) — NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">arxiv.org</span>
+        <p>Continuous 3D scene representation learned from posed images.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://arxiv.org/abs/2308.04079" target="_blank" rel="noopener noreferrer">Kerbl et al. (2023) — 3D Gaussian Splatting for Real-Time Radiance Field Rendering<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">arxiv.org</span>
+        <p>Real-time novel-view rendering from optimized 3D Gaussians.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Carroll (1993) — Human Cognitive Abilities: A Survey of Factor-Analytic Studies</span>
+        <p>Cambridge University Press. Three-stratum theory; Gv as a broad factor (Section 2).</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Gardner (1983) — Frames of Mind: The Theory of Multiple Intelligences</span>
+        <p>Basic Books. Spatial intelligence within the multiple-intelligences framework; see Section 2 for the psychometric caveat.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">van Hiele (1986) — Structure and Insight: A Theory of Mathematics Education</span>
+        <p>Academic Press. The level model of geometric thought used in Section 6.</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Re-verify note.</strong> Regulatory-style precision does not apply here, but currency does: AI products and benchmarks change monthly, and test norms are revised periodically. Re-check any claim before high-stakes use.</p>
+    </div>
+  </section>
+
+  <!-- closing summary · outside the navigable .doc-section set (TOC parity) -->
+  <section id="closing" class="closing-wrap" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="§">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="closing" title="Copy section link" aria-label="Copy link to Summary">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <div class="closing-panel">
+      <p>Spatial intelligence is a measurable, trainable cluster of abilities — best understood through the Gv tradition and the intrinsic/extrinsic × static/dynamic taxonomy — and it predicts real outcomes in STEM and beyond. Geometric reasoning formalizes spatial intuition through levels that must be taught, not assumed: from holistic recognition to axiomatic proof, with transformation matrices as the computational bridge. Assessment should sample multiple cells and scales; training should be spaced, strategy-explicit, and aligned to transfer targets; and individual differences — including aphantasia and spatial anxiety — call for wider strategy options, not lower expectations. In AI, spatial intelligence is the declared next frontier: world models that generate, perceive, and interact with geometrically consistent environments, built on symmetry-aware architectures and explicit 3D representations.</p>
+      <p class="principle">Measure space broadly, teach representations explicitly, check invariants, and treat both human and machine spatial claims as testable — never as labels.</p>
+    </div>
+
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+
+</main>
+
+<footer>
+  HTML document • Spatial Intelligence and Geometric Reasoning • Commissioned reference guide (Mode G) • Reference date 7 December 2026
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>

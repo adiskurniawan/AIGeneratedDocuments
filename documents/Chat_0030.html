@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comprehensive reference guide to scientific thinking and the scientific method: principles, reasoning, hypotheses, study design, measurement, statistics, worked examples, causation, replication, pseudoscience, biases, and everyday practice.">
+<title>Scientific Thinking and the Scientific Method — Reference Guide</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style id="page-fixes">
+/* Page-scoped containment and defensive fixes (shared assets untouched). */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.callout p,.ref-card p,.ref-card a,.ref-title,.table-note,.table-toolbar-label,.bubble,.closing-panel p{overflow-wrap:anywhere}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+.toc-toprow,.toc-scroll-wrap,.tv-search-wrap{min-width:0}
+/* Decorative watermark escape interval solved: right:-30px on a 920px column escapes below ~980px; hide across the whole interval. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* Defensive restore: the shared stylesheet copy carries a no-JS hide block under @media all (defect A4). Restore intended display on screen only; the noscript block below still wins when JS is off, and print rules are unaffected. */
+@media screen{
+.hero-actions{display:flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+}
+.closing-panel h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+.math-display{max-width:var(--measure)}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17l14-14 4 4-14 14-4-4z"/><path d="M7 13l1.5 1.5"/><path d="M10 10l1.5 1.5"/><path d="M13 7l1.5 1.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M5 7l-3 7a4 4 0 0 0 6 0l-3-7z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></symbol>
+</svg>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<header id="stickyMainHeader">
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#daftar-isi">
+<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+<span class="toc-brand-text"><strong>Contents</strong><span>18 sections</span></span>
+</a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search document…" autocomplete="off" aria-label="Search document">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<span class="search-kbd" aria-hidden="true">/</span>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+<svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+</button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Table of contents">
+<ul>
+<li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>Scientific thinking</a></li>
+<li style="--i:1"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Core principles</a></li>
+<li style="--i:2"><a class="toc-link" href="#reasoning"><span class="toc-num">3</span>Reasoning modes</a></li>
+<li style="--i:3"><a class="toc-link" href="#method"><span class="toc-num">4</span>The method cycle</a></li>
+<li style="--i:4"><a class="toc-link" href="#question"><span class="toc-num">5</span>Questions & research</a></li>
+<li style="--i:5"><a class="toc-link" href="#hypothesis"><span class="toc-num">6</span>Hypotheses</a></li>
+<li style="--i:6"><a class="toc-link" href="#variables"><span class="toc-num">7</span>Variables</a></li>
+<li style="--i:7"><a class="toc-link" href="#design"><span class="toc-num">8</span>Study design</a></li>
+<li style="--i:8"><a class="toc-link" href="#measurement"><span class="toc-num">9</span>Measurement</a></li>
+<li style="--i:9"><a class="toc-link" href="#analysis"><span class="toc-num">10</span>Analysis</a></li>
+<li style="--i:10"><a class="toc-link" href="#examples"><span class="toc-num">11</span>Worked examples</a></li>
+<li style="--i:11"><a class="toc-link" href="#causation"><span class="toc-num">12</span>Causation</a></li>
+<li style="--i:12"><a class="toc-link" href="#communication"><span class="toc-num">13</span>Peer review & replication</a></li>
+<li style="--i:13"><a class="toc-link" href="#philosophy"><span class="toc-num">14</span>How science progresses</a></li>
+<li style="--i:14"><a class="toc-link" href="#demarcation"><span class="toc-num">15</span>Pseudoscience</a></li>
+<li style="--i:15"><a class="toc-link" href="#biases"><span class="toc-num">16</span>Biases & fallacies</a></li>
+<li style="--i:16"><a class="toc-link" href="#practice"><span class="toc-num">17</span>Everyday practice</a></li>
+<li style="--i:17"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li>
+</ul>
+</nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero" aria-label="Document overview">
+<div class="hero-watermark" aria-hidden="true">Σ</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Scientific reasoning</p>
+<h1>Scientific Thinking and the Scientific Method</h1>
+<p class="lead">A comprehensive, authored reference guide to how scientific knowledge is built and checked: the habits of mind behind scientific thinking, the working cycle of the scientific method, hypotheses and variables, study design, measurement and statistics, three fully worked numerical examples, causation, replication, the boundary with pseudoscience, cognitive biases, and a practical routine for everyday use.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Reference date: 7 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: concepts · methods · worked examples</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>View references</a>
+</div>
+<noscript><p class="muted">JavaScript is disabled. The full document remains readable and printable. Search, the theme toggle, copy buttons, and Excel export require JavaScript.</p></noscript>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>What Is Scientific Thinking?</h2><button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Scientific thinking</strong> is a disciplined way of forming and updating beliefs: claims are treated as provisional, evidence is gathered systematically, explanations are tested against observations that could contradict them, and conclusions are held with a confidence proportional to the strength of the evidence. It is a habit of mind that anyone can apply — to a laboratory question, a business decision, a news headline, or a medical claim.</p>
+<p><strong>The scientific method</strong> is the organized procedure through which that habit is put to work: observing, asking a testable question, proposing a hypothesis, deriving predictions, testing them with controlled observation or experiment, analyzing the results, and communicating conclusions so that others can check them. The two are inseparable but distinct: the method is the workflow, and scientific thinking is the standard of honesty and rigor that makes the workflow meaningful.</p>
+<p>Science is best understood not as a collection of facts but as a self-correcting process for producing reliable knowledge about the world. Its distinctive feature is that errors are expected and actively hunted: independent replication, peer criticism, and new instruments continually re-test what is believed. The Stanford Encyclopedia of Philosophy's survey of scientific method stresses that there is no single fixed toolkit used identically across all sciences — methods vary by field and era — yet family traits such as systematic observation, controlled testing, modeling, and hypothesis testing recur throughout.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The core commitment.</strong> In Richard Feynman's 1974 Caltech address "Cargo Cult Science": "The first principle is that you must not fool yourself—and you are the easiest person to fool." Scientific thinking is, above all, a set of defenses against self-deception.</p></div>
+<p>This guide proceeds from principles and reasoning, through the practical machinery of hypotheses, variables, design, measurement, and analysis, to worked examples, the social systems that keep science honest, and a routine for applying scientific thinking in daily life. All numerical examples are illustrative and were recomputed programmatically; the rounding policy is stated where the examples appear.</p>
+</section>
+
+<section class="doc-section" id="principles" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>Core Principles of Scientific Thinking</h2><button class="sec-anchor" type="button" data-anchor="principles" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Seven commitments recur across the sciences. They function as norms: individual scientists may fall short of them, but the community's procedures are designed to enforce them over time.</p>
+<ul>
+<li><strong>Empiricism.</strong> Claims about the world are ultimately answerable to observation and measurement, not to authority, intuition, or elegance alone.</li>
+<li><strong>Organized skepticism.</strong> Every claim — including your own favorite — is examined for evidence quality, alternative explanations, and hidden assumptions. Skepticism is not denial: it proportionally adjusts belief to evidence.</li>
+<li><strong>Falsifiability.</strong> A scientific claim must rule something out; there must be a conceivable observation that would count against it. Karl Popper made this the centerpiece of his demarcation of science from non-science.</li>
+<li><strong>Parsimony (Occam's razor).</strong> Among explanations that fit the evidence equally well, prefer the one with fewer unsupported assumptions. Parsimony is a tie-breaker, not a license to ignore complexity the data demand.</li>
+<li><strong>Reproducibility and transparency.</strong> Methods, data, and reasoning are reported completely enough that others can retrace and re-test them — including the results that did not fit expectations.</li>
+<li><strong>Provisionality.</strong> Conclusions are the best current account, not final truth. Confidence is graded, and revision in light of new evidence is a success of the process, not a failure.</li>
+<li><strong>Intellectual honesty.</strong> Report disconfirming evidence, disclose conflicts of interest, distinguish what was planned from what was found after the fact, and never present a guess as a measurement.</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Certainty is a warning sign.</strong> A claim that cannot be wrong under any circumstances, or whose supporters treat every objection as proof of a conspiracy, has left the territory of science. Ask of any claim: "What would change your mind?" If nothing could, the claim is not being held scientifically.</p></div>
+</section>
+
+<section class="doc-section" id="reasoning" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>Modes of Reasoning: Induction, Deduction, Abduction</h2><button class="sec-anchor" type="button" data-anchor="reasoning" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Scientific arguments move in three logical directions. Knowing which one you are using tells you how much certainty the conclusion can carry.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Map of four reasoning modes" aria-label="Map of four reasoning modes">
+<thead><tr><th scope="col">Mode</th><th scope="col">Direction</th><th scope="col">Status of the conclusion</th><th scope="col">Typical use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Deduction</th><td>General rule → specific case</td><td>Certain, if premises are true and the form is valid</td><td>Deriving a testable prediction from a theory</td></tr>
+<tr><th scope="row">Induction</th><td>Specific cases → general rule</td><td>Probable, never guaranteed by the observations</td><td>Generalizing from repeated measurements or samples</td></tr>
+<tr><th scope="row">Abduction</th><td>Observation → best explanation</td><td>Plausible, defeasible; rivals may exist</td><td>Diagnosis, detective work, forming hypotheses</td></tr>
+<tr><th scope="row">Analogy</th><td>Known system → similar system</td><td>Suggestive only; needs independent testing</td><td>Model organisms, simulations, transfer of mechanisms</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Deduction</strong> preserves truth: if all metals expand when heated and copper is a metal, copper must expand when heated. A valid deduction with true premises is called sound. Science uses deduction mainly to extract predictions: if the theory is right, then under these conditions we must observe X.</p>
+<p><strong>Induction</strong> amplifies beyond the evidence: every swan observed so far is white, so all swans are white — a conclusion a single black swan can overturn. This is the classical <em>problem of induction</em> associated with David Hume: no finite set of observations logically guarantees a universal statement. Science manages the problem rather than solving it, by quantifying uncertainty, sampling carefully, and actively searching for the black swan.</p>
+<p><strong>Abduction</strong>, or inference to the best explanation, generates candidate causes: the patient has these symptoms, and the best available explanation is this disease. Because "best available" is not "only possible," abductive conclusions must be checked against rivals — which is exactly what differential diagnosis and controlled experiments do.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Practical upshot.</strong> Hypotheses are usually born by abduction and induction, and tested by deduction: invent a plausible explanation, derive what it forbids, then go look for the forbidden thing.</p></div>
+</section>
+
+<section class="doc-section" id="method" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>The Scientific Method as a Working Cycle</h2><button class="sec-anchor" type="button" data-anchor="method" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The textbook "five steps" are a useful skeleton, but real inquiry is a loop, not a ladder: results feed back into new questions, revised hypotheses, and improved instruments. The table below gives a working seven-stage cycle with the question each stage must answer and the artifact it should produce.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Seven stages of the working cycle" aria-label="Seven stages of the working cycle">
+<thead><tr><th scope="col">Stage</th><th scope="col">Core question</th><th scope="col">Typical output</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Observe</th><td>What exactly happens, and under which conditions?</td><td>Documented observations, exploratory data</td></tr>
+<tr><th scope="row">2. Question</th><td>What precise, answerable question does this raise?</td><td>A scoped research question</td></tr>
+<tr><th scope="row">3. Research</th><td>What is already known, and what has failed before?</td><td>Literature summary, gap statement</td></tr>
+<tr><th scope="row">4. Hypothesize</th><td>What explanation could be true — and could be shown false?</td><td>Hypothesis plus rival explanations</td></tr>
+<tr><th scope="row">5. Predict</th><td>If the hypothesis is right, what must we observe?</td><td>Specific, measurable, pre-stated predictions</td></tr>
+<tr><th scope="row">6. Test</th><td>What fair test could distinguish the hypothesis from rivals?</td><td>Protocol, data, analysis records</td></tr>
+<tr><th scope="row">7. Conclude & share</th><td>What do the results support, with what uncertainty?</td><td>Report, data, code; new questions</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Three features of the loop matter more than the step count. First, <strong>iteration</strong>: a failed prediction is information, and most programs cycle many times before a stable account emerges. Second, <strong>exploration versus confirmation</strong>: patterns noticed in data can generate hypotheses, but the same data cannot also serve as the rigorous test of those hypotheses — that requires new data or a held-out sample. Third, <strong>methodological pluralism</strong>: astronomy leans on observation and modeling where laboratory manipulation is impossible; particle physics on enormous controlled instruments; epidemiology on natural experiments and statistics. The shared logic is testing ideas against evidence, not identical procedures.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>No universal recipe.</strong> Philosophers of science broadly agree that no single canonical method is common to all and only the sciences. Treat the cycle as scaffolding for planning and reporting, not as a ritual that guarantees truth.</p></div>
+</section>
+
+<section class="doc-section" id="question" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Observation, Questions, and Background Research</h2><button class="sec-anchor" type="button" data-anchor="question" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Good inquiry starts with a <strong>specific observation</strong> ("plants near the window grow taller") rather than a vague theme ("plants and light"). Observations should be recorded with conditions, instruments, and times, because unrecorded context is where confounders hide. Exploratory data analysis belongs here: plot the data, look for outliers and structure, and let anomalies suggest questions — while labeling everything found at this stage as exploratory.</p>
+<p>A workable research question is <strong>specific</strong> (which population, which exposure, which outcome), <strong>measurable</strong> (the outcome can be operationalized), <strong>feasible</strong> (time, budget, access, and ethics permit a real test), and <strong>relevant</strong> (the answer would change what we believe or do). "Does fertilizer X increase yield?" is weak; "Does 10 g of fertilizer X per pot per week increase the 8-week dry mass of bean plants compared with no fertilizer, holding light and water constant?" is testable.</p>
+<p><strong>Background research</strong> then does three jobs: it prevents rediscovering the known, it surfaces methods and measurement pitfalls, and it identifies the strongest existing evidence and its weaknesses. Search systematically rather than confirmationally: look for disconfirming studies and failed replications, not only supportive ones. Prefer primary sources, systematic reviews, and official documents over press releases; trace claims to their original data. Record what you searched and what you found, so the review itself is auditable.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Steel-man the alternative.</strong> Before testing your favorite explanation, write down the strongest competing explanation and what evidence would distinguish them. A question that cannot separate rivals is not yet a research question.</p></div>
+</section>
+
+<section class="doc-section" id="hypothesis" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Hypotheses, Predictions, and Falsifiability</h2><button class="sec-anchor" type="button" data-anchor="hypothesis" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>A <strong>hypothesis</strong> is a proposed, testable explanation for a phenomenon. A <strong>prediction</strong> is a specific observable consequence derived from it ("if the hypothesis holds, then in this setup we will measure X"). A <strong>theory</strong> is a well-substantiated explanatory framework that unifies many tested hypotheses; a scientific <strong>law</strong> is a descriptive generalization, often mathematical, of what reliably happens. In science, "theory" does not mean "guess" — germ theory and gravitational theory are among the most thoroughly tested structures we have.</p>
+<p>Statistical testing usually pairs a <strong>null hypothesis</strong> (no effect or no difference) with an <strong>alternative</strong>. For a two-group comparison the pair is written \(H_0: \mu_{\text{treat}} = \mu_{\text{control}}\) against \(H_1: \mu_{\text{treat}} \neq \mu_{\text{control}}\). The null provides a precise baseline against which the surprisingness of the data can be computed.</p>
+<p><strong>Operationalize</strong> every term: "learning improves" must become a defined task score measured at a defined time; "stress" must become a specified questionnaire or biomarker. Vague constructs make hypotheses unfalsifiable in practice even when they sound testable.</p>
+<p>Popper's criterion of <strong>falsifiability</strong> asks whether the claim forbids any observable outcome. "Some events are caused by invisible forces that leave no trace" forbids nothing and explains everything — and therefore tests nothing. Later philosophers refined the picture: real theories are always tested together with auxiliary assumptions about instruments and conditions, so a failed prediction impeaches the whole bundle, and adjusting an auxiliary can be legitimate. The demarcation line becomes whether adjustments are independently testable improvements or merely <em>ad hoc</em> patches whose only purpose is to escape refutation.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Pre-commit to the test.</strong> State the hypothesis, the prediction, the sample size, and the analysis before seeing outcome data (preregistration). A hypothesis invented after seeing the data, then "tested" on the same data, is a story, not a test.</p></div>
+</section>
+
+<section class="doc-section" id="variables" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>Variables and Operational Definitions</h2><button class="sec-anchor" type="button" data-anchor="variables" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Every investigation manipulates or measures <strong>variables</strong>. Naming them explicitly is the cheapest available defense against muddled design. The table uses a running example: testing whether fertilizer X increases bean-plant growth.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Variable types in a fertilizer experiment" aria-label="Variable types in a fertilizer experiment">
+<thead><tr><th scope="col">Variable type</th><th scope="col">Definition</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Independent</th><td>What the investigator deliberately varies</td><td>Fertilizer X dose: 0 g vs 10 g per pot per week</td></tr>
+<tr><th scope="row">Dependent</th><td>What is measured as the outcome</td><td>Dry plant mass at week 8, in grams</td></tr>
+<tr><th scope="row">Controlled</th><td>Held constant so it cannot vary with the treatment</td><td>Light hours, water volume, pot size, soil batch, temperature</td></tr>
+<tr><th scope="row">Confounding</th><td>Varies with the treatment and also affects the outcome</td><td>Fertilized pots placed on the sunnier shelf</td></tr>
+<tr><th scope="row">Extraneous</th><td>Any other influence on the outcome; noise if uncontrolled</td><td>Drafts, pest damage, measurer expectations</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A <strong>confounder</strong> is the central threat: it offers a rival explanation for any difference observed. Ice-cream sales and drowning deaths rise together, not because one causes the other, but because summer heat drives both. Three structural defenses exist: <strong>hold it constant</strong> (same shelf, same soil), <strong>randomize</strong> (assign pots to treatments by chance, which balances unknown confounders in expectation), or <strong>measure and adjust</strong> (record the variable and account for it in analysis — weaker, because you can only adjust for what you thought to measure).</p>
+<p>Operational definitions belong in the protocol, not in the analyst's head: the exact dose schedule, the drying temperature and duration for "dry mass," the balance used, and who reads it. Two teams should be able to execute the same definition and get comparable numbers.</p>
+</section>
+
+<section class="doc-section" id="design" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Designing Investigations: Controls, Randomization, Blinding</h2><button class="sec-anchor" type="button" data-anchor="design" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>A <strong>fair test</strong> changes one thing at a time, or uses randomization to make the groups comparable in every other respect. A <strong>control group</strong> provides the counterfactual: what happens without the treatment. In human studies a <strong>placebo</strong> controls for expectation effects, and <strong>blinding</strong> (participants, caregivers, and outcome assessors kept unaware of assignment) controls for behavior and judgment drifting with expectations.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Study designs and causal strength" aria-label="Study designs and causal strength">
+<thead><tr><th scope="col">Design</th><th scope="col">Key feature</th><th scope="col">Causal leverage</th><th scope="col">Main threat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Randomized controlled trial</th><td>Investigator assigns exposure by chance; control group</td><td>Strongest for causal claims</td><td>Non-adherence, attrition, small samples</td></tr>
+<tr><th scope="row">Quasi-experiment</th><td>Exposure assigned by nature or policy, not by chance</td><td>Moderate; depends on design assumptions</td><td>Selection differences between groups</td></tr>
+<tr><th scope="row">Cohort study</th><td>Follow exposed and unexposed groups forward in time</td><td>Good for incidence; temporal order clear</td><td>Confounding by lifestyle or indication</td></tr>
+<tr><th scope="row">Case-control study</th><td>Compare past exposures of cases and matched controls</td><td>Efficient for rare outcomes</td><td>Recall and selection bias</td></tr>
+<tr><th scope="row">Cross-sectional study</th><td>Exposure and outcome measured at one moment</td><td>Weak; direction of causation unclear</td><td>Reverse causation, prevalence bias</td></tr>
+<tr><th scope="row">Case study / series</th><td>Deep description of one or a few instances</td><td>Hypothesis-generating only</td><td>No comparison group; chance</td></tr>
+<tr><th scope="row">Systematic review / meta-analysis</th><td>Structured synthesis of all qualifying studies</td><td>As strong as the included evidence</td><td>Publication bias, heterogeneous methods</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="table-note">The first column stays visible when the table is scrolled sideways on narrow screens.</p>
+<p><strong>Sample size and power.</strong> Before collecting data, decide the smallest effect worth detecting and compute the sample needed to detect it with high probability (conventionally 80–90% power at a 5% significance level). Underpowered studies miss real effects and, when they do reach significance, exaggerate effect sizes — a structural source of false leads.</p>
+<p><strong>Preregistration and registered reports.</strong> Writing the hypothesis, sample size, exclusions, and analysis plan into a public registry before data collection separates confirmatory tests from exploratory findings. In the registered-report format, journals peer-review the plan and commit to publishing the results regardless of direction, which removes the incentive to massage outcomes.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Why randomization is special.</strong> Matching and adjustment can only balance confounders you know about. Random assignment balances known and unknown confounders in expectation, which is why the randomized trial sits at the top of the causal hierarchy.</p></div>
+</section>
+
+<section class="doc-section" id="measurement" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg></span>Measurement, Error, and Uncertainty</h2><button class="sec-anchor" type="button" data-anchor="measurement" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Accuracy</strong> is closeness to the true value; <strong>precision</strong> is closeness of repeated readings to each other. A miscalibrated balance can be exquisitely precise and consistently wrong. Every measurement should carry units (SI where possible), an instrument identity, and an uncertainty statement; a bare number without uncertainty is an incomplete result.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Random versus systematic error" aria-label="Random versus systematic error">
+<thead><tr><th scope="col">Aspect</th><th scope="col">Random error</th><th scope="col">Systematic error (bias)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Source</th><td>Unpredictable fluctuation: noise, reaction time, reading jitter</td><td>Consistent distortion: miscalibration, zero offset, biased procedure</td></tr>
+<tr><th scope="row">Effect on readings</th><td>Scatter around the true value in both directions</td><td>Shift in one direction, however many repeats</td></tr>
+<tr><th scope="row">Effect of averaging</th><td>Shrinks roughly with the square root of the number of readings</td><td>Does not shrink at all</td></tr>
+<tr><th scope="row">Detection</th><td>Spread of repeats; control charts</td><td>Calibration against standards; independent method comparison</td></tr>
+<tr><th scope="row">Reduction</th><td>More repeats, better instruments, steadier conditions</td><td>Calibrate, correct the procedure, blind the measurer</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Significant figures</strong> communicate resolution honestly: a stopwatch read to 0.01 s cannot support a mean quoted to 0.0001 s. Keep full precision inside calculations and round only at reporting, stating the rule. <strong>Calibration</strong> against traceable standards, <strong>blinded reading</strong> of instruments, and <strong>independent re-measurement</strong> are the standard defenses against systematic error.</p>
+<p>Uncertainty propagates: if a period enters a formula squared, its relative uncertainty doubles in the result. The pendulum example in Section 11 shows this arithmetic explicitly. Reporting "9.801 ± 0.013 m/s²" says far more than "9.801": it tells the reader which rival values the data actually exclude.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Precision is not truth.</strong> Feynman's story of the electron-charge measurements after Millikan shows successive values creeping upward: experimenters scrutinized results far from Millikan's harder than results near it. The lesson is to audit agreement as rigorously as disagreement.</p></div>
+</section>
+
+<section class="doc-section" id="analysis" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Analyzing Evidence: Statistics and Inference</h2><button class="sec-anchor" type="button" data-anchor="analysis" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Descriptive statistics</strong> summarize what the data show: means and standard deviations for roughly symmetric quantities, medians and interquartile ranges for skewed ones, counts and proportions for categories. Plot before you test — Anscombe-style identical summaries can hide wildly different shapes.</p>
+<p><strong>Inferential statistics</strong> quantify what the data imply beyond themselves. Three quantities do most of the work:</p>
+<ul>
+<li><strong>Effect size</strong> — how big the difference or association is (a mean difference in grams, a risk ratio, a correlation). This is the scientifically meaningful quantity.</li>
+<li><strong>Confidence interval</strong> — the range of values compatible with the data at a stated confidence level; for a mean under standard assumptions, approximately \(\bar{x} \pm 1.96 \times \mathrm{SE}\) at 95%. Wide intervals signal that the study cannot yet discriminate between rivals.</li>
+<li><strong>p-value</strong> — the probability of data at least as extreme as observed, <em>assuming the null hypothesis and the model are correct</em>. It is not the probability that the null is true, and \(p < 0.05\) is a convention, not a law of nature.</li>
+</ul>
+<p><strong>Statistical significance is not practical significance.</strong> With a huge sample, a trivial difference can be significant; with a tiny sample, an important difference can be missed. Always report the effect size and interval alongside any p-value, and interpret them against what matters in the application.</p>
+<p><strong>Multiplicity and flexibility.</strong> Testing twenty independent null hypotheses at the 5% level yields about one false positive on average even when nothing is real. Trying many analyses and reporting the one that "worked" (p-hacking, HARKing — hypothesizing after results are known) silently converts noise into published claims. Defenses: preregister one primary analysis, correct for multiple comparisons, label everything else exploratory, and report all planned analyses regardless of outcome.</p>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The base-rate trap.</strong> A significant or positive result must be interpreted against how plausible the claim was beforehand. Ioannidis's 2005 analysis showed that when most tested hypotheses are false, most "significant" findings are false too. Section 11's diagnostic example makes the same arithmetic visible with a 2×2 table.</p></div>
+</section>
+
+<section class="doc-section" id="examples" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Worked Examples: From Question to Conclusion</h2><button class="sec-anchor" type="button" data-anchor="examples" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Rounding policy.</strong> All values below are illustrative and were recomputed programmatically. Counts and totals are exact integers. Percentages are rounded to one decimal (NPV to two), the risk ratio to two decimals, g to three decimals, and the p-value to three decimals. Calculations use unrounded values; rounding is applied only at reporting.</p></div>
+<h3>Example A — A single-unit measurement: g from a pendulum</h3>
+<p><strong>Question.</strong> Can a simple pendulum measure the local gravitational acceleration g? <strong>Hypothesis.</strong> For small swings the period follows \(T = 2\pi\sqrt{L/g}\), so timing a pendulum of known length yields g. <strong>Prediction.</strong> The computed g should agree, within uncertainty, with the standard value 9.80665 m/s².</p>
+<div class="math-display">\[ T = 2\pi\sqrt{\frac{L}{g}} \qquad\Longrightarrow\qquad g = \frac{4\pi^{2} L}{T^{2}} \]</div>
+<p><strong>Method.</strong> Length \(L = 1.000\ \text{m}\); small swing angle; time ten full swings per trial with a stopwatch read to 0.01 s; five independent trials; divide by ten to reduce reaction-time error per period.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-520" data-caption="Pendulum timing trials" aria-label="Pendulum timing trials">
+<thead><tr><th scope="col">Trial</th><th scope="col" class="num">Time for 10 swings (s)</th><th scope="col" class="num">Period T (s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="num">20.06</td><td class="num">2.006</td></tr>
+<tr><th scope="row">2</th><td class="num">20.11</td><td class="num">2.011</td></tr>
+<tr><th scope="row">3</th><td class="num">20.03</td><td class="num">2.003</td></tr>
+<tr><th scope="row">4</th><td class="num">20.09</td><td class="num">2.009</td></tr>
+<tr><th scope="row">5</th><td class="num">20.06</td><td class="num">2.006</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Mean</th><td class="num">20.07</td><td class="num">2.007</td></tr></tfoot>
+</table>
+</div>
+</div>
+<p><strong>Analysis.</strong> With mean \(T = 2.007\ \text{s}\):</p>
+<div class="math-display">\[ g = \frac{4\pi^{2} \times 1.000}{(2.007)^{2}} = 9.801\ \text{m/s}^{2} \]</div>
+<div class="math-display">\[ \text{percent error} = \frac{\left| g - g_{\text{ref}} \right|}{g_{\text{ref}}} \times 100\% \approx 0.06\% \]</div>
+<p>The sample standard deviation of the five periods is 0.0031 s, so the standard error of the mean is 0.0014 s — a relative uncertainty of 0.069%. Because T enters squared, \(\Delta g / g \approx 2\,\Delta T / T \approx 0.14\%\), giving \(\Delta g \approx 0.013\ \text{m/s}^{2}\). The result is \(g = 9.801 \pm 0.013\ \text{m/s}^{2}\), an interval of 9.787 to 9.814 that comfortably covers the standard value.</p>
+<p><strong>Conclusion and limits.</strong> The prediction survived the test. Honest caveats: the length measurement and swing-angle approximation contribute systematic uncertainty not captured by the timing scatter, and a stopwatch shared by one operator is not blinded. The claim supported is "consistent with the standard value at the 0.2% level," not "g measured exactly."</p>
+<h3>Example B — A matrix example: a randomized vaccine trial</h3>
+<p><strong>Question.</strong> Does a candidate vaccine reduce infection? <strong>Design.</strong> 400 volunteers randomized 1:1 to vaccine or placebo, double-blind, with infection as the pre-registered primary outcome. <strong>Results</strong> (illustrative counts):</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Vaccine trial outcome matrix" aria-label="Vaccine trial outcome matrix">
+<thead><tr><th scope="col">Group</th><th scope="col" class="num">Infected</th><th scope="col" class="num">Not infected</th><th scope="col" class="num">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vaccine</th><td class="num">40</td><td class="num">160</td><td class="num">200</td></tr>
+<tr><th scope="row">Placebo</th><td class="num">60</td><td class="num">140</td><td class="num">200</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">100</td><td class="num">300</td><td class="num">400</td></tr></tfoot>
+</table>
+</div>
+</div>
+<p><strong>Analysis.</strong> Risks are 40/200 = 20.0% (vaccine) and 60/200 = 30.0% (placebo). From these, \(\mathrm{RR} = 0.20/0.30 = 0.67\) and \(\mathrm{NNT} = 1/\mathrm{ARR} = 1/0.10 = 10\):</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Vaccine trial effect measures" aria-label="Vaccine trial effect measures">
+<thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Risk, vaccine</th><td>20.0%</td><td>40 infections per 200 participants</td></tr>
+<tr><th scope="row">Risk, placebo</th><td>30.0%</td><td>60 infections per 200 participants</td></tr>
+<tr><th scope="row">Absolute risk reduction (ARR)</th><td>10.0 percentage points</td><td>30.0% − 20.0%; the actual risk difference</td></tr>
+<tr><th scope="row">Relative risk (RR)</th><td>0.67</td><td>Vaccine risk is two-thirds of placebo risk</td></tr>
+<tr><th scope="row">Relative risk reduction (RRR)</th><td>33.3%</td><td>1 − RR; the headline "efficacy" figure</td></tr>
+<tr><th scope="row">Number needed to treat (NNT)</th><td>10</td><td>Vaccinate 10 people to prevent one infection</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>An uncorrected chi-square test on the 2×2 table gives \(\chi^{2} = 5.33\) with 1 degree of freedom, \(p \approx 0.021\): data this extreme would occur about 2% of the time if the vaccine were inert. Row and column totals tie exactly (200 + 200 = 400; 100 + 300 = 400).</p>
+<p><strong>Conclusion and limits.</strong> Randomization and blinding make a causal reading defensible: the vaccine reduced infections in this trial. Note how framing changes perception — "33.3% reduction" (relative) sounds larger than "10 percentage points" (absolute); both are true, and honest reporting gives both plus the NNT. Limits: one trial, one population, one season; durability and rare adverse effects need larger and longer evidence.</p>
+<h3>Example C — A matrix example: base rates and a diagnostic test</h3>
+<p><strong>Question.</strong> A screening test is 99% sensitive (it flags 99% of true cases) and 95% specific (it clears 95% of healthy people). The disease affects 1% of the screened population. If a random person tests positive, what is the probability they actually have the disease?</p>
+<p><strong>Method.</strong> Apply the test to a hypothetical cohort of 10,000 people and count. Of 100 true cases, 99 test positive and 1 is missed. Of 9,900 healthy people, 9,405 test negative and 495 are false alarms.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Diagnostic test outcome matrix" aria-label="Diagnostic test outcome matrix">
+<thead><tr><th scope="col">Test result</th><th scope="col" class="num">Disease present</th><th scope="col" class="num">Disease absent</th><th scope="col" class="num">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Positive</th><td class="num">99</td><td class="num">495</td><td class="num">594</td></tr>
+<tr><th scope="row">Negative</th><td class="num">1</td><td class="num">9,405</td><td class="num">9,406</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">100</td><td class="num">9,900</td><td class="num">10,000</td></tr></tfoot>
+</table>
+</div>
+</div>
+<p><strong>Analysis.</strong> Among the 594 positives, only 99 are true cases — the positive predictive value is 99/594 ≈ 16.7%, while the negative predictive value is 9,405/9,406 ≈ 99.99%. Bayes' theorem gives the same answer directly:</p>
+<div class="math-display">\[ P(\text{disease} \mid +) = \frac{P(+ \mid \text{disease})\, P(\text{disease})}{P(+)} = \frac{0.99 \times 0.01}{0.0594} \approx 16.7\% \]</div>
+<p><strong>Conclusion.</strong> Despite impressive-sounding accuracy, 83.3% of positive results in this low-prevalence setting are false alarms, because the healthy group is so much larger that even a 5% error rate on it swamps the true cases. This is base-rate neglect in arithmetic form — the same logic that governs screening programs, fraud detectors, and forensic evidence. The remedy is confirmatory re-testing and interpreting results against prior plausibility, not discarding the test: its negative results remain highly informative.</p>
+</section>
+
+<section class="doc-section" id="causation" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Drawing Conclusions: Correlation, Causation, and Confounding</h2><button class="sec-anchor" type="button" data-anchor="causation" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>A correlation between A and B is consistent with at least five stories: A causes B; B causes A (reverse causation); a third factor C causes both (confounding); selection effects created the association; or chance produced it in this sample. Observational data alone rarely discriminate among them.</p>
+<p>When experiments are impossible or unethical, causal claims are built from converging considerations, in the spirit of the Bradford Hill viewpoints used in epidemiology:</p>
+<ul>
+<li><strong>Temporality</strong> — the cause must precede the effect (the one indispensable criterion).</li>
+<li><strong>Strength</strong> — larger associations are harder to explain away by residual confounding.</li>
+<li><strong>Dose–response</strong> — more exposure tracks more effect.</li>
+<li><strong>Consistency</strong> — the association survives across populations, designs, and teams.</li>
+<li><strong>Plausibility and mechanism</strong> — a coherent account exists of how the cause could act.</li>
+<li><strong>Experimental evidence</strong> — removing or reducing exposure reduces the effect, wherever a fair trial exists.</li>
+</ul>
+<p>None of these is a checkbox proof; together they raise or lower the credibility of a causal reading. Modern causal inference adds explicit tools — directed acyclic graphs to reason about which variables to adjust for, natural experiments, instrumental variables, difference-in-differences — each resting on assumptions that must be stated and defended.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Adjusting can make things worse.</strong> Controlling for a variable that is a common effect of exposure and outcome (a "collider") can create a spurious association. "Adjust for everything measured" is not a valid strategy; the causal structure must be reasoned about first.</p></div>
+<p>Finally, match the conclusion's strength to the design's strength: a cross-sectional correlation supports "associated with," a well-run cohort supports "predicts," and a randomized trial supports "caused, in this setting." Overclaiming is the most common failure at the writing stage, and the one readers are least equipped to detect.</p>
+</section>
+
+<section class="doc-section" id="communication" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Peer Review, Replication, and Open Science</h2><button class="sec-anchor" type="button" data-anchor="communication" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Science is a social system for error detection. <strong>Peer review</strong> screens methods and claims before publication; it is a quality filter, not a guarantee, and it demonstrably misses some errors and fraud. The heavier lifting is done after publication, by <strong>replication</strong> and by the cumulative pressure of independent work.</p>
+<p>The National Academies' 2019 report distinguishes <strong>reproducibility</strong> — recomputing the same results from the same data and code — from <strong>replication</strong> — obtaining consistent results with new data aimed at the same question. Both are necessary; neither is automatic. Two landmark evidence points:</p>
+<ul>
+<li>The Open Science Collaboration's 2015 replication of 100 psychology studies found that while 97% of originals reported significant results, only 36% of replications did, and the mean effect size halved.</li>
+<li>A 2016 Nature survey of more than 1,500 researchers documented widespread failure to reproduce others' — and even their own — experiments, and became a reference point for the "reproducibility crisis" discussion.</li>
+</ul>
+<p>These findings are not evidence that science is broken; they are evidence that science's self-correction is working, because the failures were detected by scientists using scientific tools. Ioannidis's 2005 essay anticipated the pattern theoretically: low power, small effects, flexible analyses, and many teams chasing significance make false findings likely in the published record.</p>
+<p><strong>Open-science reforms</strong> target the incentives and the plumbing: preregistration and registered reports (planned tests separated from exploration), open data and code (reproducibility checkable by anyone), reporting guidelines such as CONSORT 2025 for randomized trials and SPIRIT 2025 for protocols, publication of null results, larger collaborative replications, and ethics infrastructure such as COPE's guidance for corrections and retractions. A correction is the system repairing itself; a retraction is the record being cleaned, not the method being refuted.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>How to read a single study.</strong> Ask: Was it preregistered? Is the sample large enough for the claimed effect? Are data and code available? Does the conclusion match the design? Has anyone replicated it? One study is a contribution to a literature, not a verdict.</p></div>
+</section>
+
+<section class="doc-section" id="philosophy" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>How Science Actually Progresses: Popper, Kuhn, and Beyond</h2><button class="sec-anchor" type="button" data-anchor="philosophy" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Karl Popper</strong> proposed that science advances by conjectures and refutations: bold, falsifiable theories are proposed and then attacked; those that survive severe tests are "corroborated," never proven. His demarcation criterion — falsifiability — separates empirical science from systems that can absorb any outcome. His later refinement acknowledged that theories are tested together with auxiliary hypotheses, and that what matters is whether modifications are independently testable or merely ad hoc rescues.</p>
+<p><strong>Thomas Kuhn</strong>, in The Structure of Scientific Revolutions (1962), argued from the history of science that most research is <em>normal science</em>: puzzle-solving within a shared <strong>paradigm</strong> of theories, instruments, and standards. Anomalies accumulate; when they become intolerable, a <strong>scientific revolution</strong> replaces the paradigm — Copernicus for Ptolemy, Einstein for Newton. Kuhn's controversial <em>incommensurability</em> thesis holds that successive paradigms are not fully translatable into each other's terms, which complicates the picture of steady accumulation toward truth.</p>
+<p><strong>Lakatos</strong> mediated between them with research programmes: a hard core of central commitments protected by a belt of auxiliary hypotheses, judged progressive when it predicts novel facts and degenerating when it only patches failures. <strong>The Duhem–Quine problem</strong> reminds everyone that a failed test impeaches a whole bundle of theory plus assumptions, so logic alone never tells you which element to blame; judgment and further tests are required.</p>
+<p>Three practical lessons survive the philosophical debate. First, <strong>models are instruments, not photographs</strong>: they idealize deliberately, and their value lies in the predictions and interventions they support. Second, <strong>anomalies are data</strong>: the honest response is investigation, not suppression — most anomalies resolve within the framework, but some open new frameworks. Third, <strong>consensus is a social achievement with an evidential basis</strong>: it deserves weight precisely because it emerges from organized criticism, and it remains revisable because the criticism never stops.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Neither relativism nor triumphalism.</strong> Kuhn does not show that "anything goes," and Popper does not show that one clean experiment settles everything. Science is fallible, theory-laden, and social — and still the most reliable knowledge-producing process we have, because it institutionalizes the search for its own errors.</p></div>
+</section>
+
+<section class="doc-section" id="demarcation" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Science and Pseudoscience: Drawing the Line</h2><button class="sec-anchor" type="button" data-anchor="demarcation" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Pseudoscience</strong> presents claims in the trappings of science — jargon, charts, institutes, citations — without the substance of testability and self-correction. Feynman's cargo-cult metaphor is exact: the runways and headphones are all there, but the planes do not land. Demarcation is not a single razor-sharp line (philosophers dispute its exact placement), but a cluster of reliable markers:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Science versus pseudoscience markers" aria-label="Science versus pseudoscience markers">
+<thead><tr><th scope="col">Dimension</th><th scope="col">Scientific practice</th><th scope="col">Pseudoscientific practice</th></tr></thead>
+<tbody>
+<tr><th scope="row">Testability</th><td>Claims forbid specific outcomes; tests can fail</td><td>Claims compatible with every outcome; failures reinterpreted as support</td></tr>
+<tr><th scope="row">Response to criticism</th><td>Engages objections; revises or abandons claims</td><td>Dismisses critics as biased or conspiratorial</td></tr>
+<tr><th scope="row">Evidence base</th><td>Systematic, reproducible, fully reported</td><td>Anecdotes, testimonials, cherry-picked cases</td></tr>
+<tr><th scope="row">Change over time</th><td>Positions update as evidence accumulates</td><td>Core doctrine unchanged for decades despite contrary evidence</td></tr>
+<tr><th scope="row">Mechanism</th><td>Connects to established knowledge or proposes testable new mechanisms</td><td>Vague or borrowed-sounding mechanisms ("energy", "quantum") with no operational content</td></tr>
+<tr><th scope="row">Peer scrutiny</th><td>Methods exposed to independent checking</td><td>Direct-to-public claims; scrutiny avoided or bypassed</td></tr>
+<tr><th scope="row">Burden of proof</th><td>Carried by the claimant, scaled to the claim's extraordinariness</td><td>Shifted to skeptics: "prove it doesn't work"</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="table-note">The first column stays visible when the table is scrolled sideways on narrow screens.</p>
+<p>Two cautions keep the demarcation honest. <strong>Not all non-science is pseudoscience</strong>: art, ethics, law, and mathematics are legitimate enterprises that are simply not empirical science, and they should not be judged by its criteria. And <strong>not every failed or fringe idea is pseudoscience</strong>: a testable hypothesis that turned out wrong is ordinary science; what matters is the response to failure. Claims that would overturn well-established knowledge require proportionally stronger evidence — not because novelty is forbidden, but because the existing knowledge already carries a large evidential credit.</p>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Red-flag checklist.</strong> Unfalsifiable core claims; evidence consisting mainly of testimonials; hostility to independent testing; "they don't want you to know" framing; effect sizes that never shrink under scrutiny; and a doctrine that has never once been revised. Any one deserves caution; several together deserve dismissal.</p></div>
+</section>
+
+<section class="doc-section" id="biases" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>Cognitive Biases and Common Fallacies</h2><button class="sec-anchor" type="button" data-anchor="biases" title="Copy section link" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Scientific procedures exist largely because human cognition is systematically unreliable in known directions. You cannot debias by willpower; you debias by building procedures that make the bias harder to act on. The field guide below pairs each failure mode with a structural countermeasure.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Bias and fallacy field guide" aria-label="Bias and fallacy field guide">
+<thead><tr><th scope="col">Bias or fallacy</th><th scope="col">What it does</th><th scope="col">Countermeasure</th></tr></thead>
+<tbody>
+<tr><th scope="row">Confirmation bias</th><td>Seeks and weighs evidence that supports the favored view</td><td>Actively search for disconfirmation; consider the opposite</td></tr>
+<tr><th scope="row">Selection bias</th><td>Conclusions drawn from a non-representative sample</td><td>Random sampling; document who is missing and why</td></tr>
+<tr><th scope="row">Survivorship bias</th><td>Only the successes are visible; failures are silent</td><td>Count the denominator; find the missing failures</td></tr>
+<tr><th scope="row">Base-rate neglect</th><td>Ignores prior plausibility when judging new evidence</td><td>Compute with natural frequencies, as in Example C</td></tr>
+<tr><th scope="row">Anchoring</th><td>First number heard drags all later estimates</td><td>Estimate independently before exposure; use multiple anchors</td></tr>
+<tr><th scope="row">Availability heuristic</th><td>Vivid or recent cases feel more probable than they are</td><td>Consult counts and rates, not memorable stories</td></tr>
+<tr><th scope="row">Hindsight bias</th><td>After the outcome, everything feels predictable</td><td>Write dated predictions before events; keep a decision journal</td></tr>
+<tr><th scope="row">Post hoc ergo propter hoc</th><td>"After it, therefore because of it"</td><td>Demand a control group or counterfactual, not just sequence</td></tr>
+<tr><th scope="row">Texas sharpshooter</th><td>Pattern declared after drawing the target around the hits</td><td>Pre-specify the hypothesis and analysis; label post hoc findings exploratory</td></tr>
+<tr><th scope="row">Appeal to authority</th><td>Claim treated as true because of who said it</td><td>Ask for the evidence and its quality; expertise guides, it does not prove</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="table-note">The first column stays visible when the table is scrolled sideways on narrow screens.</p>
+<p>Beyond the table, three social defenses matter: <strong>blind analysis</strong> (finalize the analysis pipeline before unblinding group labels), <strong>red-teaming</strong> (assign someone to argue the strongest case against the conclusion), and <strong>adversarial collaboration</strong> (rivals design the decisive test together). Millikan's creeping electron charge and the post-hoc "significant" subgroup are the canonical cautionary tales: both were produced by honest people using flawed procedures, which is precisely why procedures, not intentions, are the unit of reform.</p>
+</section>
+
+<section class="doc-section" id="practice" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="17"><h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>Applying Scientific Thinking Every Day</h2><button class="sec-anchor" type="button" data-anchor="practice" title="Copy section link" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Scientific thinking scales down. The same loop that runs a clinical trial can run a debugging session, a hiring decision, a marketing test, or an evaluation of a news claim. A workable personal routine:</p>
+<ol>
+<li><strong>State the claim precisely.</strong> Rewrite headlines and impressions as specific, checkable statements with quantities and conditions.</li>
+<li><strong>Ask what would change your mind.</strong> If you cannot name a possible disconfirmer, you are holding a belief, not testing one.</li>
+<li><strong>Trace to primary evidence.</strong> Find the original study, dataset, or document; check what was actually measured, in whom, and how big the effect was.</li>
+<li><strong>Check the denominator and the base rate.</strong> Percentages without denominators and risks without baselines are the most common numerical manipulations.</li>
+<li><strong>Run the smallest fair test.</strong> Change one thing; keep a comparison; pre-commit to the metric and the duration before starting.</li>
+<li><strong>Record predictions and outcomes.</strong> A dated decision journal is a personal replication log; it is the only cure for hindsight bias.</li>
+<li><strong>Update proportionally and in public.</strong> Say what you now believe, with what confidence, and what moved you — and treat being corrected as a win.</li>
+</ol>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Six-question claim check" aria-label="Six-question claim check">
+<thead><tr><th scope="col">Question</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Compared with what?</th><td>Without a control or baseline, any number can impress</td></tr>
+<tr><th scope="row">How big, in absolute terms?</th><td>Relative figures inflate; absolute effects inform decisions</td></tr>
+<tr><th scope="row">Who is missing from the data?</th><td>Selection and survivorship live in the missing rows</td></tr>
+<tr><th scope="row">Was the test planned or found?</th><td>Exploratory patterns need fresh confirmation</td></tr>
+<tr><th scope="row">Has it been replicated?</th><td>One study is a lead, not a conclusion</td></tr>
+<tr><th scope="row">Who benefits if I believe it?</th><td>Incentives do not refute claims, but they direct scrutiny</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Track your own calibration.</strong> Useful personal metrics: the hit rate of your recorded predictions at stated confidence levels (are your "80% sure" calls right about 80% of the time?), the time from encountering a claim to checking its primary source, the share of decisions with a pre-stated success metric, and the number of documented mind-changes per quarter. These are the KPIs of a scientific habit: they measure the process, not the ego.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Operating principle.</strong> Hold strong opinions weakly: commit fully to the best-supported current view, and keep the exit door unlocked for evidence. The goal is not to win arguments but to be less wrong next year than this year.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="18"><h2><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References and Further Reading</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>All links below were fetched and verified on 7 December 2026. They are primary sources or authoritative reference works; re-verify before citing in formal work, as pages and editions change.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://plato.stanford.edu/entries/scientific-method/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy — Scientific Method<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">plato.stanford.edu</span><p>Scholarly survey of what scientific method is, its history from Aristotle to Mill, twentieth-century debates, and the case for methodological pluralism.</p></li>
+<li class="ref-card"><a href="https://plato.stanford.edu/entries/popper/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy — Karl Popper<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">plato.stanford.edu</span><p>Falsifiability, conjectures and refutations, the auxiliary-hypothesis problem, and the ad hoc versus progressive modification distinction.</p></li>
+<li class="ref-card"><a href="https://plato.stanford.edu/entries/thomas-kuhn/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy — Thomas Kuhn<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">plato.stanford.edu</span><p>Paradigms, normal science, revolutions, and incommensurability; the historical challenge to steady-accumulation pictures of science.</p></li>
+<li class="ref-card"><a href="https://undsci.berkeley.edu/" target="_blank" rel="noopener noreferrer">Understanding Science — University of California, Berkeley<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">undsci.berkeley.edu</span><p>Teaching resource on how science really works: the iterative process, fair tests, the science checklist, and thinking scientifically every day.</p></li>
+<li class="ref-card"><a href="https://calteches.library.caltech.edu/51/2/CargoCult.htm" target="_blank" rel="noopener noreferrer">Feynman, R. P. (1974) — Cargo Cult Science, Caltech commencement address<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">calteches.library.caltech.edu</span><p>The classic statement of scientific integrity: report what might make your result invalid, publish both directions, and do not fool yourself.</p></li>
+<li class="ref-card"><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124" target="_blank" rel="noopener noreferrer">Ioannidis, J. P. A. (2005) — Why Most Published Research Findings Are False, PLOS Medicine 2(8): e124<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">journals.plos.org</span><p>Positive-predictive-value framework for research claims: power, pre-study odds, bias, and multiplicity; a 2022 correction is linked on the article page.</p></li>
+<li class="ref-card"><a href="https://www.science.org/doi/10.1126/science.aac4716" target="_blank" rel="noopener noreferrer">Open Science Collaboration (2015) — Estimating the reproducibility of psychological science, Science 349: aac4716<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">science.org</span><p>100 replications: 97% of originals significant versus 36% of replications; mean effect size halved. The reference empirical study of the replication debate.</p></li>
+<li class="ref-card"><a href="https://www.nature.com/articles/533452a" target="_blank" rel="noopener noreferrer">Baker, M. (2016) — 1,500 scientists lift the lid on reproducibility, Nature 533: 452–454<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">nature.com</span><p>Survey of more than 1,500 researchers on failed reproductions and the perceived reproducibility crisis, with the survey's raw data linked.</p></li>
+<li class="ref-card"><a href="https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science" target="_blank" rel="noopener noreferrer">National Academies of Sciences, Engineering, and Medicine (2019) — Reproducibility and Replicability in Science<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">nap.nationalacademies.org</span><p>Consensus study report defining reproducibility (same data and code) versus replication (new data), assessing the evidence, and recommending rigor and transparency practices.</p></li>
+<li class="ref-card"><a href="https://www.consort-statement.org/" target="_blank" rel="noopener noreferrer">SPIRIT–CONSORT — reporting guidelines for randomized trials<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">consort-statement.org</span><p>CONSORT 2025: a 30-item checklist and flow diagram for reporting trial results; SPIRIT 2025: a 34-item checklist for trial protocols.</p></li>
+<li class="ref-card"><a href="https://www.cos.io/initiatives/prereg" target="_blank" rel="noopener noreferrer">Center for Open Science — Preregistration<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">cos.io</span><p>What preregistration is and is not; separating confirmatory from exploratory analysis; templates, transparent-changes guidance, and registered reports.</p></li>
+<li class="ref-card"><a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer">Committee on Publication Ethics (COPE)<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="ref-domain">publicationethics.org</span><p>Core principles and guidance for publication integrity: corrections, retractions, editorial independence, and handling ethics cases.</p></li>
+</ol>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Use note.</strong> This document is an authored educational reference, not a transcript of any conversation. Numerical examples are illustrative constructions, not reports of actual experiments. Statistical conventions cited (5% significance, 80–90% power, 95% intervals) are common defaults, not universal rules.</p></div>
+</section>
+
+<section class="closing-wrap" aria-label="Summary">
+<div class="closing-panel">
+<h2>Summary</h2>
+<p>Scientific thinking is the habit of proportioning belief to evidence and actively hunting your own errors; the scientific method is the working loop — observe, question, research, hypothesize, predict, test, conclude and share — that puts the habit into practice. Hypotheses must forbid something; designs must give rivals a fair chance to win; measurements must carry uncertainty; statistics must report effect sizes and intervals, not just significance; and conclusions must be exposed to independent checking. The worked examples show the whole machinery in miniature: a pendulum's g with propagated uncertainty, a randomized trial read in both absolute and relative terms, and a diagnostic test whose positives are mostly false alarms once base rates are counted. Pseudoscience mimics the form without the self-correction; biases are the reason the procedures exist; and the daily routine — precise claims, named disconfirmers, primary sources, denominators, small fair tests, dated predictions, proportional updates — makes the method a personal discipline.</p>
+<p class="principle">Test ideas against evidence; hold conclusions provisionally; make your reasoning inspectable — and treat being corrected as progress.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg>Back to top</a>
+</section>
+</main>
+<footer>
+Reference guide (authored content) • Scientific Thinking and the Scientific Method • Generated 7 December 2026 • Tables Viewer v2.1 design
+</footer>
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg></button>
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
