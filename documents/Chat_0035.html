@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGO Human Resource Management and Staff Development</title>
+<meta name="description" content="Comprehensive English reference guide to NGO human resource management and staff development: classification, governance, recruitment, performance, learning, compensation, payroll compliance, duty of care, metrics, controls, and a 12-month roadmap.">
+<script>(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped containment hardening (additive; shared assets untouched) */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.callout p,.ref-card,.ref-card p,.ref-title,.table-note,.closing-panel p,.hero .lead{overflow-wrap:anywhere}
+.tv-search-wrap,.toc-scroll-wrap,.table-toolbar-meta,.toc-toprow{min-width:0}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+/* Decorative watermark escapes the viewport below ~932px; hide across the whole interval */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* tfoot styling (shared stylesheet styles tbody only) */
+.doc-table tfoot td,.doc-table tfoot th{padding:11px 14px;border-top:2px solid var(--line-2);font-weight:700;background:var(--th-bg);color:var(--th-ink);text-align:left;word-break:break-word;overflow-wrap:anywhere}
+.doc-table tfoot .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.math-wrap{max-width:var(--measure)}
+/* Workaround: noscript fallback rules leaked into the shared stylesheet under @media all
+   would permanently hide these controls. Re-enable here; the <noscript><style> at the end
+   of <body> hides them again when JavaScript is actually disabled. */
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.hero-actions{display:flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:block!important}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+<symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-ladder" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 21h8"/><path d="M4 7h16"/><path d="M6 7l-2.5 5a2.5 2.5 0 0 0 5 0z"/><path d="M18 7l-2.5 5a2.5 2.5 0 0 0 5 0z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+</svg>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="toc-brand-text"><strong>NGO HR & Staff Development</strong><span>Reference guide &bull; v2.1</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search the guide&hellip;" autocomplete="off" aria-label="Search document">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<span class="search-kbd" aria-hidden="true">/</span>
+</div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap" id="daftar-isi">
+<nav id="tocBar" aria-label="Sections">
+<ul>
+<li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>Overview</a></li>
+<li style="--i:1"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Principles and governance</a></li>
+<li style="--i:2"><a class="toc-link" href="#classification"><span class="toc-num">3</span>Workforce classification</a></li>
+<li style="--i:3"><a class="toc-link" href="#planning"><span class="toc-num">4</span>Planning and job design</a></li>
+<li style="--i:4"><a class="toc-link" href="#recruitment"><span class="toc-num">5</span>Recruitment and selection</a></li>
+<li style="--i:5"><a class="toc-link" href="#onboarding"><span class="toc-num">6</span>Onboarding and probation</a></li>
+<li style="--i:6"><a class="toc-link" href="#performance"><span class="toc-num">7</span>Performance management</a></li>
+<li style="--i:7"><a class="toc-link" href="#development"><span class="toc-num">8</span>Learning and development</a></li>
+<li style="--i:8"><a class="toc-link" href="#career"><span class="toc-num">9</span>Career and succession</a></li>
+<li style="--i:9"><a class="toc-link" href="#compensation"><span class="toc-num">10</span>Compensation and benefits</a></li>
+<li style="--i:10"><a class="toc-link" href="#payroll"><span class="toc-num">11</span>Payroll and compliance</a></li>
+<li style="--i:11"><a class="toc-link" href="#dutyofcare"><span class="toc-num">12</span>Duty of care and wellbeing</a></li>
+<li style="--i:12"><a class="toc-link" href="#relations"><span class="toc-num">13</span>Employee relations</a></li>
+<li style="--i:13"><a class="toc-link" href="#operations"><span class="toc-num">14</span>HR operations and data</a></li>
+<li style="--i:14"><a class="toc-link" href="#metrics"><span class="toc-num">15</span>Budget, metrics, and KPIs</a></li>
+<li style="--i:15"><a class="toc-link" href="#controls"><span class="toc-num">16</span>Controls and audit evidence</a></li>
+<li style="--i:16"><a class="toc-link" href="#risks"><span class="toc-num">17</span>Common risks</a></li>
+<li style="--i:17"><a class="toc-link" href="#roadmap"><span class="toc-num">18</span>Implementation roadmap</a></li>
+<li style="--i:18"><a class="toc-link" href="#references"><span class="toc-num">19</span>References</a></li>
+</ul>
+</nav>
+<div class="toc-fade left" aria-hidden="true"></div>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero" id="top">
+<div class="hero-watermark" aria-hidden="true">HR</div>
+<p class="eyebrow"><span class="eyebrow-dot"></span>Reference guide &bull; NGO management</p>
+<h1>NGO Human Resource Management and Staff Development</h1>
+<p class="lead">A practical, end-to-end reference for managing people in non-governmental organizations: workforce classification, governance, recruitment, performance, learning and development, compensation, payroll compliance, duty of care, employee relations, HR operations, metrics, controls, and a twelve-month implementation roadmap.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Scope: NGO / nonprofit workforce</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> The full guide remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>HRM in the NGO context</h2><button class="sec-anchor" type="button" data-anchor="overview" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Human resource management (HRM) in a non-governmental organization covers the full lifecycle of the people who deliver the mission: planning the workforce, hiring, paying, developing, protecting, and, when necessary, separating staff in ways that are lawful, fair, and consistent with the organization's values. Staff development is the deliberate half of that mandate: building the competencies, careers, and leadership the organization will need next, not merely filling positions today.</p>
+<p>NGO HRM differs from corporate HRM in five practical ways:</p>
+<ul>
+<li><strong>Mission-driven motivation</strong> attracts committed people but also raises risks of overwork, burnout, and exploitation of goodwill.</li>
+<li><strong>Donor-funded, time-bound budgets</strong> make many posts grant-dependent and subject staff costs to allowability and allocation rules.</li>
+<li><strong>A mixed workforce</strong> combines permanent staff, fixed-term project staff, consultants, volunteers, and interns, each with a different legal regime.</li>
+<li><strong>Duty of care</strong> extends to insecure, remote, or disaster-affected field locations.</li>
+<li><strong>Dual accountability</strong> to national labor law and to donor compliance, under public scrutiny.</li>
+</ul>
+<h3>Working vocabulary</h3>
+<ul>
+<li><strong>HRM / HRD.</strong> Managing the employment relationship (HRM) and deliberately growing people's capabilities (HRD).</li>
+<li><strong>Competency.</strong> An observable combination of knowledge, skill, and behavior that predicts performance.</li>
+<li><strong>FTE and headcount.</strong> Full-time-equivalent workload versus the number of people; they are not interchangeable.</li>
+<li><strong>Turnover / attrition.</strong> The rate at which people leave; always split voluntary from involuntary.</li>
+<li><strong>Safer recruitment.</strong> Selection designed to deter and detect people who pose a safeguarding risk.</li>
+<li><strong>Safeguarding / PSEAH.</strong> Preventing harm to beneficiaries and staff, including sexual exploitation, abuse, and harassment.</li>
+<li><strong>Duty of care.</strong> The legal and moral obligation to protect staff health, safety, and wellbeing.</li>
+<li><strong>Localization.</strong> Building national and local leadership rather than importing it.</li>
+<li><strong>Internal equity.</strong> Comparable pay for comparable work, grade, and performance.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>HR is a program-quality function.</strong> Weak people management resurfaces later as audit findings, safeguarding incidents, and failed deliverables, not just as paperwork gaps.</p></div>
+</section>
+<section class="doc-section" id="principles" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Principles and HR governance</h2><button class="sec-anchor" type="button" data-anchor="principles" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Eight principles should govern every HR decision in an NGO:</p>
+<ul>
+<li><strong>Legality.</strong> National labor law and social-security law set the floor; policy can exceed it but never undercut it.</li>
+<li><strong>Fairness and consistency.</strong> Like cases treated alike, with documented reasons for differences.</li>
+<li><strong>Transparency.</strong> Published rules, salary scales, and criteria; no secret exceptions.</li>
+<li><strong>Proportionality.</strong> Controls and sanctions matched to risk and severity.</li>
+<li><strong>Confidentiality and data minimization.</strong> Collect only what is needed; restrict who can see it.</li>
+<li><strong>Participation.</strong> Staff voice through forums, surveys, and consultation before policy changes.</li>
+<li><strong>Safeguarding first.</strong> No hiring, promotion, or settlement decision may trade away beneficiary or staff safety.</li>
+<li><strong>Mission and cost alignment.</strong> Every post and every training rupiah traceable to the strategy and an eligible funding source.</li>
+</ul>
+<h3>Policy architecture</h3>
+<p>A small, coherent policy set beats a large unread one. Each policy needs a named owner, an approver, and a review cycle:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="HR policy ownership and review cycle" aria-label="Policy ownership">
+<thead><tr><th scope="col">Policy</th><th scope="col">Owner</th><th scope="col">Approver</th><th scope="col">Review</th></tr></thead>
+<tbody>
+<tr><th scope="row">HR manual</th><td>HR lead</td><td>Executive Director</td><td>Annual</td></tr>
+<tr><th scope="row">Code of conduct and safeguarding</th><td>Safeguarding focal point</td><td>Board</td><td>Annual</td></tr>
+<tr><th scope="row">Recruitment and selection</th><td>HR</td><td>Executive Director</td><td>Annual</td></tr>
+<tr><th scope="row">Performance management</th><td>HR</td><td>Executive Director</td><td>Annual</td></tr>
+<tr><th scope="row">Learning and development</th><td>HR with unit heads</td><td>Executive Director</td><td>Annual</td></tr>
+<tr><th scope="row">Compensation and benefits</th><td>HR with Finance</td><td>Board</td><td>Annual</td></tr>
+<tr><th scope="row">Discipline and grievance</th><td>HR</td><td>ED; Board for senior cases</td><td>Annual</td></tr>
+<tr><th scope="row">Duty of care and travel safety</th><td>Operations</td><td>Executive Director</td><td>Annual</td></tr>
+<tr><th scope="row">Personal data protection</th><td>HR with IT</td><td>Executive Director</td><td>Annual</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Governance splits cleanly: the board approves the HR manual, senior appointments, and senior pay; the Executive Director owns policy execution; HR drafts and operates the system; line managers implement it daily; internal audit tests it. Where headcount meets the statutory threshold, register company regulations (peraturan perusahaan) with the labor office; verify the current threshold and procedure under UU 27/2026 and its implementing rules.</p>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>An NGO is an employer like any other.</strong> Yayasan or nonprofit status does not exempt the organization from labor law when the facts show an employment relationship: work, wages, and direction.</p></div>
+</section>
+<section class="doc-section" id="classification" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Classifying the workforce correctly</h2><button class="sec-anchor" type="button" data-anchor="classification" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Classification follows substance, not labels. The classic test asks whether the relationship shows <strong>work, wages, and direction</strong>; if it does, it is employment regardless of the contract's title. Get this wrong and the organization inherits back taxes, social-security arrears, severance claims, and donor findings.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Workforce classification matrix" aria-label="Workforce classification">
+<thead><tr><th scope="col">Aspect</th><th scope="col">Permanent staff (PKWTT)</th><th scope="col">Fixed-term staff (PKWT)</th><th scope="col">Individual consultant</th><th scope="col">Volunteer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Legal basis</th><td>Employment relationship under UU 27/2026</td><td>UU 27/2026, Article 82; written, time-bound</td><td>Civil service contract; test substance and Article 102 relevance</td><td>Volunteer agreement; no wage relationship</td></tr>
+<tr><th scope="row">Core document</th><td>PKWTT contract plus work rules</td><td>Written PKWT, recorded with the labor office</td><td>Consultancy agreement plus TOR</td><td>Volunteer agreement and role description</td></tr>
+<tr><th scope="row">Payment</th><td>Salary, statutory benefits, THR</td><td>Salary plus compensation money at contract end</td><td>Fee against accepted deliverables</td><td>No wages; agreed expense reimbursement only</td></tr>
+<tr><th scope="row">Direction</th><td>Managerial supervision and instruction</td><td>Managerial supervision for a defined term</td><td>Results-based; independent method</td><td>Role boundaries without wage dependency</td></tr>
+<tr><th scope="row">Development</th><td>Full access to L&D and career paths</td><td>Induction mandatory; proportional L&D access</td><td>Contractual knowledge transfer only</td><td>Induction, safeguarding, and role training</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">First column stays visible when the table scrolls sideways on narrow screens. Classification always follows the facts of the relationship, not the contract title.</p>
+</div>
+<p>Verified rules under UU 27/2026 (in force 28 October 2026): a fixed-term contract (PKWT) may run at most two years initially and be extended twice, each extension at most one year (Article 82); PKWT may not include probation (Article 86); permanent contracts (PKWTT) may include probation of at most three months (Article 92); and compensation money is payable when a PKWT ends (Article 88). The law also creates a distinct category of <em>hubungan pekerjaan tertentu</em> (specific work relationships, Articles 102-103), including platform and partnership work, with rights to decent income, occupational safety, and social security. It is not a shortcut for reclassifying employees.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Do not disguise employment.</strong> Consultancy, partnership, internship, and volunteer labels collapse when the daily reality is supervised, paid work. See the <a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener noreferrer">companion guide on NGO cooperation with individuals</a> for the full classification and documentation chain.</p></div>
+</section>
+<section class="doc-section" id="planning" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg></span>Workforce planning and job design</h2><button class="sec-anchor" type="button" data-anchor="planning" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Workforce planning translates the grant portfolio and strategy into people: which roles, how many, at what grade, funded by which award, until when. Build it annually with Finance, refresh it quarterly, and distinguish headcount from workload using full-time equivalents:</p>
+<div class="math-wrap">\[ \text{FTE} = \sum_{i} \frac{\text{contracted hours}_i}{\text{standard full-time hours}} \]</div>
+<p>Example: three part-time officers at 20 hours per week plus two full-time officers at 40 hours, with a 40-hour standard week, give 3 x 0.5 + 2 x 1.0 = <strong>3.5 FTE</strong> from a headcount of five. Budget payroll, training, and equipment per FTE; plan supervision per headcount.</p>
+<h3>Job design and job descriptions</h3>
+<p>Every role needs a current job description (JD). The components below make JDs usable for recruitment, appraisal, grading, and audit:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Job description components" aria-label="Job description components">
+<thead><tr><th scope="col">Component</th><th scope="col">What it states</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Title and grade</th><td>Position name and salary grade</td><td>Anchors pay equity and career mapping</td></tr>
+<tr><th scope="row">Reporting lines</th><td>Reports to; direct reports</td><td>Clarifies supervision and span of control</td></tr>
+<tr><th scope="row">Job purpose</th><td>One-sentence reason the role exists</td><td>Connects the role to the mission</td></tr>
+<tr><th scope="row">Key responsibilities</th><td>Five to eight outcome-oriented duties</td><td>Sets performance expectations</td></tr>
+<tr><th scope="row">Deliverables and KPIs</th><td>Measurable outputs and indicators</td><td>Feeds appraisal and workforce planning</td></tr>
+<tr><th scope="row">Competencies</th><td>Technical and behavioral requirements</td><td>Guides selection and development</td></tr>
+<tr><th scope="row">Authority and limits</th><td>Budget, signing, and data access limits</td><td>Enforces segregation of duties</td></tr>
+<tr><th scope="row">Working conditions</th><td>Location, travel, and risk exposure</td><td>Triggers duty-of-care measures</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Keep spans of control realistic: a manager with more than seven direct reports needs a deputy or team leads.</li>
+<li>Separate requesting, approving, paying, and recording duties across different people.</li>
+<li>Align grant-funded post end dates with grant end dates, and plan redeployment or lawful termination early.</li>
+<li>State safeguarding responsibilities in every JD, not only in program roles.</li>
+</ul>
+</section>
+<section class="doc-section" id="recruitment" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Recruitment and safer selection</h2><button class="sec-anchor" type="button" data-anchor="recruitment" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Recruitment is a controlled process with evidence at every stage. The stages below satisfy procurement-style donor scrutiny and safer-recruitment standards at the same time:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Recruitment stages and evidence" aria-label="Recruitment stages">
+<thead><tr><th scope="col">Stage</th><th scope="col">Key actions</th><th scope="col">Evidence retained</th></tr></thead>
+<tbody>
+<tr><th scope="row">Requisition</th><td>Budget and grant-eligibility check; approval</td><td>Approved requisition</td></tr>
+<tr><th scope="row">Sourcing</th><td>Advertise against criteria; inclusive channels</td><td>Advertisement and outreach log</td></tr>
+<tr><th scope="row">Shortlisting</th><td>Score applicants against must-have criteria</td><td>Shortlist scoring matrix</td></tr>
+<tr><th scope="row">Assessment</th><td>Structured panel interviews; work tests</td><td>Interview notes and test results</td></tr>
+<tr><th scope="row">Vetting</th><td>References, identity, qualifications; safeguarding questions; lawful checks</td><td>Reference notes and declarations</td></tr>
+<tr><th scope="row">Offer</th><td>Grade and salary within scale; approvals</td><td>Offer approval and signed contract</td></tr>
+<tr><th scope="row">Pre-boarding</th><td>Registrations, equipment, least-privilege access</td><td>Completed induction checklist</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Safer recruitment</h3>
+<ul>
+<li>Take at least two professional references, including the most recent employer, and ask directly about safeguarding concerns and disciplinary history.</li>
+<li>Explore unexplained employment gaps and inconsistent histories in interviews.</li>
+<li>Require self-declarations of conflicts of interest and, where lawful, criminal-record or misconduct-disclosure checks.</li>
+<li>Use structured, criteria-based interviews with diverse panels and reasonable accommodation for candidates with disabilities.</li>
+<li>Never finalize a hire for a beneficiary-contact role before vetting is complete.</li>
+</ul>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>No shortcuts on vetting.</strong> Reference and vetting steps are never waived for roles with access to children or vulnerable adults, including short-term contracts, interns, and internal transfers.</p></div>
+</section>
+<section class="doc-section" id="onboarding" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Onboarding and probation</h2><button class="sec-anchor" type="button" data-anchor="onboarding" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Onboarding converts a signed contract into a productive, compliant team member. A 30-60-90 structure makes expectations explicit for both sides:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Thirty sixty ninety onboarding plan" aria-label="Onboarding plan">
+<thead><tr><th scope="col">Window</th><th scope="col">Focus</th><th scope="col">Manager actions</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Days 1-30</th><td>Compliance and context</td><td>Policies, safeguarding training, systems, stakeholder introductions</td><td>Signed acknowledgments; induction checklist</td></tr>
+<tr><th scope="row">Days 31-60</th><td>First contribution</td><td>First deliverables with feedback; shadowing</td><td>Work samples; check-in notes</td></tr>
+<tr><th scope="row">Days 61-90</th><td>Independence</td><td>Own workplan; probation review where lawful</td><td>Probation decision record</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Induction checklist</h3>
+<ul>
+<li>Contract and JD signed; work rules and HR manual acknowledged.</li>
+<li>Code of conduct, safeguarding, anti-fraud, and data-protection training completed and recorded.</li>
+<li>Payroll, tax (NPWP), and BPJS registrations completed; bank details independently validated.</li>
+<li>Safety and travel briefing for the duty station; emergency contacts recorded.</li>
+<li>Buddy assigned; equipment issued; system access granted on least privilege.</li>
+</ul>
+<p>Probation applies only to permanent contracts (PKWTT), for at most three months under Article 92 of UU 27/2026; PKWT may not impose probation (Article 86). Set probation objectives on day one, review with evidence, and decide before expiry. Verify pay-during-probation details against the current text and implementing rules before drafting clauses.</p>
+</section>
+<section class="doc-section" id="performance" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Performance management</h2><button class="sec-anchor" type="button" data-anchor="performance" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Performance management is a cycle, not an annual form: objectives cascaded from the strategy and grant logframes, monthly check-ins, a mid-year review, an annual appraisal, calibration across teams, and a development plan. Rate both <strong>results</strong> (what was delivered) and <strong>behaviors</strong> (how it was delivered, including values and safeguarding).</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Performance rating scale" aria-label="Rating scale">
+<thead><tr><th scope="col">Rating</th><th scope="col">Meaning</th><th scope="col">Typical consequence</th></tr></thead>
+<tbody>
+<tr><th scope="row">4 - Exceeds</th><td>Sustained impact beyond objectives; role-model behaviors</td><td>Priority development; merit at top of guidance</td></tr>
+<tr><th scope="row">3 - Achieves</th><td>Objectives met; conduct consistent with values</td><td>Standard merit progression</td></tr>
+<tr><th scope="row">2 - Partially achieves</th><td>Gaps in results or conduct</td><td>Targeted support; reduced or no merit</td></tr>
+<tr><th scope="row">1 - Unsatisfactory</th><td>Persistent failure after support</td><td>Formal performance improvement plan</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Write SMART objectives with visible evidence sources; three to six per person is usually enough.</li>
+<li>Keep a lightweight evidence log during the year; appraisals should contain no surprises.</li>
+<li>Calibrate ratings in a panel to counter leniency, severity, and affinity bias.</li>
+<li>Hold development conversations separately from pay conversations where possible.</li>
+</ul>
+<h3>Performance improvement plan (PIP)</h3>
+<ol>
+<li>State the gaps and the required standard in writing, with examples.</li>
+<li>Commit support: coaching, training, tools, or workload adjustment.</li>
+<li>Set review dates (for example 30, 60, and 90 days) and measurable success criteria.</li>
+<li>Conclude honestly: sustained improvement, redeployment, or lawful termination with full documentation.</li>
+</ol>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>One process, three uses.</strong> Appraisal evidence feeds the training needs analysis, the succession map, and pay decisions. Doing the cycle well pays for itself three times.</p></div>
+</section>
+<section class="doc-section" id="development" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg></span>Learning and staff development</h2><button class="sec-anchor" type="button" data-anchor="development" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Staff development starts with a training needs analysis (TNA) at three levels: the organization (strategy, grant requirements, compliance gaps), the role (competency profiles versus current capability), and the individual (appraisal evidence and career goals). A common planning heuristic is 70-20-10: most growth from challenging work, some from relationships, and a smaller share from formal courses. Treat it as a heuristic, not a rule.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Development methods matrix" aria-label="Development methods">
+<thead><tr><th scope="col">Method</th><th scope="col">Best for</th><th scope="col">Relative cost</th><th scope="col">Evidence of learning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stretch assignments and rotation</th><td>Capability in real context</td><td>Low</td><td>Deliverables and reviewer feedback</td></tr>
+<tr><th scope="row">Secondments and exchanges</th><td>Partnership skills; localization</td><td>Medium</td><td>Host report and debrief</td></tr>
+<tr><th scope="row">Mentoring</th><td>Judgment and career growth</td><td>Low</td><td>Mentor logs and goals</td></tr>
+<tr><th scope="row">Coaching</th><td>Leadership behavior change</td><td>High</td><td>Goals and 360-degree feedback</td></tr>
+<tr><th scope="row">Communities of practice</th><td>Peer problem-solving</td><td>Low</td><td>Session notes and shared tools</td></tr>
+<tr><th scope="row">E-learning</th><td>Compliance and foundational knowledge</td><td>Low</td><td>Completion records and quizzes</td></tr>
+<tr><th scope="row">Workshops and classroom</th><td>Skills that need guided practice</td><td>Medium</td><td>Exercises and post-tests</td></tr>
+<tr><th scope="row">Formal certification</th><td>Finance, MEAL, HR credentials</td><td>High</td><td>Certificate and application plan</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Worked example: allocating an annual training budget (matrix)</h3>
+<p>Assume 65 staff across four departments and a board-approved annual learning budget of IDR 150,000,000. Allocate by headcount, compliance risk, and appraisal-identified gaps, in whole rupiah:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Annual training budget allocation" aria-label="Training budget allocation">
+<thead><tr><th scope="col">Department</th><th scope="col" class="num">Core and compliance (IDR)</th><th scope="col" class="num">Technical (IDR)</th><th scope="col" class="num">Leadership (IDR)</th><th scope="col" class="num">Total (IDR)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Programs (40 staff)</th><td class="num">30,000,000</td><td class="num">25,000,000</td><td class="num">10,000,000</td><td class="num">65,000,000</td></tr>
+<tr><th scope="row">Finance and Operations (12 staff)</th><td class="num">12,000,000</td><td class="num">18,000,000</td><td class="num">5,000,000</td><td class="num">35,000,000</td></tr>
+<tr><th scope="row">MEAL (8 staff)</th><td class="num">8,000,000</td><td class="num">17,000,000</td><td class="num">5,000,000</td><td class="num">30,000,000</td></tr>
+<tr><th scope="row">Fundraising (5 staff)</th><td class="num">6,000,000</td><td class="num">9,000,000</td><td class="num">5,000,000</td><td class="num">20,000,000</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total (65 staff)</th><td class="num">56,000,000</td><td class="num">69,000,000</td><td class="num">25,000,000</td><td class="num">150,000,000</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative figures. Allocation basis: headcount, compliance risk, and appraisal-identified gaps. Whole-rupiah amounts; row and column totals tie exactly.</p>
+</div>
+<p>Column totals: core and compliance IDR 56,000,000; technical IDR 69,000,000; leadership IDR 25,000,000. The average is about IDR 2.31 million per staff member (150,000,000 / 65, rounded to two decimals of a million). Programs carry the largest share because of headcount and field risk; Finance carries a heavy technical share because of compliance exposure.</p>
+<h3>Evaluating learning</h3>
+<ul>
+<li>Reaction: did participants find it relevant? Learning: did knowledge or skill change, measured by a test or exercise?</li>
+<li>Behavior: a manager check-in at 60-90 days confirms transfer to the job.</li>
+<li>Results: link ambitious programs to a KPI (for example fewer payroll errors after finance training).</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Training is not a reward.</strong> Develop against a diagnosed need. Courses cannot fix broken systems, unclear roles, or bad management, and sending favorites instead of needs destroys credibility.</p></div>
+</section>
+<section class="doc-section" id="career" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ladder"/></svg></span>Career paths, talent, and succession</h2><button class="sec-anchor" type="button" data-anchor="career" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Career development retains mission-driven people who would otherwise leave for growth. A dual ladder lets specialists progress without becoming managers:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Dual career ladder" aria-label="Career ladder">
+<thead><tr><th scope="col">Grade</th><th scope="col">Management track</th><th scope="col">Specialist track</th></tr></thead>
+<tbody>
+<tr><th scope="row">G1</th><td>Support Assistant</td><td>Junior Analyst</td></tr>
+<tr><th scope="row">G2</th><td>Officer, then Senior Officer</td><td>Analyst</td></tr>
+<tr><th scope="row">G3</th><td>Team Lead</td><td>Specialist</td></tr>
+<tr><th scope="row">G4</th><td>Manager</td><td>Senior Specialist or Advisor</td></tr>
+<tr><th scope="row">G5</th><td>Head of Unit or Director</td><td>Principal Specialist</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Promotion criteria combine sustained performance, demonstrated next-grade competencies, organizational need, and affordability. Publish the criteria; decide through a calibrated panel, not a single patron.</p>
+<ul>
+<li><strong>Talent review.</strong> A nine-box grid (performance against potential) identifies development priorities; keep it confidential, evidence-based, and calibrated across reviewers.</li>
+<li><strong>Succession.</strong> For critical roles (Executive Director, finance lead, program leads), name ready-now and ready-later candidates with concrete development actions and review twice a year.</li>
+<li><strong>Retention levers.</strong> Growth, flexibility, recognition, fair pay, and visible mission impact usually outrank small pay bumps.</li>
+<li><strong>Localization.</strong> Guarantee national and field staff equitable access to development budgets, language training, and leadership paths.</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Favoritism is corrosive.</strong> A talent review perceived as a patronage list will do more damage than no review at all. Calibrate with evidence and multiple reviewers, and communicate outcomes honestly.</p></div>
+</section>
+<section class="doc-section" id="compensation" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span>Compensation and benefits</h2><button class="sec-anchor" type="button" data-anchor="compensation" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Compensation balances four forces: internal equity, external competitiveness, affordability, and donor allowability. Job grading places roles by responsibility and complexity; a salary scale then gives each grade a minimum, midpoint, and maximum. Benchmark against NGO salary surveys, not corporate pay. A 50% range spread with overlapping grades allows growth without promotion. The compa-ratio (salary divided by grade midpoint) flags outliers for review.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Illustrative salary scale" aria-label="Salary scale">
+<thead><tr><th scope="col">Grade</th><th scope="col" class="num">Minimum (IDR)</th><th scope="col" class="num">Midpoint (IDR)</th><th scope="col" class="num">Maximum (IDR)</th><th scope="col">Example roles</th></tr></thead>
+<tbody>
+<tr><th scope="row">G1</th><td class="num">4,000,000</td><td class="num">5,000,000</td><td class="num">6,000,000</td><td>Driver, Office Assistant</td></tr>
+<tr><th scope="row">G2</th><td class="num">5,000,000</td><td class="num">6,250,000</td><td class="num">7,500,000</td><td>Finance Officer, Program Officer</td></tr>
+<tr><th scope="row">G3</th><td class="num">6,500,000</td><td class="num">8,125,000</td><td class="num">9,750,000</td><td>Team Lead, MEAL Specialist</td></tr>
+<tr><th scope="row">G4</th><td class="num">8,500,000</td><td class="num">10,625,000</td><td class="num">12,750,000</td><td>Finance Manager, Program Manager</td></tr>
+<tr><th scope="row">G5</th><td class="num">11,000,000</td><td class="num">13,750,000</td><td class="num">16,500,000</td><td>Finance Director, Principal Advisor</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative, not market data. Range spread 50% (maximum = 1.5 x minimum); midpoint = (minimum + maximum) / 2 exactly; adjacent grades overlap deliberately.</p>
+</div>
+<h3>Worked example: loaded cost of one staff member (single unit)</h3>
+<p>Budget the full cost of employment, not the gross salary. Assumptions: a Program Officer with base pay IDR 8,000,000 plus a fixed allowance of IDR 1,000,000; JKK at the lowest risk class (0.24%); wage below the JP ceiling; THR provisioned monthly at one twelfth of gross. Contribution rates follow the BPJS wage-earner rules cited in the references.</p>
+<div class="math-wrap">\[ \text{Loaded cost} = \text{gross pay} + \text{employer statutory contributions} + \text{provisions} \]</div>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Loaded cost build-up for one staff member" aria-label="Loaded cost build-up">
+<thead><tr><th scope="col">Component</th><th scope="col">Basis</th><th scope="col" class="num">Monthly (IDR)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Base salary</th><td>Contract</td><td class="num">8,000,000</td></tr>
+<tr><th scope="row">Fixed allowance</th><td>Contract</td><td class="num">1,000,000</td></tr>
+<tr><th scope="row">Gross pay</th><td>Subtotal</td><td class="num">9,000,000</td></tr>
+<tr><th scope="row">JHT - employer</th><td>3.7% of gross</td><td class="num">333,000</td></tr>
+<tr><th scope="row">JP - employer</th><td>2% of gross (below wage cap)</td><td class="num">180,000</td></tr>
+<tr><th scope="row">JKK - employer</th><td>0.24% of gross (lowest risk class)</td><td class="num">21,600</td></tr>
+<tr><th scope="row">JKM - employer</th><td>0.3% of gross</td><td class="num">27,000</td></tr>
+<tr><th scope="row">THR provision</th><td>Gross / 12</td><td class="num">750,000</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total monthly loaded cost</th><td>Gross + employer costs + provisions</td><td class="num">10,311,600</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative. Annual loaded cost = 10,311,600 x 12 = IDR 123,739,200. Verify the current JP wage cap and your organization's JKK risk class before budgeting.</p>
+</div>
+<p>Annual loaded cost = 10,311,600 x 12 = <strong>IDR 123,739,200</strong>. On top of this, budget training, equipment, travel, and workspace per role. Severance provisions depend on policy and the termination regime; set them with Finance under the rules in force.</p>
+<h3>Benefits</h3>
+<ul>
+<li>Statutory: BPJS Kesehatan and BPJS Ketenagakerjaan enrollment, THR, and statutory leave.</li>
+<li>Organizational: health top-ups, leave above the minimum, flexible work, and an employee assistance program.</li>
+<li>Run an annual pay-equity check (like-for-like gender gap) and correct unexplained differences.</li>
+</ul>
+</section>
+<section class="doc-section" id="payroll" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>Payroll, tax, and statutory compliance</h2><button class="sec-anchor" type="button" data-anchor="payroll" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Payroll is where HR, Finance, and the state meet. As of 7 December 2026, UU 27/2026 on Pelindungan Ketenagakerjaan is in force (enacted 28 October 2026); it repeals UU 13/2003 and partially repeals the employment cluster of UU 6/2023, and its implementing regulations are due within one year of enactment. Re-verify details before relying on them.</p>
+<h3>Statutory obligations to run every cycle</h3>
+<ul>
+<li><strong>THR (Permenaker 6/2016).</strong> One month's wage after 12 continuous months of service; pro-rated from one month of service; paid no later than seven days before the religious holiday.</li>
+<li><strong>PKWT compensation money</strong> at contract end (Article 88, UU 27/2026); compute per the rules in force.</li>
+<li><strong>Annual leave</strong> of at least 12 working days after 12 continuous months (Article 118(5)); collective leave (cuti bersama) does not reduce it (Article 118(6)).</li>
+<li><strong>Document retention ban.</strong> Employers may not require or hold original diplomas or personal documents as security.</li>
+<li><strong>BPJS.</strong> Register wage earners for Kesehatan and Ketenagakerjaan; remit contributions on time.</li>
+</ul>
+<h3>PPh 21 withholding</h3>
+<p>For permanent employees, monthly withholding (January-November) uses the average effective rate (TER) from PP 58/2023, with the category (A, B, or C) set by tax-free income status; December recomputes the annual liability at the progressive Article 17 rates. For non-employees such as consultants, PMK 168/2023 generally applies Article 17 rates to 50% of gross income; the companion guide covers that chain in detail.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Illustrative monthly net pay" aria-label="Net pay illustration">
+<thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount (IDR)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gross pay</th><td class="num">9,000,000</td></tr>
+<tr><th scope="row">Employee JHT (2%)</th><td class="num">-180,000</td></tr>
+<tr><th scope="row">Employee JP (1%)</th><td class="num">-90,000</td></tr>
+<tr><th scope="row">PPh 21 (illustrative assumption)</th><td class="num">-200,000</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Net pay</th><td class="num">8,530,000</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">The tax line is an explicit illustrative assumption, not a statutory rate. Look up the applicable TER category and band in PP 58/2023 for real payroll; employer costs sit in the loaded-cost table.</p>
+</div>
+<h3>Payroll controls</h3>
+<ul>
+<li>Run a payroll calendar with maker-checker approval; reconcile HR master data to the payroll register every run.</li>
+<li>Validate bank files independently; issue payslips; remit tax and BPJS by the prevailing deadlines and file monthly returns.</li>
+<li>Perform the December TER reconciliation and issue annual withholding certificates.</li>
+</ul>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>Re-verify before adoption.</strong> UU 27/2026 revises termination, leave, and contract rules, and implementing regulations are still being issued. Check the current texts and rates before each policy or payroll change.</p></div>
+</section>
+<section class="doc-section" id="dutyofcare" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>Duty of care, safety, and wellbeing</h2><button class="sec-anchor" type="button" data-anchor="dutyofcare" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Duty of care is the obligation to protect staff physically and psychosocially, wherever they work. It applies to national and locally engaged staff exactly as it does to international staff.</p>
+<h3>Physical safety</h3>
+<ul>
+<li>Location risk assessments; travel approval and check-in protocols; incident reporting and investigation.</li>
+<li>Insurance through BPJS JKK and JKM, with complementary cover for high-risk deployments.</li>
+<li>Field security SOPs, communications trees, and rehearsed critical-incident plans.</li>
+</ul>
+<h3>Psychosocial wellbeing</h3>
+<ul>
+<li>Monitor workload and overtime; watch for burnout and vicarious trauma in frontline teams.</li>
+<li>Provide confidential counseling or an employee assistance program; normalize using it.</li>
+<li>Plan rest and recovery after intense deployments; enforce working-hour and disconnect norms.</li>
+<li>Operate anti-harassment reporting channels with strict non-retaliation and survivor-centered handling.</li>
+</ul>
+<p>Leave: provide at least the statutory minimums (annual leave of 12 working days after a year of service; sick, maternity, and paternity leave per the prevailing law; verify current durations under UU 27/2026 and related statutes). Many NGOs deliberately exceed the minimum, for example 15-20 annual days, as an illustrative retention practice.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Wellbeing is a control, not a perk.</strong> Rested, supported staff make fewer errors, stay longer, and treat beneficiaries better. Fund it like any other risk control.</p></div>
+</section>
+<section class="doc-section" id="relations" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Employee relations, discipline, and grievance</h2><button class="sec-anchor" type="button" data-anchor="relations" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Employee relations works when discipline is progressive, grievances are heard, and everything is documented. Due process protects the employee, the manager, and the organization at once.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Progressive discipline ladder" aria-label="Discipline ladder">
+<thead><tr><th scope="col">Step</th><th scope="col">When used</th><th scope="col">Record</th></tr></thead>
+<tbody>
+<tr><th scope="row">Coaching or verbal warning</th><td>Early, minor issues</td><td>Dated file note</td></tr>
+<tr><th scope="row">Written warning (1-3)</th><td>Repeated or serious breach</td><td>Signed warning with evidence</td></tr>
+<tr><th scope="row">Suspension pending investigation</th><td>Serious allegations; lawful basis; pay per rules</td><td>Investigation file</td></tr>
+<tr><th scope="row">Termination</th><td>Gross misconduct or exhausted process</td><td>Due-process record and entitlements computation</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Due process and grievance</h3>
+<ul>
+<li>Notify allegations in writing; allow a response and representation; investigate impartially; decide proportionately; offer appeal.</li>
+<li>Grievance route: informal resolution, formal written grievance, appeal to a higher authority; confidential and non-retaliatory throughout.</li>
+<li>Keep a separate whistleblowing channel for fraud and safeguarding, with independent oversight.</li>
+</ul>
+<h3>Collective relations and termination</h3>
+<p>Maintain a bipartite forum, respect union rights, and register work rules where required. Disputes escalate from bipartite negotiation to mediation at the labor office and then to the industrial relations court. Compute termination entitlements under the rules in force at the time (UU 27/2026 revises the termination regime); PKWT ends with compensation money rather than severance. Early termination of a PKWT can trigger damages equal to the remaining contract wages, so plan contract ends carefully.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Undocumented discipline is indefensible.</strong> Record facts, dates, evidence, and the employee's response at every step. Mediation and court outcomes turn on the file, not on memory.</p></div>
+</section>
+<section class="doc-section" id="operations" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>HR operations, records, and data protection</h2><button class="sec-anchor" type="button" data-anchor="operations" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>HR operations keep the system trustworthy: complete records, a single source of truth, and lawful data handling.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="HR record groups and retention principles" aria-label="Records and retention">
+<thead><tr><th scope="col">Record group</th><th scope="col">Examples</th><th scope="col">Retention principle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Recruitment</th><td>Requisition, shortlist, interview notes</td><td>Statutory limitation period plus policy need</td></tr>
+<tr><th scope="row">Employment</th><td>Contracts, amendments, JDs, acknowledgments</td><td>Employment duration plus limitation period</td></tr>
+<tr><th scope="row">Payroll and statutory</th><td>Registers, payslips, tax and BPJS filings</td><td>Statutory tax retention (verify period) plus donor audit window</td></tr>
+<tr><th scope="row">Performance and conduct</th><td>Appraisals, warnings, investigations</td><td>Defined schedule; restricted access</td></tr>
+<tr><th scope="row">Learning</th><td>TNA, plans, attendance, certificates</td><td>Grant audit window plus certification validity</td></tr>
+<tr><th scope="row">Separation</th><td>Resignation or termination, clearance, final pay</td><td>Longest applicable limitation period</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>HRIS discipline</h3>
+<ul>
+<li>One HR information system as the master record; role-based access with an audit trail; payroll integration.</li>
+<li>Automated reminders for contract ends, probation reviews, and expiring certifications.</li>
+<li>Least-privilege access; revoke all access at offboarding, the same day.</li>
+</ul>
+<h3>Personal data protection</h3>
+<p>UU 27/2022 (PDP), fully effective since 17 October 2024, governs employee data: establish a lawful basis, limit purpose and volume, secure storage and transfer, honor data-subject rights, and prepare breach notification. Health and biometric data are specific (sensitive) data needing extra care. Sign processor agreements with payroll and HRIS vendors.</p>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>No personnel data in personal accounts.</strong> Spreadsheets in personal email or messaging apps breach policy and likely the PDP law. Use managed systems with access control and backups.</p></div>
+</section>
+<section class="doc-section" id="metrics" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>HR budgeting, metrics, and KPIs</h2><button class="sec-anchor" type="button" data-anchor="metrics" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The HR budget spans salaries and allowances, statutory contributions, THR and severance provisions, recruitment, learning, wellbeing, HRIS, and compliance. Track it like any grant budget: budget versus actual, with explanations for variances.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="HR budget versus actual" aria-label="Budget versus actual">
+<thead><tr><th scope="col">Line</th><th scope="col" class="num">Budget (IDR)</th><th scope="col" class="num">Actual (IDR)</th><th scope="col" class="num">Variance (IDR)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Learning and development</th><td class="num">150,000,000</td><td class="num">138,500,000</td><td class="num">-11,500,000</td></tr>
+<tr><th scope="row">Recruitment</th><td class="num">60,000,000</td><td class="num">71,200,000</td><td class="num">+11,200,000</td></tr>
+<tr><th scope="row">Wellbeing and duty of care</th><td class="num">40,000,000</td><td class="num">32,400,000</td><td class="num">-7,600,000</td></tr>
+<tr><th scope="row">HRIS and compliance</th><td class="num">50,000,000</td><td class="num">50,000,000</td><td class="num">0</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">300,000,000</td><td class="num">292,100,000</td><td class="num">-7,900,000</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative. Utilization 97.4% (292,100,000 / 300,000,000, rounded to one decimal). The recruitment overrun reflects two unplanned replacements: investigate retention and time-to-fill, not only spend.</p>
+</div>
+<h3>Worked example: turnover and cost-per-hire</h3>
+<div class="math-wrap">\[ \text{Turnover (\%)} = \frac{\text{separations in period}}{\text{average headcount}} \times 100 \]</div>
+<p>Fourteen separations against an average headcount of 65 ((62 + 68) / 2) give 14 / 65 x 100 = <strong>21.5%</strong> (one decimal). Split voluntary from involuntary and regretted from non-regretted before acting. Cost-per-hire: (IDR 18,500,000 internal + IDR 26,500,000 external) / 5 hires = <strong>IDR 9,000,000 per hire</strong>; multiply by regretted exits to size the retention problem in money.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="HR key performance indicator dictionary" aria-label="KPI dictionary">
+<thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Illustrative target</th><th scope="col">Cadence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Turnover rate</th><td>Separations / average headcount</td><td>Below 15% annual</td><td>Quarterly</td></tr>
+<tr><th scope="row">Regretted voluntary turnover</th><td>Resignations of high performers / average headcount</td><td>Below 8% annual</td><td>Quarterly</td></tr>
+<tr><th scope="row">Time-to-fill</th><td>Days from approved requisition to accepted offer</td><td>45 days or fewer</td><td>Per hire</td></tr>
+<tr><th scope="row">Training hours per FTE</th><td>Total learning hours / FTE</td><td>At least 24 hours per year</td><td>Quarterly</td></tr>
+<tr><th scope="row">Appraisal completion</th><td>Reviews completed / reviews due</td><td>100%</td><td>Per cycle</td></tr>
+<tr><th scope="row">Gender pay gap</th><td>Median female vs male pay, like-for-like grades</td><td>Within 3%</td><td>Annual</td></tr>
+<tr><th scope="row">Grievance resolution time</th><td>Median days from open to close</td><td>30 days or fewer</td><td>Quarterly</td></tr>
+<tr><th scope="row">Payroll accuracy</th><td>Error-free payslips / total payslips</td><td>At least 99.5%</td><td>Monthly</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Small numbers swing hard.</strong> In small organizations use rolling twelve-month windows and read trends, not single months. One departure can move a quarterly rate by percentage points.</p></div>
+</section>
+<section class="doc-section" id="controls" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Internal controls and audit evidence</h2><button class="sec-anchor" type="button" data-anchor="controls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Segregate duties across the employee lifecycle: HR owns master data, Finance runs payroll, managers approve time, the ED approves hires and in-scale pay changes, and the board approves senior pay and policy. The controls below close the gaps auditors probe most:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="HR and payroll controls matrix" aria-label="Controls matrix">
+<thead><tr><th scope="col">Risk</th><th scope="col">Control</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ghost workers</th><td>Monthly three-way reconciliation: org chart, HR register, payroll</td><td>Signed reconciliation</td></tr>
+<tr><th scope="row">Unauthorized pay change</th><td>Approved change form plus salary-scale check before input</td><td>Change log and approvals</td></tr>
+<tr><th scope="row">Overtime abuse</th><td>Pre-approval plus manager-reviewed timesheets</td><td>Approved timesheets</td></tr>
+<tr><th scope="row">Duplicate or wrong payment</th><td>Bank-file validation, duplicate check, maker-checker release</td><td>Payment approval trail</td></tr>
+<tr><th scope="row">Nepotism and conflicts</th><td>COI declarations, diverse panels, recusal</td><td>Declarations and panel notes</td></tr>
+<tr><th scope="row">Training spend misuse</th><td>Budget check, attendance, certificates, transfer review</td><td>Complete training file</td></tr>
+<tr><th scope="row">Data leakage</th><td>Access reviews, encryption, offboarding revocation</td><td>Access-review log</td></tr>
+<tr><th scope="row">Statutory underpayment</th><td>Monthly BPJS and tax reconciliation to payroll</td><td>Filings and payment proofs</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Audit evidence pack</h3>
+<ul>
+<li>Contracts, JDs, and policy acknowledgments; appraisals and probation records.</li>
+<li>Payroll registers, payslips, tax and BPJS filings with payment proofs.</li>
+<li>Timesheets and grant time-allocation records reconciling staff cost to awards.</li>
+<li>Training records (TNA, plans, attendance, certificates) and the anonymized grievance log.</li>
+</ul>
+<p>Donor auditors trace staff cost from the grant budget to timesheets and payroll; align this pack with the documentation chain in the companion guide so one file answers both labor and donor questions.</p>
+</section>
+<section class="doc-section" id="risks" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="17"><h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Common risks and pitfalls</h2><button class="sec-anchor" type="button" data-anchor="risks" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Common HR pitfalls and mitigations" aria-label="Risk register">
+<thead><tr><th scope="col">Pitfall</th><th scope="col">Consequence</th><th scope="col">Mitigation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Everyone labeled a consultant</th><td>Misclassification; back taxes and entitlements</td><td>Substance test; correct contract form</td></tr>
+<tr><th scope="row">Volunteers doing core paid work</th><td>Employment claims; safeguarding gaps</td><td>Role boundaries; volunteer agreements</td></tr>
+<tr><th scope="row">Unpaid interns in productive roles</th><td>Legal and reputational harm</td><td>Lawful internship design; stipends where required</td></tr>
+<tr><th scope="row">No probation discipline</th><td>Permanent underperformance</td><td>Documented probation reviews</td></tr>
+<tr><th scope="row">Ad-hoc offers and salary compression</th><td>Equity disputes; turnover</td><td>Salary scale; approval gates</td></tr>
+<tr><th scope="row">Training as a perk, not a need</th><td>Wasted spend; no transfer</td><td>TNA plus evaluation</td></tr>
+<tr><th scope="row">Copy-paste appraisals</th><td>Demotivation; indefensible decisions</td><td>Evidence logs; calibration</td></tr>
+<tr><th scope="row">Field staff excluded from development</th><td>Localization failure; retention loss</td><td>Equitable access rules; budget share</td></tr>
+<tr><th scope="row">HR data in personal accounts</th><td>PDP breach</td><td>Managed HRIS; access control</td></tr>
+<tr><th scope="row">Manual never reviewed</th><td>Non-compliance with new law</td><td>Annual legal review cycle</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The two expensive failures.</strong> Classification errors and safeguarding failures are the costliest HR failures an NGO can make, and both are preventable with process discipline.</p></div>
+</section>
+<section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="18"><h2><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span>Twelve-month implementation roadmap</h2><button class="sec-anchor" type="button" data-anchor="roadmap" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Sequence the build so compliance comes first and culture follows. A twelve-month roadmap for a small or mid-sized NGO:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Twelve month implementation roadmap" aria-label="Implementation roadmap">
+<thead><tr><th scope="col">Phase</th><th scope="col">Months</th><th scope="col">Key deliverables</th><th scope="col">Lead</th></tr></thead>
+<tbody>
+<tr><th scope="row">Foundation</th><td>1-3</td><td>Legal gap analysis against UU 27/2026; org chart and JDs; payroll, BPJS, and tax compliance check; policy inventory</td><td>HR with legal counsel</td></tr>
+<tr><th scope="row">Build</th><td>4-6</td><td>Salary scale and grading; performance cycle; safer-recruitment procedure; contract templates</td><td>HR with Finance</td></tr>
+<tr><th scope="row">Develop</th><td>7-9</td><td>TNA and costed annual L&D plan; career ladder and succession map; HRIS selection or cleanup</td><td>HR with unit heads</td></tr>
+<tr><th scope="row">Embed</th><td>10-12</td><td>KPI dashboard; controls self-audit; engagement survey; policy review calendar</td><td>HR with internal audit</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Quick wins in the first month</h3>
+<ul>
+<li>Fix payroll registrations (tax, BPJS) and validate bank details.</li>
+<li>Publish the salary scale and stop ad-hoc offers.</li>
+<li>Complete missing JDs for every occupied post.</li>
+<li>Close the reference-check gap on recent hires.</li>
+<li>Run one calibration session on the last appraisal round.</li>
+</ul>
+<p>Change management decides whether any of this sticks: consult staff and any union before rollout, train managers before they operate the new cycle, communicate the reasons, and let the board sponsor visibly. Measure adoption with the KPIs in section 15 and review the roadmap quarterly.</p>
+</section>
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="19"><h2><span class="h-num">19.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References and verification notes</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Status recorded as of 7 December 2026 against the sources below. Regulations change; re-verify before adopting into contracts, payroll, or SOPs. Links open the official record or the issuing institution's page.</p>
+<ul class="ref-list">
+<li class="ref-card"><a href="https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026" target="_blank" rel="noopener noreferrer">JDIH Kemnaker - UU 27/2026 on Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">jdih.kemnaker.go.id</span><p>Official record: enacted and effective 28 October 2026; repeals UU 13/2003; partially repeals the employment cluster of UU 6/2023.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener noreferrer">JDIH BPK - UU 27/2026 abstract and status<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Abstract confirms PKWT 2 years + 2 x 1 year, the diploma-retention ban, and social protection for specific work relationships; full text downloadable.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/146101/permenaker-no-6-tahun-2016" target="_blank" rel="noopener noreferrer">JDIH BPK - Permenaker 6/2016 on THR<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Religious holiday allowance: one month's wage after 12 continuous months, pro-rated from one month, paid no later than seven days before the holiday.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/286951/pmk-no-168-tahun-2023" target="_blank" rel="noopener noreferrer">JDIH BPK - PMK 168/2023 on PPh 21 withholding<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Withholding mechanics; non-employee base generally 50% of gross income applied to Article 17 rates.</p></li>
+<li class="ref-card"><a href="https://pajak.go.id/en/node/104043" target="_blank" rel="noopener noreferrer">DJP - Understanding PP 58/2023 and TER<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pajak.go.id</span><p>Official explainer of average effective rates for monthly PPh 21 and the December recalculation.</p></li>
+<li class="ref-card"><a href="https://www.bpjsketenagakerjaan.go.id/penerima-upah.html" target="_blank" rel="noopener noreferrer">BPJS Ketenagakerjaan - wage-earner benefits and rates<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">bpjsketenagakerjaan.go.id</span><p>JHT 3.7% employer + 2% worker; JP 2% employer + 1% worker (capped wage); JKK 0.24-1.74% employer; JKM 0.3% employer.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022" target="_blank" rel="noopener noreferrer">JDIH BPK - UU 27/2022 on Personal Data Protection<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Enacted 17 October 2022; fully effective 17 October 2024 after the two-year transition.</p></li>
+<li class="ref-card"><a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener noreferrer">Companion guide - NGO cooperation with individuals<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">adiskurniawan.github.io</span><p>Consultant, vendor, volunteer, and partner classification; contract, tax, and documentation detail referenced throughout this guide.</p></li>
+<li class="ref-card plain"><span class="ref-title">KUHPerdata (Indonesian Civil Code), Articles 1320 and 1338</span><p>Validity of contracts and good-faith performance for civil engagements; consult the official text or counsel (no stable official URL).</p></li>
+<li class="ref-card plain"><span class="ref-title">Donor agreements, internal HR manual, and registered work rules</span><p>Controlling documents specific to each organization and award; hold current copies in the contract register.</p></li>
+</ul>
+<p class="muted">This guide is authored reference content, not legal or tax advice for a specific transaction. Verify the full texts, implementing regulations, legal form, articles of association, procurement policy, and donor agreement before applying it.</p>
+</section>
+<div class="closing-panel">
+<h2>Summary</h2>
+<p>Manage people by substance, not labels. Classify every engagement correctly under UU 27/2026; pay lawfully with THR, BPJS, and PPh 21 handled every cycle; recruit safely with evidence at each stage; run one performance cycle that feeds development, succession, and pay; budget the loaded cost of employment and the full cost of learning; protect staff physically and psychosocially; and document everything so labor inspectors, donor auditors, and the people themselves can see the same fair system.</p>
+<p class="principle">The mission is delivered by people, and the audit trail is built by HR. Do both deliberately.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+<footer>Reference guide &bull; NGO Human Resource Management and Staff Development &bull; Reference date: 7 December 2026 &bull; Tables Viewer v2.1<br>Authored reference content; not legal advice. Verify regulations before adoption.</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

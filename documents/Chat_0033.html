@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGO Project Cycle Management — Reference Guide</title>
+<meta name="description" content="A comprehensive English-language reference guide to NGO Project Cycle Management: identification, design, planning, implementation, monitoring, evaluation, closure, MEAL, risk, budget control, and donor compliance.">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var m=localStorage.getItem('uiMode');if(m==='dark')d.setAttribute('data-theme','dark');else if(m==='light')d.setAttribute('data-theme','light');}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style id="pagePatch">
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+:root{--measure:74ch;--toc-hover-bg:#E3ECFD;--btn-bg:#FFFFFF}
+html.js .hero-actions{display:flex!important}
+html.js .tv-search-wrap{display:flex!important}
+html.js .theme-btn{display:inline-flex!important}
+html.js .sec-anchor{display:inline-flex!important}
+html.js #backToTop{display:inline-flex!important}
+.doc-section p,.doc-section li,.callout p,.ref-card,.ref-card p,.bubble,.table-toolbar-label,.table-note{overflow-wrap:anywhere}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+.tv-search-wrap,.toc-scroll-wrap,.table-toolbar-meta{min-width:0}
+@media (max-width:1000px){.hero-watermark{display:none}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;--acc-cyan:#22D3EE;--acc-plum:#A78BFA;--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;--scrim:rgba(2,6,16,.62);--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;--chip-bg:#182238;--chip-line:#2A3757;--header-bg:rgba(11,18,32,.84);--header-line:#24304A;--header-shadow:0 10px 30px rgba(0,0,0,.45);--th-bg:#1A2440;--th-ink:#E7ECF5;--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);--toast-bg:#E7ECF5;--toast-ink:#0B1220;--grain-op:.06;--tenun-op:.38;--ghost-op:.13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;--acc-cyan:#22D3EE;--acc-plum:#A78BFA;--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;--scrim:rgba(2,6,16,.62);--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;--chip-bg:#182238;--chip-line:#2A3757;--header-bg:rgba(11,18,32,.84);--header-line:#24304A;--header-shadow:0 10px 30px rgba(0,0,0,.45);--th-bg:#1A2440;--th-ink:#E7ECF5;--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);--toast-bg:#E7ECF5;--toast-ink:#0B1220;--grain-op:.06;--tenun-op:.38;--ghost-op:.13}}
+</style>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true,packages:{'[+]':['ams']}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};</script>
+</head>
+<body>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#daftar-isi" title="Back to contents"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>17 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search this guide…" autocomplete="off" aria-label="Search this guide">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<span class="search-kbd" aria-hidden="true">/</span>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<div class="toc-fade right" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Guide sections">
+<ul>
+<li style="--i:0"><a class="toc-link" href="#what-is-pcm"><span class="toc-num">1</span>What is PCM?</a></li>
+<li style="--i:1"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Principles & standards</a></li>
+<li style="--i:2"><a class="toc-link" href="#cycle"><span class="toc-num">3</span>Cycle at a glance</a></li>
+<li style="--i:3"><a class="toc-link" href="#identification"><span class="toc-num">4</span>Identification</a></li>
+<li style="--i:4"><a class="toc-link" href="#design"><span class="toc-num">5</span>Design & formulation</a></li>
+<li style="--i:5"><a class="toc-link" href="#planning"><span class="toc-num">6</span>Planning & budgeting</a></li>
+<li style="--i:6"><a class="toc-link" href="#implementation"><span class="toc-num">7</span>Implementation</a></li>
+<li style="--i:7"><a class="toc-link" href="#evaluation"><span class="toc-num">8</span>Evaluation</a></li>
+<li style="--i:8"><a class="toc-link" href="#closure"><span class="toc-num">9</span>Closure & learning</a></li>
+<li style="--i:9"><a class="toc-link" href="#meal"><span class="toc-num">10</span>MEAL system</a></li>
+<li style="--i:10"><a class="toc-link" href="#risk"><span class="toc-num">11</span>Risk management</a></li>
+<li style="--i:11"><a class="toc-link" href="#finance"><span class="toc-num">12</span>Budget control</a></li>
+<li style="--i:12"><a class="toc-link" href="#cross-cutting"><span class="toc-num">13</span>Cross-cutting</a></li>
+<li style="--i:13"><a class="toc-link" href="#compliance"><span class="toc-num">14</span>Governance & compliance</a></li>
+<li style="--i:14"><a class="toc-link" href="#pitfalls"><span class="toc-num">15</span>Pitfalls</a></li>
+<li style="--i:15"><a class="toc-link" href="#roadmap"><span class="toc-num">16</span>Roadmap & KPIs</a></li>
+<li style="--i:16"><a class="toc-link" href="#references"><span class="toc-num">17</span>References</a></li>
+</ul>
+</nav>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+</header>
+<main id="mainContent">
+<div class="hero">
+<div class="hero-watermark" aria-hidden="true">§</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide · Development project management</p>
+<h1>NGO Project Cycle Management</h1>
+<p class="lead">A comprehensive, practical reference for managing the full life cycle of NGO projects — identification, design, planning, implementation, monitoring, evaluation, and closure — with logical frameworks, MEAL systems, risk registers, budget control, and donor compliance. This is an authored reference guide commissioned for explanation; it is not a conversation transcript.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 7 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: NGO and nonprofit project teams</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>17 sections · 8 tables</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+</div>
+<noscript><p class="table-note">JavaScript is disabled. All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></noscript>
+<div class="tenun-band" aria-hidden="true"></div>
+</div>
+
+<section class="doc-section" id="what-is-pcm" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>What is project cycle management?</h2><button class="sec-anchor" type="button" data-anchor="what-is-pcm" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Project Cycle Management (PCM) is the integrated framework an NGO uses to plan, deliver, monitor, evaluate, and close a project so that decisions taken in one phase feed the next. Instead of treating design, implementation, and reporting as separate chores owned by different people, PCM links them into one continuous loop of evidence and decision-making. The European Commission adopted PCM as its core project design and management methodology in 1992 and consolidated it in the 2004 <em>Aid Delivery Methods: Project Cycle Management Guidelines</em>; the development-sector adaptation most widely used by NGOs today is PM4NGOs' Project DPro (formerly PMD Pro) guide.</p>
+<p>PCM rests on a simple premise: a project is a temporary, time-bound intervention that converts resources into activities, activities into outputs, outputs into outcomes, and outcomes contribute to impact. Managing the cycle means managing that conversion chain deliberately — with clear objectives, named owners, verified evidence, and honest feedback — rather than drifting from one donor deadline to the next.</p>
+<h3>Core vocabulary</h3>
+<ul>
+<li><strong>Project, program, portfolio.</strong> A project is one temporary intervention; a program is a group of related projects managed together for a shared outcome; a portfolio is the organization's full set of projects and programs aligned to strategy.</li>
+<li><strong>Results chain.</strong> Inputs → activities → outputs → outcomes → impact. Outputs are what the project delivers directly; outcomes are the changes in behavior, practice, or performance that follow; impact is the longer-term change the project contributes to.</li>
+<li><strong>Logical framework (logframe).</strong> A matrix summarizing the results chain, indicators, means of verification, and assumptions.</li>
+<li><strong>Theory of Change (ToC).</strong> The narrative and causal logic explaining why the chosen activities are expected to produce the desired change, including assumptions and external factors.</li>
+<li><strong>MEAL.</strong> Monitoring, Evaluation, Accountability, and Learning — the system that tracks progress, judges merit, answers to affected people and donors, and feeds lessons back into decisions.</li>
+<li><strong>Baseline, target, indicator.</strong> The starting value, the value to be achieved by a defined date, and the precise measure used to track movement between them.</li>
+<li><strong>Stage gate.</strong> A formal go / no-go decision point between phases, based on documented evidence rather than momentum.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>PCM is a decision framework, not a paperwork exercise.</strong> Every template in this guide exists to support a decision: whether to proceed, what to change, whom to involve, and when to stop. If a document does not inform a decision, question why it is being produced.</p></div>
+</section>
+
+<section class="doc-section" id="principles" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Principles and quality standards</h2><button class="sec-anchor" type="button" data-anchor="principles" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>PCM methods vary between organizations, but the underlying principles are stable. They should be written into project policy, not left to individual project managers.</p>
+<ul>
+<li><strong>Participation and ownership.</strong> Affected people help define the problem, choose options, and judge results. Participation is a design input, not a validation ceremony held after decisions are made.</li>
+<li><strong>Results-based management.</strong> Plan and report against outcomes, not activity counts. "Fifty trainings delivered" is an output; "households adopting safe water treatment" is the outcome that matters.</li>
+<li><strong>Integrated quality standards.</strong> Humanitarian and development work is benchmarked against shared standards: the Core Humanitarian Standard (CHS) sets out nine commitments to people affected by crisis, and the Sphere Handbook sets minimum technical standards in water, food, shelter, and health.</li>
+<li><strong>Do No Harm and conflict sensitivity.</strong> Analyze how resources and selection decisions interact with local tensions; design to avoid reinforcing dividers or excluding groups.</li>
+<li><strong>Sustainability and exit thinking from day one.</strong> Decide at design stage who will carry the result after the project ends — community structures, local government, a partner, or a market actor — and budget for that handover.</li>
+<li><strong>Transparency and accountability.</strong> Publish what is spent and achieved (for example through the IATI standard), and operate feedback and complaints mechanisms that affected people can actually use.</li>
+<li><strong>Adaptive management.</strong> Treat the design as a hypothesis. Monitor, review evidence on a fixed rhythm, and change course through controlled approvals rather than silent drift.</li>
+<li><strong>Equity and inclusion.</strong> Mainstream gender, disability, and marginalization analysis into needs assessment, indicators, and budgets; disaggregate data so averages cannot hide exclusion.</li>
+</ul>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>Standards are commitments to people, not donor checkboxes.</strong> CHS and Sphere define what affected communities are entitled to expect. Compliance evidence matters, but the test is whether practice changes on the ground.</p></div>
+</section>
+
+<section class="doc-section" id="cycle" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg></span>The cycle at a glance</h2><button class="sec-anchor" type="button" data-anchor="cycle" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Different frameworks slice the cycle differently. The European Commission model runs programming, identification, formulation, financing, implementation, and evaluation/audit; Project DPro groups the work into identification and design, setup, implementation, monitoring and control, and transition and closure. This guide uses a six-phase synthesis that maps cleanly onto both, with monitoring treated as a continuous thread rather than a single phase.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Table 1 — PCM phases at a glance" aria-label="PCM phases at a glance">
+<thead><tr><th scope="col">Phase</th><th scope="col">Core question</th><th scope="col">Key outputs</th><th scope="col">Decision gate</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Identification</th><td>Is this a real, prioritized need we are placed to address?</td><td>Needs assessment, stakeholder analysis, problem tree, concept note</td><td>Approve concept and proceed to design</td></tr>
+<tr><th scope="row">2 · Design and formulation</th><td>What change will we pursue, and why will this approach work?</td><td>Theory of Change, logframe, option appraisal, risk assessment, proposal</td><td>Approve design and submit / accept funding</td></tr>
+<tr><th scope="row">3 · Planning and setup</th><td>Who does what, when, with which resources and controls?</td><td>Workplan, budget, procurement plan, MEAL plan, RACI, registers</td><td>Authorize mobilization and first commitments</td></tr>
+<tr><th scope="row">4 · Implementation and monitoring</th><td>Are we delivering as planned, and is it working?</td><td>Deliverables, progress and indicator data, variance and change logs</td><td>Continue, adapt, or escalate at each review</td></tr>
+<tr><th scope="row">5 · Evaluation</th><td>What merit and worth did the intervention have?</td><td>Midterm / final evaluation, management response, action plan</td><td>Accept findings and decide on follow-up</td></tr>
+<tr><th scope="row">6 · Closure and transition</th><td>Have we finished cleanly and transferred what must live on?</td><td>Handover pack, final reports, asset disposal, archive, lessons</td><td>Formal closure sign-off</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Phases are iterative, not strictly linear: monitoring evidence routinely sends teams back to design or planning. Gates are evidence-based go / no-go decisions, not calendar events.</p>
+</div>
+<p>Two rules keep the cycle honest. First, <strong>each phase consumes the previous phase's outputs</strong> — a budget built without the logframe, or a proposal written without the needs assessment, breaks the chain and will surface later as audit findings or unachievable targets. Second, <strong>the cycle closes</strong>: closure and lessons are mandatory phases, not optional extras when funding runs out.</p>
+</section>
+
+<section class="doc-section" id="identification" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Phase 1 — Identification and needs assessment</h2><button class="sec-anchor" type="button" data-anchor="identification" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Identification answers one question: <em>is this a real, prioritized need that this organization is placed to address?</em> The phase produces a concept note grounded in evidence, not in the availability of a grant call.</p>
+<h3>Needs assessment and context analysis</h3>
+<p>Combine secondary data (government statistics, sector assessments, prior evaluations) with primary data (household surveys, focus groups, key-informant interviews, observation). Disaggregate by sex, age, disability, and location so that averages do not hide excluded groups. In crisis or conflict settings, add a context and conflict analysis: who controls access, which groups are marginalized, and how assistance could shift power or resources between them.</p>
+<h3>Stakeholder analysis</h3>
+<p>Map every actor who affects or is affected by the project, then plan engagement deliberately. Influence and interest determine the approach; the matrix below is an illustrative example for a rural water project.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Table 2 — Stakeholder analysis example" aria-label="Stakeholder analysis example">
+<thead><tr><th scope="col">Stakeholder</th><th scope="col">Interest in the project</th><th scope="col">Influence</th><th scope="col">Engagement strategy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Community members, incl. women's groups</th><td>Daily water access; time savings; health</td><td>Medium</td><td>Co-design siting and tariffs; representation in water committees; feedback channel</td></tr>
+<tr><th scope="row">Local government WASH office</th><td>Coverage targets; infrastructure standards</td><td>High</td><td>Joint planning; alignment with district plans; handover agreement early</td></tr>
+<tr><th scope="row">Donor</th><td>Value for money; compliance; visibility</td><td>High</td><td>Agree indicators and reporting calendar at design; disclose risks early</td></tr>
+<tr><th scope="row">Implementing partner NGO</th><td>Delivery role; reputation; funding</td><td>Medium</td><td>Due diligence; clear subaward terms; shared MEAL protocol</td></tr>
+<tr><th scope="row">Private water vendors</th><td>Revenue may fall as supply improves</td><td>Low</td><td>Consult early; anticipate obstruction; offer transition roles where feasible</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative example. Influence and interest ratings should be validated with field evidence and revisited when context changes.</p>
+</div>
+<h3>From problems to objectives</h3>
+<p>Build a <strong>problem tree</strong>: one core problem, its causes below, its effects above, each stated as a negative condition. Verify the causal links with evidence rather than assumption. Then mirror it into an <strong>objective tree</strong> by restating each negative condition as a desirable, achievable state. The objective tree becomes the raw material for the results chain and the Theory of Change in Phase 2.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Avoid supply-driven design.</strong> "We have a budget line" or "the donor call is open" is not a needs statement. If the assessment cannot show who is affected, how severely, and why existing responses fall short, the concept is not ready for a gate review.</p></div>
+</section>
+
+<section class="doc-section" id="design" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>Phase 2 — Design and formulation</h2><button class="sec-anchor" type="button" data-anchor="design" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Design converts the objective tree into a testable intervention logic. Three artifacts carry most of the weight: the Theory of Change, the logical framework, and a documented option appraisal.</p>
+<h3>Theory of Change</h3>
+<p>Write the ToC as a causal narrative: <em>if we deliver these outputs, then these outcomes are expected, because of these mechanisms, under these assumptions.</em> Name the assumptions explicitly (market functioning, government cooperation, seasonal access) and identify which are outside project control. A ToC that cannot state its assumptions is a wish, not a theory.</p>
+<h3>Logical framework</h3>
+<p>The logframe compresses the ToC into a matrix: results at each level, objectively verifiable indicators, baselines and targets, means of verification, and the assumptions that must hold for the chain to work. Indicators should be SMART — specific, measurable, achievable, relevant, time-bound — and each needs a realistic, affordable verification source.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Table 3 — Logframe extract" aria-label="Logframe extract">
+<thead><tr><th scope="col">Level</th><th scope="col">Indicator</th><th scope="col">Baseline</th><th scope="col">Target</th><th scope="col">Verification</th><th scope="col">Assumptions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Impact</th><td>Under-5 diarrheal disease incidence in target villages</td><td>18%</td><td>12%</td><td>Health facility records; endline survey</td><td>No major outbreak; facility reporting continues</td></tr>
+<tr><th scope="row">Outcome</th><td>Households using an improved safe water source</td><td>42%</td><td>75%</td><td>Household survey, baseline and endline</td><td>Sources remain functional through dry season</td></tr>
+<tr><th scope="row">Output 1</th><td>Functional water points constructed or rehabilitated</td><td>0</td><td>24</td><td>Engineering acceptance certificates; spot checks</td><td>Procurement and access proceed as planned</td></tr>
+<tr><th scope="row">Output 2</th><td>Water committees trained and operating</td><td>0</td><td>12</td><td>Training records; committee functionality scorecard</td><td>Community members remain available and willing</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative extract for a 24-month rural WASH project. Baselines are measured at design or inception, never invented to make targets look ambitious.</p>
+</div>
+<h3>Option appraisal</h3>
+<p>Before committing, compare at least two or three delivery options against weighted criteria. Weights are agreed in advance and must sum to 1.00; scores use a common scale (here 1–5, higher is better). The worked matrix below compares boreholes with solar pumping (A), protected springs with gravity distribution (B), and household filters with hygiene promotion (C).</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Table 4 — Option appraisal matrix" aria-label="Option appraisal matrix">
+<thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Option A</th><th scope="col">Option B</th><th scope="col">Option C</th></tr></thead>
+<tbody>
+<tr><th scope="row">Effectiveness</th><td class="num">0.30</td><td class="num">4</td><td class="num">3</td><td class="num">5</td></tr>
+<tr><th scope="row">Cost-efficiency</th><td class="num">0.25</td><td class="num">3</td><td class="num">4</td><td class="num">2</td></tr>
+<tr><th scope="row">Sustainability</th><td class="num">0.20</td><td class="num">4</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><th scope="row">Equity and inclusion</th><td class="num">0.15</td><td class="num">3</td><td class="num">4</td><td class="num">4</td></tr>
+<tr><th scope="row">Delivery risk (5 = low risk)</th><td class="num">0.10</td><td class="num">4</td><td class="num">3</td><td class="num">3</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Weighted total</th><td class="num">1.00</td><td class="num">3.60</td><td class="num">3.40</td><td class="num">3.70</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Weighted total = sum of weight × score. Option C leads at 3.70 but scores lowest on cost-efficiency; run a sensitivity check on the weights before deciding, and record the rationale in the design document.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Design quality is cheaper than redesign.</strong> A baseline collected before targets are fixed, an appraisal that compares real alternatives, and assumptions written where reviewers can challenge them prevent most mid-project crises.</p></div>
+</section>
+
+<section class="doc-section" id="planning" style="--sec-acc:#DC2626">
+<div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg></span>Phase 3 — Planning, budgeting, and setup</h2><button class="sec-anchor" type="button" data-anchor="planning" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Setup translates the approved design into an executable plan with named owners, dates, costs, and controls. The test of this phase is simple: could a competent colleague pick up the plan and run it without guessing?</p>
+<h3>Workplan and schedule</h3>
+<p>Decompose outputs into a work breakdown structure, then into activities with durations, dependencies, milestones, and owners. Build the schedule (Gantt or milestone plan) from the activity list, not from the donor's reporting dates. Identify the critical path — the chain of dependent activities that determines the end date — and protect it with buffers and early procurement.</p>
+<h3>Budget build-up</h3>
+<p>Build the budget from the activity list, line by line, with a documented basis of estimate for each: unit costs × quantities for goods and events; salary scales × level of effort for personnel; published rates or quotations for travel and services. Shared costs (office rent, utilities, management salaries) are allocated to projects on a documented, consistently applied basis — for example staff time shares or floor area — never by whichever grant has room left. Every budget line needs an owner who is accountable for it.</p>
+<h3>Procurement, people, and governance</h3>
+<ul>
+<li><strong>Procurement plan:</strong> list every purchase with its estimated value, method (quotation, tender, framework), threshold rule, and lead time; declare conflicts of interest before evaluation, not after award.</li>
+<li><strong>Staffing and RACI:</strong> define who is Responsible, Accountable, Consulted, and Informed for each major activity (see the MEAL RACI example in section 10); recruit against terms of reference, not generic job titles.</li>
+<li><strong>Risk workshop:</strong> stand up the risk register (section 11) before mobilization, with owners and response actions.</li>
+<li><strong>Governance:</strong> confirm the delegation of authority, steering committee rhythm, escalation thresholds, and the change-control route for scope, budget, and schedule.</li>
+<li><strong>MEAL plan:</strong> indicator reference sheets, data-collection calendar, baseline schedule, and budget for verification (section 10).</li>
+</ul>
+<div class="callout"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><p><strong>The budget is a policy document.</strong> It records what the organization believes each result costs and who is answerable for it. A budget that cannot be traced back to the workplan and logframe will fail both management review and audit.</p></div>
+</section>
+
+<section class="doc-section" id="implementation" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span>Phase 4 — Implementation and monitoring</h2><button class="sec-anchor" type="button" data-anchor="implementation" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Implementation is where the design meets reality. Management here has three jobs: deliver outputs to specification, track whether outcomes are moving, and control change so that deviations are decisions rather than surprises.</p>
+<h3>Delivery and acceptance</h3>
+<p>Every deliverable — a constructed water point, a training course, a software module — needs an acceptance step: someone named in the plan verifies it against the specification and signs. Acceptance evidence is what later supports payment, donor reporting, and audit.</p>
+<h3>Indicator tracking</h3>
+<p>Monitoring compares actual indicator values against baselines and targets on a fixed calendar. For an indicator moving from baseline \(B\) to target \(T\), with current value \(A\), progress toward the target is:</p>
+\[ \text{Progress (\%)} = \frac{A - B}{T - B} \times 100 \]
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Table 5 — Indicator progress example" aria-label="Indicator progress example">
+<thead><tr><th scope="col">Indicator</th><th scope="col">Baseline</th><th scope="col">Target</th><th scope="col">Actual</th><th scope="col">Progress</th></tr></thead>
+<tbody>
+<tr><th scope="row">Households using a safe water source</th><td class="num">42%</td><td class="num">75%</td><td class="num">68%</td><td class="num">78.8%</td></tr>
+<tr><th scope="row">Households with a handwashing station</th><td class="num">30%</td><td class="num">70%</td><td class="num">55%</td><td class="num">62.5%</td></tr>
+<tr><th scope="row">Water committees functional</th><td class="num">0</td><td class="num">12</td><td class="num">9</td><td class="num">75.0%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Progress = (actual − baseline) ÷ (target − baseline) × 100, rounded to one decimal. Values at month 18 of a 24-month project; percentages below 100% at this stage trigger review, not automatic alarm.</p>
+</div>
+<h3>Earned value for delivery control</h3>
+<p>For projects with substantial planned spend, a lightweight earned-value check separates "behind schedule" from "over budget". At a review date, compare planned value (PV, budgeted cost of work scheduled), earned value (EV, budgeted cost of work actually completed), and actual cost (AC). Then \(SPI = EV / PV\) measures schedule efficiency and \(CPI = EV / AC\) measures cost efficiency.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Worked example (illustrative).</strong> PV = USD 120,000; EV = USD 108,000; AC = USD 115,000. Schedule variance = EV − PV = -12,000; cost variance = EV − AC = -7,000; SPI = 0.90; CPI = 0.94. The project is both behind schedule and slightly over budget for the work done — investigate procurement lead times and re-forecast before requesting a no-cost extension.</p></div>
+<h3>Change control and review rhythm</h3>
+<p>Log every proposed change to scope, budget, schedule, or indicators; assess impact; obtain approval at the right level (and donor prior approval where the award requires it); then update the plan and communicate. Hold monthly project reviews and quarterly steering reviews against the same dashboard: milestones, indicators, budget variance, risks, and issues. Data quality is part of monitoring — check validity, reliability, timeliness, precision, and integrity of the data itself, not only the numbers it produces.</p>
+</section>
+
+<section class="doc-section" id="evaluation" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Phase 5 — Evaluation</h2><button class="sec-anchor" type="button" data-anchor="evaluation" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Evaluation judges the merit, worth, and significance of the intervention using systematic evidence. It differs from monitoring (continuous tracking by the team) and from audit (compliance and financial assurance): evaluation asks whether the intervention was good and why.</p>
+<h3>The OECD DAC criteria</h3>
+<p>As of 7 December 2026, the OECD Development Assistance Committee defines six evaluation criteria — relevance, coherence, effectiveness, efficiency, impact, and sustainability — with two principles for their use (apply them thoughtfully in context, and support their use with clear definitions and methods). Coherence was added in the 2019 revision. In brief:</p>
+<ul>
+<li><strong>Relevance:</strong> is the intervention doing the right things for the needs and priorities of the target group and policies?</li>
+<li><strong>Coherence:</strong> how well does it fit with other interventions and policies, internally and externally?</li>
+<li><strong>Effectiveness:</strong> to what extent were objectives achieved, including differential results across groups?</li>
+<li><strong>Efficiency:</strong> were resources converted into results economically and on time?</li>
+<li><strong>Impact:</strong> what higher-level, longer-term changes did the intervention contribute to, intended or not?</li>
+<li><strong>Sustainability:</strong> will the benefits last — financially, institutionally, technically, environmentally?</li>
+</ul>
+<h3>Types, methods, and use</h3>
+<p>Plan evaluations at design stage: a midterm (formative) evaluation to correct course, a final (summative) evaluation at closure, and where warranted an ex-post impact evaluation after benefits should have materialized. Choose methods fit to the question and the evidence available — mixed-method designs, contribution analysis for attribution-sensitive claims, and quasi-experimental comparison only where a credible counterfactual exists. Protect evaluation ethics: informed consent, confidentiality, and do-no-harm in data collection.</p>
+<p>Commission evaluations with independence appropriate to their use (external evaluators for accountability evaluations; internal or participatory reviews for learning), publish terms of reference, and require a <strong>management response</strong>: a written, owner-assigned action plan for each recommendation, tracked to completion. An evaluation nobody acts on is an expensive archive.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Monitoring tells you what is happening; evaluation tells you whether it mattered; audit tells you whether the rules were followed.</strong> A healthy project needs all three, and they should not be collapsed into one exercise.</p></div>
+</section>
+
+<section class="doc-section" id="closure" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Phase 6 — Closure, transition, and learning</h2><button class="sec-anchor" type="button" data-anchor="closure" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Closure is a managed phase, not the moment funding stops. It has two parallel tracks: finishing the project cleanly, and transferring whatever must outlive it.</p>
+<h3>Closure checklist</h3>
+<ul>
+<li>All deliverables accepted; outstanding defects resolved or formally transferred with the asset.</li>
+<li>Assets inventoried and disposed of per donor rules (transfer, sale, or retention with title clarified).</li>
+<li>Final financial report reconciled to the ledger; commitments closed; unspent funds returned or reprogrammed as the award allows.</li>
+<li>Staff demobilized lawfully and respectfully: notice, final payments, references, and knowledge transfer.</li>
+<li>Contracts closed; subawards reconciled and closed; final partner reports received.</li>
+<li>Records archived under the retention policy (donor rules and national law), with personal data protected and access controlled.</li>
+<li>Final evaluation completed and management response logged; lessons captured in the organizational knowledge base, not only in a report annex.</li>
+</ul>
+<h3>Transition and sustainability</h3>
+<p>Decide the transition route at design and execute it at closure: handover to community structures or local government, transfer to a local partner, scale-up into a follow-on phase, replication elsewhere, or a planned exit where the result is self-sustaining. Test sustainability on four dimensions — institutional (who runs it), financial (who pays), technical (skills and supply chains), and environmental (resource load). A handover without a budget and a named receiving owner is an abandonment, not a transition.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Plan the exit at design; execute it at closure.</strong> Projects that decide "what happens after us" in the first month close cleanly; projects that decide in the last month leave broken infrastructure and disappointed communities.</p></div>
+</section>
+
+<section class="doc-section" id="meal" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Designing a MEAL system</h2><button class="sec-anchor" type="button" data-anchor="meal" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>MEAL — Monitoring, Evaluation, Accountability, and Learning — is the project's nervous system. Design it as a system with owners and budgets, not as a reporting chore assigned to whoever is free.</p>
+<h3>Indicators and reference sheets</h3>
+<p>Use a small set of indicators at each level of the results chain: input and output indicators for delivery control, outcome indicators for change, and a few impact indicators where feasible. Mix quantitative measures with qualitative ones that capture quality, voice, and unintended effects. For every indicator, write a one-page reference sheet: definition, numerator and denominator, unit, disaggregation (sex, age, disability, location), data source, collection frequency, responsible person, baseline, target, and known limitations. If two staff members would compute the indicator differently, the definition is not finished.</p>
+<h3>Data flow, quality, and tools</h3>
+<p>Define the path from collection to decision: enumerator → supervisor check → database → analysis → review meeting → action. Mobile data collection (for example KoBoToolbox or ODK-based tools) reduces transcription error; a single indicator tracker avoids parallel spreadsheets. Schedule periodic data-quality assessments and spot checks, and document verification so reported figures can be reproduced.</p>
+<h3>Accountability and learning</h3>
+<p>Accountability to affected people means accessible feedback and complaints channels, a commitment to respond within a stated time, and visible changes made in response — core expectations of the CHS. Learning means a standing agenda: after-action reviews at milestones, a lessons log with owners, and time in steering meetings to decide what to change because of what was learned.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Table 6 — MEAL RACI matrix" aria-label="MEAL RACI matrix">
+<thead><tr><th scope="col">Activity</th><th scope="col">Project manager</th><th scope="col">MEAL lead</th><th scope="col">Finance</th><th scope="col">Country director</th></tr></thead>
+<tbody>
+<tr><th scope="row">Indicator design and reference sheets</th><td>C</td><td>R</td><td>C</td><td>A</td></tr>
+<tr><th scope="row">Routine data collection</th><td>A</td><td>R</td><td>I</td><td>I</td></tr>
+<tr><th scope="row">Data-quality checks and spot checks</th><td>C</td><td>R</td><td>I</td><td>A</td></tr>
+<tr><th scope="row">Quarterly performance review</th><td>R</td><td>C</td><td>C</td><td>A</td></tr>
+<tr><th scope="row">Donor report sign-off</th><td>R</td><td>C</td><td>C</td><td>A</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">R = Responsible, A = Accountable (one per row), C = Consulted, I = Informed. Illustrative assignment; adapt titles to the organization's structure.</p>
+</div>
+</section>
+
+<section class="doc-section" id="risk" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Risk management</h2><button class="sec-anchor" type="button" data-anchor="risk" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Risk management is continuous, not a design-stage appendix. Run the loop: identify → assess → respond → monitor, and review the register at every project review meeting.</p>
+<h3>Assessment and response</h3>
+<p>Score each risk on likelihood (L) and impact (I), here on 1–5 scales; the product L × I gives a simple priority score. Choose a response deliberately: <strong>avoid</strong> (change the design), <strong>mitigate</strong> (reduce likelihood or impact), <strong>transfer</strong> (insurance, contractual allocation), or <strong>accept</strong> (documented, within appetite, with a contingency trigger). Every risk has a named owner and a next review date. Set escalation thresholds so that high scores reach the steering committee or director without waiting for the quarterly cycle.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Table 7 — Risk register example" aria-label="Risk register example">
+<thead><tr><th scope="col">Risk</th><th scope="col">L</th><th scope="col">I</th><th scope="col">Score</th><th scope="col">Response and mitigation</th><th scope="col">Owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Procurement delay for pumping equipment</th><td class="num">4</td><td class="num">4</td><td class="num">16</td><td>Mitigate: early tender, prequalified suppliers, framework contract; weekly lead-time tracking</td><td>Procurement lead</td></tr>
+<tr><th scope="row">Currency depreciation raises import costs</th><td class="num">3</td><td class="num">4</td><td class="num">12</td><td>Mitigate: forward planning of purchases, USD-denominated quotes where allowed, contingency line</td><td>Finance manager</td></tr>
+<tr><th scope="row">Safeguarding incident involving staff or volunteers</th><td class="num">2</td><td class="num">5</td><td class="num">10</td><td>Mitigate: vetting, training, reporting channels; never accepted — immediate escalation and survivor-centered response</td><td>Safeguarding focal point</td></tr>
+<tr><th scope="row">Key staff turnover mid-implementation</th><td class="num">3</td><td class="num">3</td><td class="num">9</td><td>Mitigate: documented handover files, deputy coverage, retention measures</td><td>HR manager</td></tr>
+<tr><th scope="row">Seasonal access limits field work</th><td class="num">2</td><td class="num">4</td><td class="num">8</td><td>Mitigate: schedule around rains, pre-position materials, flexible workplan windows</td><td>Project manager</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Score = likelihood × impact (1–5 scales). Illustrative register; thresholds and appetite are set by organizational policy, not by the project alone.</p>
+</div>
+<h3>Risk categories worth a standing agenda</h3>
+<ul>
+<li><strong>Contextual and security:</strong> conflict, access, natural hazards, public health.</li>
+<li><strong>Programmatic and quality:</strong> design failure, data weakness, partner capacity, do-no-harm.</li>
+<li><strong>Institutional and fiduciary:</strong> fraud, procurement irregularity, liquidity, compliance breach.</li>
+<li><strong>Safeguarding and conduct:</strong> sexual exploitation and abuse, child protection, harassment.</li>
+</ul>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Safeguarding risks are never "accepted".</strong> They are mitigated and escalated immediately through the organization's survivor-centered procedures. A score in a register is not a substitute for a functioning reporting and response system.</p></div>
+</section>
+
+<section class="doc-section" id="finance" style="--sec-acc:#DC2626">
+<div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg></span>Budget control and financial management</h2><button class="sec-anchor" type="button" data-anchor="finance" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Financial control answers three questions each month: what did we plan to spend, what did we actually spend, and what does the difference mean for the rest of the project? The core tool is the budget-versus-actual (BvA) review, prepared from the ledger by cost center and budget line, discussed with budget owners, and acted on.</p>
+<h3>Worked example — single project BvA</h3>
+<p>An illustrative 12-month WASH project at month 12, reported in USD. Variance is actual minus budget: negative means underspend. Variance percentage is \( \text{Variance (\%)} = \frac{A - B}{B} \times 100 \), where \(A\) is actual and \(B\) is budget.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Table 8 — Budget versus actual variance" aria-label="Budget versus actual variance">
+<thead><tr><th scope="col">Budget line</th><th scope="col">Budget (USD)</th><th scope="col">Actual (USD)</th><th scope="col">Variance (USD)</th><th scope="col">Variance (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personnel</th><td class="num">120,000</td><td class="num">118,500</td><td class="num">-1,500</td><td class="num">-1.3%</td></tr>
+<tr><th scope="row">Equipment and supplies</th><td class="num">45,000</td><td class="num">47,250</td><td class="num">2,250</td><td class="num">5.0%</td></tr>
+<tr><th scope="row">Travel and transport</th><td class="num">18,000</td><td class="num">15,300</td><td class="num">-2,700</td><td class="num">-15.0%</td></tr>
+<tr><th scope="row">Training and workshops</th><td class="num">30,000</td><td class="num">28,800</td><td class="num">-1,200</td><td class="num">-4.0%</td></tr>
+<tr><th scope="row">Admin and overhead</th><td class="num">27,000</td><td class="num">26,150</td><td class="num">-850</td><td class="num">-3.1%</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">240,000</td><td class="num">236,000</td><td class="num">-4,000</td><td class="num">-1.7%</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative figures. USD rounded to whole units; percentages to one decimal (half-up). Underspend is not automatically good news: travel at -15.0% may mean supervision visits were missed, which threatens quality.</p>
+</div>
+<p>Reading the example: total burn rate is 236,000 ÷ 240,000 = 98.3% of budget at project end. With 4,000 households reached, cost per beneficiary is USD 236,000 ÷ 4,000 = USD 59.00. The equipment overspend (+5.0%) and the travel underspend (-15.0%) are the two lines that deserve questions — price inflation on imports, and whether reduced travel weakened monitoring. Forecast the remaining period with estimate-to-complete rather than straight-lining the budget, and re-forecast formally when variance exceeds the policy threshold (commonly ±10% on a line).</p>
+<h3>Controls and audit evidence</h3>
+<ul>
+<li><strong>Segregation of duties and maker–checker:</strong> the person who requests a purchase is not the person who approves, receives, and pays it.</li>
+<li><strong>Procure-to-pay trail:</strong> requisition → quotations/tender → evaluation and approval → contract/PO → goods-received note → invoice → payment voucher → bank record, all cross-referenced.</li>
+<li><strong>Payroll and level of effort:</strong> timesheets or effort certifications that tie salary charges to actual project work; shared staff costs allocated on the documented basis from section 6.</li>
+<li><strong>Reconciliations:</strong> monthly bank and ledger reconciliations; asset register tied to physical verification.</li>
+<li><strong>Eligibility discipline:</strong> check every cost against the award's cost principles; prevent double charging across grants with a cost-allocation register; obtain donor prior approvals where required.</li>
+<li><strong>Currency policy:</strong> state the reporting currency, the exchange-rate source and date convention, and how FX gains and losses are treated under the award.</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Audit evidence is created during implementation, not before the audit.</strong> Contracts, acceptance forms, timesheets, reconciliations, and approvals must exist contemporaneously. Reconstructed documentation is a finding, not a defense.</p></div>
+</section>
+
+<section class="doc-section" id="cross-cutting" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Cross-cutting priorities</h2><button class="sec-anchor" type="button" data-anchor="cross-cutting" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Cross-cutting themes are not annexes; they change design choices, budgets, and indicators in every phase.</p>
+<ul>
+<li><strong>Gender and inclusion.</strong> Analyze barriers and roles in the needs assessment; set participation and benefit targets for marginalized groups; disaggregate every person-level indicator; budget for accessibility (ramps, sign interpretation, childcare at meetings) rather than assuming inclusion is free.</li>
+<li><strong>Safeguarding.</strong> Protect people from harm caused by the organization's own staff, volunteers, and partners: prevention (vetting, training, codes of conduct), accessible reporting channels, and survivor-centered response. Apply protection from sexual exploitation and abuse (PSEA) standards across all delivery partners.</li>
+<li><strong>Environment and climate.</strong> Screen activities for environmental impact at design; mitigate (waste management, water-table limits, energy choice); consider climate resilience of infrastructure so today's asset survives tomorrow's flood.</li>
+<li><strong>Disability inclusion.</strong> Design facilities and communication to universal-access principles; collect disability-disaggregated data using recognized question sets (for example the Washington Group short set).</li>
+<li><strong>Localization and partnership equity.</strong> Shift power, not only tasks: fair overhead sharing for local partners, co-design, direct funding routes where possible, and capacity strengthening that leaves systems behind.</li>
+<li><strong>Data protection.</strong> Collect the minimum personal data needed; obtain informed consent; store securely with role-based access; define retention and deletion; never expose beneficiary lists in public reports or IATI publications.</li>
+</ul>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>Safeguarding is a governance responsibility.</strong> Boards and directors own the policy, the culture, and the resourcing of reporting systems; project managers implement them. Delegating safeguarding entirely to a focal point without authority is a governance failure.</p></div>
+</section>
+
+<section class="doc-section" id="compliance" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>Governance, donors, and compliance</h2><button class="sec-anchor" type="button" data-anchor="compliance" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Compliance is the discipline of keeping the project inside the rules it agreed to: the donor award, national law, and the organization's own policies. As of 7 December 2026, the reference points below are current; re-verify them before adopting them into contracts or SOPs, because award terms and regulations change.</p>
+<h3>Governance and the three lines of defense</h3>
+<p>Board or trustees set risk appetite and oversee management; management owns controls and delivery (first line); compliance, risk, and quality functions monitor and advise (second line); internal audit or external assurance provides independent opinion (third line). Small NGOs may combine roles, but the accountability lines must still be explicit and documented.</p>
+<h3>Donor rules map</h3>
+<ul>
+<li><strong>The award agreement is the controlling document.</strong> Eligibility of costs, prior-approval thresholds, reporting calendar, asset title, record retention, and audit requirements come from the signed award and its incorporated terms — not from generic guidance, including this guide.</li>
+<li><strong>US federal awards:</strong> 2 CFR Part 200 (the Uniform Guidance) sets uniform administrative requirements, cost principles, and audit requirements for federal awards, including internal-control expectations, procurement standards, and record-retention rules. NGOs receiving US federal funds directly or as subrecipients must map their policies to it.</li>
+<li><strong>European Union:</strong> the Commission's Intervention Cycle Management guidance (successor to the 2004 PCM guidelines) and the PRAG procurement rules govern EU external-action grants; the logical-framework tradition in this guide descends from that school.</li>
+<li><strong>Transparency:</strong> many donors expect or require publication of activity and financial data to the IATI standard; build the data fields into the project register from setup so publishing is a query, not a project.</li>
+<li><strong>National law:</strong> NGO registration and reporting, labor law, tax and withholding, data protection, and foreign-funding rules apply regardless of donor terms.</li>
+</ul>
+<h3>Compliance calendar and partner monitoring</h3>
+<p>Maintain a single calendar of donor reports, audits, tax filings, registrations, and insurance renewals with owners and lead times. For subrecipients and partners, run due diligence before award, risk-based monitoring during delivery (financial spot checks, data verification, safeguarding checks), and formal closeout — the prime recipient remains answerable for the whole chain.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Generic guidance never overrides the signed award.</strong> Where this guide and the award differ, the award wins; where the award is silent, organizational policy and national law apply. Record the hierarchy in the project's compliance note.</p></div>
+</section>
+
+<section class="doc-section" id="pitfalls" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Common pitfalls and how to avoid them</h2><button class="sec-anchor" type="button" data-anchor="pitfalls" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<ul>
+<li><strong>The logframe is written after the proposal wins.</strong> Fix: design first, proposal second; the proposal narrates the logframe, not the reverse.</li>
+<li><strong>Targets without baselines.</strong> Fix: budget and schedule baseline collection at inception; a target with no baseline cannot be evaluated.</li>
+<li><strong>Activity counting masquerading as results.</strong> Fix: report outcomes at outcome level; keep activity counts in the output section where they belong.</li>
+<li><strong>Budget and workplan built in separate rooms.</strong> Fix: one owner reconciles them line by line before the setup gate; every cost traces to an activity.</li>
+<li><strong>Monitoring exists only for donor reports.</strong> Fix: the same dashboard drives monthly management reviews; donor reports are extracts, not the purpose.</li>
+<li><strong>Silent scope drift.</strong> Fix: a change log with impact assessment and approvals; no change is implemented on a hallway conversation.</li>
+<li><strong>Closure treated as an administrative afterthought.</strong> Fix: closure plan and budget approved at setup; transition owner named at design.</li>
+<li><strong>Participation theater.</strong> Fix: document what communities influenced — siting, tariffs, selection criteria — and show it in the design record.</li>
+<li><strong>Parallel spreadsheets.</strong> Fix: one indicator tracker, one risk register, one change log, version-controlled and owned.</li>
+<li><strong>Lessons filed, never used.</strong> Fix: each lesson gets an owner and a decision date; the next project's concept note must cite relevant prior lessons.</li>
+</ul>
+</section>
+
+<section class="doc-section" id="roadmap" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span>Implementation roadmap and KPIs</h2><button class="sec-anchor" type="button" data-anchor="roadmap" title="Copy section link" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>For an NGO strengthening its PCM practice, a 90-day rollout is realistic. The targets below are illustrative planning figures, not sector benchmarks.</p>
+<h3>Days 1–30 — Assess and align</h3>
+<ul>
+<li>Inventory active projects and map each against the six phases; identify missing artifacts.</li>
+<li>Gap-assess policies: procurement, finance, MEAL, safeguarding, risk, data protection.</li>
+<li>Agree the standard toolkit: concept note, logframe, workplan, budget, BvA, risk register, change log, closure checklist.</li>
+</ul>
+<h3>Days 31–60 — Pilot on one project</h3>
+<ul>
+<li>Run the full toolkit on one willing project: indicator reference sheets, baseline check, RACI, monthly BvA review, risk review.</li>
+<li>Train the project team and finance partner together; fix templates where they fight reality.</li>
+<li>Stand up the steering review with a one-page dashboard.</li>
+</ul>
+<h3>Days 61–90 — Institutionalize</h3>
+<ul>
+<li>Roll the toolkit to all projects with a named PCM owner per project.</li>
+<li>Publish the compliance calendar and the stage-gate schedule.</li>
+<li>Hold the first cross-project lessons review; feed findings into the next concept notes.</li>
+</ul>
+<h3>Practice KPIs (illustrative targets)</h3>
+<ul>
+<li>100% of new projects pass a design gate with an approved logframe and baseline plan before start.</li>
+<li>100% of outcome indicators have a measured baseline and a reference sheet.</li>
+<li>On-time milestone rate at or above 85% across the portfolio.</li>
+<li>No budget line beyond ±10% variance without a documented re-forecast.</li>
+<li>Data-quality spot-check pass rate at or above 90%.</li>
+<li>100% of closed projects complete the closure checklist and lessons log within 60 days of end date.</li>
+<li>Community feedback acknowledged within 7 days and resolved or escalated within 30.</li>
+</ul>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="17"><h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span>References</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The sources below are the primary or controlling references for the claims in this guide. Status checked as of 7 December 2026; re-verify before adopting into contracts, policies, or SOPs.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://pm4ngos.org/methodologies-guides/project-dpro/" target="_blank" rel="noopener noreferrer">PM4NGOs — Project DPro (PMD Pro) Guide<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pm4ngos.org</span><p>The development-sector project management methodology and certification guide; the NGO adaptation of the project cycle used throughout this document.</p></li>
+<li class="ref-card"><a href="https://www.oecd.org/en/topics/sub-issues/development-co-operation-evaluation-and-effectiveness/evaluation-criteria.html" target="_blank" rel="noopener noreferrer">OECD — Evaluation Criteria (DAC)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">oecd.org</span><p>Official page defining the six evaluation criteria — relevance, coherence, effectiveness, efficiency, impact, sustainability — and the two principles for their use.</p></li>
+<li class="ref-card"><a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/12/better-criteria-for-better-evaluation_f7a307eb/15a9c26b-en.pdf" target="_blank" rel="noopener noreferrer">OECD DAC — Better Criteria for Better Evaluation (2019)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">oecd.org</span><p>The revised criteria definitions document that added coherence and restated the principles for use.</p></li>
+<li class="ref-card"><a href="https://www.corehumanitarianstandard.org/the-standard" target="_blank" rel="noopener noreferrer">Core Humanitarian Standard — The Standard<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">corehumanitarianstandard.org</span><p>The nine commitments to people affected by crisis; the accountability backbone referenced in sections 2, 10, and 13.</p></li>
+<li class="ref-card"><a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener noreferrer">Sphere — The Sphere Handbook<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">spherestandards.org</span><p>Humanitarian Charter and minimum standards in water supply, sanitation, food, shelter, and health; technical quality benchmarks for response projects.</p></li>
+<li class="ref-card"><a href="https://iatistandard.org/en/iati-standard/" target="_blank" rel="noopener noreferrer">IATI — The IATI Standard<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iatistandard.org</span><p>Rules and guidance for publishing aid activity and financial data; the transparency reference in sections 2 and 14.</p></li>
+<li class="ref-card"><a href="https://international-partnerships.ec.europa.eu/funding-and-technical-assistance/guidelines/managing-intervention_en" target="_blank" rel="noopener noreferrer">European Commission — Managing an Intervention (ICM Guide)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">international-partnerships.ec.europa.eu</span><p>The Commission's current Intervention Cycle Management support hub for EU staff and implementing partners; successor to the PCM guidelines tradition.</p></li>
+<li class="ref-card"><a href="https://op.europa.eu/en/publication-detail/-/publication/46681c3f-81f8-4cd6-a90b-c0235489a56e" target="_blank" rel="noopener noreferrer">European Commission — Aid Delivery Methods: Project Cycle Management Guidelines (2004)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">op.europa.eu</span><p>The foundational PCM guidelines volume, including the Logical Framework Approach; historical methodological reference.</p></li>
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR Part 200 (Uniform Guidance)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Current text of the Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards; controlling for US federal funding.</p></li>
+<li class="ref-card plain"><span class="ref-title">Donor award agreements and national regulations</span><p>The signed award (with incorporated terms), national NGO, labor, tax, and data-protection law are controlling documents with no single stable URL. Obtain the executed copies and current official texts for each project and jurisdiction.</p></li>
+</ol>
+<p class="table-note">Usage note: this guide is general operational reference, not legal, tax, or audit advice for a specific award or jurisdiction. Verify the full current texts, the executed award, and organizational policies before applying any rule here.</p>
+</section>
+
+<div class="closing-summary">
+<div class="closing-panel">
+<p><strong>Summary.</strong> NGO Project Cycle Management links identification, design, planning, implementation, monitoring, evaluation, and closure into one evidence-driven loop. Identify needs with affected people; design a testable Theory of Change and logframe with baselines and assumptions; plan work, money, and controls together; implement with acceptance evidence, indicator tracking, and change control; evaluate against the OECD DAC criteria; and close cleanly with handover, archive, and lessons. MEAL, risk management, budget control, safeguarding, and compliance run through every phase rather than sitting beside them.</p>
+<p class="principle">Manage the cycle, not the paperwork: every artifact exists to support a decision, and every phase must feed the next.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</div>
+</main>
+<footer>HTML document · NGO Project Cycle Management · Commissioned reference guide (authored content, not a transcript) · Reference date 7 December 2026</footer>
+<button id="backToTop" type="button" title="Back to top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

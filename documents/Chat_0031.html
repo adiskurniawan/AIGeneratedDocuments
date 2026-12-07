@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGO Organizational Structures and Governance — Reference Guide</title>
+<meta name="description" content="Comprehensive English reference guide on NGO organizational structures and governance: legal forms, board models, delegation, controls, compliance, worked examples, and an implementation roadmap.">
+<script>
+/* Pre-paint: JS flag + stored theme (mirrors engine initializer; avoids flash). */
+document.documentElement.classList.add('js');
+try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}
+</script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* ---- Page-scoped containment and defect guards. Shared assets are NOT modified. ---- */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.bubble,.callout p,.ref-card,.ref-card p,
+.table-note,.table-toolbar-label,.closing-panel p,.hero .lead,.meta-badges li{overflow-wrap:anywhere}
+.tv-search-wrap,.toc-scroll-wrap,.table-toolbar-meta,.toc-toprow{min-width:0}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+/* Decorative escape interval solved: right:-30px watermark on the centered 920px
+   column (plus -8deg rotation) can exceed the viewport below ~980px; hide across
+   the whole interval, not only the benchmark's 900px breakpoint. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+.closing-block{margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+/* A4 guard (screen only): if the shared stylesheet carries the noscript fallback
+   block under @media all, restore interactive chrome when JS is enabled.
+   Harmless when the stylesheet is clean. Print rules remain untouched. */
+@media screen{
+html.js .tv-search-wrap{display:flex!important}
+html.js .theme-btn{display:inline-flex!important}
+html.js .hero-actions{display:flex!important}
+html.js .sec-anchor{display:inline-flex!important}
+html.js #backToTop{display:inline-flex!important}
+}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7l-3 6a3 3 0 0 0 6 0l-3-6z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+</defs>
+</svg>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#top" aria-label="Tables Viewer — back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <span class="toc-brand-text"><strong>Tables Viewer</strong><span>v2.1 · NGO Governance</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search this guide…" autocomplete="off" aria-label="Search this document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <span class="toc-fade left" aria-hidden="true"></span>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>Overview</a></li>
+          <li style="--i:1"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Principles</a></li>
+          <li style="--i:2"><a class="toc-link" href="#legal-forms"><span class="toc-num">3</span>Legal forms</a></li>
+          <li style="--i:3"><a class="toc-link" href="#board-models"><span class="toc-num">4</span>Board models</a></li>
+          <li style="--i:4"><a class="toc-link" href="#structures"><span class="toc-num">5</span>Structures</a></li>
+          <li style="--i:5"><a class="toc-link" href="#organs"><span class="toc-num">6</span>Governing organs</a></li>
+          <li style="--i:6"><a class="toc-link" href="#board-composition"><span class="toc-num">7</span>Board composition</a></li>
+          <li style="--i:7"><a class="toc-link" href="#committees"><span class="toc-num">8</span>Committees & delegation</a></li>
+          <li style="--i:8"><a class="toc-link" href="#decisions"><span class="toc-num">9</span>Meetings & decisions</a></li>
+          <li style="--i:9"><a class="toc-link" href="#operating-model"><span class="toc-num">10</span>Operating model</a></li>
+          <li style="--i:10"><a class="toc-link" href="#financial-governance"><span class="toc-num">11</span>Financial governance</a></li>
+          <li style="--i:11"><a class="toc-link" href="#policies"><span class="toc-num">12</span>Policy stack</a></li>
+          <li style="--i:12"><a class="toc-link" href="#regulation"><span class="toc-num">13</span>Regulation</a></li>
+          <li style="--i:13"><a class="toc-link" href="#accountability"><span class="toc-num">14</span>Accountability</a></li>
+          <li style="--i:14"><a class="toc-link" href="#failures"><span class="toc-num">15</span>Failure modes</a></li>
+          <li style="--i:15"><a class="toc-link" href="#roadmap"><span class="toc-num">16</span>Roadmap & KPIs</a></li>
+          <li style="--i:16"><a class="toc-link" href="#references"><span class="toc-num">17</span>References</a></li>
+        </ul>
+      </nav>
+      <span class="toc-fade right" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+
+<section class="hero" aria-label="Document introduction">
+  <span class="hero-watermark" aria-hidden="true">§</span>
+  <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • NGO governance</p>
+  <h1>NGO Organizational Structures and Governance</h1>
+  <p class="lead">A practical English-language reference on how nonprofit organizations are structured, governed, and held accountable: legal forms, board models, delegation of authority, financial controls, compliance regimes, worked examples, and a step-by-step implementation roadmap. Indonesian legal context is used where relevant, with international governance practice alongside it.</p>
+  <ul class="meta-badges">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: NGOs / foundations / nonprofits</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-count="inventory">17 sections · 18 tables</span></li>
+  </ul>
+  <div class="hero-actions">
+    <button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+    <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
+  </div>
+  <div class="hero-quicklinks">
+    <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+    <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+  </div>
+  <div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<noscript><p class="muted">JavaScript is disabled. The full guide remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></noscript>
+
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
+  <div class="sec-head" data-ghost="01">
+    <h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>Overview and key concepts</h2>
+    <button class="sec-anchor" type="button" data-anchor="overview" title="Copy link to this section" aria-label="Copy link to section 1: Overview and key concepts"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p><strong>Governance</strong> is the system by which an NGO is directed, controlled, and held accountable. It answers three questions: who has the legitimate authority to decide, on what basis, and to whom must they answer. <strong>Organizational structure</strong> is the operating arrangement — units, roles, reporting lines, and coordination mechanisms — through which governance decisions become daily work. <strong>Management</strong> executes; <strong>governance</strong> sets direction, guards resources, and oversees management. Confusing the two is the root of many nonprofit failures.</p>
+  <p>NGOs face a distinctive governance problem: they have no shareholders and often no paying customers, so the normal market feedback loop is weak. Accountability must therefore be engineered deliberately — upward to donors and regulators, downward to beneficiaries and communities, laterally to partners and peers, and internally to the organization's own mission and rules.</p>
+  <div class="callout info">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    <p><strong>About this document.</strong> This is an authored reference guide compiled on 7 December 2026 — not a conversation transcript. All monetary figures in worked examples are illustrative. Regulatory statements reflect the position as of the reference date and must be re-verified against primary sources before adoption.</p>
+  </div>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Core governance vocabulary" aria-label="Core governance vocabulary">
+        <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Governance</th><td>Direction, control, and accountability of the organization as a whole.</td><td>Legitimacy and donor confidence.</td></tr>
+          <tr><th scope="row">Structure</th><td>Units, roles, reporting lines, and coordination mechanisms.</td><td>Turns strategy into execution.</td></tr>
+          <tr><th scope="row">Management</th><td>Day-to-day execution within delegated authority.</td><td>Speed with control.</td></tr>
+          <tr><th scope="row">Constituent documents</th><td>Articles of association and bylaws (AD/ART in Indonesia).</td><td>Define who legally holds power.</td></tr>
+          <tr><th scope="row">Fiduciary duty</th><td>Duty of care, loyalty, and obedience owed by governing members.</td><td>Personal liability exposure.</td></tr>
+          <tr><th scope="row">Stakeholders</th><td>Beneficiaries, donors, staff, volunteers, regulators, partners, public.</td><td>Multiple accountability directions.</td></tr>
+          <tr><th scope="row">Delegation of authority</th><td>Written thresholds for who may decide and approve what.</td><td>Prevents both bottlenecks and abuse.</td></tr>
+          <tr><th scope="row">Conflict of interest</th><td>Personal interest that could improperly influence a decision.</td><td>Must be declared and managed.</td></tr>
+          <tr><th scope="row">Oversight</th><td>Independent review of management performance and compliance.</td><td>Detects drift and misconduct early.</td></tr>
+          <tr><th scope="row">Accountability</th><td>Obligation to explain decisions and accept consequences.</td><td>The core nonprofit license to operate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Use the search box above to filter rows across every table in this guide.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="principles" style="--sec-acc:var(--acc-cyan)">
+  <div class="sec-head" data-ghost="02">
+    <h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Governance principles</h2>
+    <button class="sec-anchor" type="button" data-anchor="principles" title="Copy link to this section" aria-label="Copy link to section 2: Governance principles"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Good governance codes differ in wording but converge on a small set of principles. Treat each principle as a testable practice, not a slogan: for every principle, ask what a reviewer could inspect to confirm it is real. Most codes operate on a "comply or explain" basis — an organization may deviate from a recommendation, but must document why the alternative still achieves the principle.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760" data-caption="Principles and practical tests" aria-label="Principles and practical tests">
+        <thead><tr><th scope="col">Principle</th><th scope="col">Practical test</th><th scope="col">Evidence a reviewer can inspect</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Accountability</th><td>Every decision has a named owner and an answerable forum.</td><td>Minutes, delegation matrix, annual report.</td></tr>
+          <tr><th scope="row">Transparency</th><td>Material information is published or available on request.</td><td>Published accounts, disclosure register.</td></tr>
+          <tr><th scope="row">Integrity</th><td>Conflicts are declared before decisions, not after.</td><td>Conflict-of-interest register, recusal minutes.</td></tr>
+          <tr><th scope="row">Independence</th><td>Oversight bodies can challenge management without retaliation.</td><td>Separate oversight organ, whistleblowing channel.</td></tr>
+          <tr><th scope="row">Stewardship</th><td>Assets are used only for mission, with controls over spending.</td><td>Budget approvals, audit, asset register.</td></tr>
+          <tr><th scope="row">Equity and inclusion</th><td>Affected communities can influence decisions that affect them.</td><td>Feedback mechanism, board diversity data.</td></tr>
+          <tr><th scope="row">Effectiveness</th><td>The board reviews results against strategy, not only compliance.</td><td>KPI dashboard, program evaluation reports.</td></tr>
+          <tr><th scope="row">Rule of law</th><td>Constitutions and statutes are followed even when inconvenient.</td><td>Quorum records, valid appointments, filings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout info">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    <p><strong>Governance is not bureaucracy.</strong> A small NGO can meet these principles with a three-person board, a one-page delegation table, and disciplined minutes. Scale the machinery to risk and size — never scale it to zero.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="legal-forms" style="--sec-acc:var(--acc-plum)">
+  <div class="sec-head" data-ghost="03">
+    <h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>Legal forms and where power sits</h2>
+    <button class="sec-anchor" type="button" data-anchor="legal-forms" title="Copy link to this section" aria-label="Copy link to section 3: Legal forms and where power sits"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Legal form is the first governance decision, because it fixes where ultimate authority lives. In Indonesia the two dominant vehicles are the <strong>yayasan</strong> (foundation) and the <strong>perkumpulan</strong> (association). A yayasan has no members: ultimate authority sits with its Pembina (board of patrons), and the organization is built around separated, non-distributable assets dedicated to a purpose. A perkumpulan is member-based: the general meeting of members is normally the highest authority. Common-law jurisdictions offer rough analogues — the charitable trust or foundation-like company limited by guarantee (no members' ownership, board-controlled) versus the membership association.</p>
+  <p>Under the Foundation Law (UU 16/2001 as amended by UU 28/2004), a yayasan is a legal entity whose assets may not be distributed, directly or indirectly, to its organs, employees, or interested parties (Article 5), subject to a narrow exception for full-time working Pengurus who are neither founders nor affiliated with founders or other organs. Participation in business entities is capped at 25% of the foundation's total asset value (Article 7). These rules shape board remuneration, related-party transactions, and subsidiary design.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Legal forms compared" aria-label="Legal forms compared">
+        <thead><tr><th scope="col">Form</th><th scope="col">Highest authority</th><th scope="col">Legal personality</th><th scope="col">Key governance implication</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Yayasan (Indonesia)</th><td>Pembina (patrons)</td><td>Yes, upon ministerial approval</td><td>No members; asset lock and non-distribution rules; three mandatory organs.</td></tr>
+          <tr><th scope="row">Perkumpulan, incorporated (Indonesia)</th><td>Members' general meeting</td><td>Yes, upon ministerial approval</td><td>Members elect and can remove the board; one-member-one-vote norms.</td></tr>
+          <tr><th scope="row">Unincorporated association</th><td>Members, informally</td><td>No separate personality</td><td>Office-holders bear personal liability; contracts signed personally.</td></tr>
+          <tr><th scope="row">INGO branch / representative office</th><td>Foreign parent board</td><td>Depends on host-country registration</td><td>Local advisory body may have no fiduciary power; delegation must be explicit.</td></tr>
+          <tr><th scope="row">Company limited by guarantee (common law)</th><td>Board; members hold reserve powers</td><td>Yes</td><td>Charity regulator overlay; directors carry statutory duties.</td></tr>
+          <tr><th scope="row">Charitable trust (common law)</th><td>Trustees</td><td>Usually no separate personality</td><td>Trust deed controls; trustee unanimity norms; hard to amend purpose.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">First column stays visible when the table scrolls sideways on narrow screens.</p>
+  </div>
+  <div class="callout legal">
+    <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+    <p><strong>Re-verify before relying.</strong> Statements above reflect the Foundation Law framework as of 7 December 2026. Check the current consolidated text of UU 16/2001 and UU 28/2004 and their implementing regulations (PP 63/2008 as amended by PP 2/2013) on JDIH BPK before drafting constitutions or restructuring.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="board-models" style="--sec-acc:var(--acc-amber)">
+  <div class="sec-head" data-ghost="04">
+    <h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Board governance models</h2>
+    <button class="sec-anchor" type="button" data-anchor="board-models" title="Copy link to this section" aria-label="Copy link to section 4: Board governance models"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Independent of legal form, boards adopt recognizable operating models. The right model depends on lifecycle stage, staff capacity, and risk. A founding board that does everything is appropriate at launch and dangerous at scale; a policy board that only sets ends and limits (the Carver Policy Governance approach) is powerful with a strong executive and weak with a weak one. Most NGOs evolve along this spectrum, and the transition should be a deliberate board decision recorded in minutes — not an accident of growth.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760" data-caption="Board governance models" aria-label="Board governance models">
+        <thead><tr><th scope="col">Model</th><th scope="col">Decision focus</th><th scope="col">Board role</th><th scope="col">Best fit</th><th scope="col">Watch-out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Founding / working board</th><td>Operations and strategy</td><td>Does the work alongside staff</td><td>Start-up, volunteer-run NGO</td><td>Role confusion; founder capture.</td></tr>
+          <tr><th scope="row">Governing board</th><td>Strategy, policy, oversight</td><td>Hires and monitors the executive; approves plans</td><td>Most mid-size NGOs</td><td>Drifting into micromanagement.</td></tr>
+          <tr><th scope="row">Policy board (Carver)</th><td>Ends and executive limits</td><td>Defines outcomes and prohibitions; delegates all else</td><td>Mature NGO, strong CEO</td><td>Board disengagement; weak monitoring data.</td></tr>
+          <tr><th scope="row">Collective / cooperative</th><td>Consensus of members</td><td>Rotating or shared leadership</td><td>Grassroots, member-driven groups</td><td>Slow decisions; accountability dilution.</td></tr>
+          <tr><th scope="row">Advisory board (non-fiduciary)</th><td>Advice only</td><td>No legal authority; supports the legal board</td><td>INGO country programs, networks</td><td>Mistaking advice for oversight.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Whatever the model, write down the board–management boundary: which decisions are reserved to the board (budget, borrowing, senior appointments, policy, related-party transactions), which are delegated to the executive, and what must be reported back. Section 8 turns this into a delegation matrix.</p>
+</section>
+
+<section class="doc-section" id="structures" style="--sec-acc:var(--acc-emerald)">
+  <div class="sec-head" data-ghost="05">
+    <h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Organizational structure options</h2>
+    <button class="sec-anchor" type="button" data-anchor="structures" title="Copy link to this section" aria-label="Copy link to section 5: Organizational structure options"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Structure follows strategy and funding logic. A single-program NGO usually runs a <strong>functional</strong> structure (programs, finance, operations). Multi-program NGOs shift to <strong>program divisions</strong>; grant-funded portfolios often become a <strong>matrix</strong>, where staff report to both a function head and a project lead. Networks and federations distribute authority to member organizations by design. Each option trades clarity against flexibility, and every structure needs an explicit coordination mechanism — committees, shared systems, or liaison roles — or it fragments.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Organizational structures compared" aria-label="Organizational structures compared">
+        <thead><tr><th scope="col">Structure</th><th scope="col">Coordination mechanism</th><th scope="col">Strengths</th><th scope="col">Risks</th><th scope="col">Typical NGO fit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Functional</th><td>Department heads; executive team</td><td>Clear lines; deep expertise</td><td>Silos; slow cross-program work</td><td>Single mission, one location</td></tr>
+          <tr><th scope="row">Program / divisional</th><td>Program directors; shared services</td><td>Donor-aligned accountability</td><td>Duplicated support costs</td><td>Multi-program NGO</td></tr>
+          <tr><th scope="row">Matrix</th><td>Dual reporting; RACI charts</td><td>Flexible use of scarce skills</td><td>Two-boss conflict; blurred appraisal</td><td>Grant portfolios, consultancies</td></tr>
+          <tr><th scope="row">Project-based</th><td>Project charters; PMO</td><td>Time-boxed delivery; clear budgets</td><td>Knowledge loss at closure; job insecurity</td><td>Emergency response, time-bound grants</td></tr>
+          <tr><th scope="row">Network / federated</th><td>Member assembly; secretariat</td><td>Local legitimacy; scale without hierarchy</td><td>Weak center; brand and safeguarding risk</td><td>Coalitions, national federations</td></tr>
+          <tr><th scope="row">Flat / self-managed</th><td>Peer agreements; role circles</td><td>Ownership; low overhead</td><td>Hidden power; decision fatigue</td><td>Small collectives, startups</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Two structural parameters deserve explicit board attention: <strong>span of control</strong> (how many direct reports per manager — beyond roughly seven to nine, supervision quality degrades; treat as a rule of thumb, not a law) and <strong>centralization</strong> (which decisions field offices may take locally). Both should appear in the delegation matrix rather than in folklore.</p>
+</section>
+
+<section class="doc-section" id="organs" style="--sec-acc:var(--acc-blue)">
+  <div class="sec-head" data-ghost="06">
+    <h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Governing organs in practice</h2>
+    <button class="sec-anchor" type="button" data-anchor="organs" title="Copy link to this section" aria-label="Copy link to section 6: Governing organs in practice"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>A yayasan must have three organs — <strong>Pembina</strong>, <strong>Pengurus</strong>, and <strong>Pengawas</strong> — and the law allocates powers between them. The Pembina holds the reserved powers that members would hold in an association: amending the articles, appointing and dismissing Pengurus and Pengawas, approving the annual work plan and budget, and deciding merger or dissolution. The Pengurus manages and legally represents the foundation. The Pengawas supervises and advises, and can temporarily suspend Pengurus pending a Pembina decision. In a perkumpulan, the members' meeting absorbs the reserved powers, and a board plus (usually) a supervisory body mirror the other two organs.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Governing organs and powers" aria-label="Governing organs and powers">
+        <thead><tr><th scope="col">Organ</th><th scope="col">Core powers</th><th scope="col">Limits</th><th scope="col">Typical cadence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pembina (yayasan)</th><td>Amend articles; appoint/dismiss organs; approve annual plan and budget; merger, dissolution.</td><td>Cannot manage daily operations; powers exercised in meetings or valid written resolutions.</td><td>At least annual; extraordinary as needed.</td></tr>
+          <tr><th scope="row">Pengurus (yayasan)</th><td>Manage the foundation; represent it in and out of court; prepare annual report.</td><td>Bound by articles, Pembina decisions, and budget; personal liability for culpable loss.</td><td>Continuous; reports at least annually.</td></tr>
+          <tr><th scope="row">Pengawas (yayasan)</th><td>Supervise and advise Pengurus; access records; temporary suspension power.</td><td>Cannot execute management decisions; suspension must be resolved by Pembina.</td><td>Quarterly review recommended.</td></tr>
+          <tr><th scope="row">Members' meeting (perkumpulan)</th><td>Elect/remove board; amend AD/ART; approve accountability report; strategic direction.</td><td>Quorum and notice rules in bylaws; minority protections.</td><td>Annual general meeting plus extras.</td></tr>
+          <tr><th scope="row">Association board</th><td>Execute member decisions; manage organization; represent legally.</td><td>Answerable to members; delegation limits in bylaws.</td><td>Monthly or quarterly meetings.</td></tr>
+          <tr><th scope="row">Association supervisor</th><td>Internal audit of board conduct and finances.</td><td>Reports to members, not to the board it watches.</td><td>At least annual report.</td></tr>
+          <tr><th scope="row">Executive director / CEO (staff)</th><td>Lead staff; implement strategy; manage within delegated thresholds.</td><td>Not a substitute for the legal organs; appointment by the competent organ.</td><td>Reports to board each meeting.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout legal">
+    <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+    <p><strong>Substance over titles.</strong> Naming a body "advisory" does not remove statutory powers or duties, and calling a founder "Pembina for life" does not override the articles. Map every real decision-maker to a legal organ, and re-verify organ powers against the current Foundation Law text and your own articles as of the date of any decision.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="board-composition" style="--sec-acc:var(--acc-cyan)">
+  <div class="sec-head" data-ghost="07">
+    <h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Board composition and officer roles</h2>
+    <button class="sec-anchor" type="button" data-anchor="board-composition" title="Copy link to this section" aria-label="Copy link to section 7: Board composition and officer roles"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Build the board like a portfolio: finance, legal, program, safeguarding, fundraising, and community-representation skills should all be present. Many codes suggest a small odd-numbered governing board (commonly five to nine — illustrative guidance, not a legal rule), a majority of members independent of management, staggered terms so the whole board never turns over at once, and a hard separation between chair and chief executive. In a yayasan, remember the non-distribution rule: organ service is generally unpaid, with the narrow statutory exception for qualifying full-time working Pengurus.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Officer roles and boundaries" aria-label="Officer roles and boundaries">
+        <thead><tr><th scope="col">Officer</th><th scope="col">Core duties</th><th scope="col">Must not</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chair</th><td>Set agendas with the CEO; run meetings; lead board evaluation; represent the board.</td><td>Act as a second CEO; decide alone on reserved matters.</td></tr>
+          <tr><th scope="row">Secretary</th><td>Notices, minutes, resolutions, statutory registers, filings calendar.</td><td>Alter minutes after approval; backdate records.</td></tr>
+          <tr><th scope="row">Treasurer</th><td>Oversee budgeting, reporting, reserves, audit relationship; explain finances to the board.</td><td>Personally execute payments they also approve.</td></tr>
+          <tr><th scope="row">Committee chairs</th><td>Run chartered committees; report findings and recommendations to the board.</td><td>Take decisions reserved to the full board.</td></tr>
+          <tr><th scope="row">Chief executive (staff)</th><td>Lead execution; propose strategy and budget; report honestly, including bad news.</td><td>Chair the body that appraises them; suppress adverse information.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Recruit through a nomination process, not personal networks alone: maintain a skills matrix, publish role descriptions, check conflicts and eligibility before appointment, and induct every new member with the constitution, latest audit, risk register, and delegation matrix. Set term limits in the bylaws and enforce them — perpetual boards are a governance risk even when the people are excellent.</p>
+</section>
+
+<section class="doc-section" id="committees" style="--sec-acc:var(--acc-plum)">
+  <div class="sec-head" data-ghost="08">
+    <h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Committees and delegation of authority</h2>
+    <button class="sec-anchor" type="button" data-anchor="committees" title="Copy link to this section" aria-label="Copy link to section 8: Committees and delegation of authority"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Committees do the deep work between board meetings; a delegation of authority (DoA) matrix tells management how far it may go without asking. Every committee needs a written charter — purpose, membership, authority (advisory or decision-making), quorum, and reporting duty. Every DoA needs monetary thresholds, named roles rather than named people, and a rule that splitting transactions to evade thresholds is prohibited.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Board committees at a glance" aria-label="Board committees at a glance">
+        <thead><tr><th scope="col">Committee</th><th scope="col">Purpose</th><th scope="col">Composition norm</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audit & risk</th><td>External audit relationship, internal controls, risk register, whistleblowing oversight.</td><td>Independent members; treasurer not chair.</td></tr>
+          <tr><th scope="row">Finance</th><td>Budget review, reserves, investment policy, management accounts.</td><td>Finance-literate members; treasurer typically chairs.</td></tr>
+          <tr><th scope="row">Nomination / governance</th><td>Board recruitment, evaluation, succession, governance code compliance.</td><td>Chair plus independent members.</td></tr>
+          <tr><th scope="row">Program quality</th><td>Impact evidence, evaluation plans, beneficiary feedback review.</td><td>Program experts and community representatives.</td></tr>
+          <tr><th scope="row">Safeguarding</th><td>Policy, case oversight (confidential), training compliance.</td><td>Trained members; restricted-access records.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Worked example 2 — delegation of authority matrix (illustrative)</h3>
+  <p>The matrix below is a template, not legal advice. Amounts are illustrative Indonesian rupiah; "m" means million. Roles, not individuals, hold authority, and every approval must be evidenced in writing.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Delegation of authority matrix" aria-label="Delegation of authority matrix">
+        <thead><tr><th scope="col">Decision</th><th scope="col">Program officer</th><th scope="col">Program manager</th><th scope="col">Executive director</th><th scope="col">Board</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Budgeted program purchase</th><td class="num">≤ IDR 25 m</td><td class="num">≤ IDR 100 m</td><td class="num">≤ IDR 500 m</td><td class="num">Above IDR 500 m</td></tr>
+          <tr><th scope="row">Unbudgeted spend</th><td>Not permitted</td><td class="num">≤ IDR 10 m</td><td class="num">≤ IDR 50 m</td><td class="num">Above IDR 50 m</td></tr>
+          <tr><th scope="row">Single-source award</th><td>Not permitted</td><td>Recommend only</td><td class="num">≤ IDR 100 m</td><td class="num">Above IDR 100 m</td></tr>
+          <tr><th scope="row">New fixed-term hire</th><td>Not permitted</td><td>Recommend</td><td>Approve</td><td>Policy; ED appointment</td></tr>
+          <tr><th scope="row">Bank payment release</th><td>Prepare (maker)</td><td>Verify (checker)</td><td>Approve (releaser)</td><td class="num">Dual sign above IDR 500 m</td></tr>
+          <tr><th scope="row">Receivable write-off</th><td>Not permitted</td><td>Recommend</td><td class="num">≤ IDR 5 m</td><td class="num">Above IDR 5 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Illustrative thresholds. Adopt amounts only after board approval against your budget size and risk appetite.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="decisions" style="--sec-acc:var(--acc-amber)">
+  <div class="sec-head" data-ghost="09">
+    <h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Meetings, quorum, and decisions</h2>
+    <button class="sec-anchor" type="button" data-anchor="decisions" title="Copy link to this section" aria-label="Copy link to section 9: Meetings, quorum, and decisions"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Decisions are only as valid as their process: proper notice, quorum, eligible voters, the right threshold, and a faithful record. Define in the bylaws whether quorum counts authorized seats, serving members, or eligible (non-conflicted) members, and whether majorities count votes cast, members present, or all serving members. Abstentions and recusals are different: an abstention is a choice not to vote; a recusal removes a conflicted member from the decision entirely and may change the quorum base.</p>
+  <h3>Worked example 1 — quorum and voting (single case, illustrative bylaws)</h3>
+  <p>Assume bylaws that define: quorum = more than half of serving members; ordinary resolution = majority of votes cast; articles amendment = at least two-thirds of serving members. The board has 9 authorized seats with 1 vacancy, so 8 serving members; 6 attend. One attendee is conflicted on the second resolution and recuses. All computations below use whole-member rounding (you cannot have a fraction of a voter).</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Quorum and voting worked example" aria-label="Quorum and voting worked example">
+        <thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Computation</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Serving members</th><td>Authorized seats minus vacancies</td><td>9 − 1</td><td class="num">8</td></tr>
+          <tr><th scope="row">Quorum</th><td>More than half of serving</td><td>floor(8 ÷ 2) + 1 = 5; present 6 ≥ 5</td><td>Met</td></tr>
+          <tr><th scope="row">Ordinary resolution</th><td>Majority of votes cast</td><td>4 yes + 1 no = 5 cast; abstention excluded; threshold floor(5 ÷ 2) + 1 = 3; 4 ≥ 3</td><td>Passes</td></tr>
+          <tr><th scope="row">Articles amendment</th><td>Two-thirds of serving</td><td>2/3 × 8 = 5.33 → round up to 6; only 4 yes</td><td>Fails</td></tr>
+          <tr><th scope="row">Recusal recount</th><td>Quorum on eligible serving</td><td>Eligible serving 8 − 1 = 7; floor(7 ÷ 2) + 1 = 4; eligible present 5 ≥ 4</td><td>Met</td></tr>
+          <tr><th scope="row">Post-recusal vote</th><td>Majority of votes cast</td><td>3 yes + 1 no = 4 cast; threshold floor(4 ÷ 2) + 1 = 3; 3 ≥ 3</td><td>Passes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Illustrative bylaw rules only. Your articles and the applicable law may count bases differently — check before every contested vote.</p>
+  </div>
+  <p>Minutes should record: notice and attendance, quorum confirmation, declarations of interest and recusals, the exact resolution text, vote counts, and action owners with deadlines. Approve minutes at the next meeting and store them in a tamper-evident register. Written resolutions outside meetings are valid only where the constitution and law allow them — keep the signed originals.</p>
+  <div class="callout warn">
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <p><strong>Recount after every recusal.</strong> A meeting that was quorate can lose quorum for a specific item when conflicted members leave. Record the recount in the minutes; do not let the conflicted member's presence validate the decision they influenced.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="operating-model" style="--sec-acc:var(--acc-emerald)">
+  <div class="sec-head" data-ghost="10">
+    <h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>From structure to operating model</h2>
+    <button class="sec-anchor" type="button" data-anchor="operating-model" title="Copy link to this section" aria-label="Copy link to section 10: From structure to operating model"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>An org chart shows lines; an operating model shows decisions. Translate the structure into role descriptions, a RACI map for recurring cross-functional processes (R = responsible, A = accountable, C = consulted, I = informed), and a meeting rhythm. Exactly one "A" per process row — shared accountability is no accountability. In matrix structures, agree in writing which boss appraises performance and which assigns daily work, and give staff an escalation route when the two disagree.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-620" data-caption="RACI matrix for a grant cycle" aria-label="RACI matrix for a grant cycle">
+        <thead><tr><th scope="col">Process</th><th scope="col">Board</th><th scope="col">Executive director</th><th scope="col">Finance</th><th scope="col">Programs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Grant budget design</th><td>I</td><td>A</td><td>R</td><td>C</td></tr>
+          <tr><th scope="row">Donor proposal</th><td>I</td><td>A</td><td>C</td><td>R</td></tr>
+          <tr><th scope="row">Award acceptance (above DoA)</th><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+          <tr><th scope="row">Program delivery</th><td>I</td><td>A</td><td>I</td><td>R</td></tr>
+          <tr><th scope="row">Financial reporting</th><td>C</td><td>A</td><td>R</td><td>C</td></tr>
+          <tr><th scope="row">Audit response</th><td>A</td><td>C</td><td>R</td><td>C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Illustrative mapping. Align the accountable role with your delegation matrix and legal organs.</p>
+  </div>
+  <p>Volunteers sit inside this model too: define supervision, expense rules, safeguarding duties, and what volunteers may never do (handle cash alone, represent the NGO legally, access beneficiary data without authorization). For INGOs, add a country-office governance layer: a written delegation from the parent board, a local advisory body with defined (non-fiduciary) powers, and a compliance calendar for host-country filings.</p>
+</section>
+
+<section class="doc-section" id="financial-governance" style="--sec-acc:var(--acc-blue)">
+  <div class="sec-head" data-ghost="11">
+    <h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Financial governance and controls</h2>
+    <button class="sec-anchor" type="button" data-anchor="financial-governance" title="Copy link to this section" aria-label="Copy link to section 11: Financial governance and controls"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>The board owns the financial frame: approve the annual budget, set a reserves policy, mandate segregation of duties (no one person initiates, approves, executes, and records a payment), require maker–checker payment release, and commission an audit appropriate to size and law. Under the Foundation Law's annual-report provisions, foundations receiving state aid, foreign aid, or third-party donations of IDR 500 million or more, or holding non-endowment assets of IDR 20 billion or more, must have their accounts audited by a public accountant and publish a summary in a daily newspaper — re-verify the current thresholds and publication rules before relying on them.</p>
+  <h3>Shared-cost allocation — method</h3>
+  <p>Shared pools (rent, IT, headquarters governance costs) are charged to programs on a documented driver, applied consistently:</p>
+  <p>\[ \text{Pool rate} = \frac{\text{Shared cost pool}}{\text{Total driver units}} \qquad \text{Charge}_i = \text{Pool rate} \times \text{Driver units}_i \]</p>
+  <p>\[ \text{Fully loaded cost}_i = \text{Direct cost}_i + \sum_{p} \text{Allocated pool}_{p,i} \]</p>
+  <h3>Worked example 3 — allocation matrix (illustrative, IDR)</h3>
+  <p>Programs A, B, and C occupy 200, 150, and 50 m² (400 m² total) and employ 30, 20, and 10 staff (60 total). The rent pool is IDR 80,000,000, allocated by area: rate = 80,000,000 ÷ 400 = 200,000 per m². The IT pool is IDR 60,000,000, allocated by headcount: rate = 60,000,000 ÷ 60 = 1,000,000 per staff member. Every row and column below ties exactly.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Shared-cost allocation worked example" aria-label="Shared-cost allocation worked example">
+        <thead><tr><th scope="col">Cost line (IDR)</th><th scope="col">Program A</th><th scope="col">Program B</th><th scope="col">Program C</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Direct costs</th><td class="num">300,000,000</td><td class="num">200,000,000</td><td class="num">100,000,000</td><td class="num">600,000,000</td></tr>
+          <tr><th scope="row">Rent pool — area driver</th><td class="num">40,000,000</td><td class="num">30,000,000</td><td class="num">10,000,000</td><td class="num">80,000,000</td></tr>
+          <tr><th scope="row">IT pool — headcount driver</th><td class="num">30,000,000</td><td class="num">20,000,000</td><td class="num">10,000,000</td><td class="num">60,000,000</td></tr>
+          <tr><th scope="row">Total shared allocated</th><td class="num">70,000,000</td><td class="num">50,000,000</td><td class="num">20,000,000</td><td class="num">140,000,000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Fully loaded cost</th><td class="num">370,000,000</td><td class="num">250,000,000</td><td class="num">120,000,000</td><td class="num">740,000,000</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="table-note">Illustrative figures. Check: 600,000,000 + 140,000,000 = 740,000,000; each column sums to its loaded cost.</p>
+  </div>
+  <h3>Worked example 4 — reserves gap (illustrative, IDR)</h3>
+  <p>\[ \text{Target reserves} = \frac{\text{Annual operating cost}}{12} \times \text{Months of cover} \]</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-620" data-caption="Reserves gap worked example" aria-label="Reserves gap worked example">
+        <thead><tr><th scope="col">Step</th><th scope="col">Computation</th><th scope="col">Amount (IDR)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Annual operating cost</th><td>Given</td><td class="num">2,400,000,000</td></tr>
+          <tr><th scope="row">Monthly operating cost</th><td>2,400,000,000 ÷ 12</td><td class="num">200,000,000</td></tr>
+          <tr><th scope="row">Target: 3 months of cover</th><td>200,000,000 × 3</td><td class="num">600,000,000</td></tr>
+          <tr><th scope="row">Current free reserves</th><td>Given (unrestricted, liquid)</td><td class="num">450,000,000</td></tr>
+          <tr><th scope="row">Gap</th><td>600,000,000 − 450,000,000</td><td class="num">150,000,000</td></tr>
+          <tr><th scope="row">Months to close at IDR 25 m surplus</th><td>150,000,000 ÷ 25,000,000</td><td class="num">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout warn">
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <p><strong>Restricted funds are not reserves.</strong> Count only unrestricted, liquid assets as free reserves. And never charge the same cost to two grants — allocation must be driver-based, documented, and reconcilable to the ledger.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="policies" style="--sec-acc:var(--acc-cyan)">
+  <div class="sec-head" data-ghost="12">
+    <h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Policy and documentation stack</h2>
+    <button class="sec-anchor" type="button" data-anchor="policies" title="Copy link to this section" aria-label="Copy link to section 12: Policy and documentation stack"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Governance lives in documents that someone owns, someone approves, and someone reviews on a cycle. Build the stack in dependency order: constitution first, then the board's own rules, then the policies that bind management and staff. A policy nobody has read is not a control — pair adoption with training and an acknowledgment record.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Governance document stack" aria-label="Governance document stack">
+        <thead><tr><th scope="col">Document</th><th scope="col">Owner</th><th scope="col">Approver</th><th scope="col">Review cycle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Articles / bylaws (AD/ART)</th><td>Secretary</td><td>Pembina or members' meeting</td><td>On change; verify annually</td></tr>
+          <tr><th scope="row">Board charter</th><td>Chair</td><td>Board</td><td>Annual</td></tr>
+          <tr><th scope="row">Delegation of authority matrix</th><td>Executive director</td><td>Board</td><td>Annual; on restructure</td></tr>
+          <tr><th scope="row">Code of conduct</th><td>HR</td><td>Board</td><td>Biennial</td></tr>
+          <tr><th scope="row">Conflict of interest policy + register</th><td>Secretary</td><td>Board</td><td>Annual declarations; live register</td></tr>
+          <tr><th scope="row">Whistleblowing policy</th><td>Audit & risk chair</td><td>Board</td><td>Annual</td></tr>
+          <tr><th scope="row">Safeguarding policy</th><td>Safeguarding lead</td><td>Board</td><td>Annual</td></tr>
+          <tr><th scope="row">Risk policy + register</th><td>Executive director</td><td>Board</td><td>Quarterly register review</td></tr>
+          <tr><th scope="row">Finance manual</th><td>Finance head</td><td>Board (on treasurer review)</td><td>Annual</td></tr>
+          <tr><th scope="row">Procurement policy</th><td>Operations</td><td>Board</td><td>Annual</td></tr>
+          <tr><th scope="row">HR policy</th><td>HR</td><td>Executive director within board policy</td><td>Annual</td></tr>
+          <tr><th scope="row">Data protection + retention schedule</th><td>Data protection lead</td><td>Board</td><td>Annual; on law change</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Workflow for adopting any policy: draft against a legal and donor requirement list → legal/compliance review → management consultation → board approval with minuted rationale → publish and train → schedule the review date in the governance calendar. Keep superseded versions archived; auditors will ask what rule was in force on a given date.</p>
+</section>
+
+<section class="doc-section" id="regulation" style="--sec-acc:var(--acc-plum)">
+  <div class="sec-head" data-ghost="13">
+    <h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>Regulatory and compliance regimes</h2>
+    <button class="sec-anchor" type="button" data-anchor="regulation" title="Copy link to this section" aria-label="Copy link to section 13: Regulatory and compliance regimes"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>NGOs answer to several regimes at once. The table maps the main ones in the Indonesian context to a governance owner; assign each regime a compliance calendar entry and an evidence folder. Positions below are as of 7 December 2026 and must be re-verified — labor law in particular has recently changed: the project's verified reference set records UU 27/2026 on Employment Protection as in force since 28 October 2026, repealing UU 13/2003 and parts of the UU 6/2023 labor cluster.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Compliance regimes and owners" aria-label="Compliance regimes and owners">
+        <thead><tr><th scope="col">Regime</th><th scope="col">What it requires of governance</th><th scope="col">Owner</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Legal entity (Kemenkumham)</th><td>Valid deed, approvals, organ changes registered; annual reporting per form.</td><td>Secretary</td><td>Deeds, approvals, filing receipts.</td></tr>
+          <tr><th scope="row">Foundation Law (UU 16/2001 jo. UU 28/2004)</th><td>Organ separation; asset lock; audit and publication thresholds; business-participation cap.</td><td>Board / Pengawas</td><td>Minutes, audited accounts, publication proof.</td></tr>
+          <tr><th scope="row">Tax (DJP)</th><td>NPWP; correct withholding (e.g., PPh 21 under PMK 168/2023); filings; nonprofit surplus treatment.</td><td>Finance head</td><td>Withholding slips, SPT filings, calculations.</td></tr>
+          <tr><th scope="row">Employment (UU 27/2026, re-verify)</th><td>Correct classification of staff vs contractors; contracts; social security; K3 duties.</td><td>HR</td><td>Contracts, payroll, BPJS records.</td></tr>
+          <tr><th scope="row">Data protection (UU 27/2022)</th><td>Lawful basis, consent, security, breach response for personal data.</td><td>Data protection lead</td><td>Processing register, DPIAs, incident log.</td></tr>
+          <tr><th scope="row">AML/CFT and sanctions</th><td>Partner and vendor screening; controls over cross-border funds flows.</td><td>Finance + programs</td><td>Screening logs, due-diligence files.</td></tr>
+          <tr><th scope="row">Donor agreements</th><td>Eligibility rules, procurement thresholds, reporting, audit rights, branding.</td><td>Grants manager</td><td>Compliance matrix per award; reports.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout legal">
+    <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+    <p><strong>Re-verification duty.</strong> This guide is general information, not legal or tax advice. Before acting, pull the current texts from JDIH BPK, JDIH Kemenkumham, and DJP (see References), confirm implementing regulations, and record the verification date in your compliance file. Education foundations may face special surplus-reinvestment rules — check the current Ministry of Finance regulations for your case.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="accountability" style="--sec-acc:var(--acc-amber)">
+  <div class="sec-head" data-ghost="14">
+    <h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>Stakeholder accountability and transparency</h2>
+    <button class="sec-anchor" type="button" data-anchor="accountability" title="Copy link to this section" aria-label="Copy link to section 14: Stakeholder accountability and transparency"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Because NGOs cannot rely on market signals, they must build feedback deliberately. Publish an annual report with audited finances, program results against objectives, governance disclosures (organs, remuneration policy, related-party transactions), and a risk summary. Give beneficiaries a real complaints and feedback channel — accessible, confidential where needed, with tracked resolution — and report to the board on what it says. Downward accountability is not charity public relations; it is the primary evidence that the mission is being served.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Stakeholder accountability map" aria-label="Stakeholder accountability map">
+        <thead><tr><th scope="col">Stakeholder</th><th scope="col">What they are owed</th><th scope="col">Mechanism</th><th scope="col">Frequency</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Beneficiaries / communities</th><td>Voice, safety, honest information, redress</td><td>Feedback and complaints channel; participation in design</td><td>Continuous; board review quarterly</td></tr>
+          <tr><th scope="row">Donors</th><td>Faithful use of funds; timely truthful reports</td><td>Award reports; audits; site visits</td><td>Per agreement</td></tr>
+          <tr><th scope="row">Regulators</th><td>Complete, accurate, on-time filings</td><td>Compliance calendar; statutory reports</td><td>Per statute</td></tr>
+          <tr><th scope="row">Staff and volunteers</th><td>Fair process, safety, a speak-up route</td><td>HR policy; whistleblowing channel</td><td>Continuous</td></tr>
+          <tr><th scope="row">Members (associations)</th><td>Accountability report; real voting rights</td><td>AGM; accessible records</td><td>Annual</td></tr>
+          <tr><th scope="row">General public</th><td>Basic transparency on purpose, people, money</td><td>Published annual report and accounts summary</td><td>Annual</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="failures" style="--sec-acc:var(--acc-red)">
+  <div class="sec-head" data-ghost="15">
+    <h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Failure modes and edge cases</h2>
+    <button class="sec-anchor" type="button" data-anchor="failures" title="Copy link to this section" aria-label="Copy link to section 15: Failure modes and edge cases"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Most governance failures are patterns, not surprises. Scan this list annually as a board self-assessment; each row pairs an early signal with a structural remedy. Edge cases deserve explicit rules: founder succession, related-party procurement, donor conditions that conflict with mission, dormant legal entities, and dual-hat roles where the same person governs and executes.</p>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-760 sticky-col" data-caption="Common failure modes" aria-label="Common failure modes">
+        <thead><tr><th scope="col">Failure mode</th><th scope="col">Early signal</th><th scope="col">Consequence</th><th scope="col">Remedy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Founder syndrome</th><td>No succession plan; founder overrides organs</td><td>Collapse at departure; capture</td><td>Term limits; succession plan; independent chair.</td></tr>
+          <tr><th scope="row">Rubber-stamp board</th><td>Unanimous votes; no questions in minutes</td><td>Unchecked executive risk</td><td>Board evaluation; independent members; data-first packs.</td></tr>
+          <tr><th scope="row">Undeclared related parties</th><td>Repeat awards to connected vendors</td><td>Fraud findings; donor clawback</td><td>COI register; recusal; open competition.</td></tr>
+          <tr><th scope="row">Mission drift</th><td>Portfolio follows donors, not strategy</td><td>Identity loss; overextension</td><td>Board-approved strategy filter for new grants.</td></tr>
+          <tr><th scope="row">Chair–CEO dual hat</th><td>One person sets and grades their own work</td><td>No effective oversight</td><td>Separate roles; lead independent member.</td></tr>
+          <tr><th scope="row">Dormant legal entity</th><td>No meetings or filings for years</td><td>Invalid decisions; penalties</td><td>Revive formally or dissolve properly.</td></tr>
+          <tr><th scope="row">Donor capture</th><td>One funder dictates governance terms</td><td>Independence lost</td><td>Funding diversification; reserved-powers policy.</td></tr>
+          <tr><th scope="row">Phantom branches</th><td>Field units outside HR/finance systems</td><td>Safeguarding and fraud exposure</td><td>Register all units; minimum control package.</td></tr>
+          <tr><th scope="row">Over-centralization</th><td>Every purchase needs HQ signature</td><td>Paralysis; rule-breaking workarounds</td><td>Delegation matrix with real thresholds.</td></tr>
+          <tr><th scope="row">Safeguarding blind spot</th><td>No channel; cases handled informally</td><td>Harm to people; existential scandal</td><td>Policy, trained focal points, confidential reporting.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout danger">
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <p><strong>Related-party transactions are the highest-risk zone.</strong> In a yayasan they can also breach the statutory asset lock. Require declaration before discussion, recusal from the decision, arm's-length pricing evidence, and disclosure in the annual report — every time, without exceptions for seniority.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-emerald)">
+  <div class="sec-head" data-ghost="16">
+    <h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Implementation roadmap and KPIs</h2>
+    <button class="sec-anchor" type="button" data-anchor="roadmap" title="Copy link to this section" aria-label="Copy link to section 16: Implementation roadmap and KPIs"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>A workable first-year sequence for an NGO formalizing its governance:</p>
+  <ul>
+    <li><strong>Days 0–30 — Establish legitimacy.</strong> Verify deeds, organ appointments, and filings; map every real decision-maker to a legal organ; open the conflict-of-interest register; fix the meeting calendar.</li>
+    <li><strong>Days 31–90 — Set the frame.</strong> Adopt board charter, delegation matrix, finance manual essentials (maker–checker, procurement thresholds), and the whistleblowing channel; approve a reserves policy.</li>
+    <li><strong>Days 91–180 — Wire the machinery.</strong> Stand up audit & risk and finance committees with charters; build the risk register and compliance calendar; train staff on the DoA; launch the beneficiary feedback channel.</li>
+    <li><strong>Days 181–365 — Prove it works.</strong> Run a board self-evaluation; commission the audit where required; publish the annual report; review KPIs below and reset targets.</li>
+  </ul>
+  <div class="table-shell">
+    <div class="table-container">
+      <table class="doc-table tw-680" data-caption="Governance KPIs" aria-label="Governance KPIs">
+        <thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Target (illustrative)</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Board attendance</th><td>Members present ÷ eligible seats, averaged per meeting</td><td class="num">≥ 75%</td><td>Minutes</td></tr>
+          <tr><th scope="row">COI declaration coverage</th><td>Current annual declarations ÷ obligated persons</td><td class="num">100%</td><td>COI register</td></tr>
+          <tr><th scope="row">Meeting cadence adherence</th><td>Meetings held ÷ meetings scheduled</td><td class="num">≥ 90%</td><td>Governance calendar</td></tr>
+          <tr><th scope="row">Policy currency</th><td>Policies within review date ÷ all policies</td><td class="num">100%</td><td>Policy register</td></tr>
+          <tr><th scope="row">Audit findings closure</th><td>Findings closed on time ÷ findings due</td><td class="num">≥ 90%</td><td>Audit tracker</td></tr>
+          <tr><th scope="row">Complaint resolution time</th><td>Median days from receipt to documented resolution</td><td class="num">≤ 30 days</td><td>Feedback log</td></tr>
+          <tr><th scope="row">Reserves cover</th><td>Free reserves ÷ monthly operating cost</td><td class="num">≥ 3 months</td><td>Management accounts</td></tr>
+          <tr><th scope="row">Filing punctuality</th><td>Statutory filings on time ÷ filings due</td><td class="num">100%</td><td>Compliance calendar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout success">
+    <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+    <p><strong>Sequence matters.</strong> Legitimacy before policy, policy before delegation, delegation before scale. A structure built on invalid appointments or unfiled deeds inherits every defect above it.</p>
+  </div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+  <div class="sec-head" data-ghost="17">
+    <h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References and re-verification</h2>
+    <button class="sec-anchor" type="button" data-anchor="references" title="Copy link to this section" aria-label="Copy link to section 17: References and re-verification"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+  </div>
+  <p>Primary and official sources for the regulatory statements in this guide. Links marked as carried over from the project's reference set were verified when that set was compiled; live reachability was not re-tested during this compilation. Plain cards name controlling documents whose exact record URLs were not verified in this session — locate them on the named official portal.</p>
+  <ol class="ref-list">
+    <li class="ref-card">
+      <a href="https://peraturan.bpk.go.id/Details/44893/uu-no-16-tahun-2001" target="_blank" rel="noopener noreferrer">UU Nomor 16 Tahun 2001 tentang Yayasan<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span>
+      <p>Foundation Law: organs, asset lock (Article 5), business-participation cap (Article 7), audit and reporting provisions. Amended by UU 28/2004 — always read together. URL carried over from the project reference set.</p>
+    </li>
+    <li class="ref-card plain">
+      <span class="ref-title">UU Nomor 28 Tahun 2004 (amendment to the Foundation Law)</span>
+      <p>Locate on JDIH BPK (peraturan.bpk.go.id) by searching "UU No. 28 Tahun 2004". Introduces the working-Pengurus remuneration exception and clarifies the 25% participation cap. Exact record URL not verified in this session.</p>
+    </li>
+    <li class="ref-card plain">
+      <span class="ref-title">PP Nomor 63 Tahun 2008 jo. PP Nomor 2 Tahun 2013 (implementing regulations)</span>
+      <p>Implementation of the Foundation Law, including initial-asset and organ procedures. Locate on JDIH BPK or peraturan.go.id. Re-verify current consolidated text.</p>
+    </li>
+    <li class="ref-card plain">
+      <span class="ref-title">UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi</span>
+      <p>Personal Data Protection Law: lawful basis, data-subject rights, breach duties. Locate on JDIH BPK or peraturan.go.id; check implementing regulations and any amendments.</p>
+    </li>
+    <li class="ref-card">
+      <a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener noreferrer">UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span>
+      <p>Employment Protection Law recorded in the project reference set as in force since 28 October 2026, repealing UU 13/2003 and parts of the UU 6/2023 labor cluster. Governs staff classification and employer duties. URL carried over; re-verify.</p>
+    </li>
+    <li class="ref-card">
+      <a href="https://www.pajak.go.id/id/peraturan/wj1rkowdL2-168-tahun-2023" target="_blank" rel="noopener noreferrer">PMK Nomor 168 Tahun 2023 (DJP)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pajak.go.id</span>
+      <p>Withholding of income tax on employment, services, and activities of individuals — relevant to payroll and non-employee payments governance. URL carried over from the project reference set.</p>
+    </li>
+    <li class="ref-card">
+      <a href="https://www.charitygovernancecode.org" target="_blank" rel="noopener noreferrer">Charity Governance Code (England)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">charitygovernancecode.org</span>
+      <p>Widely used voluntary code covering organizational purpose, leadership, integrity, decision-making, risk, board effectiveness, and equality/diversity/inclusion. Well-known stable site; not fetched during this compilation.</p>
+    </li>
+    <li class="ref-card plain">
+      <span class="ref-title">Kemenkumham — legal-entity administration (AHU) and JDIH</span>
+      <p>Registration and approval of yayasan and perkumpulan legal entities, organ-change filings, and regulation texts. Start at kemenkumham.go.id and its AHU/JDIH portals; exact deep links not verified in this session.</p>
+    </li>
+  </ol>
+  <div class="callout info">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    <p><strong>Usage note.</strong> This guide is general operational information, not legal or tax advice for a specific organization. Before adopting any rule here, check the full current statute texts, implementing regulations, your legal form and articles, donor agreements, and the facts of the actual decision — and record the verification date.</p>
+  </div>
+</section>
+
+<div class="closing-block" id="summary">
+  <div class="sec-head">
+    <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Summary</h2>
+  </div>
+  <div class="closing-panel">
+    <p>Choose the legal form deliberately, because it fixes where power sits. Match the board model to your lifecycle, and the operating structure to your strategy and funding. Write the boundary between governance and management into a charter and a delegation matrix; run meetings whose quorum, recusals, and votes would survive an audit; control money with segregation of duties, driver-based allocation, and a reserves policy; and close the loop with real accountability to beneficiaries, donors, regulators, and the public. Review the failure-mode list annually, track a handful of governance KPIs, and re-verify every regulatory statement against primary sources before you act on it.</p>
+    <p class="principle">Structure serves mission; governance protects both. Never let the chart substitute for the decision rights, and never let urgency substitute for the record.</p>
+  </div>
+  <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</div>
+
+</main>
+
+<footer>
+  <p>Reference guide • NGO Organizational Structures and Governance • Authored content compiled 7 December 2026 • <span data-count="footer-inventory">17 sections · 18 tables</span></p>
+  <p>Tables Viewer v2.1 · Shared assets linked from assets/ (style_chat.css · script_chat.js · xlsx.full.min.js loaded on demand) · MathJax via CDN · Figures illustrative; regulatory position as of the reference date — re-verify before use.</p>
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script>
+/* Derived values computed from the final assembled document (runs before the
+   viewer engine so its toolbars/exports read the numbered captions). */
+(function(){
+  var d=document;
+  var tables=[].slice.call(d.querySelectorAll('#mainContent .doc-table'));
+  var seen={};
+  tables.forEach(function(t,i){
+    var base=t.getAttribute('data-caption')||('Table '+(i+1));
+    var cap='Table '+(i+1)+' \u00B7 '+base;
+    if(seen[cap]){cap+=' ('+(i+1)+')';}
+    seen[cap]=1;
+    t.setAttribute('data-caption',cap);
+    t.setAttribute('aria-label',cap);
+  });
+  var ns=d.querySelectorAll('#mainContent .doc-section').length;
+  var nl=d.querySelectorAll('#tocBar a[href^="#"]').length;
+  var nt=tables.length;
+  var inv=ns+' sections \u00B7 '+nt+' tables';
+  var a=d.querySelector('[data-count="inventory"]'); if(a)a.textContent=inv;
+  var b=d.querySelector('[data-count="footer-inventory"]'); if(b)b.textContent=inv;
+  if(nl!==ns&&window.console&&console.warn)console.warn('TOC/section mismatch:',nl,'links vs',ns,'sections');
+})();
+</script>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
