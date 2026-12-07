@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<!--
+  Chat_0008_Critical_Thinking_Logical_Reasoning.html — Tables Viewer v2.1
+  Type     : Authored reference guide (Mode G) — not a conversation transcript.
+  Location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\
+  Assets   : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\assets\
+             style_chat.css · script_chat.js · xlsx.full.min.js (lazy-loaded by the engine)
+  Generated: 7 December 2026 · Language: English
+  Sequence : UNVERIFIED at build time (project directory not reachable from the build
+             environment); rename to the next free Chat_XXXX if 0008 is already taken.
+
+  REPAIR NOTE (shared assets are reused unmodified)
+  assets/style_chat.css carries the benchmark's <noscript> fallback inside "@media all",
+  forcing .tv-search-wrap, .theme-btn, .hero-actions, #backToTop, .sec-anchor to
+  display:none even with JavaScript running. The screen-only repair layer below restores
+  them when scripting is active (html.js is set pre-paint), keeps the real no-JS fallback
+  intact (also restated in a proper <noscript><style> block), and stops the author
+  "button{display:inline-flex}" rule from overriding [hidden] on #searchClear/#searchCount.
+  Page-scoped additions: root overflow-x clip with hidden fallback; overflow-wrap:anywhere
+  on prose; hero-watermark hidden across its full escape interval (<=1000px); the closing
+  summary sits outside the .doc-section set so TOC/section parity holds; an #daftar-isi
+  anchor point exists so the Contents links resolve without JS. No asset file is edited.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A comprehensive English reference guide to critical thinking and logical reasoning: evaluating arguments, identifying fallacies, deductive and inductive reasoning, causal evidence, probability and Bayes, cognitive biases, and a repeatable evaluation workflow.">
+<title>Critical Thinking and Logical Reasoning</title>
+
+<link rel="stylesheet" href="assets/style_chat.css">
+
+<style>
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+}
+/* ── Containment (computed): root clip with fallback; wrap long tokens ─────── */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.bubble,.callout p,.ref-card,.ref-card p,.ref-card a,
+.table-toolbar-label,.closing-panel p,.hero .lead,.toc-brand-text{overflow-wrap:anywhere}
+.hero-quicklinks{flex-wrap:wrap}
+.hero-actions,.hero-quicklinks{min-width:0}
+/* Watermark right:-30px on the 920px column escapes the viewport below ~932px
+   (plus rotation slack) — hide across the entire interval, not just <=900px. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* Closing summary is authored guide content, outside the navigable section set. */
+#closing{position:relative;margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+@media print{#closing{margin:22px 0}}
+</style>
+<noscript><style>
+/* True no-JS fallback (correct placement; the shared CSS also carries a copy). */
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+<script>
+/* Pre-paint bootstrap: marks scripting as available (gates the repair layer)
+   and applies the stored theme before first paint. The full engine stays external. */
+(function(){var d=document.documentElement;d.className+=" js";
+try{var m=localStorage.getItem("uiMode");
+if(m==="dark")d.setAttribute("data-theme","dark");
+else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+</head>
+
+<body>
+
+<!-- ── icon sprite (symbols copied verbatim from the benchmark) ────────────── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#foundations">Skip to content</a>
+
+<!-- ── sticky header · brand + search + theme + TOC ────────────────────────── -->
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>16 sections</span></span>
+      </a>
+
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search document..." autocomplete="off" spellcheck="false" aria-label="Search document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+
+    </div>
+
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#foundations" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>What critical thinking is</a></li>
+          <li style="--i:1"><a class="toc-link" href="#anatomy" style="--acc:var(--acc-blue-2)"><span class="toc-num">2</span>Anatomy of an argument</a></li>
+          <li style="--i:2"><a class="toc-link" href="#evaluation" style="--acc:var(--acc-cyan)"><span class="toc-num">3</span>Evaluating arguments</a></li>
+          <li style="--i:3"><a class="toc-link" href="#deduction" style="--acc:var(--acc-emerald)"><span class="toc-num">4</span>Deductive reasoning</a></li>
+          <li style="--i:4"><a class="toc-link" href="#formal-fallacies" style="--acc:var(--acc-red)"><span class="toc-num">5</span>Formal fallacies</a></li>
+          <li style="--i:5"><a class="toc-link" href="#induction" style="--acc:var(--acc-amber)"><span class="toc-num">6</span>Inductive reasoning</a></li>
+          <li style="--i:6"><a class="toc-link" href="#causal" style="--acc:var(--acc-plum)"><span class="toc-num">7</span>Causal reasoning</a></li>
+          <li style="--i:7"><a class="toc-link" href="#probability" style="--acc:var(--acc-cyan)"><span class="toc-num">8</span>Probability &amp; Bayes</a></li>
+          <li style="--i:8"><a class="toc-link" href="#relevance-fallacies" style="--acc:var(--acc-amber)"><span class="toc-num">9</span>Relevance fallacies</a></li>
+          <li style="--i:9"><a class="toc-link" href="#presumption-fallacies" style="--acc:var(--acc-red)"><span class="toc-num">10</span>Presumption &amp; ambiguity</a></li>
+          <li style="--i:10"><a class="toc-link" href="#weak-induction" style="--acc:var(--acc-plum)"><span class="toc-num">11</span>Weak induction</a></li>
+          <li style="--i:11"><a class="toc-link" href="#biases" style="--acc:var(--acc-blue)"><span class="toc-num">12</span>Biases &amp; heuristics</a></li>
+          <li style="--i:12"><a class="toc-link" href="#workflow" style="--acc:var(--acc-blue-2)"><span class="toc-num">13</span>Evaluation workflow</a></li>
+          <li style="--i:13"><a class="toc-link" href="#practice" style="--acc:var(--acc-emerald)"><span class="toc-num">14</span>Practice exercises</a></li>
+          <li style="--i:14"><a class="toc-link" href="#habits" style="--acc:var(--acc-cyan)"><span class="toc-num">15</span>Arguments &amp; habits</a></li>
+          <li style="--i:15"><a class="toc-link" href="#references" style="--acc:var(--acc-amber)"><span class="toc-num">16</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+
+  <!-- ── hero ──────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>&#8756;</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide &bull; Reasoning skills</p>
+    <h1>Critical Thinking and Logical Reasoning</h1>
+    <p class="lead">A comprehensive guide to evaluating arguments, identifying fallacies, and reasoning deductively and inductively &mdash; from the anatomy of an argument to truth tables, base rates, causal evidence, cognitive biases, and a repeatable evaluation workflow with practice exercises.</p>
+
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Scope: Arguments &bull; Fallacies &bull; Deduction &amp; induction</li>
+    </ul>
+
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF
+      </button>
+      <button id="copyTextBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text
+      </button>
+    </div>
+
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>References</a>
+    </div>
+
+    <noscript>
+      <div class="callout warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>JavaScript is disabled.</strong> The full document remains readable and printable. Search, the theme toggle, copy buttons, and Excel export require JavaScript.</p>
+      </div>
+    </noscript>
+
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
+  </section>
+
+  <section id="foundations" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">1.</span> What critical thinking is</h2>
+      <button class="sec-anchor" type="button" data-anchor="foundations" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Critical thinking is <strong>careful, goal-directed thinking</strong>: thinking that aims to decide what to believe or do, tries to meet standards of adequacy and accuracy, and actually meets them well enough for the question at hand. The philosopher John Dewey, who called it <em>reflective thinking</em>, defined it as the &ldquo;active, persistent and careful consideration of any belief or supposed form of knowledge in the light of the grounds that support it, and the further conclusions to which it tends&rdquo; (<em>How We Think</em>, 1910). Logical reasoning is its engine: the disciplined movement from premises to conclusions, evaluated by the standards of deduction and induction.</p>
+    <p>Critical thinking is <em>not</em> mere negativity or fault-finding, not cynicism, not the mechanical application of an algorithm, and not critique driven by a fixed ideology. It applies to your own beliefs as rigorously as to other people&rsquo;s claims, and it includes <strong>constructing</strong> good arguments, not only appraising them.</p>
+    <h3>What a critical thinker brings to a question</h3>
+    <ul>
+      <li><strong>Knowledge:</strong> of logic, probability, evidence, common fallacies and biases, and of the subject matter itself.</li>
+      <li><strong>Abilities:</strong> identifying arguments, analyzing structure, testing validity and strength, judging sources, drawing and revising conclusions.</li>
+      <li><strong>Dispositions:</strong> attentiveness, a habit of inquiry, open-mindedness, willingness to suspend judgment, confidence in reason, and the courage to change your mind.</li>
+    </ul>
+    <p>Working standards you can apply to any piece of thinking: <strong>clarity</strong> (what exactly is being claimed?), <strong>accuracy</strong> (is it true?), <strong>precision</strong> (how much, how often, compared with what?), <strong>relevance</strong> (does it bear on the question?), <strong>depth and breadth</strong> (are complexities and alternatives addressed?), <strong>logic</strong> (do the parts fit together?), and <strong>fairness</strong> (are opposing views represented honestly?).</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Core vocabulary of argument analysis" aria-label="Core vocabulary of critical thinking and logical reasoning">
+          <thead>
+            <tr><th scope="col">Term</th><th scope="col">Working definition</th><th scope="col">Quick example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claim</strong></td><td>A statement asserted as true (or false); it has a truth value.</td><td>&ldquo;The policy reduced costs.&rdquo;</td></tr>
+            <tr><td><strong>Argument</strong></td><td>A set of claims (premises) offered in support of another claim (the conclusion).</td><td>&ldquo;Costs fell after the policy; nothing else changed; so the policy worked.&rdquo;</td></tr>
+            <tr><td><strong>Premise</strong></td><td>A claim offered as a reason within an argument.</td><td>&ldquo;Nothing else changed.&rdquo;</td></tr>
+            <tr><td><strong>Conclusion</strong></td><td>The claim the argument is trying to establish.</td><td>&ldquo;The policy worked.&rdquo;</td></tr>
+            <tr><td><strong>Inference</strong></td><td>The logical step from premises to conclusion.</td><td>Moving from the two reasons to the verdict.</td></tr>
+            <tr><td><strong>Validity</strong></td><td>Deductive form is truth-preserving: true premises cannot yield a false conclusion.</td><td>All A are B; x is A; so x is B.</td></tr>
+            <tr><td><strong>Soundness</strong></td><td>A deductive argument that is valid <em>and</em> has all true premises.</td><td>The syllogism above with actually true premises.</td></tr>
+            <tr><td><strong>Strength</strong></td><td>Inductive support: the premises make the conclusion probable.</td><td>A large random sample supports a population estimate.</td></tr>
+            <tr><td><strong>Cogency</strong></td><td>An inductive argument that is strong <em>and</em> has all true premises.</td><td>The sample estimate with verified data.</td></tr>
+            <tr><td><strong>Fallacy</strong></td><td>A recurring pattern of faulty reasoning that tends to persuade anyway.</td><td>Attacking the speaker instead of the argument.</td></tr>
+            <tr><td><strong>Heuristic</strong></td><td>A fast mental shortcut that usually works but can misfire.</td><td>Judging frequency by how easily examples come to mind.</td></tr>
+            <tr><td><strong>Bias</strong></td><td>A systematic tilt in judgment away from accuracy.</td><td>Seeking only evidence that confirms your view.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Use the search box above to filter rows across every table in this document; use the Copy and Excel buttons to take any table with you.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Skill and character.</strong> Knowing the rules of logic is not enough. Critical thinking also requires the disposition to use them &mdash; especially when the conclusion you are testing is one you want to be true.</p>
+    </div>
+  </section>
+
+  <section id="anatomy" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">2.</span> Anatomy of an argument</h2>
+      <button class="sec-anchor" type="button" data-anchor="anatomy" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>An argument is not a quarrel. It is a structure: one or more <strong>premises</strong> offered as reasons for a <strong>conclusion</strong>. The first skill of evaluation is extraction &mdash; finding that structure inside ordinary prose, where premises may come after the conclusion, remain unstated, or hide among background information.</p>
+    <h3>Finding the parts</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Premise and conclusion indicator words" aria-label="Indicator words that signal premises and conclusions">
+          <thead>
+            <tr><th scope="col">Premise indicators (reasons follow)</th><th scope="col">Conclusion indicators (claim follows)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>because, since, for, given that</td><td>therefore, thus, hence, so</td></tr>
+            <tr><td>as shown by, for the reason that</td><td>consequently, it follows that</td></tr>
+            <tr><td>in view of, assuming that</td><td>which shows that, we may infer</td></tr>
+            <tr><td>the evidence is, follows from</td><td>proves that, entails that</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">No indicator? Ask which claim the rest of the passage is trying to get you to accept.</p>
+    <p>Indicator words are hints, not guarantees: &ldquo;since&rdquo; can be temporal, and many arguments have no indicators at all. Ask instead: <em>what is being urged on me, and what reasons am I being given to accept it?</em></p>
+    <h3>Arguments versus their look-alikes</h3>
+    <ul>
+      <li><strong>Argument:</strong> tries to establish <em>that</em> a claim is true. &ldquo;The bridge is unsafe: inspections found cracks in three supports.&rdquo;</li>
+      <li><strong>Explanation:</strong> takes the fact for granted and says <em>why</em> it happened. &ldquo;The bridge cracked because de-icing salt corroded the steel.&rdquo;</li>
+      <li><strong>Assertion / report:</strong> states a claim without offering support. &ldquo;The bridge is unsafe.&rdquo;</li>
+      <li><strong>Conditional:</strong> &ldquo;If the bridge is unsafe, it will be closed&rdquo; asserts neither part; it is not by itself an argument.</li>
+    </ul>
+    <h3>Standardization: a worked example</h3>
+    <p>Passage: &ldquo;We should not adopt the four-day week. Productivity would fall, and if productivity falls the company cannot stay competitive.&rdquo; Rewritten in standard form:</p>
+    <ol>
+      <li><strong>P1:</strong> A four-day week would reduce productivity.</li>
+      <li><strong>P2:</strong> If productivity falls, the company cannot stay competitive.</li>
+      <li><strong>P3 (implicit):</strong> A company that cannot stay competitive should not adopt the change.</li>
+      <li><strong>C:</strong> We should not adopt the four-day week.</li>
+    </ol>
+    <p>Standardizing exposes the hidden premise P3 and isolates the empirical weak point P1 &mdash; which trials of shorter weeks often contradict. Arguments with unstated premises are <strong>enthymemes</strong>; supplying the missing premise charitably (the most plausible version the arguer could accept) is part of fair evaluation.</p>
+    <h3>How premises combine</h3>
+    <ul>
+      <li><strong>Linked support:</strong> premises work together; knocking out one collapses the inference (P1 + P2 above).</li>
+      <li><strong>Convergent support:</strong> premises give independent reasons; knocking out one leaves the others standing (&ldquo;It is cheap, and it is durable, and it is safe &mdash; buy it&rdquo;).</li>
+    </ul>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Reconstruct before you evaluate.</strong> Judge the strongest faithful version of an argument, not a careless paraphrase of it. Attacking a weakened version you created yourself is the straw man fallacy &mdash; covered in section 9.</p>
+    </div>
+  </section>
+
+  <section id="evaluation" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="h-num">3.</span> Evaluating arguments: core criteria</h2>
+      <button class="sec-anchor" type="button" data-anchor="evaluation" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Once an argument is standardized, evaluation asks two different kinds of questions: <em>is the inference good?</em> and <em>are the premises good?</em> The first question has two regimes, because there are two standards of inference:</p>
+    <ul>
+      <li><strong>Deductive:</strong> is the argument <strong>valid</strong> (truth-preserving)? If valid and the premises are true, it is <strong>sound</strong>.</li>
+      <li><strong>Inductive:</strong> is the argument <strong>strong</strong> (premises make the conclusion probable)? If strong and the premises are true, it is <strong>cogent</strong>.</li>
+    </ul>
+    <h3>The ARG test for premises</h3>
+    <p>A widely used informal-logic test asks whether each premise is:</p>
+    <ul>
+      <li><strong>A &mdash; Acceptable:</strong> would a reasonable, informed person grant it? Check evidence, source credibility, and consistency with what is well established.</li>
+      <li><strong>R &mdash; Relevant:</strong> does it actually bear on the truth of the conclusion? True but irrelevant premises fail here.</li>
+      <li><strong>G &mdash; (sufficiently) Good grounds:</strong> do the premises, taken together, provide enough support &mdash; enough cases, the right cases, no ignored counterevidence?</li>
+    </ul>
+    <h3>Two indispensable techniques</h3>
+    <p><strong>Counterexample.</strong> To refute a deductive form, describe a possible situation where the premises are true and the conclusion false. To challenge a generalization, find one clear exception. <strong>Charity and steelmanning.</strong> Reconstruct the argument in its strongest plausible form; if you can defeat the steelman, your critique is worth far more than defeating a weak phrasing.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Ten-question argument evaluation checklist" aria-label="Checklist for evaluating any argument">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Question to ask</th><th scope="col">Red flag</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>What exactly is the conclusion?</td><td>Vague, shifting, or unstated thesis</td></tr>
+            <tr><td class="idx">2</td><td>What premises are offered, and which are hidden?</td><td>Smuggled assumptions doing the real work</td></tr>
+            <tr><td class="idx">3</td><td>Is the argument meant as deduction or induction?</td><td>Certainty claimed from mere probability</td></tr>
+            <tr><td class="idx">4</td><td>If deductive: is the form valid?</td><td>Affirming the consequent, denying the antecedent</td></tr>
+            <tr><td class="idx">5</td><td>If inductive: is the support strong?</td><td>Small, biased, or cherry-picked samples</td></tr>
+            <tr><td class="idx">6</td><td>Are the premises acceptable (true, credible)?</td><td>Dubious statistics, anonymous authority</td></tr>
+            <tr><td class="idx">7</td><td>Are the premises relevant to this conclusion?</td><td>Personal attacks, emotional diversion</td></tr>
+            <tr><td class="idx">8</td><td>Is the evidence sufficient and representative?</td><td>Anecdotes standing in for data</td></tr>
+            <tr><td class="idx">9</td><td>What is the best objection or alternative?</td><td>Opposing views ignored or caricatured</td></tr>
+            <tr><td class="idx">10</td><td>What follows &mdash; accept, reject, or suspend?</td><td>A verdict stronger than the evidence allows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">A verdict can be partial: accept the conclusion with lowered confidence, or suspend judgment pending better evidence.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Suspension is a result.</strong> &ldquo;The evidence does not yet decide this&rdquo; is a legitimate, often correct outcome. Forced binary verdicts under uncertainty are themselves a reasoning error (false dilemma, section 10).</p>
+    </div>
+  </section>
+
+  <section id="deduction" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">4.</span> Deductive reasoning</h2>
+      <button class="sec-anchor" type="button" data-anchor="deduction" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>A deductive argument aims at <strong>truth preservation</strong>: if the premises are true, the conclusion <em>must</em> be true. An argument is <strong>valid</strong> when there is no possible situation in which all premises are true and the conclusion false. Validity is about <em>form</em>, not content: an argument can be valid with false premises, and invalid with a true conclusion. A <strong>sound</strong> argument is valid <em>and</em> has all true premises &mdash; only soundness guarantees the conclusion.</p>
+    <h3>The workhorse forms</h3>
+    <p>With \(p\) and \(q\) standing for statements, the conditional \(p \to q\) reads &ldquo;if p then q&rdquo;. Modus ponens, the most common valid step, is:</p>
+    \[ p \to q,\quad p \;\;\therefore\;\; q \]
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Six valid deductive argument forms" aria-label="Valid deductive argument forms with examples">
+          <thead>
+            <tr><th scope="col">Form</th><th scope="col">Schema (Unicode)</th><th scope="col">Everyday example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Modus ponens</strong></td><td>p → q; p; ∴ q</td><td>If it rains, the match is cancelled. It is raining. So the match is cancelled.</td></tr>
+            <tr><td><strong>Modus tollens</strong></td><td>p → q; ¬q; ∴ ¬p</td><td>If the alarm is armed, it sounds on entry. It did not sound. So it was not armed.</td></tr>
+            <tr><td><strong>Hypothetical syllogism</strong></td><td>p → q; q → r; ∴ p → r</td><td>If sales fall, budgets shrink; if budgets shrink, hiring stops. So if sales fall, hiring stops.</td></tr>
+            <tr><td><strong>Disjunctive syllogism</strong></td><td>p ∨ q; ¬p; ∴ q</td><td>The fault is in the sensor or the cable. It is not the sensor. So it is the cable.</td></tr>
+            <tr><td><strong>Constructive dilemma</strong></td><td>(p → q) ∧ (r → s); p ∨ r; ∴ q ∨ s</td><td>Either we launch now or delay; launching risks bugs, delaying loses the market. So we risk bugs or lose the market.</td></tr>
+            <tr><td><strong>Reductio ad absurdum</strong></td><td>Assume ¬p; derive contradiction; ∴ p</td><td>Assume √2 is rational; derive an impossible fraction in lowest terms; so √2 is irrational.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Schemas use Unicode: → if-then, ¬ not, ∧ and, ∨ or, ∴ therefore. Tables export cleanly as text or Excel.</p>
+    <h3>Categorical reasoning</h3>
+    <p>Classical syllogisms reason about classes: &ldquo;All mammals are warm-blooded; all whales are mammals; therefore all whales are warm-blooded&rdquo; (the valid form logicians call <em>Barbara</em>). Test such arguments with Venn diagrams or by hunting a counterexample: can you picture all premises true and the conclusion false? If yes, the form fails.</p>
+    <h3>Truth tables: the mechanical test</h3>
+    <p>For statement logic, a truth table checks every assignment of truth values. The conditional \(p \to q\) is false in exactly one row: true antecedent, false consequent. The full matrix for the standard connectives:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Truth-table matrix for the standard connectives" aria-label="Truth table for negation, conjunction, disjunction, conditional, biconditional">
+          <thead>
+            <tr><th scope="col">p</th><th scope="col">q</th><th scope="col">¬p</th><th scope="col">p ∧ q</th><th scope="col">p ∨ q</th><th scope="col">p → q</th><th scope="col">p ↔ q</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">T</td><td class="num">T</td><td class="num">F</td><td class="num">T</td><td class="num">T</td><td class="num">T</td><td class="num">T</td></tr>
+            <tr><td class="num">T</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">T</td><td class="num">F</td><td class="num">F</td></tr>
+            <tr><td class="num">F</td><td class="num">T</td><td class="num">T</td><td class="num">F</td><td class="num">T</td><td class="num">T</td><td class="num">F</td></tr>
+            <tr><td class="num">F</td><td class="num">F</td><td class="num">T</td><td class="num">F</td><td class="num">F</td><td class="num">T</td><td class="num">T</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Computed mechanically: the conditional fails only in row 2 (p = T, q = F) &mdash; the only false conditional.</p>
+    <p>To test an argument, add columns for each premise and the conclusion: if <strong>no row</strong> shows all premises true and the conclusion false, the argument is valid. Note also the equivalence that powers indirect proof: \(p \to q \;\equiv\; \neg q \to \neg p\) (a conditional and its contrapositive always match).</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Validity is formal.</strong> &ldquo;All cats are robots; all robots purr; so all cats purr&rdquo; is valid but unsound. Do not reject an argument&rsquo;s logic because its premises are false &mdash; and do not accept its conclusion because its logic is flawless.</p>
+    </div>
+  </section>
+
+  <section id="formal-fallacies" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg></span><span class="h-num">5.</span> Formal fallacies and conditional traps</h2>
+      <button class="sec-anchor" type="button" data-anchor="formal-fallacies" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Formal fallacies are invalid argument <em>forms</em> &mdash; errors you can detect from structure alone, without knowing the subject. Most everyday cases involve conditionals, so first fix the vocabulary:</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Necessary versus sufficient.</strong> In &ldquo;if p then q&rdquo;, p is <em>sufficient</em> for q, and q is <em>necessary</em> for p. Oxygen is necessary for fire, not sufficient: finding oxygen does not prove fire, but absence of oxygen rules fire out.</p>
+    </div>
+    <p>From \(p \to q\): the <strong>contrapositive</strong> \(\neg q \to \neg p\) is equivalent (valid to infer); the <strong>converse</strong> \(q \to p\) and the <strong>inverse</strong> \(\neg p \to \neg q\) are <em>not</em> equivalent. Treating them as equivalent produces the two classic conditional fallacies below.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Five formal fallacies with counterexamples" aria-label="Formal fallacies: invalid argument forms and counterexamples">
+          <thead>
+            <tr><th scope="col">Fallacy</th><th scope="col">Invalid schema</th><th scope="col">Counterexample (true premises, false conclusion)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Affirming the consequent</strong></td><td>p → q; q; ∴ p</td><td>If it is a dog, it is a mammal. It is a mammal. So it is a dog. (It could be a cat.)</td></tr>
+            <tr><td><strong>Denying the antecedent</strong></td><td>p → q; ¬p; ∴ ¬q</td><td>If it is a dog, it is a mammal. It is not a dog. So it is not a mammal. (A cat again.)</td></tr>
+            <tr><td><strong>Undistributed middle</strong></td><td>All A are C; all B are C; ∴ all A are B</td><td>All dogs are animals; all cats are animals; so all dogs are cats.</td></tr>
+            <tr><td><strong>Affirming a disjunct</strong></td><td>p ∨ q (inclusive); p; ∴ ¬q</td><td>The delay is due to weather or staffing. It is weather. So it is not staffing. (Both can hold.)</td></tr>
+            <tr><td><strong>Existential fallacy</strong></td><td>All A are B; ∴ some A are B</td><td>All unicorns are animals; so some animals are unicorns. (The class may be empty.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">A single possible counterexample defeats a deductive form &mdash; no statistics required.</p>
+    <h3>Worked example: the Wason selection task</h3>
+    <p>Four cards show <strong>E</strong>, <strong>K</strong>, <strong>4</strong>, <strong>7</strong>. Each card has a letter on one side and a number on the other. Rule: <em>if a card has a vowel on one side, it has an even number on the other.</em> Which cards must you turn over to test the rule? The answer is <strong>E and 7</strong>: E could hide an odd number (modus ponens check), and 7 could hide a vowel (modus tollens check). K is irrelevant (the rule says nothing about consonants), and 4 cannot violate the rule whatever letter it hides &mdash; turning it over is affirming the consequent. Most people pick E and 4, which is exactly the conditional trap in miniature (Wason, 1968).</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Content familiarity is not logical checking.</strong> People accept invalid forms when the conclusion sounds plausible and reject valid forms when it sounds odd. Test the form with deliberately absurd content (dogs and cats) to see the structure naked.</p>
+    </div>
+  </section>
+
+  <section id="induction" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="h-num">6.</span> Inductive reasoning</h2>
+      <button class="sec-anchor" type="button" data-anchor="induction" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Inductive arguments are <strong>ampliative</strong>: the conclusion says more than the premises, so truth is not guaranteed &mdash; only made more or less probable. An inductive argument is <strong>strong</strong> when true premises would make the conclusion probable, and <strong>cogent</strong> when it is strong with actually true premises. New information can strengthen or weaken an inductive case without any premise being &ldquo;wrong&rdquo; (defeasibility): learning the sample was biased defeats yesterday&rsquo;s excellent generalization.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Six types of inductive argument" aria-label="Types of inductive reasoning with patterns and strengthening conditions">
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Strengthened by</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Enumerative induction</strong></td><td>Observed As are B; ∴ all/most As are B</td><td>Every swan observed here is white; so most swans are white.</td><td>Large, random, varied samples; active search for exceptions</td></tr>
+            <tr><td><strong>Statistical syllogism</strong></td><td>95% of As are B; x is A; ∴ x is B</td><td>95% of shipped units pass QC; this unit shipped; so it likely passes.</td><td>High proportion; x not from a known atypical subgroup</td></tr>
+            <tr><td><strong>Analogy</strong></td><td>A and B share features; A has f; ∴ B has f</td><td>The rival city&rsquo;s transit reform worked; our city is similar; so it will work here.</td><td>Relevant similarities; few relevant differences; modest conclusion</td></tr>
+            <tr><td><strong>Causal inference</strong></td><td>A and B covary; rivals excluded; ∴ A causes B</td><td>The defect rate fell only where the new jig was installed.</td><td>Controls, randomization, mechanism, replication (section 7)</td></tr>
+            <tr><td><strong>Prediction</strong></td><td>Past pattern; ∴ next case fits</td><td>The machine has failed every 500 hours; it is at 490.</td><td>Stable conditions; no regime change; base rates</td></tr>
+            <tr><td><strong>Appeal to authority</strong></td><td>Expert E says p; ∴ p (probably)</td><td>The consensus of cardiologists recommends the treatment.</td><td>Genuine, relevant expertise; consensus; no conflict of interest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">An appeal to authority is legitimate inductive evidence when the authority is relevant and reliable &mdash; and a fallacy when it is not (section 11).</p>
+    <h3>Samples: the heart of empirical induction</h3>
+    <p>A generalization is only as good as the sample behind it. Ask: was selection <strong>random</strong> (every member had a known chance of inclusion), <strong>representative</strong> (relevant subgroups present in proportion), and <strong>large enough</strong> for the precision claimed? Convenience samples &mdash; volunteers, online polls, your own acquaintances &mdash; fail on selection before size even matters.</p>
+    <p><strong>Worked example (illustrative).</strong> In a random sample of 400 voters, 220 support a policy: \(\hat p = 220/400 = 0.55\), i.e. 55%. For a large population, an approximate 95% margin of error is</p>
+    \[ \hat p \;\pm\; 1.96\,\sqrt{\hat p\,(1-\hat p)/n} \;=\; 0.55 \pm 1.96\sqrt{0.55 \times 0.45 / 400} \;\approx\; 0.55 \pm 0.049 \]
+    <p>so the estimate is 55% with a margin of about &plusmn;4.9 percentage points (roughly 50.1% to 59.9%). Notice what this does <em>not</em> say: it does not license &ldquo;the majority definitely supports it&rdquo; at the low end, and it assumes genuine randomness &mdash; a biased sample of 400,000 can be worse than a random sample of 400.</p>
+    <h3>Arguments from analogy</h3>
+    <p>&ldquo;X worked in country A; country B is similar; so X will work in B.&rdquo; Strength depends on: the <strong>number and relevance</strong> of similarities (relevant to the inferred feature, not just numerous), the <strong>diversity</strong> of cases compared, the severity of <strong>disanalogies</strong> (differences that bear on the mechanism), and the <strong>modesty</strong> of the conclusion. One vivid analogy is a hypothesis generator, not proof.</p>
+    <h3>A third family: abduction</h3>
+    <p><strong>Inference to the best explanation</strong> (abduction) reasons from observations to the hypothesis that would, if true, best explain them &mdash; the diagnostician&rsquo;s and detective&rsquo;s pattern. Compare candidate explanations on explanatory power, simplicity, fit with background knowledge, and testability, and remember the best <em>available</em> explanation may still be a poor one (Douven, SEP).</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Different standards, not lower standards.</strong> Induction is not failed deduction. Judging a probabilistic argument as &ldquo;invalid&rdquo; misses the point; the right questions are how probable, on what evidence, and vulnerable to which defeaters.</p>
+    </div>
+  </section>
+
+  <section id="causal" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">7.</span> Causal reasoning and evidence</h2>
+      <button class="sec-anchor" type="button" data-anchor="causal" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Correlation is evidence of <em>some</em> causal story, but not of <em>your</em> causal story. When A and B covary, at least four rivals compete with &ldquo;A causes B&rdquo;: <strong>reverse causation</strong> (B causes A), <strong>confounding</strong> (C causes both), <strong>selection effects</strong> (the sample was assembled so the association appears), and <strong>chance</strong> (especially with many comparisons). Ice-cream sales correlate with drownings; summer heat drives both.</p>
+    <h3>Mill&rsquo;s methods: classical patterns of causal inquiry</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Mill's five methods of causal inquiry" aria-label="Mill's methods for causal inference">
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Main limitation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Agreement</strong></td><td>Cases sharing the effect share one factor</td><td>Every outbreak traces to one water source</td><td>The shared factor may be one of several, or incidental</td></tr>
+            <tr><td><strong>Difference</strong></td><td>Matched cases differ in one factor and in the effect</td><td>Twin fields, one fertilized: only that one thrives</td><td>True matching is rare outside experiments</td></tr>
+            <tr><td><strong>Joint method</strong></td><td>Agreement across positives and difference from negatives</td><td>All and only the diners who ate the oysters fell ill</td><td>Requires the right factor to be on the list at all</td></tr>
+            <tr><td><strong>Concomitant variation</strong></td><td>Effect varies in step with the factor</td><td>Dose increases track symptom relief</td><td>Covariation can still be confounded or reversed</td></tr>
+            <tr><td><strong>Residues</strong></td><td>Subtract known causes; attribute the remainder</td><td>Known losses explain 90% of shrinkage; audit the rest</td><td>Assumes the known-cause accounting is complete</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Mill's methods generate and screen causal hypotheses; experimental design and mechanism evidence confirm them.</p>
+    <h3>From pattern to mechanism</h3>
+    <p>Modern practice adds design discipline: <strong>randomized controlled experiments</strong> break confounding by assignment; <strong>blinding</strong> removes expectation effects; <strong>pre-registration</strong> blocks cherry-picking outcomes. Where experiments are impossible (smoking, earthquakes, economies), observational studies must measure and adjust for plausible confounders, exploit natural experiments, and lean on convergent evidence. The Bradford Hill considerations &mdash; strength, consistency, temporality, dose&ndash;response gradient, plausibility, coherence, experimental evidence &mdash; remain a useful checklist for weighing a causal case, not a scoring formula.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Post hoc is not propter hoc.</strong> &ldquo;After the new manager arrived, sales rose; therefore the manager caused it&rdquo; ignores seasonality, marketing changes, and regression to the mean. Temporal order is necessary for causation, nowhere near sufficient.</p>
+    </div>
+  </section>
+
+  <section id="probability" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">8.</span> Probability, base rates, and Bayes</h2>
+      <button class="sec-anchor" type="button" data-anchor="probability" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Probability gives induction its arithmetic. Three rules prevent most everyday errors: probabilities run from 0 to 1; the probability of a conjunction never exceeds that of either conjunct, \(P(A \land B) \le P(A)\); and the probability of a hypothesis <em>given</em> evidence is not the probability of the evidence <em>given</em> the hypothesis. The famous &ldquo;Linda&rdquo; problem &mdash; where people rate &ldquo;bank teller and activist&rdquo; more probable than &ldquo;bank teller&rdquo; &mdash; shows how a vivid story can override the conjunction rule (Tversky &amp; Kahneman, 1974; 1983).</p>
+    <h3>Base rates and Bayes</h3>
+    <p>How strongly evidence E supports hypothesis H depends on the <strong>base rate</strong> (prior) of H and on how <em>diagnostic</em> E is &mdash; how much more expected E is under H than under the alternatives:</p>
+    \[ P(H \mid E) \;=\; \frac{P(E \mid H)\,P(H)}{P(E)} \]
+    <h3>Worked example: a positive test (illustrative figures)</h3>
+    <p>A disease affects 1% of a population. A test detects 90% of true cases (sensitivity) and wrongly flags 9% of healthy people (false-positive rate). You test positive. What is the probability you have the disease? Count natural frequencies per 10,000 people:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620 sticky-col" data-caption="Natural-frequency matrix for the test example (per 10,000 people)" aria-label="Two-by-two natural frequency matrix of test results versus disease status">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Test positive</th><th scope="col">Test negative</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><strong>Disease present</strong></th><td class="num">90</td><td class="num">10</td><td class="num">100</td></tr>
+            <tr><th scope="row"><strong>Disease absent</strong></th><td class="num">891</td><td class="num">9,009</td><td class="num">9,900</td></tr>
+            <tr><th scope="row"><strong>Total</strong></th><td class="num">981</td><td class="num">9,019</td><td class="num">10,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">All row and column totals tie exactly; figures are illustrative, not clinical guidance.</p>
+    <p>Of 981 positive tests, only 90 are true cases: \(P(\text{disease} \mid +) = 90/981 \approx 9.2\%\) &mdash; about 1 in 11. The same result via Bayes: \( \frac{0.90 \times 0.01}{0.90 \times 0.01 + 0.09 \times 0.99} = \frac{0.009}{0.0981} \approx 0.092 \). Meanwhile a negative result is highly informative: \(P(\text{healthy} \mid -) = 9009/9019 \approx 99.9\%\). The intuition trap is <strong>base-rate neglect</strong>: the 90% sensitivity feels like the answer, but the large healthy group generates far more false positives (891) than the small sick group generates true ones (90).</p>
+    <ul>
+      <li>Ask &ldquo;out of how many?&rdquo; &mdash; convert percentages to counts in a concrete population.</li>
+      <li>Separate \(P(E \mid H)\) from \(P(H \mid E)\): the prosecutor&rsquo;s fallacy conflates them (&ldquo;the DNA match is 1 in a million, so guilt is 99.9999%&rdquo;).</li>
+      <li>Update on <em>diagnostic</em> evidence: evidence equally expected under all hypotheses changes nothing.</li>
+    </ul>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Sensitivity is not the answer.</strong> &ldquo;The test is 90% accurate&rdquo; does not mean a positive result is 90% likely to be true. The predictive value depends on the base rate &mdash; rarer conditions yield more false alarms among positives.</p>
+    </div>
+  </section>
+
+  <section id="relevance-fallacies" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="h-num">9.</span> Fallacies of relevance</h2>
+      <button class="sec-anchor" type="button" data-anchor="relevance-fallacies" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Informal fallacies are defects of <em>content and context</em>, not bare form: the premises fail to support the conclusion because they are irrelevant, presumptuous, ambiguous, or too weak. They are catalogued here by family, following the standard treatments (Hansen, SEP; Dowden, IEP; Purdue OWL). Naming a fallacy is not a refutation by itself &mdash; always say <em>why</em> the support fails in this case.</p>
+    <h3>Fallacies of relevance: reasons that do not bear on the claim</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Fallacies of relevance: ten recurring moves" aria-label="Catalog of relevance fallacies with examples and replies">
+          <thead>
+            <tr><th scope="col">Fallacy</th><th scope="col">The move</th><th scope="col">Example</th><th scope="col">Reply that works</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ad hominem (abusive)</strong></td><td>Attack the person instead of the argument</td><td>&ldquo;Ignore her budget analysis &mdash; she is arrogant.&rdquo;</td><td>Character does not change the arithmetic; assess the analysis.</td></tr>
+            <tr><td><strong>Ad hominem (circumstantial)</strong></td><td>Dismiss a claim by the arguer&rsquo;s interests</td><td>&ldquo;Of course the engineer supports the bridge plan; he builds bridges.&rdquo;</td><td>Interests flag scrutiny, not falsity; check the evidence.</td></tr>
+            <tr><td><strong>Tu quoque</strong></td><td>&ldquo;You do it too&rdquo; as a rebuttal</td><td>&ldquo;You tell me to cut emissions, but you fly.&rdquo;</td><td>Hypocrisy of the messenger leaves the reason untouched.</td></tr>
+            <tr><td><strong>Straw man</strong></td><td>Refute a distorted, weaker version</td><td>&ldquo;They want to review the budget &mdash; so they want to defund everything.&rdquo;</td><td>Restate the actual position and demand it be addressed.</td></tr>
+            <tr><td><strong>Red herring</strong></td><td>Divert to a different issue</td><td>&ldquo;Why discuss data privacy when our competitors cheat?&rdquo;</td><td>Return to the original claim; park the new issue separately.</td></tr>
+            <tr><td><strong>Appeal to force</strong></td><td>Threaten instead of support</td><td>&ldquo;Agree with the plan or find another job.&rdquo;</td><td>Coercion is not evidence; name the substitution.</td></tr>
+            <tr><td><strong>Appeal to pity</strong></td><td>Substitute sympathy for grounds</td><td>&ldquo;Pass my thesis &mdash; my family sacrificed so much.&rdquo;</td><td>Deserving compassion and deserving a grade are different questions.</td></tr>
+            <tr><td><strong>Appeal to the people</strong></td><td>Popularity or belonging as proof</td><td>&ldquo;Everyone in our circle believes it; so it is true.&rdquo;</td><td>Consensus can be evidence of expertise, not of crowds.</td></tr>
+            <tr><td><strong>Genetic fallacy</strong></td><td>Judge a claim by its origin</td><td>&ldquo;That idea came from a rival firm; it must be bad.&rdquo;</td><td>Origins motivate scrutiny; validity is checked at the source of the reasons.</td></tr>
+            <tr><td><strong>Guilt by association</strong></td><td>Link the claim to disliked people</td><td>&ldquo;Some unpleasant people also endorse this policy.&rdquo;</td><td>Shared endorsement says nothing about the policy&rsquo;s merits.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Not every personal remark is ad hominem: credibility is legitimately at issue when testimony itself is the evidence.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>The reply pattern.</strong> For every relevance fallacy the repair is the same: separate the <em>claim and its grounds</em> from the person, crowd, threat, or story attached to it, and ask what remains.</p>
+    </div>
+  </section>
+
+  <section id="presumption-fallacies" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">10.</span> Presumption and ambiguity</h2>
+      <button class="sec-anchor" type="button" data-anchor="presumption-fallacies" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <h3>Fallacies of presumption: smuggling in what needs proving</h3>
+    <p>These arguments &ldquo;work&rdquo; only because a questionable assumption is built into the phrasing or the options offered.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Fallacies of presumption" aria-label="Catalog of presumption fallacies with examples">
+          <thead>
+            <tr><th scope="col">Fallacy</th><th scope="col">The move</th><th scope="col">Example</th><th scope="col">What is smuggled in</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Begging the question</strong></td><td>Assume the conclusion among the premises</td><td>&ldquo;Free speech benefits society because speaking freely is good for everyone.&rdquo;</td><td>The premise is the conclusion reworded (circularity).</td></tr>
+            <tr><td><strong>False dilemma</strong></td><td>Offer two options as if exhaustive</td><td>&ldquo;Either we cut the program or we go bankrupt.&rdquo;</td><td>Other options (redesign, phase-out, other savings) exist.</td></tr>
+            <tr><td><strong>Complex question</strong></td><td>Presuppose an unproven claim in the question</td><td>&ldquo;Have you stopped falsifying reports?&rdquo;</td><td>Any answer admits the presupposition.</td></tr>
+            <tr><td><strong>No true Scotsman</strong></td><td>Redefine the class to dodge a counterexample</td><td>&ldquo;No reviewer would miss that error &mdash; no <em>true</em> reviewer, anyway.&rdquo;</td><td>An ad hoc definition immune to evidence.</td></tr>
+            <tr><td><strong>Moving the goalposts</strong></td><td>Raise the standard after it is met</td><td>&ldquo;Fine, the trial worked &mdash; but now show ten-year data.&rdquo;</td><td>The acceptance criterion shifts to keep the verdict fixed.</td></tr>
+            <tr><td><strong>Loaded framing</strong></td><td>Build the verdict into the description</td><td>&ldquo;This reckless scheme should be rejected.&rdquo;</td><td>&ldquo;Reckless&rdquo; assumes what the argument must show.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Circular arguments are valid in form (p; therefore p) &mdash; their defect is epistemic: they give no independent reason.</p>
+    <h3>Fallacies of ambiguity: words that change meaning mid-argument</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Fallacies of ambiguity" aria-label="Catalog of ambiguity fallacies with examples">
+          <thead>
+            <tr><th scope="col">Fallacy</th><th scope="col">The move</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Equivocation</strong></td><td>A key word shifts meaning between premises</td><td>&ldquo;The law says nothing is beyond doubt; this verdict is beyond doubt; so it defies the law.&rdquo; (&ldquo;doubt&rdquo; shifts)</td></tr>
+            <tr><td><strong>Amphiboly</strong></td><td>Ambiguous grammar licenses the inference</td><td>&ldquo;The sign said &lsquo;slow children crossing&rsquo;, so the children here are slow.&rdquo;</td></tr>
+            <tr><td><strong>Composition</strong></td><td>Infer the whole from the parts</td><td>&ldquo;Every player is excellent, so the team must be excellent.&rdquo; (Fit and chemistry matter.)</td></tr>
+            <tr><td><strong>Division</strong></td><td>Infer the parts from the whole</td><td>&ldquo;The company is wealthy, so its receptionist must be wealthy.&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Fix the meaning of each key term at the start; an argument that needs two meanings is two arguments.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Definitions can be honest.</strong> Stipulative definitions are fine when declared and used consistently. The fallacy is the <em>silent</em> switch &mdash; especially switching between a statistical sense (&ldquo;normal&rdquo; = typical) and a normative one (&ldquo;normal&rdquo; = desirable).</p>
+    </div>
+  </section>
+
+  <section id="weak-induction" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">11.</span> Weak induction and statistical traps</h2>
+      <button class="sec-anchor" type="button" data-anchor="weak-induction" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Weak-induction fallacies offer <em>some</em> evidence, but far less than the conclusion needs. Several are statistical traps that survive even in numerate audiences &mdash; always ask to see the denominator.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Weak induction and statistical traps" aria-label="Catalog of weak-induction fallacies and statistical traps">
+          <thead>
+            <tr><th scope="col">Fallacy / trap</th><th scope="col">The move</th><th scope="col">Example</th><th scope="col">Repair</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Hasty generalization</strong></td><td>Generalize from too few or biased cases</td><td>&ldquo;Two rude visits &mdash; that whole city is rude.&rdquo;</td><td>Sample size, randomness, representativeness</td></tr>
+            <tr><td><strong>Anecdotal evidence</strong></td><td>A vivid story outweighs systematic data</td><td>&ldquo;My grandfather smoked and lived to 90.&rdquo;</td><td>One case cannot estimate a rate; ask for the study</td></tr>
+            <tr><td><strong>Post hoc / false cause</strong></td><td>Sequence or correlation taken as cause</td><td>&ldquo;I wore the jersey and we won.&rdquo;</td><td>Rival causes, controls, mechanism (section 7)</td></tr>
+            <tr><td><strong>Slippery slope</strong></td><td>A chain of unlikely steps asserted as inevitable</td><td>&ldquo;Allow one exception and the whole rule collapses.&rdquo;</td><td>Demand the probability of each link</td></tr>
+            <tr><td><strong>Appeal to ignorance</strong></td><td>&ldquo;Not proven false, so true&rdquo; (or vice versa)</td><td>&ldquo;No one disproved the rumor; treat it as fact.&rdquo;</td><td>Absence of evidence is not evidence of absence &mdash; burden of proof stays with the claimant</td></tr>
+            <tr><td><strong>Inappropriate authority</strong></td><td>Cite fame or off-field expertise</td><td>&ldquo;A famous actor endorses this diet.&rdquo;</td><td>Relevant credentials, consensus, disclosed interests</td></tr>
+            <tr><td><strong>Texas sharpshooter</strong></td><td>Pick the pattern after seeing the data</td><td>&ldquo;Look at this cluster of cases!&rdquo; (chosen post hoc)</td><td>Pre-register the hypothesis; correct for multiple comparisons</td></tr>
+            <tr><td><strong>Survivorship bias</strong></td><td>Count only the survivors</td><td>&ldquo;Every successful founder dropped out &mdash; so drop out.&rdquo;</td><td>Include the failures that took the same path</td></tr>
+            <tr><td><strong>False equivalence</strong></td><td>Treat unequal evidence as balanced</td><td>&ldquo;One study each &mdash; the science is split.&rdquo;</td><td>Weigh quality and quantity, not headcount</td></tr>
+            <tr><td><strong>Middle-ground fallacy</strong></td><td>Assume the compromise is the truth</td><td>&ldquo;One side says 2+2=4, the other 6; so 5.&rdquo;</td><td>Truth is not located by averaging claims</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Base-rate neglect and the conjunction fallacy (section 8) belong to this family too.</p>
+    <h3>Worked example: Simpson&rsquo;s paradox (illustrative data)</h3>
+    <p>A treatment can look better in <em>every subgroup</em> yet worse <em>overall</em>, because groups differ in difficulty and in how many patients each treatment received:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Simpson's paradox: success rates by severity (illustrative)" aria-label="Simpson paradox matrix of treatment success rates by subgroup and overall">
+          <thead>
+            <tr><th scope="col">Treatment</th><th scope="col">Mild cases: success / total</th><th scope="col">Severe cases: success / total</th><th scope="col">Overall: success / total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><strong>A</strong></th><td>90 / 100 &mdash; 90.0%</td><td>30 / 100 &mdash; 30.0%</td><td>120 / 200 &mdash; 60.0%</td></tr>
+            <tr><th scope="row"><strong>B</strong></th><td>800 / 1,000 &mdash; 80.0%</td><td>10 / 100 &mdash; 10.0%</td><td>810 / 1,100 &mdash; 73.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">A is superior in both subgroups; B is superior in the aggregate. Totals recomputed: 90+30=120 of 200; 800+10=810 of 1,100.</p>
+    <p>Treatment A beats B among mild cases (90% vs 80%) and among severe cases (30% vs 10%), yet B wins overall (73.6% vs 60.0%) simply because B mostly treated easy cases while A took the hard ones. The aggregate comparison is confounded by severity and group size. The lesson is structural: <strong>an aggregate rate can reverse every subgroup rate</strong>, so ask how cases were distributed before trusting either number. (All figures in this example are constructed for illustration and recomputed to tie exactly.)</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Denominators first.</strong> Most statistical traps dissolve when you ask: out of how many, selected how, compared with what, over what period?</p>
+    </div>
+  </section>
+
+  <section id="biases" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">12.</span> Cognitive biases and heuristics</h2>
+      <button class="sec-anchor" type="button" data-anchor="biases" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Fallacies are errors in arguments; <strong>biases</strong> are systematic errors in the thinker. Tversky and Kahneman&rsquo;s classic 1974 paper showed that judgments under uncertainty rely on fast heuristics &mdash; representativeness, availability, anchoring &mdash; that are economical and usually useful but produce predictable, directional errors. Kahneman&rsquo;s later synthesis (<em>Thinking, Fast and Slow</em>, 2011) popularizes the two-systems picture: fast, automatic, associative processing versus slow, effortful, deliberate processing. Critical thinking is largely the discipline of knowing when to hand a fast judgment over to the slow system.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Ten cognitive biases and countermeasures" aria-label="Catalog of cognitive biases with examples and countermeasures">
+          <thead>
+            <tr><th scope="col">Bias</th><th scope="col">What it does</th><th scope="col">Everyday example</th><th scope="col">Countermeasure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Confirmation bias</strong></td><td>Seek and weight evidence that agrees with you</td><td>Following only sources that share your politics</td><td>Actively search disconfirming evidence; steelman rivals</td></tr>
+            <tr><td><strong>Availability</strong></td><td>Judge frequency by ease of recall</td><td>Fearing plane crashes after headlines</td><td>Ask for base rates, not impressions</td></tr>
+            <tr><td><strong>Anchoring</strong></td><td>Over-rely on the first number heard</td><td>A list price drags your valuation up</td><td>Generate an independent estimate before exposure</td></tr>
+            <tr><td><strong>Representativeness</strong></td><td>Judge by resemblance, ignoring base rates</td><td>&ldquo;She seems like a librarian, so she must be one&rdquo;</td><td>Check the population proportions first (section 8)</td></tr>
+            <tr><td><strong>Framing</strong></td><td>React to wording, not substance</td><td>&ldquo;90% survival&rdquo; feels better than &ldquo;10% mortality&rdquo;</td><td>Restate in both frames before choosing</td></tr>
+            <tr><td><strong>Overconfidence</strong></td><td>Confidence exceeds accuracy</td><td>&ldquo;99% sure&rdquo; estimates that are right 70% of the time</td><td>Calibration training; widen intervals</td></tr>
+            <tr><td><strong>Hindsight</strong></td><td>&ldquo;I knew it all along&rdquo; after the fact</td><td>Outcomes seem obvious once known</td><td>Write predictions down beforehand</td></tr>
+            <tr><td><strong>Sunk cost</strong></td><td>Honor past investment over future value</td><td>Finishing a bad film because you paid</td><td>Decide on future costs and benefits only</td></tr>
+            <tr><td><strong>Status quo bias</strong></td><td>Prefer the current state by default</td><td>Never revisiting an obsolete process</td><td>Compare options as if starting fresh</td></tr>
+            <tr><td><strong>Halo effect</strong></td><td>Let one trait color all judgments</td><td>A confident speaker rated as more competent</td><td>Score each dimension separately, with evidence</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Biases are tendencies, not verdicts on individuals; the fix is process design, not willpower alone.</p>
+    <h3>Debiasing that actually helps</h3>
+    <ul>
+      <li><strong>Consider the opposite:</strong> before deciding, write the strongest case against your leaning.</li>
+      <li><strong>Take the outside view:</strong> ask how similar projects turned out on average, not how this one feels.</li>
+      <li><strong>Pre-mortem:</strong> imagine the plan failed; list the plausible causes now.</li>
+      <li><strong>Calibrate:</strong> record predictions with confidence levels and score them later.</li>
+      <li><strong>Structure decisions:</strong> checklists, independent estimates before discussion, and written criteria fixed in advance.</li>
+    </ul>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>You are not exempt.</strong> Knowing every bias on this list does not remove it &mdash; including in your reading of this guide. Build the countermeasures into your routine, especially for decisions you care about most.</p>
+    </div>
+  </section>
+
+  <section id="workflow" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="h-num">13.</span> A step-by-step evaluation workflow</h2>
+      <button class="sec-anchor" type="button" data-anchor="workflow" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>The preceding sections compress into a repeatable procedure. Run it in order the first few dozen times; afterwards it becomes fast, selective habit.</p>
+    <ol>
+      <li><strong>Locate the conclusion.</strong> What am I being asked to believe or do? If it is unclear, nothing else can be assessed.</li>
+      <li><strong>Standardize the argument.</strong> List premises above the conclusion; strip repetition and rhetoric; mark hidden premises explicitly (section 2).</li>
+      <li><strong>Classify the inference.</strong> Is certainty claimed (deduction) or probability (induction/abduction)? Apply the matching standard (sections 4&ndash;6).</li>
+      <li><strong>Test the inference.</strong> Deduction: hunt a counterexample or check the form against the valid patterns. Induction: ask how much the premises raise the conclusion&rsquo;s probability, and what would defeat them.</li>
+      <li><strong>Test the premises.</strong> Acceptable, relevant, sufficient (ARG). For empirical premises, check the evidence and the source: relevant expertise, track record, independence, disclosed interests, and whether the claim matches what the cited study actually says.</li>
+      <li><strong>Scan for fallacies and biases.</strong> Walk the catalogs (sections 5, 9&ndash;11) and ask which bias in <em>yourself</em> this argument flatters (section 12).</li>
+      <li><strong>Weigh the strongest objection.</strong> Steelman the other side; if it survives your best reply, your verdict must soften.</li>
+      <li><strong>Deliver a proportioned verdict.</strong> Accept, reject, or suspend &mdash; with a confidence level and the specific evidence that would change it.</li>
+    </ol>
+    <h3>Worked example, end to end</h3>
+    <p>&ldquo;Crime fell in the neighboring city after it installed cameras, so cameras will cut crime here.&rdquo; <strong>(1)</strong> Conclusion: install cameras here to cut crime. <strong>(2)</strong> Premises: crime fell there after installation; implicit: the cameras caused the fall; implicit: our city is relevantly similar. <strong>(3)</strong> Inductive &mdash; a causal claim plus an analogy, sold with deductive confidence. <strong>(4)</strong> Strength: the before&ndash;after pattern admits regression to the mean, a wider crime decline, displacement to other streets, and simultaneous policing changes; the analogy needs comparable density, lighting, and enforcement. <strong>(5)</strong> Premises: verify the crime statistics and their period; check for co-occurring policies. <strong>(6)</strong> Post hoc risk; availability (vivid success story); possible selection of the one city that worked. <strong>(7)</strong> Steelman: matched comparison districts and dose&ndash;response evidence would substantially strengthen the case. <strong>(8)</strong> Verdict: suspend &mdash; promising hypothesis, insufficient causal evidence; request controlled comparisons before committing budget.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Evidence has grades.</strong> Not all support is equal: systematic reviews and well-designed experiments outrank single observational studies, which outrank expert opinion, which outrank anecdote &mdash; and any grade can be undermined by poor execution or conflicts of interest (Kelly, SEP, on what evidence is and how it supports).</p>
+    </div>
+  </section>
+
+  <section id="practice" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">14.</span> Practice: exercises and solutions</h2>
+      <button class="sec-anchor" type="button" data-anchor="practice" title="Copy section link" aria-label="Copy link to section 14">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Recognition is a skill, and skills are built by reps with feedback. Do the twelve items below on paper before reading the key; then redo any miss a week later. For extra reps, take any opinion column and standardize one argument per day (section 2), and keep a decision journal: prediction, confidence, outcome, lesson.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Twelve practice exercises" aria-label="Practice exercises for validity, fallacy identification, and induction">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Argument or claim</th><th scope="col">Task</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>If the server is down, the site is unreachable. The site is unreachable. So the server is down.</td><td>Valid form?</td></tr>
+            <tr><td class="idx">2</td><td>All trained staff passed the exam. Dana passed the exam. So Dana is trained.</td><td>Valid form?</td></tr>
+            <tr><td class="idx">3</td><td>If the tank were empty, the engine would not start. The engine starts. So the tank is not empty.</td><td>Valid form?</td></tr>
+            <tr><td class="idx">4</td><td>Either the file is corrupted or the reader is outdated. The file is not corrupted. So the reader is outdated.</td><td>Valid form?</td></tr>
+            <tr><td class="idx">5</td><td>Ignore his critique of the study &mdash; he failed statistics in college.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">6</td><td>Either we adopt this exact plan or we accept total failure.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">7</td><td>Millions of people use this remedy, so it must work.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">8</td><td>Five graduates I interviewed from that school were excellent, so its graduates are all excellent.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">9</td><td>Nobody has proven the policy harmful, so it is safe.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">10</td><td>Every component of this machine is light, so the assembled machine is light.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">11</td><td>We should fund parks because parks benefit the public &mdash; that is exactly why funding them is right.</td><td>Name the defect</td></tr>
+            <tr><td class="idx">12</td><td>Donations rose after the logo change, so the new logo caused the rise.</td><td>Name the defect</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Work all twelve before opening the answer key below; write your verdict and one-sentence reason for each.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Answer key with explanations" aria-label="Answer key for the twelve practice exercises">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Verdict</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td><strong>Invalid &mdash; affirming the consequent</strong></td><td>The network, DNS, or a deploy could make the site unreachable with the server up.</td></tr>
+            <tr><td class="idx">2</td><td><strong>Invalid &mdash; undistributed middle</strong></td><td>Passing is shared by trained staff and possibly others; the middle term &lsquo;passed&rsquo; is never distributed.</td></tr>
+            <tr><td class="idx">3</td><td><strong>Valid &mdash; modus tollens</strong></td><td>Empty tank would prevent starting; it starts; so not empty. Check premise truth separately (soundness).</td></tr>
+            <tr><td class="idx">4</td><td><strong>Valid &mdash; disjunctive syllogism</strong></td><td>Given a true either/or, eliminating one branch yields the other. Verify the disjunction is really exhaustive.</td></tr>
+            <tr><td class="idx">5</td><td><strong>Ad hominem (circumstantial/abusive)</strong></td><td>A grade does not settle the critique&rsquo;s correctness; evaluate the critique&rsquo;s own premises.</td></tr>
+            <tr><td class="idx">6</td><td><strong>False dilemma</strong></td><td>Redesign, partial adoption, and delay are unmentioned options; the pair is not exhaustive.</td></tr>
+            <tr><td class="idx">7</td><td><strong>Appeal to the people</strong></td><td>Usage measures popularity, not efficacy; controlled evidence is required.</td></tr>
+            <tr><td class="idx">8</td><td><strong>Hasty generalization</strong></td><td>Five self-selected interviews are a tiny, non-random sample; seek systematic outcomes data.</td></tr>
+            <tr><td class="idx">9</td><td><strong>Appeal to ignorance</strong></td><td>Lack of disproof is not proof of safety; the burden of evidence stays with the safety claim.</td></tr>
+            <tr><td class="idx">10</td><td><strong>Composition</strong></td><td>Weight aggregates: many light parts can sum to a heavy whole.</td></tr>
+            <tr><td class="idx">11</td><td><strong>Begging the question</strong></td><td>The premise restates the conclusion; no independent reason is offered.</td></tr>
+            <tr><td class="idx">12</td><td><strong>Post hoc / false cause</strong></td><td>Seasonality, campaigns, and regression to the mean are unexcluded rivals; demand a controlled comparison.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Items 1&ndash;4 test deductive form; 5&ndash;12 test fallacy recognition. For 3 and 4, validity does not settle truth &mdash; check the premises.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Score yourself honestly.</strong> Calibration is the meta-skill: if you were &ldquo;sure&rdquo; on a miss, the error to fix is confidence, not just knowledge.</p>
+    </div>
+  </section>
+
+  <section id="habits" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="h-num">15.</span> Building arguments and better habits</h2>
+      <button class="sec-anchor" type="button" data-anchor="habits" title="Copy section link" aria-label="Copy link to section 15">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>Evaluation and construction are one discipline seen from two sides. When you build an argument, expose the parts your evaluator will look for &mdash; Toulmin&rsquo;s model is a practical template:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Toulmin's six elements for building arguments" aria-label="Toulmin model elements with examples">
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Role</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claim</strong></td><td>The conclusion you defend</td><td>&ldquo;The pilot should be extended.&rdquo;</td></tr>
+            <tr><td><strong>Grounds</strong></td><td>The evidence offered</td><td>&ldquo;Error rates fell in all three pilot teams.&rdquo;</td></tr>
+            <tr><td><strong>Warrant</strong></td><td>The principle linking grounds to claim</td><td>&ldquo;Falling error rates indicate a process worth scaling.&rdquo;</td></tr>
+            <tr><td><strong>Backing</strong></td><td>Support for the warrant itself</td><td>&ldquo;Prior rollouts with the same pattern succeeded.&rdquo;</td></tr>
+            <tr><td><strong>Qualifier</strong></td><td>The honest strength of the claim</td><td>&ldquo;Probably &mdash; if conditions match the pilot.&rdquo;</td></tr>
+            <tr><td><strong>Rebuttal</strong></td><td>Conditions under which it fails</td><td>&ldquo;Unless the fall came from extra staffing, not the process.&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Making warrant and rebuttal explicit is the fastest upgrade to most professional arguments (Toulmin, 1958).</p>
+    <h3>A writer&rsquo;s checklist</h3>
+    <ul>
+      <li>State the claim precisely, with a qualifier that matches the evidence (&ldquo;usually&rdquo;, &ldquo;in these conditions&rdquo;, not &ldquo;always&rdquo;).</li>
+      <li>Give independent grounds; say where each number comes from, with its denominator.</li>
+      <li>Make the warrant explicit and defend it if it is contestable.</li>
+      <li>Address the strongest objection before your reader finds it.</li>
+      <li>Define key terms once and keep them fixed; separate facts, inferences, and values.</li>
+    </ul>
+    <h3>A four-week training roadmap</h3>
+    <ol>
+      <li><strong>Week 1 &mdash; Extraction:</strong> standardize one real argument daily; list hidden premises.</li>
+      <li><strong>Week 2 &mdash; Form:</strong> drill the valid forms and the conditional traps; redo the Wason task and explain it to someone.</li>
+      <li><strong>Week 3 &mdash; Evidence:</strong> take three numerical claims in the press; find denominators, base rates, and the original source.</li>
+      <li><strong>Week 4 &mdash; Dialectic:</strong> steelman a view you reject in writing; have a proponent grade your reconstruction before you critique it.</li>
+    </ol>
+    <p>Then keep the habits: a prediction journal with confidence scores, a personal checklist for high-stakes decisions, and the standing question &mdash; <em>what evidence would change my mind, and have I actually looked for it?</em></p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>The goal is proportioned belief.</strong> Match the strength of your assent to the strength of the evidence &mdash; no more, no less. That single norm subsumes most of this guide.</p>
+    </div>
+  </section>
+
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span class="h-num">16.</span> References</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 16">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <p>The sources below were checked for reachability and citation details on 7 December 2026. Encyclopedia entries are peer-reviewed and revised over time; re-check the current version when citing. Linked cards open the primary source; plain cards name standard works without a stable free URL.</p>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/critical-thinking/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Critical Thinking<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>David Hitchcock. First published 2018; substantive revision 12 October 2022. Definition, history, dispositions, abilities, and education of critical thinking.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/fallacies/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Fallacies<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>Hans Hansen. First published 2015; substantive revision 30 August 2024. What fallacies are, and the standard classification schemes.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://iep.utm.edu/fallacy/" target="_blank" rel="noopener noreferrer">Internet Encyclopedia of Philosophy &mdash; Fallacies<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">iep.utm.edu</span>
+        <p>Bradley Dowden (California State University, Sacramento). A long catalog of named fallacies with examples.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/logic-classical/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Classical Logic<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>Stewart Shapiro and Teresa Kouri Kissel. First published 2000; substantive revision 17 June 2026. Validity, connectives, and the metatheory behind section 4.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/bayes-theorem/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Bayes&rsquo; Theorem<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>James Joyce. First published 2003. The theorem and its role in evidential reasoning (section 8).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/abduction/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Abduction<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>Igor Douven. First published 2011; substantive revision 18 June 2025. Inference to the best explanation (section 6).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://plato.stanford.edu/entries/evidence/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy &mdash; Evidence<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">plato.stanford.edu</span>
+        <p>Thomas Kelly. First published 2006; substantive revision 28 July 2014. What evidence is and how it justifies belief (section 13).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/logic_in_argumentative_writing/fallacies.html" target="_blank" rel="noopener noreferrer">Purdue OWL &mdash; Logical Fallacies<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">owl.purdue.edu</span>
+        <p>Purdue Writing Lab. A compact, example-driven list of common fallacies for writers.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://doi.org/10.1126/science.185.4157.1124" target="_blank" rel="noopener noreferrer">Tversky &amp; Kahneman (1974) &mdash; Judgment under Uncertainty: Heuristics and Biases<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">doi.org</span>
+        <p>Science 185(4157), 1124&ndash;1131, 27 September 1974. The founding paper on representativeness, availability, and anchoring (section 12). DOI resolves to the publisher; full text may require access.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">John Dewey, <em>How We Think</em> (1910; revised 1933).</span>
+        <p>The origin of &ldquo;reflective thinking&rdquo; and the classic definition quoted in section 1.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Stephen Toulmin, <em>The Uses of Argument</em> (1958).</span>
+        <p>The claim&ndash;grounds&ndash;warrant model used in section 15.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">P. C. Wason (1968), &ldquo;Reasoning about a rule&rdquo;, <em>Quarterly Journal of Experimental Psychology</em> 20(3), 273&ndash;281.</span>
+        <p>The original four-card selection task discussed in section 5.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">A. Tversky &amp; D. Kahneman (1983), &ldquo;Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment&rdquo;, <em>Psychological Review</em> 90(4), 293&ndash;315.</span>
+        <p>The Linda problem and the conjunction rule (section 8).</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Daniel Kahneman, <em>Thinking, Fast and Slow</em> (2011).</span>
+        <p>The two-systems synthesis of the heuristics-and-biases program (section 12).</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Usage note.</strong> This document is an educational reference, not legal, medical, or statistical advice for a specific case. The worked numbers are illustrative and were recomputed to tie exactly; apply the methods to your own data before relying on any conclusion.</p>
+    </div>
+  </section>
+
+  <!-- ── closing summary (authored guide content; outside the TOC section set) ── -->
+  <section id="closing" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="&#8756;">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Closing summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="closing" title="Copy section link" aria-label="Copy link to Closing summary">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <div class="closing-panel">
+      <p>Critical thinking is careful, goal-directed thinking disciplined by logic. Extract the argument before judging it: conclusion, premises, hidden assumptions. Then apply the right standard &mdash; validity and soundness for deduction, strength and cogency for induction, explanatory virtue for abduction. Test premises for acceptability, relevance, and sufficiency; walk the fallacy catalogs; respect base rates and denominators; and audit your own biases, because the arguer you can least afford to deceive is yourself. Finish with a verdict proportioned to the evidence &mdash; including, when warranted, suspension.</p>
+      <p class="principle">Believe in proportion to the evidence, and keep asking what would change your mind.</p>
+    </div>
+
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+
+</main>
+
+<footer>
+  HTML document &bull; Critical Thinking and Logical Reasoning &bull; Authored reference guide &bull; 7 December 2026
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>

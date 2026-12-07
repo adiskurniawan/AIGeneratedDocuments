@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision Theory and Strategic Thinking</title>
+<meta name="description" content="A comprehensive reference guide to decision-making under uncertainty, risk assessment, game theory, and optimization.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped containment and remediation (shared assets untouched).
+   R1 (A7): root clip with hidden fallback for older engines. */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+/* R2 (A4, conditional): if the shared stylesheet carries the noscript
+   hide-block under @media all, restore intended control displays on
+   screen only. Harmless if the live asset is already fixed. Print and
+   no-JS hiding are unaffected (screen-scoped; noscript block below). */
+@media screen{
+  .hero-actions{display:flex!important}
+  .tv-search-wrap{display:flex!important}
+  .theme-btn{display:inline-flex!important}
+  .sec-anchor{display:inline-flex!important}
+  #backToTop{display:inline-flex!important}
+}
+/* R3 (A8): decorative watermark right:-30px on the 872px hero content
+   box escapes the viewport below ~932px (rotation widens the interval);
+   hide across the whole interval, not only the asset's 900px rule. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* R4 (A6): wrapping safety for prose and flex rows at 320px. */
+.doc-section p,.doc-section li,.callout p,.ref-card,.bubble,.table-toolbar-label{overflow-wrap:anywhere}
+.hero-quicklinks{flex-wrap:wrap}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+</svg>
+<div class="anchor-point" id="top"></div>
+<div class="anchor-point" id="daftar-isi"></div>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#daftar-isi" aria-label="Contents, back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>
+        <span class="toc-brand-text"><strong>Decision Theory</strong><span>Tables Viewer v2.1</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search the guide…" autocomplete="off" aria-label="Search the document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+      <button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#foundations"><span class="toc-num">1</span>Foundations</a></li>
+          <li style="--i:1"><a class="toc-link" href="#rational-choice"><span class="toc-num">2</span>Rational choice</a></li>
+          <li style="--i:2"><a class="toc-link" href="#environments"><span class="toc-num">3</span>Environments</a></li>
+          <li style="--i:3"><a class="toc-link" href="#under-risk"><span class="toc-num">4</span>Under risk</a></li>
+          <li style="--i:4"><a class="toc-link" href="#information"><span class="toc-num">5</span>Value of information</a></li>
+          <li style="--i:5"><a class="toc-link" href="#under-uncertainty"><span class="toc-num">6</span>Under uncertainty</a></li>
+          <li style="--i:6"><a class="toc-link" href="#risk-attitudes"><span class="toc-num">7</span>Risk attitudes</a></li>
+          <li style="--i:7"><a class="toc-link" href="#risk-assessment"><span class="toc-num">8</span>Risk assessment</a></li>
+          <li style="--i:8"><a class="toc-link" href="#game-theory"><span class="toc-num">9</span>Game theory</a></li>
+          <li style="--i:9"><a class="toc-link" href="#mixed-strategies"><span class="toc-num">10</span>Mixed strategies</a></li>
+          <li style="--i:10"><a class="toc-link" href="#dynamic-games"><span class="toc-num">11</span>Dynamic games</a></li>
+          <li style="--i:11"><a class="toc-link" href="#optimization"><span class="toc-num">12</span>Optimization</a></li>
+          <li style="--i:12"><a class="toc-link" href="#robust-optimization"><span class="toc-num">13</span>Robust optimization</a></li>
+          <li style="--i:13"><a class="toc-link" href="#biases"><span class="toc-num">14</span>Biases</a></li>
+          <li style="--i:14"><a class="toc-link" href="#edge-cases"><span class="toc-num">15</span>Edge cases</a></li>
+          <li style="--i:15"><a class="toc-link" href="#workflow"><span class="toc-num">16</span>Workflow</a></li>
+          <li style="--i:16"><a class="toc-link" href="#implementation"><span class="toc-num">17</span>Implementation</a></li>
+          <li style="--i:17"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li>
+        </ul>
+      </nav>
+      <span class="toc-fade left" aria-hidden="true"></span>
+      <span class="toc-fade right" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <header class="hero">
+    <span class="hero-watermark" aria-hidden="true">§</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Decision analysis</p>
+    <h1>Decision Theory and Strategic Thinking</h1>
+    <p class="lead">A commissioned reference guide to choosing well when the future is unknown and other agents react: decision-making under uncertainty, risk assessment, game theory, and optimization — with worked examples, exact arithmetic, and an implementation workflow.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: uncertainty, risk, games, optimization</li>
+    </ul>
+    <div class="hero-actions">
+      <button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+    </div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </header>
+
+  <noscript><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, table sorting, copy, and Excel export require JavaScript; mathematics then remains in readable source form.</p></div></noscript>
+
+  <section class="doc-section" id="foundations" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="01">
+      <h2><span class="h-num">1.</span> Foundations: what decision theory is</h2>
+      <button class="sec-anchor" type="button" data-anchor="foundations" aria-label="Copy link to section 1" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>Decision theory</strong> is the formal study of how an agent should choose among alternatives when outcomes depend on events the agent does not control. <strong>Strategic thinking</strong> extends the same logic to settings where the “events” include the deliberate choices of other agents. Together they answer one practical question: <em>given what I know, what I want, and what others may do, which action is best — and why?</em></p>
+    <h3>Core vocabulary</h3>
+    <ul>
+      <li><strong>Decision maker</strong> — the person or organization choosing.</li>
+      <li><strong>Alternatives (acts)</strong> — the feasible actions under the maker’s control.</li>
+      <li><strong>States of nature</strong> — mutually exclusive future conditions outside the maker’s control (demand, weather, regulation, rival moves).</li>
+      <li><strong>Outcomes and payoffs</strong> — the consequence of each act–state pair, measured in money, lives, time, or utility.</li>
+      <li><strong>Probabilities</strong> — degrees of belief over states; objective (frequencies) or subjective (judgment).</li>
+      <li><strong>Utility</strong> — a numerical representation of preference over outcomes, encoding risk attitude.</li>
+      <li><strong>Information structure</strong> — what is known when each choice is made; the basis for valuing further evidence.</li>
+      <li><strong>Strategy</strong> — in games, a complete plan of action for every situation a player could face, not a single move.</li>
+    </ul>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Three lenses, one discipline.</strong> Decision analysis handles one agent against nature (Sections 2–8). Game theory handles several agents against each other (Sections 9–11). Optimization handles one agent against constraints (Sections 12–13). Real problems usually need all three.</p></div>
+    <p>The field is both <strong>normative</strong> (what a coherent chooser should do) and <strong>descriptive</strong> (what people actually do). The gap between the two — documented by behavioral research — is where most practical decision failures live, and Section 14 addresses it directly.</p>
+  </section>
+
+  <section class="doc-section" id="rational-choice" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="02">
+      <h2><span class="h-num">2.</span> Rational choice: expected value and expected utility</h2>
+      <button class="sec-anchor" type="button" data-anchor="rational-choice" aria-label="Copy link to section 2" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>The classical benchmark is the <strong>expected value</strong> rule: score each act by the probability-weighted average of its payoffs and pick the largest. Von Neumann and Morgenstern (1944) showed that if preferences over lotteries satisfy four axioms, the chooser behaves <em>as if</em> maximizing <strong>expected utility</strong> instead:</p>
+    <ul>
+      <li><strong>Completeness</strong> — any two lotteries can be compared.</li>
+      <li><strong>Transitivity</strong> — if A is preferred to B and B to C, then A is preferred to C.</li>
+      <li><strong>Continuity</strong> — small probability changes do not reverse strict preferences.</li>
+      <li><strong>Independence</strong> — a common component shared by two lotteries does not flip their ranking.</li>
+    </ul>
+    <p>The resulting decision rule, for acts \(a\) in a feasible set \(A\), states \(s\), probabilities \(p(s)\), and outcome payoff \(x(a,s)\):</p>
+    \[ a^{*}=\arg\max_{a\in A}\ \sum_{s\in S} p(s)\,u\big(x(a,s)\big). \]
+    <p>Savage (1954) extended the framework to <strong>subjective expected utility</strong>: probabilities need not be given by frequency data — coherent personal beliefs suffice, and they should be updated by Bayes’ rule as evidence arrives.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Axioms are benchmarks, not descriptions.</strong> The Allais and Ellsberg paradoxes show that real choosers systematically violate independence and treat unknown probabilities differently from known ones. Use expected utility as a discipline for important, repeatable decisions — and use Section 14 to guard against predictable deviations.</p></div>
+  </section>
+
+  <section class="doc-section" id="environments" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="03">
+      <h2><span class="h-num">3.</span> A taxonomy of decision environments</h2>
+      <button class="sec-anchor" type="button" data-anchor="environments" aria-label="Copy link to section 3" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>The right tool depends on what is known. Frank Knight’s classic distinction separates <strong>risk</strong> (probabilities knowable) from <strong>uncertainty</strong> (probabilities not knowable with confidence). Modern practice adds <strong>ambiguity</strong> — the probabilities themselves are disputed or imprecise.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Decision environments taxonomy" aria-label="Decision environments taxonomy">
+          <thead><tr><th scope="col">Environment</th><th scope="col">What is known</th><th scope="col">Appropriate tools</th><th scope="col">Typical example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Certainty</th><td>Each act has one known outcome.</td><td>Optimization, cost–benefit analysis.</td><td>Choosing the cheapest supplier with fixed quotes.</td></tr>
+            <tr><th scope="row">Risk</th><td>Outcomes and reliable probabilities known.</td><td>Expected value/utility, decision trees, simulation.</td><td>Insurance pricing on large loss histories.</td></tr>
+            <tr><th scope="row">Uncertainty</th><td>Outcomes known; probabilities unknown.</td><td>Maximin, minimax regret, Hurwicz, scenarios.</td><td>Entering a market with no comparable history.</td></tr>
+            <tr><th scope="row">Ambiguity</th><td>Even the probability model is contested.</td><td>Robust optimization, sensitivity ranges, adaptive plans.</td><td>Policy under conflicting climate or epidemic models.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Most real decisions mix environments: some parameters carry risk, others deep uncertainty. Partition the problem accordingly rather than forcing one label.</p>
+    </div>
+    <p>A further axis is <strong>strategic vs. non-strategic</strong>: if a payoff-relevant party will react to your choice, nature-based tools alone are insufficient and game theory (Sections 9–11) is required.</p>
+  </section>
+
+  <section class="doc-section" id="under-risk" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="04">
+      <h2><span class="h-num">4.</span> Decisions under risk: expected value and decision trees</h2>
+      <button class="sec-anchor" type="button" data-anchor="under-risk" aria-label="Copy link to section 4" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>A <strong>decision tree</strong> lays out choices and chance events in sequence: decision nodes (your move), chance nodes (nature’s move, with probabilities on branches), and terminal payoffs. Solve it by <strong>backward induction</strong> — at each chance node take the expected value; at each decision node take the best branch — folding the tree back to the root.</p>
+    <h3>Worked example: a single launch decision</h3>
+    <p>A firm can <strong>Launch</strong> a product, <strong>License</strong> the design for a certain fee, or <strong>Abandon</strong>. Market research puts the probability of strong demand at 0.6 and weak demand at 0.4. Payoffs are profits in USD.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Launch decision expected values" aria-label="Launch decision expected values">
+          <thead><tr><th scope="col">Option</th><th scope="col" class="num">Strong demand (p = 0.6)</th><th scope="col" class="num">Weak demand (p = 0.4)</th><th scope="col" class="num">Expected value (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Launch</th><td class="num">200,000</td><td class="num">-60,000</td><td class="num">96,000</td></tr>
+            <tr><th scope="row">License</th><td class="num">40,000</td><td class="num">40,000</td><td class="num">40,000</td></tr>
+            <tr><th scope="row">Abandon</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Rounding policy for this guide: USD amounts are exact unless marked ≈; displayed decimals are rounded to two places; totals are computed from exact fractions. Here \(EMV(\text{Launch})=0.6(200{,}000)+0.4(-60{,}000)=96{,}000\).</p>
+    </div>
+    <p>The expected-value choice is <strong>Launch</strong> (96,000 &gt; 40,000 &gt; 0). Because the estimate p = 0.6 is a judgment, test its <strong>sensitivity</strong>: Launch beats License when</p>
+    \[ 200{,}000\,p-60{,}000\,(1-p)\ \ge\ 40{,}000 \;\Longrightarrow\; p^{*}=\tfrac{5}{13}\approx 0.385. \]
+    <p>So the recommendation is stable for any belief in strong demand above roughly 0.385 — a wide margin below 0.6, which strengthens confidence in Launch.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>When EMV is the wrong objective.</strong> Expected value suits risks that are repeatable or financially absorbable. For one-shot decisions with ruinous downside, switch to expected utility (Section 7), impose a safety constraint, or buy insurance — averaging is meaningless if the bad branch ends the game.</p></div>
+  </section>
+
+  <section class="doc-section" id="information" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="05">
+      <h2><span class="h-num">5.</span> The value of information</h2>
+      <button class="sec-anchor" type="button" data-anchor="information" aria-label="Copy link to section 5" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Information is worth buying only if it can change your action. Two benchmarks price it: the <strong>expected value of perfect information (EVPI)</strong> — the ceiling any study could be worth — and the <strong>expected value of sample information (EVSI)</strong> — the worth of a specific, imperfect test. Both continue the launch example of Section 4.</p>
+    <h3>Perfect information</h3>
+    <p>With a perfect forecast, the firm Launches in a strong market (200,000) and Licenses in a weak one (40,000):</p>
+    \[ EV_{\text{with PI}}=0.6(200{,}000)+0.4(40{,}000)=136{,}000,\qquad EVPI=136{,}000-96{,}000=40{,}000. \]
+    <h3>Imperfect information: a market test</h3>
+    <p>A test costs USD 5,000. It reads positive with probability 0.9 when demand will be strong and 0.2 when it will be weak. Bayes’ rule gives \(P(+)=0.6(0.9)+0.4(0.2)=0.62\), and posteriors \(P(\text{strong}\mid +)=\frac{0.54}{0.62}=\frac{27}{31}\approx 0.871\) and \(P(\text{strong}\mid -)=\frac{0.06}{0.38}=\frac{3}{19}\approx 0.158\).</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Market test posteriors" aria-label="Market test posteriors">
+          <thead><tr><th scope="col">Signal</th><th scope="col" class="num">P(signal)</th><th scope="col" class="num">P(strong | signal)</th><th scope="col" class="num">EMV Launch (USD)</th><th scope="col">Best act after signal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Positive</th><td class="num">0.62</td><td class="num">0.871 ≈</td><td class="num">166,451.61 ≈</td><td>Launch</td></tr>
+            <tr><th scope="row">Negative</th><td class="num">0.38</td><td class="num">0.158 ≈</td><td class="num">-18,947.37 ≈</td><td>License (40,000)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Conditional EMVs are exact fractions 5,160,000/31 and −360,000/19; decimals shown rounded. The pre-test expected value uses the exact fractions: \(0.62\cdot\frac{5{,}160{,}000}{31}+0.38(40{,}000)=103{,}200+15{,}200=118{,}400\).</p>
+    </div>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Value of information summary" aria-label="Value of information summary">
+          <thead><tr><th scope="col">Quantity</th><th scope="col" class="num">Value (USD)</th><th scope="col">Interpretation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Best EMV without information</th><td class="num">96,000</td><td>Launch immediately.</td></tr>
+            <tr><th scope="row">EV with perfect information</th><td class="num">136,000</td><td>Act on a flawless forecast.</td></tr>
+            <tr><th scope="row">EVPI</th><td class="num">40,000</td><td>Ceiling price for any study.</td></tr>
+            <tr><th scope="row">EV with the test (before cost)</th><td class="num">118,400</td><td>Launch if positive, License if negative.</td></tr>
+            <tr><th scope="row">EVSI</th><td class="num">22,400</td><td>Gross worth of this test.</td></tr>
+            <tr><th scope="row">Net gain of testing at 5,000</th><td class="num">17,400</td><td>Buy the test.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Decision rule.</strong> Buy information if and only if EVSI exceeds its total cost (including delay). EVSI can never exceed EVPI, so a study priced above EVPI is rejected without further analysis. Here \(22{,}400>5{,}000\), and the optimal plan is: test, then Launch on a positive result and License on a negative one.</p></div>
+  </section>
+
+  <section class="doc-section" id="under-uncertainty" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="06">
+      <h2><span class="h-num">6.</span> Decisions under uncertainty: criteria without probabilities</h2>
+      <button class="sec-anchor" type="button" data-anchor="under-uncertainty" aria-label="Copy link to section 6" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>When probabilities cannot be defended, classical criteria rank acts by structural features of the <strong>payoff matrix</strong>. Worked example (the matrix case): a company picks a capacity strategy — Aggressive, Balanced, or Conservative — against three demand states, with profits in USD thousands.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Payoff matrix under uncertainty" aria-label="Payoff matrix under uncertainty">
+          <thead><tr><th scope="col">Strategy</th><th scope="col" class="num">High demand</th><th scope="col" class="num">Moderate demand</th><th scope="col" class="num">Low demand</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aggressive</th><td class="num">90</td><td class="num">40</td><td class="num">-30</td></tr>
+            <tr><th scope="row">Balanced</th><td class="num">60</td><td class="num">45</td><td class="num">5</td></tr>
+            <tr><th scope="row">Conservative</th><td class="num">30</td><td class="num">25</td><td class="num">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Payoffs in USD thousands. No probabilities are assumed.</p>
+    </div>
+    <p>The <strong>regret</strong> of an act in a state is \(R(a,s)=\max_{a'}x(a',s)-x(a,s)\): what you gave up relative to the best act for that state. Column bests are 90, 45, and 15:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Regret matrix" aria-label="Regret matrix">
+          <thead><tr><th scope="col">Strategy</th><th scope="col" class="num">High</th><th scope="col" class="num">Moderate</th><th scope="col" class="num">Low</th><th scope="col" class="num">Max regret</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aggressive</th><td class="num">0</td><td class="num">5</td><td class="num">45</td><td class="num">45</td></tr>
+            <tr><th scope="row">Balanced</th><td class="num">30</td><td class="num">0</td><td class="num">10</td><td class="num">30</td></tr>
+            <tr><th scope="row">Conservative</th><td class="num">60</td><td class="num">20</td><td class="num">0</td><td class="num">60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Uncertainty criteria comparison" aria-label="Uncertainty criteria comparison">
+          <thead><tr><th scope="col">Criterion</th><th scope="col">Rule</th><th scope="col" class="num">Aggressive</th><th scope="col" class="num">Balanced</th><th scope="col" class="num">Conservative</th><th scope="col">Choice</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Maximax (optimist)</th><td>Maximize the best payoff.</td><td class="num">90</td><td class="num">60</td><td class="num">30</td><td>Aggressive</td></tr>
+            <tr><th scope="row">Maximin (Wald)</th><td>Maximize the worst payoff.</td><td class="num">-30</td><td class="num">5</td><td class="num">15</td><td>Conservative</td></tr>
+            <tr><th scope="row">Minimax regret (Savage)</th><td>Minimize the largest regret.</td><td class="num">45</td><td class="num">30</td><td class="num">60</td><td>Balanced</td></tr>
+            <tr><th scope="row">Laplace (equal weights)</th><td>Average across states.</td><td class="num">33.33 ≈</td><td class="num">36.67 ≈</td><td class="num">23.33 ≈</td><td>Balanced</td></tr>
+            <tr><th scope="row">Hurwicz (α = 0.6)</th><td>Weight best by α, worst by 1 − α.</td><td class="num">42</td><td class="num">38</td><td class="num">24</td><td>Aggressive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Laplace averages are 100/3, 110/3, 70/3 (rounded). Hurwicz: \(H_\alpha(a)=\alpha\max_s x(a,s)+(1-\alpha)\min_s x(a,s)\); e.g. Aggressive \(0.6(90)+0.4(-30)=42\).</p>
+    </div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Criteria encode attitude, not evidence.</strong> The same matrix yields three different “answers.” That disagreement is information: Balanced is the compromise (regret- and average-optimal), Aggressive wins only under optimism, Conservative only under pessimism. Prefer building defensible scenarios or probability ranges over letting a criterion silently choose your risk appetite.</p></div>
+  </section>
+
+  <section class="doc-section" id="risk-attitudes" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="07">
+      <h2><span class="h-num">7.</span> Risk attitudes, utility, and prospect theory</h2>
+      <button class="sec-anchor" type="button" data-anchor="risk-attitudes" aria-label="Copy link to section 7" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>A <strong>concave</strong> utility function encodes risk aversion (each extra dollar matters less), a convex one risk seeking, a linear one risk neutrality. Two summary quantities make this operational: the <strong>certainty equivalent (CE)</strong> — the sure amount equally attractive as a gamble — and the <strong>risk premium</strong> = EMV − CE.</p>
+    <h3>Worked example</h3>
+    <p>Let utility over wealth \(w\) (in USD thousands) be \(u(w)=\sqrt{w}\). Compare a sure USD 40,000 with a 50/50 gamble between USD 0 and USD 100,000 (EMV 50,000):</p>
+    \[ EU=\tfrac{1}{2}\sqrt{0}+\tfrac{1}{2}\sqrt{100}=5 \;\Longrightarrow\; \sqrt{CE}=5 \;\Longrightarrow\; CE=25 \text{ (USD 25,000)}. \]
+    <p>This chooser prefers the sure 40,000 to the gamble despite its lower EMV; the risk premium of the gamble is 50,000 − 25,000 = <strong>USD 25,000</strong> — the most they would pay to remove the risk entirely. Local risk aversion is summarized by Arrow–Pratt: \(ARA(w)=-u''(w)/u'(w)=1/(2w)\) for square-root utility, decreasing in wealth.</p>
+    <h3>How people actually behave: prospect theory</h3>
+    <p>Kahneman and Tversky (1979; calibrated in Tversky and Kahneman 1992) document that people evaluate outcomes as <strong>gains and losses relative to a reference point</strong>, are roughly twice as sensitive to losses as to equivalent gains (loss-aversion coefficient ≈ 2.25 in the 1992 estimates), show diminishing sensitivity in both domains, and <strong>overweight small probabilities</strong> while underweighting moderate ones. Practical consequences: framing a choice as avoiding a loss changes behavior; lottery-like and insurance-like products are systematically overvalued; and sunk losses drive escalation.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Organizational implication.</strong> Set the reference point deliberately (budgets, targets, status quo) and present important options in at least two frames — gain and loss — before committing. If the ranking flips with the frame, the decision needs more analysis, not more confidence.</p></div>
+  </section>
+
+  <section class="doc-section" id="risk-assessment" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="08">
+      <h2><span class="h-num">8.</span> Risk assessment in practice</h2>
+      <button class="sec-anchor" type="button" data-anchor="risk-assessment" aria-label="Copy link to section 8" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Risk assessment converts vague worry into structured evidence through a loop: <strong>identify → analyze → evaluate → treat → monitor</strong>. Treatment options are avoid, reduce, transfer (insurance, contracts), or accept — chosen by comparing cost against expected and tail impact.</p>
+    <h3>Likelihood–impact scoring</h3>
+    <p>A simple, auditable scheme assigns each risk a numeric likelihood band L (1–5) and impact band I (1–3), with score L × I. Bands must be defined in advance, as here:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Likelihood-impact risk matrix" aria-label="Likelihood-impact risk matrix">
+          <thead><tr><th scope="col">Likelihood band (L)</th><th scope="col" class="num">Minor impact (I = 1)</th><th scope="col" class="num">Moderate impact (I = 2)</th><th scope="col" class="num">Major impact (I = 3)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Almost certain, above 90% (5)</th><td class="num">5</td><td class="num">10</td><td class="num">15</td></tr>
+            <tr><th scope="row">Likely, 65–90% (4)</th><td class="num">4</td><td class="num">8</td><td class="num">12</td></tr>
+            <tr><th scope="row">Possible, 35–65% (3)</th><td class="num">3</td><td class="num">6</td><td class="num">9</td></tr>
+            <tr><th scope="row">Unlikely, 10–35% (2)</th><td class="num">2</td><td class="num">4</td><td class="num">6</td></tr>
+            <tr><th scope="row">Rare, below 10% (1)</th><td class="num">1</td><td class="num">2</td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative banding: scores 1–4 low (monitor), 5–9 medium (assign an owner and mitigation), 10–15 high (escalate before proceeding). Bands are organization-specific; define them in policy, not ad hoc.</p>
+    </div>
+    <h3>Technique selection</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Risk assessment techniques" aria-label="Risk assessment techniques">
+          <thead><tr><th scope="col">Technique</th><th scope="col">Question it answers</th><th scope="col">Output</th><th scope="col">Best used when</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sensitivity analysis</th><td>Which assumption matters most?</td><td>Tornado chart, threshold values.</td><td>A model exists; inputs are uncertain.</td></tr>
+            <tr><th scope="row">Scenario analysis</th><td>What happens in coherent alternative futures?</td><td>Payoffs per scenario.</td><td>Probabilities are undefendable.</td></tr>
+            <tr><th scope="row">Decision trees</th><td>What is the best sequential plan?</td><td>Optimal policy, EMV, EVPI/EVSI.</td><td>Few discrete uncertainties and stages.</td></tr>
+            <tr><th scope="row">Monte Carlo simulation</th><td>What is the full distribution of outcomes?</td><td>Percentiles, probability of loss.</td><td>Many interacting uncertain inputs.</td></tr>
+            <tr><th scope="row">FMEA</th><td>How can each component fail, and how badly?</td><td>Ranked failure modes.</td><td>Process or product reliability.</td></tr>
+            <tr><th scope="row">Stress testing</th><td>What breaks in an extreme but plausible shock?</td><td>Breaking points, capital needs.</td><td>Tail exposure and solvency questions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Tail measures: VaR and CVaR</h3>
+    <p><strong>Value at Risk</strong> \(VaR_\alpha\) is the loss threshold exceeded with probability \(1-\alpha\); <strong>Conditional VaR</strong> \(CVaR_\alpha=E[L\mid L\ge VaR_\alpha]\) averages the losses beyond it. For five equally likely losses of USD 1,000, 2,000, 3,000, 4,000, and 10,000: \(VaR_{0.8}=4{,}000\) while \(CVaR_{0.8}=10{,}000\). VaR ignores how bad the tail is; CVaR does not, and is the more prudent control metric.</p>
+    <div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Matrix scores are ordinal, not arithmetic truth.</strong> A score of 10 is not “twice the risk” of 5. Use scores to triage attention, then quantify high-priority risks with distributions, expected losses, and tail measures. Beware fat tails: with power-law losses, historical averages understate exposure and simulation must use heavy-tailed inputs.</p></div>
+  </section>
+
+  <section class="doc-section" id="game-theory" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="09">
+      <h2><span class="h-num">9.</span> Game theory: strategic interdependence</h2>
+      <button class="sec-anchor" type="button" data-anchor="game-theory" aria-label="Copy link to section 9" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>A <strong>game</strong> specifies players, strategies, and payoffs that depend on everyone’s choices. In the <strong>normal form</strong>, choices are simultaneous (or made without observing rivals). A strategy <strong>strictly dominates</strong> another if it pays more against every rival profile. A <strong>Nash equilibrium</strong> is a profile in which each player’s strategy is a best response to the others — nobody gains by deviating alone.</p>
+    <h3>Worked example: the pricing dilemma</h3>
+    <p>Two firms simultaneously price High or Low. Annual profits (USD millions) are shown as “Firm A, Firm B”:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Pricing dilemma payoffs" aria-label="Pricing dilemma payoffs">
+          <thead><tr><th scope="col">A ↓ · B →</th><th scope="col">B: High price</th><th scope="col">B: Low price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A: High price</th><td class="num">8, 8</td><td class="num">2, 12</td></tr>
+            <tr><th scope="row">A: Low price</th><td class="num">12, 2</td><td class="num">4, 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Cells read “Firm A payoff, Firm B payoff,” USD millions. Low strictly dominates High for both firms: 12 &gt; 8 and 4 &gt; 2.</p>
+    </div>
+    <p>Both pricing Low is the <strong>unique Nash equilibrium</strong> (4, 4) — yet both would earn (8, 8) at mutual High. Individual rationality destroys collective value: the prisoner’s-dilemma structure behind price wars, arms races, and overfishing. Escapes include repetition (Section 11), binding contracts where lawful, and changing the payoffs (differentiation, most-favored-customer clauses).</p>
+    <h3>Coordination and risk dominance: stag hunt</h3>
+    <p>Two partners can hunt Stag (needs both) or Hare (works alone): payoffs (3, 3) for mutual Stag, (2, 2) for mutual Hare, and (0, 2) or (2, 0) for mismatch. There are <strong>two pure equilibria</strong>: mutual Stag is payoff-dominant, mutual Hare is <strong>risk-dominant</strong> — it is safe when you distrust the partner. The mixed equilibrium has each playing Stag with probability \(p\) solving \(3p=2\), i.e. \(p=\tfrac{2}{3}\), with expected payoff 2. Trust, communication, and assurance mechanisms are what move teams from the safe equilibrium to the better one.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Equilibrium is stability, not optimality.</strong> A Nash equilibrium tells you where behavior settles, not where welfare is highest. Strategic thinking means (1) predicting the settlement, then (2) redesigning the game — payoffs, information, timing, or commitments — so the settlement is one you want.</p></div>
+  </section>
+
+  <section class="doc-section" id="mixed-strategies" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-num">10.</span> Mixed strategies and zero-sum games</h2>
+      <button class="sec-anchor" type="button" data-anchor="mixed-strategies" aria-label="Copy link to section 10" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>When no pure equilibrium exists — or predictability is exploitable — players randomize. A <strong>mixed strategy</strong> is a probability distribution over pure strategies. In equilibrium, every strategy played with positive probability must yield the <strong>same expected payoff</strong> (the indifference principle), otherwise the player would shift weight to the better one.</p>
+    <h3>Worked example: matching pennies</h3>
+    <p>Row wins if the coins match, Column wins if they differ; payoffs to Row (Column receives the negative):</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Matching pennies payoffs" aria-label="Matching pennies payoffs">
+          <thead><tr><th scope="col">Row ↓ · Column →</th><th scope="col">Column: Heads</th><th scope="col">Column: Tails</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Row: Heads</th><td class="num">+1</td><td class="num">-1</td></tr>
+            <tr><th scope="row">Row: Tails</th><td class="num">-1</td><td class="num">+1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Let Column play Heads with probability \(q\). Row’s expected payoffs are \(2q-1\) from Heads and \(1-2q\) from Tails; indifference requires \(2q-1=1-2q\Rightarrow q=\tfrac{1}{2}\). Symmetrically Row mixes 50/50, and the <strong>value of the game</strong> is 0. Any predictable bias is punished: a Row player who favors Heads 60% of the time earns \(0.6(0)+0.4(-1)\)... more precisely, Column best-responds with Tails, holding Row to \(0.6(-1)+0.4(+1)=-0.2\) per round.</p>
+    <p>For every finite two-player zero-sum game, von Neumann’s <strong>minimax theorem</strong> guarantees a value \(v\) and optimal mixes:</p>
+    \[ \max_{p}\ \min_{q}\ p^{\top}A\,q\;=\;\min_{q}\ \max_{p}\ p^{\top}A\,q\;=\;v. \]
+    <p>Playing your optimal mix guarantees at least \(v\) regardless of the opponent — the formal case for deliberate unpredictability in auditing, tax inspection, security patrol, penalty kicks, and competitive pricing.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Randomize by mechanism, not by mood.</strong> Humans generate predictable “random” sequences. If unpredictability is the strategy, implement it with an actual randomizer and a documented frequency — that is what makes the guarantee real.</p></div>
+  </section>
+
+  <section class="doc-section" id="dynamic-games" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-num">11.</span> Sequential and repeated games</h2>
+      <button class="sec-anchor" type="button" data-anchor="dynamic-games" aria-label="Copy link to section 11" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <h3>Backward induction and credible threats</h3>
+    <p>In sequential games, look forward and reason back: solve the last mover’s problem first, then fold back — the same logic as decision trees, now with rational opponents at the nodes. An equilibrium is <strong>subgame-perfect</strong> if it prescribes best responses in every subgame, ruling out empty threats.</p>
+    <p><strong>Entry deterrence example.</strong> An incumbent enjoys profit 10 if the entrant stays Out. If the entrant enters, the incumbent can Fight (payoffs −2 to entrant, −1 to incumbent) or Accommodate (4, 5). Backward induction: after entry, Accommodate beats Fight (5 &gt; −1), so the entrant enters (4 &gt; 0). The threat “we will fight any entrant” is <strong>not credible</strong> — unless the incumbent changes the game first: excess capacity, long-term contracts, or public commitments that make fighting ex-post rational. <strong>Commitment is the power to bind your own future hands.</strong></p>
+    <h3>Repetition sustains cooperation</h3>
+    <p>Return to the pricing dilemma of Section 9, repeated indefinitely, with per-period discount factor \(\delta\). Grim-trigger strategies (price High until anyone prices Low, then Low forever) sustain cooperation when the value of cooperating exceeds one defection plus the punishment:</p>
+    \[ \frac{8}{1-\delta}\ \ge\ 12+\frac{4\delta}{1-\delta} \;\Longleftrightarrow\; 8\ge 12-8\delta \;\Longleftrightarrow\; \delta\ \ge\ \tfrac{1}{2}. \]
+    <p>Cooperation is an equilibrium whenever players value the future at least half as much as the present per period. The <strong>folk theorem</strong> generalizes this: with sufficient patience, many payoff profiles above the punishment level become sustainable. Tit-for-tat — cooperate first, then mirror — is robust, transparent, and forgiving, which is why it performs well in practice.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Strategy levers.</strong> Lengthen the shadow of the future (ongoing relationships, staged payments), make behavior observable (reporting, reputation systems), and burn bridges deliberately where commitment helps. Conversely, expect cooperation to unravel in known-final-period interactions — plan endgames explicitly.</p></div>
+  </section>
+
+  <section class="doc-section" id="optimization" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-num">12.</span> Optimization: the best feasible action</h2>
+      <button class="sec-anchor" type="button" data-anchor="optimization" aria-label="Copy link to section 12" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>An optimization model has three parts: <strong>decision variables</strong> (what you control), an <strong>objective</strong> (what you maximize or minimize), and <strong>constraints</strong> (what limits you). Linear programming (LP) — objective and constraints all linear — is the workhorse: solved reliably at massive scale by simplex and interior-point methods (Dantzig 1963; Boyd and Vandenberghe 2004 for the convex generalization).</p>
+    <h3>Worked example: product mix</h3>
+    <p>A workshop makes Standard and Deluxe units. Unit profits are USD 40 and USD 50. Weekly capacities: 120 machining hours and 80 assembly hours.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Product mix resource data" aria-label="Product mix resource data">
+          <thead><tr><th scope="col">Resource</th><th scope="col" class="num">Hours per Standard</th><th scope="col" class="num">Hours per Deluxe</th><th scope="col" class="num">Hours available</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Machining</th><td class="num">2</td><td class="num">3</td><td class="num">120</td></tr>
+            <tr><th scope="row">Assembly</th><td class="num">2</td><td class="num">1</td><td class="num">80</td></tr>
+            <tr><th scope="row">Unit profit (USD)</th><td class="num">40</td><td class="num">50</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    \[ \max\; 40S+50D \quad\text{s.t.}\quad 2S+3D\le 120,\;\; 2S+D\le 80,\;\; S,D\ge 0. \]
+    <p>The optimum sits where both constraints bind. Solving \(2S+3D=120\) and \(2S+D=80\) gives \(2D=40\Rightarrow D=20,\ S=30\). Checking all corner points — (0, 0) → 0; (40, 0) → 1,600; (0, 40) → 2,000; (30, 20) → 2,200 — confirms the optimum:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Product mix optimal solution" aria-label="Product mix optimal solution">
+          <thead><tr><th scope="col">Quantity</th><th scope="col" class="num">Value</th><th scope="col">Check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standard units S</th><td class="num">30</td><td>Machining used: 2(30) + 3(20) = 120 (binding).</td></tr>
+            <tr><th scope="row">Deluxe units D</th><td class="num">20</td><td>Assembly used: 2(30) + 20 = 80 (binding).</td></tr>
+            <tr><th scope="row">Weekly profit (USD)</th><td class="num">2,200</td><td>40(30) + 50(20) = 1,200 + 1,000.</td></tr>
+            <tr><th scope="row">Shadow price, machining hour (USD)</th><td class="num">15</td><td>121 hours → profit 2,215 = 2,200 + 15.</td></tr>
+            <tr><th scope="row">Shadow price, assembly hour (USD)</th><td class="num">5</td><td>81 hours → profit 2,205 = 2,200 + 5.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Shadow prices solve the dual \(2y_1+2y_2=40,\ 3y_1+y_2=50\Rightarrow y_1=15,\ y_2=5\); dual cost \(120(15)+80(5)=2{,}200\) equals the primal optimum (strong duality). Marginal checks re-solve the binding system at 121 and 81 hours exactly.</p>
+    </div>
+    <p><strong>Shadow prices</strong> are the internal value of scarce resources: pay up to USD 15 for an extra machining hour (locally), only USD 5 for assembly. When units must be whole, add integrality (integer programming); here the LP solution is already integer. Nonlinear objectives or constraints move the problem into convex or general nonlinear optimization, where local optima and solver choice matter.</p>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Management reading.</strong> Binding constraints are where money is made or lost. Before “improving” anything else, price the binding resources, and re-run the model whenever capacities, prices, or the product line change.</p></div>
+  </section>
+
+  <section class="doc-section" id="robust-optimization" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-num">13.</span> Optimization under uncertainty</h2>
+      <button class="sec-anchor" type="button" data-anchor="robust-optimization" aria-label="Copy link to section 13" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Plugging expected values into a deterministic model gives the <strong>flaw of averages</strong>: the best plan for the average case is often infeasible or poor in every actual case. The main families fix this in different ways:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Robust optimization families" aria-label="Robust optimization families">
+          <thead><tr><th scope="col">Family</th><th scope="col">How uncertainty enters</th><th scope="col">Criterion</th><th scope="col">Use when</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stochastic programming</th><td>Scenario tree with probabilities; recourse after revelation.</td><td>Expected cost of first stage + recourse.</td><td>Probabilities defensible; decisions repeat.</td></tr>
+            <tr><th scope="row">Chance constraints</th><td>Constraints may fail with small probability.</td><td>Optimize subject to P(feasible) ≥ 1 − ε.</td><td>Service levels, reliability targets.</td></tr>
+            <tr><th scope="row">Robust optimization</th><td>Uncertainty set, no probabilities.</td><td>Best worst-case over the set.</td><td>Ambiguity; feasibility must be guaranteed.</td></tr>
+            <tr><th scope="row">Multi-objective</th><td>Several conflicting objectives.</td><td>Pareto frontier; explicit trade-off choice.</td><td>Cost vs. risk vs. equity conflicts.</td></tr>
+            <tr><th scope="row">Dynamic programming</th><td>Sequential states and transitions.</td><td>Bellman recursion over stages.</td><td>Inventory, routing, investment timing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Two-stage stochastic programming separates <strong>here-and-now</strong> decisions from <strong>wait-and-see</strong> recourse. Its value-of-information counterpart mirrors Section 5: the wait-and-see value (choose after seeing the scenario) minus the here-and-now value is exactly the EVPI of the optimization problem. Robust optimization instead guarantees feasibility for every parameter value in a set — trading average performance for immunity to model error; the size of the set is the dial between conservatism and cost.</p>
+    <p>Dynamic programming (Bellman 1957) solves sequential problems by the recursion \(V_t(x)=\max_{a}\{\,r_t(x,a)+E[V_{t+1}(x')]\,\}\), the general form of backward induction used throughout this guide.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Optimizing the model is not optimizing reality.</strong> Every optimizer exploits whatever the model gets wrong. Validate constraints against operations, stress-test solutions against scenarios outside the model, and keep a human review step before implementation.</p></div>
+  </section>
+
+  <section class="doc-section" id="biases" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-num">14.</span> Biases, heuristics, and debiasing</h2>
+      <button class="sec-anchor" type="button" data-anchor="biases" aria-label="Copy link to section 14" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Descriptive research shows systematic gaps between human choice and the normative benchmark. The table lists the highest-impact biases for analytical decisions and their practical countermeasures:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Cognitive biases and debiasing" aria-label="Cognitive biases and debiasing">
+          <thead><tr><th scope="col">Bias</th><th scope="col">Mechanism</th><th scope="col">Countermeasure</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Overconfidence</th><td>Intervals too narrow; estimates too sure.</td><td>Calibration training; 90% intervals audited against hit rates.</td></tr>
+            <tr><th scope="row">Base-rate neglect</th><td>Case evidence crowds out prior frequencies.</td><td>Compute the Bayesian posterior explicitly before judging.</td></tr>
+            <tr><th scope="row">Anchoring</th><td>First number heard drags all estimates.</td><td>Independent estimates before discussion; multiple anchors.</td></tr>
+            <tr><th scope="row">Confirmation bias</th><td>Search and recall favor the preferred hypothesis.</td><td>Red team; pre-registered disconfirming tests.</td></tr>
+            <tr><th scope="row">Sunk-cost escalation</th><td>Past irrecoverable spending drives future spending.</td><td>Decide on marginal costs and benefits only; stage-gate funding.</td></tr>
+            <tr><th scope="row">Availability</th><td>Vivid or recent events feel more probable.</td><td>Use reference classes and base data, not memorable cases.</td></tr>
+            <tr><th scope="row">Framing</th><td>Gain/loss wording flips preferences.</td><td>Present each major option in both frames.</td></tr>
+            <tr><th scope="row">Planning fallacy</th><td>Inside-view schedules ignore comparable projects.</td><td>Reference-class forecasting from completed analogues.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Base rates, worked</h3>
+    <p>A condition affects 1% of a population; a test detects it with 99% sensitivity and 95% specificity. A positive result implies</p>
+    \[ P(\text{condition}\mid +)=\frac{0.01\times 0.99}{0.01\times 0.99+0.99\times 0.05}=\frac{0.0099}{0.0594}=\tfrac{1}{6}\approx 16.7\%, \]
+    <p>not the 99% most people intuit. The same arithmetic governs fraud flags, defect alarms, and screening of any rare event.</p>
+    <p>Debiasing works best as <strong>process</strong>, not willpower: decision journals (Section 16), premortems (“it is two years later and this failed — write the story”), independent estimates before group discussion, and scoring forecasts with the Brier score \(\frac{1}{n}\sum (p_i-o_i)^2\) to build calibration over time (Tetlock and Gardner 2015).</p>
+  </section>
+
+  <section class="doc-section" id="edge-cases" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-num">15.</span> Edge cases and failure modes</h2>
+      <button class="sec-anchor" type="button" data-anchor="edge-cases" aria-label="Copy link to section 15" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <ul>
+      <li><strong>Ruin and non-ergodicity.</strong> An ensemble average is not a time average when losses can end the game. A bet with positive EMV can still be certain long-run ruin if repeated at excessive size. For even-money bets with win probability \(p\), the Kelly fraction \(f^{*}=2p-1\) (here \(p=0.6\Rightarrow f^{*}=0.2\) of bankroll) maximizes long-run growth; betting beyond it lowers growth and raises ruin risk. Rule: survival constraints dominate expectation.</li>
+      <li><strong>Fat tails.</strong> Under heavy-tailed losses, sample means and volatilities are unstable and underestimate exposure. Prefer tail measures (CVaR), stress tests, and buffers over point forecasts.</li>
+      <li><strong>Ambiguity and model disagreement.</strong> When experts’ probability models conflict, averaging them can hide the real risk. Use robust sets spanning the models, and value flexibility (options, staging) that pays off across all of them.</li>
+      <li><strong>Goodhart’s law.</strong> A measure that becomes a target stops measuring the underlying goal. Pair every optimization target with a counter-metric (speed with safety; cost with quality).</li>
+      <li><strong>Unknown unknowns.</strong> No model enumerates every state. Reserve slack, maintain diversity and reversibility, and monitor leading indicators rather than trusting the scenario list.</li>
+      <li><strong>Many stakeholders.</strong> “The” utility function may not exist. Make trade-offs explicit (multi-objective methods), document whose preferences weight what, and treat fairness constraints as constraints, not afterthoughts.</li>
+    </ul>
+    <div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Never maximize expected value across a ruin state.</strong> Cap exposure, insure, or shrink position size first; optimize within the surviving region second. This single rule prevents most catastrophic applications of otherwise correct mathematics.</p></div>
+  </section>
+
+  <section class="doc-section" id="workflow" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-num">16.</span> A step-by-step decision workflow</h2>
+      <button class="sec-anchor" type="button" data-anchor="workflow" aria-label="Copy link to section 16" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <ol>
+      <li><strong>Frame.</strong> Write the decision statement, the deadline, the decision owner, and what is explicitly out of scope. Check you are solving the right problem, not the presented one.</li>
+      <li><strong>Set objectives.</strong> Define the payoff measure(s), risk appetite, and hard constraints — including survival constraints from Section 15.</li>
+      <li><strong>Generate alternatives.</strong> At least three genuinely different options, including “wait,” “stage,” and “do nothing.” A two-option frame is usually a framing failure.</li>
+      <li><strong>Model uncertainty.</strong> Classify each key unknown by environment (Section 3); elicit probabilities or scenarios with ranges; identify which inputs the answer is sensitive to.</li>
+      <li><strong>Evaluate.</strong> Apply the matched tool: EMV/utility and trees under risk; criteria and scenarios under uncertainty; simulation for interacting inputs; price information (EVPI/EVSI) before commissioning studies.</li>
+      <li><strong>Strategic check.</strong> Ask who reacts to this choice and how. Re-evaluate payoffs as a game (Sections 9–11); test credibility of threats and promises; consider commitment and repetition.</li>
+      <li><strong>Choose and commit.</strong> Run a premortem, record the decision journal entry — date, options, probabilities, chosen act, expected outcome, review date — and assign execution owners.</li>
+      <li><strong>Review.</strong> At the review date compare forecasts with realizations; score calibration; grade <em>decision quality</em> separately from <em>outcome quality</em>; feed lessons into the next cycle.</li>
+    </ol>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Good decisions can have bad outcomes.</strong> Under uncertainty, judge the process (information used, alternatives considered, logic, calibration) — not the single realized result. Outcome-only feedback teaches superstition; process feedback teaches skill.</p></div>
+  </section>
+
+  <section class="doc-section" id="implementation" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="17">
+      <h2><span class="h-num">17.</span> Implementation roadmap and KPIs</h2>
+      <button class="sec-anchor" type="button" data-anchor="implementation" aria-label="Copy link to section 17" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <h3>Roadmap for a team or organization</h3>
+    <ul>
+      <li><strong>Days 0–30:</strong> adopt a one-page decision template (frame, options, uncertainties, expected values, risks, owner); start decision journals for the ten largest live decisions; define risk bands (Section 8).</li>
+      <li><strong>Days 30–90:</strong> train probability elicitation and calibration; add EVPI/EVSI screens before buying research; introduce premortems and independent-estimate-before-discussion rules for major approvals.</li>
+      <li><strong>Days 90–180:</strong> build reusable models (trees, simulation, LP) for recurring decisions; run post-audits on closed decisions; publish calibration dashboards; formalize a decision-rights matrix so the right level decides with the right evidence.</li>
+    </ul>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Decision capability KPIs" aria-label="Decision capability KPIs">
+          <thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Healthy direction</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Calibration (Brier score)</th><td>Mean squared error of recorded probability forecasts.</td><td>Falling over time; 90% intervals hit ≈ 90%.</td></tr>
+            <tr><th scope="row">Journal coverage</th><td>Share of major decisions with a completed journal entry.</td><td>Rising toward full coverage.</td></tr>
+            <tr><th scope="row">Post-audit rate</th><td>Share of closed decisions reviewed against forecasts.</td><td>Rising; lessons logged and reused.</td></tr>
+            <tr><th scope="row">Information spend discipline</th><td>Studies commissioned with EVSI above cost documented.</td><td>All study approvals show the screen.</td></tr>
+            <tr><th scope="row">Decision cycle time</th><td>Days from framing to committed choice, by decision class.</td><td>Falling without loss of journal coverage.</td></tr>
+            <tr><th scope="row">Override and escalation rate</th><td>How often model recommendations are overridden, with reasons.</td><td>Reasons logged; patterns feed model fixes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Governance note: models advise; named humans decide and are accountable. Keep the model, its assumptions, and its override history attached to every major decision record — that archive is the organization’s compounding decision capital.</p>
+  </section>
+
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="18">
+      <h2><span class="h-num">18.</span> References and further reading</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 18" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Foundational and practical sources for everything above. Entries are standard bibliographic references; live URLs were not verified in the generation environment and are therefore omitted rather than guessed.</p>
+    <ol class="ref-list">
+      <li class="ref-card plain"><span class="ref-title">von Neumann, J., and Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>.</span><p>Expected utility axioms; two-person zero-sum games and the minimax theorem (Sections 2, 10).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Savage, L. J. (1954). <em>The Foundations of Statistics</em>.</span><p>Subjective expected utility; the minimax-regret criterion (Sections 2, 6).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Nash, J. (1950). “Equilibrium Points in n-Person Games.” <em>Proceedings of the National Academy of Sciences</em> 36(1), 48–49.</span><p>Existence of equilibrium in finite games (Section 9).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Raiffa, H. (1968). <em>Decision Analysis: Introductory Lectures on Choices under Uncertainty</em>.</span><p>Decision trees, elicitation, and the value of information, in applied form (Sections 4–5).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Kahneman, D., and Tversky, A. (1979). “Prospect Theory: An Analysis of Decision under Risk.” <em>Econometrica</em> 47(2), 263–291.</span><p>Reference dependence, loss aversion, probability weighting (Sections 7, 14).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Tversky, A., and Kahneman, D. (1992). “Advances in Prospect Theory: Cumulative Representation of Uncertainty.” <em>Journal of Risk and Uncertainty</em> 5(4), 297–323.</span><p>Calibrated value and weighting functions; the ≈ 2.25 loss-aversion estimate (Section 7).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Bellman, R. (1957). <em>Dynamic Programming</em>.</span><p>The recursion underlying backward induction and sequential optimization (Sections 11, 13).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Dantzig, G. B. (1963). <em>Linear Programming and Extensions</em>.</span><p>The simplex method, duality, and shadow prices (Section 12).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Osborne, M. J., and Rubinstein, A. (1994). <em>A Course in Game Theory</em>.</span><p>Standard graduate treatment of Nash equilibrium, mixed strategies, and repeated games (Sections 9–11).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Boyd, S., and Vandenberghe, L. (2004). <em>Convex Optimization</em>.</span><p>Modern convex modeling, duality, and sensitivity (Sections 12–13).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>.</span><p>Accessible synthesis of the heuristics-and-biases program (Section 14).</p></li>
+      <li class="ref-card plain"><span class="ref-title">Tetlock, P. E., and Gardner, D. (2015). <em>Superforecasting: The Art and Science of Prediction</em>.</span><p>Calibration practice, Brier scoring, and forecasting discipline (Sections 14, 17).</p></li>
+    </ol>
+  </section>
+
+  <section class="closing-summary" aria-label="Summary">
+    <div class="sec-head" data-ghost="§">
+      <h2>Closing summary</h2>
+    </div>
+    <div class="closing-panel">
+      <p>Decision theory supplies the discipline: name the alternatives, model what you do not control, and score consequences honestly. Strategic thinking adds the reflexive step — your payoffs depend on others who are thinking about you — and optimization turns the chosen logic into the best feasible plan under real constraints.</p>
+      <p class="principle">Match the tool to the environment: probabilities earn expected-value methods; their absence earns scenarios, regret, and robustness.</p>
+      <p class="principle">Price information before buying it: EVPI is the ceiling, EVSI the test, and delay part of the cost.</p>
+      <p class="principle">In strategic settings, optimize against reactions, not against nature — and use commitment and repetition deliberately.</p>
+      <p class="principle">Guard against ruin first; maximize expectation only inside the surviving region. Judge decisions by process, and keep the journal.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+</main>
+
+<footer>
+  HTML document • Decision Theory and Strategic Thinking • Commissioned reference guide • Generated 7 December 2026 • Tables Viewer v2.1 design
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

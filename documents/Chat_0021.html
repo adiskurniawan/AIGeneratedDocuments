@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A comprehensive English reference guide to mathematical thinking and numerical reasoning: mathematical logic, numerical patterns, estimation, and quantitative problem-solving, with verified worked examples.">
+<title>Mathematical Thinking and Numerical Reasoning — A Practical Guide</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style id="pageFixes">
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.hero .lead,.doc-section p,.doc-section li,.bubble,.callout p,.ref-card,.table-toolbar-label,.toc-brand-text{overflow-wrap:anywhere}
+.hero-actions{display:flex!important;flex-wrap:wrap}
+.tv-search-wrap{display:flex!important;min-width:0}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:flex!important}
+@media (max-width:1000px){.hero-watermark{display:none!important}}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol></defs></svg>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<header id="stickyMainHeader">
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top" aria-label="Contents — back to top">
+<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+<span class="toc-brand-text"><strong>Contents</strong><span>17 sections</span></span>
+</a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search the guide…" autocomplete="off" aria-label="Search document">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<span class="search-kbd" aria-hidden="true">/</span>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+<svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+</button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Table of contents"><ul><li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#foundations"><span class="toc-num">1</span>Foundations</a></li><li style="--i:1;--acc:var(--acc-cyan)"><a class="toc-link" href="#logic-basics"><span class="toc-num">2</span>Logic basics</a></li><li style="--i:2;--acc:var(--acc-plum)"><a class="toc-link" href="#arguments"><span class="toc-num">3</span>Arguments &amp; proof</a></li><li style="--i:3;--acc:var(--acc-amber)"><a class="toc-link" href="#number-sense"><span class="toc-num">4</span>Number sense</a></li><li style="--i:4;--acc:var(--acc-emerald)"><a class="toc-link" href="#patterns"><span class="toc-num">5</span>Patterns</a></li><li style="--i:5;--acc:var(--acc-blue)"><a class="toc-link" href="#estimation"><span class="toc-num">6</span>Estimation</a></li><li style="--i:6;--acc:var(--acc-cyan)"><a class="toc-link" href="#fermi"><span class="toc-num">7</span>Fermi problems</a></li><li style="--i:7;--acc:var(--acc-plum)"><a class="toc-link" href="#ratio"><span class="toc-num">8</span>Ratio &amp; rates</a></li><li style="--i:8;--acc:var(--acc-amber)"><a class="toc-link" href="#percent"><span class="toc-num">9</span>Percentages</a></li><li style="--i:9;--acc:var(--acc-emerald)"><a class="toc-link" href="#algebra"><span class="toc-num">10</span>Algebra</a></li><li style="--i:10;--acc:var(--acc-blue)"><a class="toc-link" href="#framework"><span class="toc-num">11</span>Framework</a></li><li style="--i:11;--acc:var(--acc-cyan)"><a class="toc-link" href="#systems"><span class="toc-num">12</span>Systems</a></li><li style="--i:12;--acc:var(--acc-plum)"><a class="toc-link" href="#probability"><span class="toc-num">13</span>Probability</a></li><li style="--i:13;--acc:var(--acc-amber)"><a class="toc-link" href="#statistics"><span class="toc-num">14</span>Statistics</a></li><li style="--i:14;--acc:var(--acc-emerald)"><a class="toc-link" href="#verification"><span class="toc-num">15</span>Verification</a></li><li style="--i:15;--acc:var(--acc-blue)"><a class="toc-link" href="#practice"><span class="toc-num">16</span>Practice</a></li><li style="--i:16;--acc:var(--acc-cyan)"><a class="toc-link" href="#references"><span class="toc-num">17</span>References</a></li></ul></nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero" aria-labelledby="docTitle">
+<div class="hero-watermark" aria-hidden="true">∑</div>
+<p class="eyebrow"><span class="eyebrow-dot"></span>Commissioned reference guide • English</p>
+<h1 id="docTitle">Mathematical Thinking and Numerical Reasoning</h1>
+<p class="lead">A practical, comprehensive guide to mathematical logic, numerical patterns, estimation, and quantitative problem-solving — with verified worked examples, checking habits, and a training roadmap. Authored as a reference guide; it is not a conversation transcript.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 7 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: logic · patterns · estimation · problem-solving</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>View references</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<noscript><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+<section class="doc-section" id="foundations" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-foundations">
+<div class="sec-head" data-ghost="01">
+<h2 id="h-foundations"><span class="h-num">1.</span> Foundations: what mathematical thinking is</h2>
+<button class="sec-anchor" type="button" data-anchor="foundations" title="Copy section link" aria-label="Copy link to section 1: Foundations: what mathematical thinking is"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p><strong>Mathematical thinking</strong> is the discipline of turning vague questions into precise statements, finding the structure inside them, and reaching conclusions you can defend. It is distinct from arithmetic: arithmetic executes calculations, while mathematical thinking decides <em>which</em> calculations are worth executing, <em>why</em> they are valid, and <em>how</em> to check them. <strong>Numerical reasoning</strong> is its quantitative half — reading magnitudes, spotting patterns, estimating plausibly, and computing with purpose.</p>
+<p>This guide develops four interlocking skills, in the order the commission specifies: <strong>mathematical logic</strong> (Sections 2–3), <strong>numerical patterns</strong> (Sections 4–5), <strong>estimation</strong> (Sections 6–7), and <strong>quantitative problem-solving</strong> (Sections 8–14), followed by verification habits and a training roadmap (Sections 15–16). Every worked number has been recomputed programmatically.</p>
+<h3>The core moves</h3>
+<ul>
+<li><strong>Abstraction.</strong> Strip a situation to its essential quantities and relations: "three workers share a job" becomes rates that add.</li>
+<li><strong>Decomposition.</strong> Break a hard problem into smaller problems you can already solve, then recombine — the engine behind Fermi estimation (Section 7).</li>
+<li><strong>Generalization.</strong> Replace a specific computation with a rule: 1 + 2 + … + 100 becomes n(n + 1)/2 for every n.</li>
+<li><strong>Precision.</strong> Define terms, fix units, state assumptions, and distinguish "exactly", "approximately" and "at most".</li>
+<li><strong>Verification.</strong> Treat every result as a conjecture until a second method, an estimate, or a boundary case confirms it (Section 15).</li>
+</ul>
+<h3>A professional vocabulary for the skill</h3>
+<p>The Common Core State Standards define eight <em>Standards for Mathematical Practice</em> that describe exactly this kind of expertise. They are a useful checklist for self-assessment, whatever your age or field.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Eight standards for mathematical practice" aria-label="Eight standards for mathematical practice">
+<thead><tr><th scope="col">Practice</th><th scope="col">What it means in action</th></tr></thead>
+<tbody>
+<tr><th scope="row">MP1 · Make sense &amp; persevere</th><td>Analyze givens, constraints and goals; plan a pathway before computing; monitor progress and change course when stuck.</td></tr>
+<tr><th scope="row">MP2 · Reason abstractly &amp; quantitatively</th><td>Move between the real situation and its symbols; keep track of units and of what each quantity actually means.</td></tr>
+<tr><th scope="row">MP3 · Argue &amp; critique</th><td>Justify conclusions from definitions and established results; recognize counterexamples; evaluate other people's reasoning.</td></tr>
+<tr><th scope="row">MP4 · Model with mathematics</th><td>Identify the important quantities, map their relationships with tables, graphs or formulas, and interpret results back in context.</td></tr>
+<tr><th scope="row">MP5 · Use tools strategically</th><td>Choose pencil, calculator, spreadsheet or software deliberately; know each tool's insight and its limitations.</td></tr>
+<tr><th scope="row">MP6 · Attend to precision</th><td>State definitions and symbols clearly, specify units, and report answers with precision appropriate to the context.</td></tr>
+<tr><th scope="row">MP7 · Look for structure</th><td>See expressions as composed objects: 7 × 8 as 7 × 5 + 7 × 3, or x² + 9x + 14 as built from 2 and 7.</td></tr>
+<tr><th scope="row">MP8 · Express regularity</th><td>Notice repeated calculations and abstract them into general methods and shortcuts; keep checking intermediate results.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Source: Common Core State Standards for Mathematics, Standards for Mathematical Practice (MP1–MP8). Linked in Section 17.</p>
+</div><div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Rounding policy for this guide.</strong> Exact fractions are shown wherever a value repeats; displayed decimals are rounded to three decimal places and percentages to two. All arithmetic examples were recomputed programmatically before publication; figures used in Fermi estimates are explicitly labeled as assumptions, not measurements.</p></div>
+</section>
+<section class="doc-section" id="logic-basics" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-logic-basics">
+<div class="sec-head" data-ghost="02">
+<h2 id="h-logic-basics"><span class="h-num">2.</span> Logic I: propositions and connectives</h2>
+<button class="sec-anchor" type="button" data-anchor="logic-basics" title="Copy section link" aria-label="Copy link to section 2: Logic I: propositions and connectives"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>proposition</strong> is a statement with a definite truth value: "17 is prime" is true; "every even number is divisible by 4" is false; "x &gt; 3" is not a proposition until x is fixed. Logic studies how truth values combine, independently of the subject matter — which is why it transfers to contracts, code, experiments and everyday arguments.</p>
+<h3>The five connectives</h3>
+<p>Write p and q for propositions. The connectives are negation (¬p, "not p"), conjunction (p ∧ q, "p and q"), disjunction (p ∨ q, "p or q", inclusive), implication (p → q, "if p then q"), and equivalence (p ↔ q, "p if and only if q"). Their entire meaning is the truth table:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Truth table for the five connectives" aria-label="Truth table for the five connectives">
+<thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">¬p</th><th scope="col">p ∧ q</th><th scope="col">p ∨ q</th><th scope="col">p → q</th><th scope="col">p ↔ q</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">The only false row of p → q is T → F: a true premise may never lead to a false conclusion.</p>
+</div><p>Two habits prevent most beginner errors. First, <strong>inclusive or</strong>: "p or q" is true when both hold — mathematics does not use the exclusive restaurant-menu "or" unless it says "either…or…but not both". Second, <strong>the vacuous truth</strong>: when p is false, p → q is true regardless of q. "If 2 + 2 = 5 then I am the pope" is a true implication, and understanding why is the gateway to proof logic.</p>
+<h3>Equivalences worth memorizing</h3>
+<p>Implication is not primitive: p → q has exactly the truth table of ¬p ∨ q. Negation pushes through the connectives by <strong>De Morgan's laws</strong>:</p>
+<p>\[ \neg(p \land q) \equiv \neg p \lor \neg q, \qquad \neg(p \lor q) \equiv \neg p \land \neg q. \]</p>
+<p>So the negation of "the file is saved and the backup ran" is "the file is not saved <em>or</em> the backup did not run" — not "neither happened". A statement true in every row is a <strong>tautology</strong> (e.g. p ∨ ¬p); false in every row, a <strong>contradiction</strong>. Operator precedence, when parentheses are absent, is ¬, then ∧, then ∨, then →, then ↔.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Translate before you judge.</strong> Most real-world logic errors are translation errors. Write the English claim in symbols first; then the truth table — not intuition — decides it.</p></div>
+</section>
+<section class="doc-section" id="arguments" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-arguments">
+<div class="sec-head" data-ghost="03">
+<h2 id="h-arguments"><span class="h-num">3.</span> Logic II: conditionals, arguments, and proof</h2>
+<button class="sec-anchor" type="button" data-anchor="arguments" title="Copy section link" aria-label="Copy link to section 3: Logic II: conditionals, arguments, and proof"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<h3>Converse, inverse, contrapositive</h3>
+<p>Confusing a conditional with its converse is the single most common reasoning failure in quantitative work. Only the <strong>contrapositive</strong> is logically equivalent to the original:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Four forms of a conditional" aria-label="Four forms of a conditional">
+<thead><tr><th scope="col">Form</th><th scope="col">Symbolic</th><th scope="col">Example</th><th scope="col">Equivalent to original?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original</th><td>p → q</td><td>If a number is divisible by 4, it is even.</td><td>—</td></tr>
+<tr><th scope="row">Converse</th><td>q → p</td><td>If a number is even, it is divisible by 4.</td><td>Not equivalent (6 is even, not divisible by 4)</td></tr>
+<tr><th scope="row">Inverse</th><td>¬p → ¬q</td><td>If a number is not divisible by 4, it is not even.</td><td>Not equivalent (same counterexample)</td></tr>
+<tr><th scope="row">Contrapositive</th><td>¬q → ¬p</td><td>If a number is not even, it is not divisible by 4.</td><td>Equivalent — always same truth value</td></tr>
+</tbody>
+</table>
+</div>
+</div><p><strong>Necessary vs sufficient.</strong> In p → q, p is <em>sufficient</em> for q (p guarantees q) and q is <em>necessary</em> for p (p cannot hold without q). Divisibility by 4 is sufficient but not necessary for evenness. Saying "q only if p" means q → p; "q if p" means p → q. Read directionally, not by word order.</p>
+<h3>Validity and soundness</h3>
+<p>An argument is <strong>valid</strong> when the conclusion must be true whenever the premises are true — a property of form, not content. It is <strong>sound</strong> when it is valid <em>and</em> the premises are actually true. "All multiples of 9 are multiples of 3; 21 is a multiple of 9; therefore 21 is a multiple of 3" is valid but unsound: the conclusion happens to be true, yet the reasoning licenses nothing. Two classic invalid forms to recognize on sight:</p>
+<ul>
+<li><strong>Affirming the consequent:</strong> p → q, q, therefore p. ("If it rained the ground is wet; the ground is wet; therefore it rained." A sprinkler is a counterexample.)</li>
+<li><strong>Denying the antecedent:</strong> p → q, ¬p, therefore ¬q. ("If it rained the ground is wet; it did not rain; therefore the ground is dry." Same sprinkler.)</li>
+</ul>
+<p>A single <strong>counterexample</strong> refutes a universal claim — that is why "find one exception" is a complete proof technique, and why Section 5 warns about patterns that break late.</p>
+<h3>Proof techniques</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Core proof techniques" aria-label="Core proof techniques">
+<thead><tr><th scope="col">Method</th><th scope="col">Idea</th><th scope="col">Typical use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Direct proof</th><td>Assume p, derive q by valid steps.</td><td>If n is odd, n = 2k + 1, so n² = 4k² + 4k + 1 is odd.</td></tr>
+<tr><th scope="row">Contrapositive</th><td>Prove ¬q → ¬p instead of p → q.</td><td>If n² is even then n is even — easier than the forward direction.</td></tr>
+<tr><th scope="row">Contradiction</th><td>Assume the claim is false; derive an impossibility.</td><td>√2 is irrational: assume √2 = a/b in lowest terms and derive that both a and b are even.</td></tr>
+<tr><th scope="row">Induction</th><td>Prove the base case, then that case n forces case n + 1.</td><td>Sum formulas, divisibility patterns, recursive algorithms.</td></tr>
+</tbody>
+</table>
+</div>
+</div><h4>Worked induction: the Gauss sum</h4>
+<p>Claim: for every positive integer n, \( 1 + 2 + \cdots + n = \dfrac{n(n+1)}{2} \). <strong>Base case:</strong> n = 1 gives 1 = 1·2/2. <strong>Inductive step:</strong> assume the formula at n; then</p>
+<p>\[ 1 + 2 + \cdots + n + (n+1) = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}, \]</p>
+<p>which is the formula at n + 1. The claim therefore holds for all n; at n = 100 it gives 100 · 101 / 2 = <strong>5,050</strong> — the answer the young Gauss reportedly found by pairing 1 + 100, 2 + 99, … into fifty pairs of 101.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Induction needs both halves.</strong> A base case without a step proves one instance; a step without a base case proves nothing at all. The 'all horses are the same color' paradox is exactly a broken inductive step at n = 2.</p></div>
+</section>
+<section class="doc-section" id="number-sense" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-number-sense">
+<div class="sec-head" data-ghost="04">
+<h2 id="h-number-sense"><span class="h-num">4.</span> Number sense and mental computation</h2>
+<button class="sec-anchor" type="button" data-anchor="number-sense" title="Copy section link" aria-label="Copy link to section 4: Number sense and mental computation"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p><strong>Number sense</strong> is fluent, flexible understanding of quantities: knowing that 0.333… is a third, that 98 is "100 minus a little", that a million seconds is about 11.6 days while a billion is about 31.7 years. It rests on place value, on a memorized set of benchmarks, and on the algebraic properties of operations used deliberately.</p>
+<h3>Benchmarks</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Fraction–decimal–percent benchmarks" aria-label="Fraction–decimal–percent benchmarks">
+<thead><tr><th scope="col">Fraction</th><th scope="col">Decimal</th><th scope="col">Percent</th><th scope="col">Memory hook</th></tr></thead>
+<tbody>
+<tr><th scope="row">1/2</th><td class="num">0.5</td><td class="num">50%</td><td>Half — the anchor for everything else.</td></tr>
+<tr><th scope="row">1/4</th><td class="num">0.25</td><td class="num">25%</td><td>Half of a half.</td></tr>
+<tr><th scope="row">3/4</th><td class="num">0.75</td><td class="num">75%</td><td>One minus a quarter.</td></tr>
+<tr><th scope="row">1/5</th><td class="num">0.2</td><td class="num">20%</td><td>Divide by 10, double.</td></tr>
+<tr><th scope="row">1/8</th><td class="num">0.125</td><td class="num">12.5%</td><td>Half of a quarter.</td></tr>
+<tr><th scope="row">1/10</th><td class="num">0.1</td><td class="num">10%</td><td>Move the decimal point one place.</td></tr>
+<tr><th scope="row">1/3</th><td class="num">0.333…</td><td class="num">33.33%</td><td>Repeating; keep as a fraction when exactness matters.</td></tr>
+<tr><th scope="row">2/3</th><td class="num">0.667</td><td class="num">66.67%</td><td>One minus a third (rounded here to three places).</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Divisibility rules</h3>
+<p>Divisibility tests are cheap structure checks — useful for factoring, simplifying fractions, and verifying results (Section 15).</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Divisibility rules for small integers" aria-label="Divisibility rules for small integers">
+<thead><tr><th scope="col">Divisor</th><th scope="col">Rule</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>Last digit is even.</td><td>4,728 ends in 8 → divisible.</td></tr>
+<tr><th scope="row">3</th><td>Digit sum divisible by 3.</td><td>4 + 7 + 2 + 8 = 21 → divisible; 4,728 / 3 = 1,576.</td></tr>
+<tr><th scope="row">4</th><td>Last two digits divisible by 4.</td><td>28 is divisible by 4 → 4,728 is.</td></tr>
+<tr><th scope="row">5</th><td>Last digit is 0 or 5.</td><td>4,728 ends in 8 → not divisible.</td></tr>
+<tr><th scope="row">9</th><td>Digit sum divisible by 9.</td><td>21 is not divisible by 9 → 4,728 is not.</td></tr>
+<tr><th scope="row">11</th><td>Alternating digit sum divisible by 11.</td><td>90,827: 9 − 0 + 8 − 2 + 7 = 22 → divisible; 90,827 / 11 = 8,257.</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Mental strategies that are really algebra</h3>
+<ul>
+<li><strong>Distributive split:</strong> 35 × 14 = 35 × 10 + 35 × 4 = 350 + 140 = <strong>490</strong>. This is a(b + c) = ab + ac performed in your head.</li>
+<li><strong>Doubling and halving:</strong> 48 × 25 = 24 × 50 = 12 × 100 = <strong>1,200</strong>. The product is invariant when one factor doubles as the other halves.</li>
+<li><strong>Compensation:</strong> 19 × 21 = (20 − 1)(20 + 1) = 20² − 1² = 400 − 1 = <strong>399</strong> — the difference-of-squares identity doing the work.</li>
+</ul>
+<p>The general lesson: mental arithmetic is not faster finger-counting; it is <em>choosing a representation in which the answer is obvious</em>. That same instinct — rewrite before you compute — drives algebra (Section 10) and estimation (Section 6).</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Habit to build.</strong> Before any multiplication, ask: is there a nearby round number, a factor of 10, or an identity that makes this trivial? Compute the easy way, then sanity-check the magnitude.</p></div>
+</section>
+<section class="doc-section" id="patterns" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-patterns">
+<div class="sec-head" data-ghost="05">
+<h2 id="h-patterns"><span class="h-num">5.</span> Numerical patterns and sequences</h2>
+<button class="sec-anchor" type="button" data-anchor="patterns" title="Copy section link" aria-label="Copy link to section 5: Numerical patterns and sequences"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>sequence</strong> is an ordered list of numbers; a <strong>pattern</strong> is a rule that generates it. Pattern work has two directions: <em>recognition</em> (given terms, conjecture the rule) and <em>prediction</em> (given the rule, produce any term). The second is safe; the first is always a conjecture until verified.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Common sequence families" aria-label="Common sequence families">
+<thead><tr><th scope="col">Family</th><th scope="col">First terms</th><th scope="col">Rule</th><th scope="col">Next term</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arithmetic</th><td>3, 7, 11, 15, 19</td><td>Constant difference d: a_n = a_1 + (n − 1)d</td><td>23 (d = 4)</td></tr>
+<tr><th scope="row">Geometric</th><td>2, 6, 18, 54, 162</td><td>Constant ratio r: a_n = a_1 · r^(n − 1)</td><td>486 (r = 3)</td></tr>
+<tr><th scope="row">Squares</th><td>1, 4, 9, 16, 25</td><td>a_n = n²; differences grow by 2 each step</td><td>36</td></tr>
+<tr><th scope="row">Triangular</th><td>1, 3, 6, 10, 15</td><td>a_n = n(n + 1)/2 — partial sums of 1…n</td><td>21</td></tr>
+<tr><th scope="row">Fibonacci</th><td>1, 1, 2, 3, 5, 8, 13, 21</td><td>Recurrence: a_n = a_(n−1) + a_(n−2)</td><td>34, then 55</td></tr>
+<tr><th scope="row">Primes</th><td>2, 3, 5, 7, 11, 13</td><td>Defined by a property, not a polynomial rule</td><td>17</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Formulas written in plain notation; a_n means the n-th term. The primes remind us that not every pattern has a closed formula.</p>
+</div><h3>Finite differences: a systematic pattern detector</h3>
+<p>When differences between consecutive terms are constant, the sequence is arithmetic (linear in n). When <em>second</em> differences are constant, it is quadratic; constant third differences mean cubic, and so on. For 3, 7, 13, 21, 31:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-520" data-caption="Finite-difference table for 3, 7, 13, 21, 31" aria-label="Finite-difference table for 3, 7, 13, 21, 31">
+<thead><tr><th scope="col">n</th><th scope="col">a_n</th><th scope="col">1st difference</th><th scope="col">2nd difference</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="num">3</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td class="num">2</td><td class="num">7</td><td class="num">4</td><td class="num">—</td></tr>
+<tr><td class="num">3</td><td class="num">13</td><td class="num">6</td><td class="num">2</td></tr>
+<tr><td class="num">4</td><td class="num">21</td><td class="num">8</td><td class="num">2</td></tr>
+<tr><td class="num">5</td><td class="num">31</td><td class="num">10</td><td class="num">2</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>Second differences are constantly 2, so try \( a_n = n^2 + bn + c \). The leading coefficient is half the second difference (2/2 = 1). Substituting n = 1 and n = 2 gives 1 + b + c = 3 and 4 + 2b + c = 7, so b = 1 and c = 1:</p>
+<p>\[ a_n = n^2 + n + 1. \]</p>
+<p>Check every given term: 3, 7, 13, 21, 31 ✓. The rule predicts a_6 = 36 + 6 + 1 = <strong>43</strong>. Notice the discipline: conjecture from differences, solve for coefficients, then <em>verify against all data</em> before predicting.</p>
+<h3>Sums as patterns</h3>
+<p>The arithmetic-series sum generalizes Gauss's pairing:</p>
+<p>\[ S_n = \frac{n\,(a_1 + a_n)}{2}, \qquad\text{and for a geometric series with } r \neq 1,\quad S_n = a_1\,\frac{r^n - 1}{r - 1}. \]</p>
+<p>For 1 + 2 + … + 100 this gives 100 · 101 / 2 = 5,050, matching the induction proof in Section 3. The Fibonacci sequence shows a different flavor of pattern: no simple polynomial rule, but the ratio of consecutive terms converges to the golden ratio \( \varphi = (1+\sqrt{5})/2 \approx 1.618 \).</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Patterns can lie: 1, 2, 4, 8, 16, …</strong> Place n points on a circle, join every pair by chords (no three chords meeting inside), and count regions: 1, 2, 4, 8, 16, … The next term is not 32 but <strong>31</strong> (Moser's circle problem; the count is C(n,4) + C(n,2) + 1, giving 15 + 15 + 1 = 31 at n = 6). Five data points suggested doubling; the true rule is a quartic. A pattern is a conjecture until a mechanism explains it — see the MathWorld reference in Section 17.</p></div><p>When you meet an unfamiliar integer sequence, the On-Line Encyclopedia of Integer Sequences (OEIS, linked in Section 17) catalogs hundreds of thousands of them with formulas and references — a professional shortcut worth knowing.</p>
+</section>
+<section class="doc-section" id="estimation" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-estimation">
+<div class="sec-head" data-ghost="06">
+<h2 id="h-estimation"><span class="h-num">6.</span> Estimation and order of magnitude</h2>
+<button class="sec-anchor" type="button" data-anchor="estimation" title="Copy section link" aria-label="Copy link to section 6: Estimation and order of magnitude"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Estimation is not sloppy calculation; it is <strong>calculation with deliberately bounded precision</strong>. Its three uses: decide whether an exact answer is plausible, choose a method (a Fermi answer of "tens" rules out "thousands"), and communicate magnitude when precision is unavailable or irrelevant.</p>
+<h3>Rounding and significant figures</h3>
+<ul>
+<li><strong>Decimal places</strong> count digits after the point: 2.3456 → 2.35 (two places). This guide rounds half up; note that statistics and computing often use round-half-to-even ("banker's rounding", 2.5 → 2) to avoid systematic bias — always state your convention.</li>
+<li><strong>Significant figures</strong> count meaningful digits from the first nonzero one: 0.004562 → 0.00456 (three significant figures). Leading zeros are placeholders, not precision.</li>
+<li><strong>Premature rounding is a classic error:</strong> keep full precision through intermediate steps and round once, at the end.</li>
+</ul>
+<h3>Order-of-magnitude anchors</h3>
+<p>Memorize a few conversion facts between scales: \( 2^{10} = 1{,}024 \approx 10^3 \) (2.4% high — the basis of "a kilobyte is about a thousand bytes"), \( \sqrt{2} \approx 1.414 \), \( \sqrt{3} \approx 1.732 \), \( \pi \approx 3.1416 \), \( e \approx 2.718 \). With these, most scientific magnitudes can be bracketed mentally.</p>
+<h3>Worked estimate: 398 × 52</h3>
+<p>Round each factor to one significant figure: 400 × 50 = <strong>20,000</strong>. The exact product is 20,696, so the estimate is low by 696 — a relative error of 696 / 20,696 ≈ <strong>3.36%</strong>. Two observations: rounding one factor up and the other down let the errors partially cancel; and the estimate instantly flags any exact answer of, say, 2,069 or 206,960 as a decimal-place blunder.</p>
+<h3>How errors combine</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="How estimation errors combine" aria-label="How estimation errors combine">
+<thead><tr><th scope="col">Operation</th><th scope="col">Rule of thumb</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Addition / subtraction</th><td>Absolute errors add (worst case).</td><td>(2.0 ± 0.1) + (3.0 ± 0.2) = 5.0 ± 0.3.</td></tr>
+<tr><th scope="row">Multiplication / division</th><td>Relative (percent) errors add, for small errors.</td><td>(100 ± 2%) × (50 ± 3%) ≈ 5,000 ± 5% (first-order).</td></tr>
+<tr><th scope="row">Powers</th><td>Relative error multiplies by the exponent.</td><td>x ± 1% squared → about ± 2%.</td></tr>
+<tr><th scope="row">Rounding</th><td>Half a unit of the last kept place.</td><td>2.35 to two decimals means the true value lies in [2.345, 2.355).</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Rules of thumb are worst-case or first-order; they bound error rather than predict it exactly.</p>
+</div><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Bracket, don't guess.</strong> A good estimate is an interval with reasons: 'between 15,000 and 25,000, most likely near 20,000.' Section 7 turns this into a full method for questions with no data at all.</p></div>
+</section>
+<section class="doc-section" id="fermi" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-fermi">
+<div class="sec-head" data-ghost="07">
+<h2 id="h-fermi"><span class="h-num">7.</span> Fermi problems: structured estimation</h2>
+<button class="sec-anchor" type="button" data-anchor="fermi" title="Copy section link" aria-label="Copy link to section 7: Fermi problems: structured estimation"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>Fermi problem</strong> asks for a quantity you cannot look up — "How many piano tuners work in this city?" — and is solved by decomposing it into factors you <em>can</em> estimate. The method is named for Enrico Fermi, famous for order-of-magnitude answers from almost no data (the technique and its history are summarized in the Wikipedia reference in Section 17).</p>
+<h3>The method</h3>
+<ol>
+<li><strong>Decompose</strong> the target into a chain of multiplications and divisions whose units cancel to the target unit.</li>
+<li><strong>Estimate each factor</strong> with a stated assumption, bracketing with a low and high value.</li>
+<li><strong>Compute</strong> the chain, keeping one or two significant figures.</li>
+<li><strong>Stress-test</strong>: recompute with the extreme brackets; if the answer's order of magnitude survives, it is robust.</li>
+</ol>
+<h3>Worked example: piano tuners in a city of two million</h3>
+<p>All figures below are <em>illustrative assumptions</em>, not measurements — the computation, however, is exact.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Fermi build-up: piano tuners in a city of 2 million" aria-label="Fermi build-up: piano tuners in a city of 2 million">
+<thead><tr><th scope="col">Step</th><th scope="col">Assumption</th><th scope="col">Computation</th><th scope="col">Running result</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Population</th><td>City has 2,000,000 people (given).</td><td>—</td><td>2,000,000 people</td></tr>
+<tr><th scope="row">2. Households</th><td>Average household ≈ 2.5 people.</td><td>2,000,000 / 2.5</td><td>800,000 households</td></tr>
+<tr><th scope="row">3. Pianos</th><td>About 5% of households own a piano.</td><td>800,000 × 0.05</td><td>40,000 pianos</td></tr>
+<tr><th scope="row">4. Demand</th><td>Each piano tuned once per year.</td><td>40,000 × 1</td><td>40,000 tunings / year</td></tr>
+<tr><th scope="row">5. Capacity</th><td>A tuner does 4 jobs/day, 250 days/year.</td><td>4 × 250</td><td>1,000 tunings / tuner / year</td></tr>
+<tr><th scope="row">6. Answer</th><td>Demand divided by capacity.</td><td>40,000 / 1,000</td><td>40 tuners</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Units chain: people → households → pianos → tunings per year → tuners. Every intermediate unit cancels correctly.</p>
+</div><p><strong>Stress test.</strong> Take ownership between 2% and 10%, and capacity between 500 and 1,500 tunings per year. The low branch gives 800,000 × 0.02 / 1,500 ≈ 10.7 tuners; the high branch gives 800,000 × 0.10 / 500 = 160. So the defensible answer is <strong>"tens of tuners, roughly 10–160"</strong> — and any claim of 5 or 5,000 is now visibly wrong. That is the whole point: a Fermi estimate converts an unanswerable question into a bounded one.</p>
+<h3>Why it works</h3>
+<p>Independent over- and under-estimates tend to cancel. Multiplying factors adds their logarithms, so errors behave like a random walk on the log scale: a nine-factor chain with each factor off by at most a factor of 2 typically lands within a factor of about 2³ = 8, not the worst case 2⁹ = 512. Bias is the enemy — if every assumption leans the same way, cancellation fails. Deliberately alternate optimistic and pessimistic guesses.</p>
+<h3>Practice prompts</h3>
+<ul>
+<li>How many litres of drinking water does your city consume per day?</li>
+<li>How many text messages does a country send per minute?</li>
+<li>What mass of paper does one office building use per year?</li>
+<li>How many bicycles are being ridden in your country right now?</li>
+</ul>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Deliverable format.</strong> State the chain, the assumptions, the central value, and the bracket. 'About 40, plausibly 10–160, driven by ownership rate' is a complete professional answer.</p></div>
+</section>
+<section class="doc-section" id="ratio" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-ratio">
+<div class="sec-head" data-ghost="08">
+<h2 id="h-ratio"><span class="h-num">8.</span> Ratio, proportion, rates, and units</h2>
+<button class="sec-anchor" type="button" data-anchor="ratio" title="Copy section link" aria-label="Copy link to section 8: Ratio, proportion, rates, and units"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>ratio</strong> compares like quantities (3 : 2); a <strong>rate</strong> compares unlike quantities and carries a compound unit (90 km/h, 25 messages per minute). A <strong>proportion</strong> states that two ratios are equal. Most everyday quantitative reasoning — scaling, pricing, speed, density, conversion — is proportional reasoning, and most of its errors are unit errors.</p>
+<h3>Scaling</h3>
+<p>A recipe for 4 servings uses 300 g of flour. For 10 servings the scale factor is 10/4 = 2.5, so flour becomes 300 × 2.5 = <strong>750 g</strong>. Scaling is multiplication by a dimensionless factor; every ingredient scales by the same factor, which is exactly what "the ratios stay equal" means.</p>
+<h3>Unit conversion as multiplication by 1</h3>
+<p>Convert 90 km/h to m/s by multiplying by fractions equal to 1:</p>
+<p>\[ 90\ \frac{\text{km}}{\text{h}} \times \frac{1000\ \text{m}}{1\ \text{km}} \times \frac{1\ \text{h}}{3600\ \text{s}} = \frac{90{,}000}{3600}\ \frac{\text{m}}{\text{s}} = 25\ \frac{\text{m}}{\text{s}}. \]</p>
+<p>Units cancel like algebraic factors — this is <strong>dimensional analysis</strong>, and it is a free error check on every formula: if the units of your result are wrong, the result is wrong. A map at 1 : 50,000 means 3 cm on paper is 3 × 50,000 = 150,000 cm = <strong>1.5 km</strong> on the ground.</p>
+<h3>Solving proportions</h3>
+<p>If \( \dfrac{a}{b} = \dfrac{c}{d} \) then \( ad = bc \) (cross-multiplication — valid because it is just multiplying both sides by bd). Use it for "3 kg costs 12; what does 5 kg cost?": x/5 = 12/3, so x = 20. But first confirm the relationship <em>is</em> proportional: taxi fares with a fixed flag-drop are not, and neither are areas when lengths scale (area scales by the <em>square</em> of the length factor).</p>
+<h3>Rates that invert</h3>
+<p>Speed converts to pace by inversion: 25 m/s is 1/25 s/m. Fuel economy in km per litre and litres per 100 km are reciprocal descriptions — averaging them requires care (average the consumption rate over distance, not the economy figures). Whenever quantities combine "per something", ask which quantity is the fixed base.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Density as a rate.</strong> 250 g occupying 100 cm³ gives 250/100 = 2.5 g/cm³. The unit g/cm³ tells you the definition without memorizing it — let units reconstruct formulas for you.</p></div>
+</section>
+<section class="doc-section" id="percent" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-percent">
+<div class="sec-head" data-ghost="09">
+<h2 id="h-percent"><span class="h-num">9.</span> Percentages, change, and growth</h2>
+<button class="sec-anchor" type="button" data-anchor="percent" title="Copy section link" aria-label="Copy link to section 9: Percentages, change, and growth"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>"Percent" means "per hundred": 25% is the fraction 25/100. Nearly all percentage difficulty comes from one question — <strong>percent of what base?</strong> Nail the base and the arithmetic is a single multiplication or division.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Percent statements translated into arithmetic" aria-label="Percent statements translated into arithmetic">
+<thead><tr><th scope="col">Statement</th><th scope="col">Meaning</th><th scope="col">Computation</th></tr></thead>
+<tbody>
+<tr><th scope="row">15% of 240</th><td>Take a fraction of a base.</td><td>0.15 × 240 = 36</td></tr>
+<tr><th scope="row">30 is what percent of 120?</th><td>Part divided by base.</td><td>30 / 120 = 0.25 = 25%</td></tr>
+<tr><th scope="row">80 increased to 100</th><td>Change relative to the <em>old</em> value.</td><td>(100 − 80)/80 = +25%</td></tr>
+<tr><th scope="row">100 decreased to 80</th><td>Same change, different base.</td><td>(80 − 100)/100 = −20%</td></tr>
+<tr><th scope="row">120 after a 20% increase — original?</th><td>Divide by the growth factor.</td><td>120 / 1.20 = 100</td></tr>
+<tr><th scope="row">5% of 5%</th><td>Percentages multiply as fractions.</td><td>0.05 × 0.05 = 0.0025 = 0.25%</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Reverse percentages</h3>
+<p>A jacket costs 96 after a 20% discount. The sale price is 80% of the original, so the original is 96 / 0.8 = <strong>120</strong> — not 96 × 1.2 = 115.2. Undoing a percentage change means <em>dividing by the factor</em>, never applying the opposite percentage.</p>
+<h3>Successive changes do not cancel</h3>
+<p>Raise 1,000 by 10%, then lower the result by 10%: 1,000 × 1.1 × 0.9 = <strong>990</strong>, a net loss of 1%. The two percentages act on different bases. In general, a change of +r followed by −r multiplies by \( (1+r)(1-r) = 1 - r^2 \) — always a loss.</p>
+<h3>Percentage points vs percent</h3>
+<p>An interest rate moving from 4% to 5% rises by <strong>one percentage point</strong> but by <strong>25 percent</strong> (1/4 of the old rate). News headlines confuse these constantly; in your own work, write "pp" for points and "%" for relative change, every time.</p>
+<h3>Compound growth</h3>
+<p>Repeated percentage growth is geometric (Section 5): \( A = P\,(1+r)^t \). At 10% per year, 1,000 becomes 1,000 × 1.1² = <strong>1,210</strong> after two years — not 1,200, because year two's growth earns growth on year one's interest. The "rule of 70" estimates doubling time as 70 divided by the percent growth rate: at 10%, about 7 years (the exact value is ln 2 / ln 1.1 ≈ 7.27).</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Base discipline.</strong> Every percent statement should name its base explicitly: '+25% (relative to 80)' or '+20 pp (of the total)'. Ambiguous bases are the most common source of misleading statistics (Section 14).</p></div>
+</section>
+<section class="doc-section" id="algebra" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-algebra">
+<div class="sec-head" data-ghost="10">
+<h2 id="h-algebra"><span class="h-num">10.</span> Algebraic modeling and functions</h2>
+<button class="sec-anchor" type="button" data-anchor="algebra" title="Copy section link" aria-label="Copy link to section 10: Algebraic modeling and functions"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Algebra is generalized arithmetic: letters stand for numbers so that relationships can be stated once and reused everywhere. An <strong>expression</strong> (2x + 3) names a quantity; an <strong>equation</strong> (2x + 3 = 11) asserts equality and can be solved; a <strong>function</strong> (f(x) = 2x + 3) is a rule assigning one output to each input; a <strong>model</strong> is a function deliberately attached to a real situation, with units and a domain of validity.</p>
+<h3>Translation is the skill</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Translating words into symbols" aria-label="Translating words into symbols">
+<thead><tr><th scope="col">Phrase</th><th scope="col">Symbolic form</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">the sum of a number and 7</th><td>x + 7</td><td>Name the unknown first.</td></tr>
+<tr><th scope="row">7 less than a number</th><td>x − 7</td><td>'Less than' reverses the order.</td></tr>
+<tr><th scope="row">twice a number, decreased by 3</th><td>2x − 3</td><td>Multiplication binds before subtraction.</td></tr>
+<tr><th scope="row">a number squared, plus the number</th><td>x² + x</td><td>Structure mirrors the phrase.</td></tr>
+<tr><th scope="row">the average of x and y</th><td>(x + y)/2</td><td>Parentheses carry the grouping.</td></tr>
+<tr><th scope="row">at most 100</th><td>≤ 100</td><td>Inequality, not equation — a constraint.</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>Solving rests on one principle: <em>performing the same invertible operation on both sides preserves equality</em>. For 2x + 3 = 11: subtract 3 (2x = 8), divide by 2 (x = 4), then substitute back: 2·4 + 3 = 11 ✓. Squaring both sides is <em>not</em> invertible and can create false solutions — always re-check after it.</p>
+<h3>Worked model: break-even</h3>
+<p>A workshop has fixed costs of 12,000 (in some currency unit), sells each item for 25, and spends 10 per item produced. With x items made and sold:</p>
+<p>\[ C(x) = 12{,}000 + 10x, \qquad R(x) = 25x, \qquad P(x) = R(x) - C(x) = 15x - 12{,}000. \]</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Break-even model inputs and outputs" aria-label="Break-even model inputs and outputs">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How obtained</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fixed cost</th><td class="num">12,000</td><td>Given (rent, setup — independent of output).</td></tr>
+<tr><th scope="row">Price per unit</th><td class="num">25</td><td>Given.</td></tr>
+<tr><th scope="row">Variable cost per unit</th><td class="num">10</td><td>Given (materials, per-unit labor).</td></tr>
+<tr><th scope="row">Contribution per unit</th><td class="num">15</td><td>25 − 10.</td></tr>
+<tr><th scope="row">Break-even quantity</th><td class="num">800 units</td><td>12,000 / 15.</td></tr>
+<tr><th scope="row">Profit at 1,000 units</th><td class="num">3,000</td><td>15 × 1,000 − 12,000.</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>Break-even solves P(x) = 0: x = 12,000/15 = <strong>800</strong>. Check: C(800) = 12,000 + 8,000 = 20,000 = R(800) ✓. At 1,000 units the profit is 15 × 1,000 − 12,000 = <strong>3,000</strong>. The model's assumptions — everything produced is sold, costs stay linear — are part of the answer and must be stated; outside their range the formula is arithmetic without meaning.</p>
+<h3>Reading linear structure</h3>
+<p>In y = mx + b, the slope m is the rate of change (15 of profit per extra unit) and the intercept b is the starting value (−12,000 before any sales). Two points determine a line; a constant rate of change in a table of values is the signature of linearity — the finite-difference idea from Section 5, now wearing algebraic clothes.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Model, solve, interpret.</strong> A solution is not finished at 'x = 800'. Finish with: '800 units, under the assumptions that all output sells and costs remain linear; below 800 the venture loses money.'</p></div>
+</section>
+<section class="doc-section" id="framework" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-framework">
+<div class="sec-head" data-ghost="11">
+<h2 id="h-framework"><span class="h-num">11.</span> A problem-solving framework</h2>
+<button class="sec-anchor" type="button" data-anchor="framework" title="Copy section link" aria-label="Copy link to section 11: A problem-solving framework"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>The most durable framework is George Pólya's, from <em>How to Solve It</em> (1945; linked in Section 17). Its four phases are not a ritual — they are checkpoints where specific questions unlock progress.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Polya's four phases" aria-label="Polya's four phases">
+<thead><tr><th scope="col">Phase</th><th scope="col">Guiding questions</th><th scope="col">Concrete moves</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Understand the problem</th><td>What is unknown? What are the data? What is the condition? Can I restate it in my own words?</td><td>Draw a figure; introduce notation; separate data from constraints; check the condition is satisfiable.</td></tr>
+<tr><th scope="row">2. Devise a plan</th><td>Have I seen this before, or a simpler version? Can I work backwards? Is there a pattern, an invariant, a formula?</td><td>Choose a heuristic (table below); estimate the answer first so the plan has a target.</td></tr>
+<tr><th scope="row">3. Carry out the plan</th><td>Is each step correct? Can I justify it?</td><td>Execute carefully; check each line as you go, not only at the end.</td></tr>
+<tr><th scope="row">4. Look back</th><td>Can I verify the result by another method? Does it pass boundary cases? Can I generalize?</td><td>Substitute back; re-derive differently; test extremes; record the reusable idea.</td></tr>
+</tbody>
+</table>
+</div>
+</div><div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="General-purpose heuristics" aria-label="General-purpose heuristics">
+<thead><tr><th scope="col">Heuristic</th><th scope="col">When to reach for it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Draw a diagram or table</th><td>Relationships are hidden in prose; make them visible.</td></tr>
+<tr><th scope="row">Solve a simpler case</th><td>Replace big numbers with small ones; solve n = 1, 2, 3 first.</td></tr>
+<tr><th scope="row">Work backwards</th><td>Start from the goal and ask what would produce it (reverse percentages, mazes, proofs).</td></tr>
+<tr><th scope="row">Look for a pattern</th><td>Compute several cases and tabulate — then conjecture and verify (Section 5).</td></tr>
+<tr><th scope="row">Find an invariant</th><td>What stays unchanged? Parity, totals, and units often crack 'process' puzzles.</td></tr>
+<tr><th scope="row">Estimate first</th><td>Bracket the answer before computing (Sections 6–7); it guides method choice and catches blunders.</td></tr>
+<tr><th scope="row">Change representation</th><td>Fraction ↔ decimal ↔ percent; words ↔ symbols ↔ graph. The right form makes the answer obvious.</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Worked example: combined work rate</h3>
+<p><strong>Understand.</strong> Worker A finishes a job alone in 6 hours; worker B alone in 3 hours. How long together? The unknown is a time; the data are two solo times; the condition is that they work simultaneously without interfering.</p>
+<p><strong>Plan.</strong> Times do not add — <em>rates</em> do. Estimate first: B alone needs 3 h, so together it must be less than 3 h but more than 1.5 h (two B's would take 1.5 h). Convert to rates.</p>
+<p><strong>Execute.</strong> A's rate is 1/6 job per hour, B's is 1/3. Together:</p>
+<p>\[ \frac{1}{6} + \frac{1}{3} = \frac{1}{6} + \frac{2}{6} = \frac{3}{6} = \frac{1}{2}\ \text{job per hour} \quad\Rightarrow\quad t = 2\ \text{hours}. \]</p>
+<p><strong>Look back.</strong> 2 h sits inside the estimated bracket (1.5, 3) ✓. In 2 hours A does 2/6 = 1/3 of the job and B does 2/3; the fractions sum to exactly 1 ✓. The reusable idea: <em>convert to the quantity that adds</em> — rates, not times; the same move handles pipes filling tanks and printers printing pages.</p>
+<h3>Second example: consecutive integers</h3>
+<p>Three consecutive integers sum to 72. Let the middle one be n; the sum is (n − 1) + n + (n + 1) = 3n, so n = 24 and the integers are <strong>23, 24, 25</strong>. Check: 23 + 24 + 25 = 72 ✓. Choosing the <em>middle</em> variable made the −1 and +1 cancel — representation choice (heuristic 7) did most of the work.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The loop, compressed.</strong> Estimate → model → solve → verify → interpret. If any stage fails, return to 'Understand' — not to 'compute harder'.</p></div>
+</section>
+<section class="doc-section" id="systems" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-systems">
+<div class="sec-head" data-ghost="12">
+<h2 id="h-systems"><span class="h-num">12.</span> Worked example: systems and matrices</h2>
+<button class="sec-anchor" type="button" data-anchor="systems" title="Copy section link" aria-label="Copy link to section 12: Worked example: systems and matrices"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Two unknowns need two independent equations. A <strong>system</strong> collects them; a <strong>matrix</strong> is the rectangular array of coefficients that lets us operate on the whole system at once. This section solves one system three ways and cross-checks — the verification culture of Section 15 in miniature.</p>
+<h3>The system</h3>
+<p>\[ \begin{cases} 3x + 2y = 16 \\ x - y = 2 \end{cases} \qquad\Longleftrightarrow\qquad \begin{pmatrix} 3 &amp; 2 \\ 1 &amp; -1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 16 \\ 2 \end{pmatrix}. \]</p>
+<h3>Method 1: elimination</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Elimination steps for the 2 by 2 system" aria-label="Elimination steps for the 2 by 2 system">
+<thead><tr><th scope="col">Step</th><th scope="col">Equation 1</th><th scope="col">Equation 2</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td>3x + 2y = 16</td><td>x − y = 2</td><td>Two equations, two unknowns.</td></tr>
+<tr><th scope="row">Scale</th><td>3x + 2y = 16</td><td>2x − 2y = 4</td><td>Multiply equation 2 by 2 so the y-terms oppose.</td></tr>
+<tr><th scope="row">Add</th><td>5x = 20</td><td>x − y = 2</td><td>Adding eliminates y: (3x + 2x) + (2y − 2y) = 16 + 4.</td></tr>
+<tr><th scope="row">Back-substitute</th><td>x = 4</td><td>y = 4 − 2 = 2</td><td>From 5x = 20; then equation 2 gives y.</td></tr>
+</tbody>
+</table>
+</div>
+</div><p><strong>Verification:</strong> 3·4 + 2·2 = 12 + 4 = 16 ✓ and 4 − 2 = 2 ✓. Both original equations hold, so (x, y) = (4, 2) is the solution.</p>
+<h3>Method 2: substitution</h3>
+<p>From equation 2, x = y + 2. Substitute into equation 1: 3(y + 2) + 2y = 16 → 5y + 6 = 16 → y = 2, hence x = 4. Same answer by an independent route — this is what "checked by a second method" means.</p>
+<h3>Method 3: determinants (Cramer's rule)</h3>
+<p>The coefficient determinant is \( D = 3\cdot(-1) - 2\cdot 1 = -5 \neq 0 \), so the solution is unique. Replacing columns with the right-hand side:</p>
+<p>\[ x = \frac{\begin{vmatrix} 16 &amp; 2 \\ 2 &amp; -1 \end{vmatrix}}{D} = \frac{-16-4}{-5} = 4, \qquad y = \frac{\begin{vmatrix} 3 &amp; 16 \\ 1 &amp; 2 \end{vmatrix}}{D} = \frac{6-16}{-5} = 2. \]</p>
+<p><strong>Geometric reading.</strong> Each equation is a line; the solution (4, 2) is their intersection. D = 0 would mean parallel or identical lines — no solution or infinitely many — which is why the determinant check comes <em>before</em> trusting any formula.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why matrices scale.</strong> Elimination on a 2×2 system is tidy; on 20×20 it is the same algorithm (Gaussian elimination) organized as row operations on the coefficient matrix — the reason spreadsheets and numerical libraries speak matrix natively.</p></div>
+</section>
+<section class="doc-section" id="probability" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-probability">
+<div class="sec-head" data-ghost="13">
+<h2 id="h-probability"><span class="h-num">13.</span> Probability and expected value</h2>
+<button class="sec-anchor" type="button" data-anchor="probability" title="Copy section link" aria-label="Copy link to section 13: Probability and expected value"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Probability quantifies uncertainty on a scale from 0 to 1. For equally likely outcomes, \( P(E) = \dfrac{\text{favorable outcomes}}{\text{total outcomes}} \) — counting is therefore the first skill. Two dice give 6 × 6 = 36 equally likely ordered outcomes; a sum of 7 arises as (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), so P(sum 7) = 6/36 = <strong>1/6</strong>.</p>
+<h3>The working rules</h3>
+<p>\[ P(\text{not } A) = 1 - P(A), \qquad P(A \cup B) = P(A) + P(B) - P(A \cap B), \]</p>
+<p>and for <strong>independent</strong> events \( P(A \cap B) = P(A)\,P(B) \). Independence means information about one does not change the other's probability; mutually exclusive events (never co-occurring) are the opposite of independent, not a synonym.</p>
+<h3>The complement shortcut</h3>
+<p>"At least one" is almost always easier via "none": the probability of at least one six in two dice rolls is</p>
+<p>\[ 1 - \left(\frac{5}{6}\right)^2 = 1 - \frac{25}{36} = \frac{11}{36} \approx 0.306. \]</p>
+<h3>Expected value</h3>
+<p>The <strong>expected value</strong> is the probability-weighted average of outcomes: \( E[X] = \sum_i p_i\,x_i \). A carnival game charges 5 per play and pays 20 with probability 0.2, nothing otherwise:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Expected value of the carnival game" aria-label="Expected value of the carnival game">
+<thead><tr><th scope="col">Outcome</th><th scope="col">Probability</th><th scope="col">Payout</th><th scope="col">Contribution</th></tr></thead>
+<tbody>
+<tr><th scope="row">Win</th><td class="num">0.2</td><td class="num">20</td><td class="num">4</td></tr>
+<tr><th scope="row">Lose</th><td class="num">0.8</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th scope="row">Total</th><td class="num">1.0</td><td class="num">—</td><td class="num">4</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>The expected payout is 4 per play, so the expected net result is 4 − 5 = <strong>−1 per play</strong>; over 100 plays, about <strong>−100</strong>. Expected value is a long-run average, not a prediction for one play — you never actually lose exactly 1 in a single round. The law of large numbers says the average over many independent plays converges to the expectation, which is precisely why casinos, insurers and lottery operators are content with small per-play edges.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Two frequent errors.</strong> The gambler's fallacy (past independent outcomes 'due' a correction — they are not) and base-rate neglect (a 99%-accurate test for a rare condition still yields mostly false positives among positives; compute with actual counts, not percentages alone).</p></div>
+</section>
+<section class="doc-section" id="statistics" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-statistics">
+<div class="sec-head" data-ghost="14">
+<h2 id="h-statistics"><span class="h-num">14.</span> Statistics and data reasoning</h2>
+<button class="sec-anchor" type="button" data-anchor="statistics" title="Copy section link" aria-label="Copy link to section 14: Statistics and data reasoning"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Statistics summarizes data; <em>data reasoning</em> asks whether the summary says what it seems to say. Start with the three centers: the <strong>mean</strong> (arithmetic average), the <strong>median</strong> (middle of the sorted list), and the <strong>mode</strong> (most frequent value). They answer different questions and can disagree dramatically.</p>
+<h3>Outliers: mean vs median</h3>
+<p>Dataset: 2, 4, 4, 6, 8, 10, 50. The 50 is an outlier — perhaps a data-entry error, perhaps a genuine whale. Compare the summaries with and without it:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-520" data-caption="Outlier demonstration dataset" aria-label="Outlier demonstration dataset">
+<thead><tr><th scope="col">Statistic</th><th scope="col">With outlier (50)</th><th scope="col">Without outlier</th></tr></thead>
+<tbody>
+<tr><th scope="row">Count</th><td class="num">7</td><td class="num">6</td></tr>
+<tr><th scope="row">Sum</th><td class="num">84</td><td class="num">34</td></tr>
+<tr><th scope="row">Mean</th><td class="num">12</td><td class="num">5.667</td></tr>
+<tr><th scope="row">Median</th><td class="num">6</td><td class="num">5</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>The mean jumps from 5.667 to 12 — above six of the seven values — while the median barely moves (5 → 6). Report the median (or both) for skewed data such as incomes, house prices or response times; the mean remains right when totals matter, because mean × count = sum. Spread matters too: range, interquartile range and standard deviation describe how much the data wander, and a center without a spread is half a summary.</p>
+<h3>Weighted averages</h3>
+<p>When components count unequally, use \( \bar{x}_w = \dfrac{\sum_i w_i x_i}{\sum_i w_i} \):</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Weighted average of three assessments" aria-label="Weighted average of three assessments">
+<thead><tr><th scope="col">Component</th><th scope="col">Score</th><th scope="col">Weight</th><th scope="col">Contribution</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exam</th><td class="num">80</td><td class="num">0.2</td><td class="num">16</td></tr>
+<tr><th scope="row">Project</th><td class="num">90</td><td class="num">0.3</td><td class="num">27</td></tr>
+<tr><th scope="row">Final</th><td class="num">70</td><td class="num">0.5</td><td class="num">35</td></tr>
+<tr><th scope="row">Weighted mean</th><td class="num">—</td><td class="num">1.0</td><td class="num">78</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>The course grade is <strong>78</strong>, not the plain average 80. The same logic defeats the <em>average-of-averages</em> trap: a class of 10 students averaging 80 and a class of 30 averaging 60 combine to (10·80 + 30·60)/40 = 2,600/40 = <strong>65</strong>, not 70 — averages must be weighted by the counts behind them.</p>
+<h3>Correlation is not causation</h3>
+<p>Two variables moving together may reflect causation either way, a common cause (ice-cream sales and drownings both rise with summer heat), selection effects, or coincidence in a large search space. Ask always: what comparison group, what confounders, what mechanism? A controlled experiment randomizes the suspected cause precisely to break these alternatives.</p>
+<h3>Chart traps to check on sight</h3>
+<ul>
+<li><strong>Truncated axis:</strong> a bar chart starting at 90 makes 95 vs 100 look like a doubling.</li>
+<li><strong>Area encoding:</strong> doubling a circle's radius quadruples its area — sizes exaggerate ratios.</li>
+<li><strong>Cherry-picked window:</strong> a trend can reverse when the start date moves; demand the full series.</li>
+<li><strong>Survivorship:</strong> statistics of the survivors omit the failures that would change the conclusion.</li>
+<li><strong>Denominator swap:</strong> 'cases doubled' means little without the base; 2 → 4 and 2,000 → 4,000 are the same percent, different realities.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Reading discipline.</strong> For every statistic ask: who is in the sample, what is the base, what is the spread, and what would the number look like under the opposite conclusion?</p></div>
+</section>
+<section class="doc-section" id="verification" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-verification">
+<div class="sec-head" data-ghost="15">
+<h2 id="h-verification"><span class="h-num">15.</span> Verification and error analysis</h2>
+<button class="sec-anchor" type="button" data-anchor="verification" title="Copy section link" aria-label="Copy link to section 15: Verification and error analysis"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Professionals are not people who make no errors; they are people whose <em>process</em> catches errors before the result ships. Verification is a fixed budget — spend a few percent of the solving time on checks that catch the majority of mistakes.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Verification checks that catch most errors" aria-label="Verification checks that catch most errors">
+<thead><tr><th scope="col">Check</th><th scope="col">How it works</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Inverse operation</th><td>Undo the computation: divide the product, subtract the sum.</td><td>20,696 / 52 = 398 confirms 398 × 52.</td></tr>
+<tr><th scope="row">Estimation bracket</th><td>Compare against a one-significant-figure estimate.</td><td>400 × 50 = 20,000 brackets 20,696; 2,069 fails instantly.</td></tr>
+<tr><th scope="row">Units / dimensional check</th><td>Carry units through; they must produce the target unit.</td><td>km/h × h = km; if units fail, the formula is wrong.</td></tr>
+<tr><th scope="row">Divisibility / casting out nines</th><td>Digit sums mod 9 must match through + and ×.</td><td>48 × 25 = 1,200: 3 × 7 = 21 → 3, and 1 + 2 + 0 + 0 = 3 ✓.</td></tr>
+<tr><th scope="row">Boundary cases</th><td>Test n = 0, 1, equal values, extremes.</td><td>A formula for n items must survive n = 1.</td></tr>
+<tr><th scope="row">Second method</th><td>Re-derive by a different route.</td><td>Substitution confirms elimination (Section 12).</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Casting out nines, worked</h3>
+<p>Replace each number by its digit sum reduced mod 9: 48 → 4 + 8 = 12 → 3; 25 → 7. The product's residue must be 3 × 7 = 21 → 3. The claimed answer 1,200 has digit sum 3 ✓. A transposed answer like 12,000 also passes (same digits) — the check catches most arithmetic slips but <em>not</em> digit transpositions or decimal shifts, which is why it complements, never replaces, the estimation bracket.</p>
+<h3>Know your error's signature</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Common reasoning and arithmetic errors" aria-label="Common reasoning and arithmetic errors">
+<thead><tr><th scope="col">Error</th><th scope="col">Example</th><th scope="col">Antidote</th></tr></thead>
+<tbody>
+<tr><th scope="row">Distribution slip</th><td>−(x − 3) written as −x − 3.</td><td>Distribute the sign to every term: −x + 3.</td></tr>
+<tr><th scope="row">Off-by-one</th><td>Counting fence posts as gaps: 10 gaps need 11 posts.</td><td>Draw the small case n = 2 and count explicitly.</td></tr>
+<tr><th scope="row">Percent base confusion</th><td>+10% then −10% treated as no change.</td><td>Track the base each time; result is ×0.99 (Section 9).</td></tr>
+<tr><th scope="row">Average of averages</th><td>(80 + 60)/2 = 70 for classes of 10 and 30.</td><td>Weight by counts: 65 (Section 14).</td></tr>
+<tr><th scope="row">Premature rounding</th><td>Rounding 1/3 to 0.33 mid-calculation.</td><td>Keep fractions to the end; round once.</td></tr>
+<tr><th scope="row">Correlation taken as cause</th><td>Umbrellas 'cause' rain.</td><td>Seek confounders and mechanisms (Section 14).</td></tr>
+<tr><th scope="row">Pattern over-trust</th><td>1, 2, 4, 8, 16 → 32.</td><td>Demand a rule, not just a fit: the true next term is 31 (Section 5).</td></tr>
+</tbody>
+</table>
+</div>
+</div><p>Keep an <strong>error log</strong>: one line per mistake — what went wrong, its category, the check that would have caught it. After two weeks the log reveals your personal top three failure modes, and targeted drills beat generic practice. Error analysis is Section 11's "Look back" phase applied to yourself.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The two-check minimum.</strong> Every important result gets at least two independent checks: one magnitude check (estimate or units) and one exact check (inverse operation, substitution, or second method).</p></div>
+</section>
+<section class="doc-section" id="practice" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-practice">
+<div class="sec-head" data-ghost="16">
+<h2 id="h-practice"><span class="h-num">16.</span> Building fluency: a practice roadmap</h2>
+<button class="sec-anchor" type="button" data-anchor="practice" title="Copy section link" aria-label="Copy link to section 16: Building fluency: a practice roadmap"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Fluency comes from <strong>deliberate, spaced practice on the edge of your ability</strong>, with feedback — not from volume alone. Fifteen focused minutes daily outperform a two-hour weekend binge, because retrieval strengthens memory each time it is effortful.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="A four-week fluency roadmap" aria-label="A four-week fluency roadmap">
+<thead><tr><th scope="col">Week</th><th scope="col">Focus</th><th scope="col">Daily drill (15 minutes)</th><th scope="col">Success signal</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Number sense &amp; mental computation</td><td>Benchmarks (Section 4); 10 mental products daily using structure, not brute force.</td><td>48 × 25-type products solved in under 10 seconds with a stated strategy.</td></tr>
+<tr><th scope="row">2</th><td>Logic &amp; patterns</td><td>Translate 5 English claims into symbols; one finite-difference puzzle; one counterexample hunt.</td><td>Converse vs contrapositive identified correctly without hesitation.</td></tr>
+<tr><th scope="row">3</th><td>Estimation &amp; Fermi</td><td>One Fermi problem daily with chain, assumptions and bracket.</td><td>Answers stated as intervals that survive a factor-of-2 stress test.</td></tr>
+<tr><th scope="row">4</th><td>Modeling &amp; mixed problems</td><td>One word problem daily: translate, solve, verify two ways, interpret.</td><td>A complete estimate → model → solve → verify → interpret loop, unaided.</td></tr>
+</tbody>
+</table>
+</div>
+</div><h3>Habits that compound</h3>
+<ul>
+<li><strong>Estimate-first rule.</strong> Never start an exact computation without a bracket. It is one line and it catches decimal-place disasters.</li>
+<li><strong>Explain aloud.</strong> Teach the solution to an imaginary colleague; the sentence you cannot finish is the step you do not understand (MP3).</li>
+<li><strong>Error log.</strong> Categorize every mistake and drill your top three (Section 15).</li>
+<li><strong>Spaced retrieval.</strong> Re-solve a problem from three days ago from a blank page; recognition is not mastery.</li>
+<li><strong>Strategic tools.</strong> Use a calculator or spreadsheet for grind, never for thinking; verify tool output with an estimate (MP5).</li>
+<li><strong>Read solutions actively.</strong> Cover the next line, predict it, then compare — reading passively builds familiarity, not skill.</li>
+</ul>
+<h3>Self-test checklist</h3>
+<ol>
+<li>Can I state what is unknown, the data, and the condition before computing?</li>
+<li>Did I estimate the magnitude first, and does my answer sit inside the bracket?</li>
+<li>Are my units consistent end to end?</li>
+<li>Did I verify by an inverse operation or a second method?</li>
+<li>Do boundary cases (n = 1, zero, equal values) behave?</li>
+<li>Can I state the assumption under which my answer would fail?</li>
+</ol>
+<p>For graded practice material, NRICH (problem-solving by topic and age) and Project Euler (mathematical problems with a computational edge) are both free and linked in Section 17.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Realistic expectations.</strong> Expect plateaus; they are consolidation, not failure. The success signals in the roadmap are behavioral (what you do automatically), not score-based — habits transfer across topics, scores do not.</p></div>
+</section>
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-references">
+<div class="sec-head" data-ghost="17">
+<h2 id="h-references"><span class="h-num">17.</span> References</h2>
+<button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 17: References"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>The sources below anchor the frameworks, examples and practice material used in this guide. All links were verified reachable on 7 December 2026; re-verify before citing in formal work.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.thecorestandards.org/Math/Practice/" target="_blank" rel="noopener noreferrer">Common Core State Standards — Standards for Mathematical Practice<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">thecorestandards.org</span><p>The eight practices (MP1–MP8) tabulated in Section 1, with full official descriptions.</p></li><li class="ref-card"><a href="https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it" target="_blank" rel="noopener noreferrer">G. Pólya — How to Solve It (Princeton Science Library)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">press.princeton.edu</span><p>The four-phase framework and heuristic dictionary behind Section 11; ISBN 9780691164076, foreword by John H. Conway.</p></li><li class="ref-card"><a href="https://nrich.maths.org/" target="_blank" rel="noopener noreferrer">NRICH — University of Cambridge<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">nrich.maths.org</span><p>Free curriculum-linked problem-solving resources, including 'Working mathematically' and pattern/sequence topics.</p></li><li class="ref-card"><a href="https://oeis.org/" target="_blank" rel="noopener noreferrer">OEIS — The On-Line Encyclopedia of Integer Sequences<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">oeis.org</span><p>Look up any integer sequence (Section 5); the circle-division sequence is A000127.</p></li><li class="ref-card"><a href="https://projecteuler.net/" target="_blank" rel="noopener noreferrer">Project Euler<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">projecteuler.net</span><p>Mathematical problems that reward insight before computation; graded practice for Section 16.</p></li><li class="ref-card"><a href="https://mathworld.wolfram.com/" target="_blank" rel="noopener noreferrer">Wolfram MathWorld<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">mathworld.wolfram.com</span><p>Encyclopedic reference for definitions, formulas and proofs across mathematics.</p></li><li class="ref-card"><a href="https://mathworld.wolfram.com/CircleDivisionbyChords.html" target="_blank" rel="noopener noreferrer">MathWorld — Circle Division by Chords (Moser's circle problem)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">mathworld.wolfram.com</span><p>The 1, 2, 4, 8, 16, 31 sequence of Section 5, with the binomial formula and references.</p></li><li class="ref-card"><a href="https://en.wikipedia.org/wiki/Fermi_problem" target="_blank" rel="noopener noreferrer">Wikipedia — Fermi problem<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">en.wikipedia.org</span><p>Method, history and the error-cancellation argument used in Section 7 (secondary source; bibliographies point to primary texts).</p></li><li class="ref-card plain"><span class="ref-title">D. Kahneman — Thinking, Fast and Slow</span><p>Background on the cognitive biases behind the reasoning errors of Sections 13–14 (base-rate neglect, overconfidence). Book; no stable free URL — consult your library.</p></li>
+</ol>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope note.</strong> This guide teaches transferable reasoning skills. Worked figures are illustrative; the Fermi assumptions in Section 7 are explicitly labeled estimates, not measurements of any real city.</p></div>
+</section>
+<div class="closing-panel" role="note" aria-label="Guide summary">
+<p><strong>Summary.</strong> Mathematical thinking turns vague questions into precise, checkable statements. Logic fixes what follows from what; patterns compress many cases into one rule; estimation brackets answers before precision is affordable; and modeling plus verification carries a problem from words to a defensible number. The four skills reinforce each other: logic validates the pattern, the pattern accelerates the estimate, the estimate polices the model, and the model gives logic something worth proving.</p>
+<p class="principle">Understand before you compute; estimate before you calculate; verify before you commit.</p>
+<p class="principle">A pattern is a conjecture until a rule explains it — 1, 2, 4, 8, 16, 31.</p>
+<p class="principle">Precision is a habit: name the base, carry the units, and give every important result a second method.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+</main>
+<footer>HTML document • Mathematical Thinking and Numerical Reasoning • Commissioned reference guide (authored content) • Generated 7 December 2026</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

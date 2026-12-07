@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!--
+  Chat_0005_Abstract_Thinking_Pattern_Recognition.html — Tables Viewer v2.1
+  Location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\
+  Assets   : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\assets\
+             style_chat.css · script_chat.js · xlsx.full.min.js (lazy-loaded by the engine)
+  Type     : Commissioned reference guide (Mode G) — authored content, not a transcript.
+  Sequence : 0005 suggested; output directory not inspectable from the build environment
+             (UNVERIFIED — rename if a higher sequence already exists locally).
+
+  REPAIR NOTES (page-scoped; no asset file is edited)
+  1. assets/style_chat.css carries the <noscript> fallback inside "@media all", which hides
+     ".tv-search-wrap, .theme-btn, .hero-actions, #backToTop, .sec-anchor" even when JS runs.
+     The screen-only repair layer below restores them when html.js is set pre-paint.
+  2. The hero watermark escapes the viewport between ~900px and ~980px (right:-30px on a
+     centered 920px column); it is hidden up to 1000px here, covering the whole interval.
+  3. Root overflow-x clip with hidden fallback; prose overflow-wrap:anywhere (long tokens).
+  4. Single-dollar MathJax delimiters are disabled page-side (unambiguous TeX paren/bracket
+     delimiters only); the engine merges this pre-configuration before loading MathJax.
+  5. An anchor-point id="daftar-isi" is added so the brand/contents links resolve statically.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A comprehensive reference guide to abstract thinking and pattern recognition: recognizing structures, sequences, relationships, and hidden patterns — with worked examples, a formal toolkit, bias controls, assessment, and a training roadmap.">
+<title>Abstract Thinking and Pattern Recognition</title>
+
+<link rel="stylesheet" href="assets/style_chat.css">
+
+<style>
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+  html{overflow-x:hidden;overflow-x:clip}
+  .hero-watermark{display:none}
+  .doc-section p,.doc-section li,.callout p,.ref-card p,.closing-panel p{overflow-wrap:anywhere}
+}
+@media screen and (min-width:1001px){.hero-watermark{display:block}}
+.doc-closing{margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+</style>
+
+<script>
+/* Pre-paint bootstrap: marks scripting as available (gates the repair layer)
+   and applies the stored theme before first paint. The full engine stays external. */
+(function(){var d=document.documentElement;d.className+=" js";
+try{var m=localStorage.getItem("uiMode");
+if(m==="dark")d.setAttribute("data-theme","dark");
+else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+</head>
+
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 000 5M12 8s1.5-5 4-5a2.5 2.5 0 010 5"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#intro">Skip to content</a>
+
+<!-- ── sticky header · brand + search + theme + TOC pills ─────────────────── -->
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>18 sections</span></span>
+      </a>
+
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search document…" autocomplete="off" spellcheck="false" aria-label="Search text and table rows across the whole document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+
+    </div>
+
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#intro" style="--acc:var(--acc-plum)"><span class="toc-num">•</span>About this guide</a></li>
+          <li style="--i:1"><a class="toc-link" href="#overview" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>What abstract thinking is</a></li>
+          <li style="--i:2"><a class="toc-link" href="#mechanism" style="--acc:var(--acc-blue-2)"><span class="toc-num">2</span>How pattern recognition works</a></li>
+          <li style="--i:3"><a class="toc-link" href="#taxonomy" style="--acc:var(--acc-cyan)"><span class="toc-num">3</span>A taxonomy of patterns</a></li>
+          <li style="--i:4"><a class="toc-link" href="#structures" style="--acc:var(--acc-emerald)"><span class="toc-num">4</span>Structures and invariants</a></li>
+          <li style="--i:5"><a class="toc-link" href="#sequences" style="--acc:var(--acc-amber)"><span class="toc-num">5</span>Sequences and progressions</a></li>
+          <li style="--i:6"><a class="toc-link" href="#relationships" style="--acc:var(--acc-cyan)"><span class="toc-num">6</span>Relationships and analogies</a></li>
+          <li style="--i:7"><a class="toc-link" href="#matrices" style="--acc:var(--acc-plum)"><span class="toc-num">7</span>Matrix reasoning</a></li>
+          <li style="--i:8"><a class="toc-link" href="#hidden" style="--acc:var(--acc-blue)"><span class="toc-num">8</span>Hidden and latent patterns</a></li>
+          <li style="--i:9"><a class="toc-link" href="#toolkit" style="--acc:var(--acc-blue-2)"><span class="toc-num">9</span>A formal toolkit</a></li>
+          <li style="--i:10"><a class="toc-link" href="#workflow" style="--acc:var(--acc-cyan)"><span class="toc-num">10</span>The detection workflow</a></li>
+          <li style="--i:11"><a class="toc-link" href="#errors" style="--acc:var(--acc-amber)"><span class="toc-num">11</span>False patterns and biases</a></li>
+          <li style="--i:12"><a class="toc-link" href="#testing" style="--acc:var(--acc-emerald)"><span class="toc-num">12</span>Testing and falsifying</a></li>
+          <li style="--i:13"><a class="toc-link" href="#assessment" style="--acc:var(--acc-cyan)"><span class="toc-num">13</span>Measuring the skill</a></li>
+          <li style="--i:14"><a class="toc-link" href="#training" style="--acc:var(--acc-plum)"><span class="toc-num">14</span>Training roadmap</a></li>
+          <li style="--i:15"><a class="toc-link" href="#applications" style="--acc:var(--acc-blue)"><span class="toc-num">15</span>Applications</a></li>
+          <li style="--i:16"><a class="toc-link" href="#checklist" style="--acc:var(--acc-emerald)"><span class="toc-num">16</span>Operational checklist</a></li>
+          <li style="--i:17"><a class="toc-link" href="#references" style="--acc:var(--acc-amber)"><span class="toc-num">17</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>§</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Cognitive skills</p>
+    <h1>Abstract Thinking and Pattern Recognition</h1>
+    <p class="lead">A comprehensive guide to recognizing structures, sequences, relationships, and hidden patterns: how abstraction works, a taxonomy of pattern families, fully worked examples, a formal detection toolkit, safeguards against false patterns, assessment, and a practical training roadmap.</p>
+
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: December 7, 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Scope: reasoning · problem solving · analysis</li>
+    </ul>
+
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF
+      </button>
+      <button id="copyTextBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text
+      </button>
+    </div>
+
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>View references</a>
+    </div>
+
+    <noscript>
+      <div class="callout warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>JavaScript is disabled.</strong> The full document remains readable and printable. Document search, the theme toggle, copy buttons, and Excel export require JavaScript.</p>
+      </div>
+    </noscript>
+
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
+  </section>
+
+  <section id="intro" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="•">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span>About this guide</h2>
+      <button class="sec-anchor" type="button" data-anchor="intro" title="Copy section link" aria-label="Copy link to about this guide">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>This guide explains two intertwined skills: <strong>abstract thinking</strong> — operating on the structure of a problem rather than its surface details — and <strong>pattern recognition</strong> — detecting regularities in sequences, arrangements, relationships, and noisy data. It was commissioned as an English-language reference on recognizing structures, sequences, relationships, and hidden patterns.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Provenance and numbers.</strong> This document is an authored reference guide, not a conversation transcript. All worked examples are illustrative and were recomputed programmatically; row and column totals tie exactly. Integers are exact; the single non-integer statistic is rounded to three decimals; roadmap hours and target percentages are illustrative planning figures, not measurements.</p>
+    </div>
+    <h3>How to use this document</h3>
+    <ul>
+      <li>Press <strong>/</strong> to search the whole document; matches are highlighted, counted per section, and navigable with Enter and Shift+Enter. Table rows filter as you type.</li>
+      <li>Click any table column header to sort (ascending, descending, original order); numeric columns sort numerically.</li>
+      <li>Each table has <strong>Copy</strong> (tab-separated text) and <strong>Excel</strong> (.xlsx download) buttons.</li>
+      <li>Use the theme toggle for dark mode, the hero buttons to print or copy the full text, and the link button on any section heading to copy its anchor.</li>
+    </ul>
+    <p>Two reading paths work well. A fast path for problem-solvers: sections 3, 5, 7, and 10 (taxonomy, sequences, matrices, workflow). A deep path: read in order, then use section 16 as an operational checklist.</p>
+  </section>
+  <section id="overview" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">1.</span> What abstract thinking is</h2>
+      <button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p><strong>Abstract thinking</strong> is the deliberate act of dropping details while preserving relations. It moves from <em>this particular thing</em> to <em>the structure that this thing shares with others</em>. <strong>Pattern recognition</strong> is the complementary act: mapping what you perceive onto a structure you already know, or inducing a new structure when nothing fits. Abstraction builds the library of structures; recognition searches it.</p>
+    <p>The same problem can be held at several levels of abstraction. Each rung below keeps less detail but supports wider transfer:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Four rungs of the abstraction ladder" aria-label="Abstraction ladder from concrete instance to formal structure">
+          <thead>
+            <tr><th scope="col">Rung</th><th scope="col">Example</th><th scope="col">What is kept</th><th scope="col">What is dropped</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Three apples and two apples make five apples</td><td>Objects and counts</td><td>Nothing yet</td></tr>
+            <tr><td class="idx">2</td><td>3 + 2 = 5</td><td>Counts and the operation</td><td>The kind of object</td></tr>
+            <tr><td class="idx">3</td><td>\(a + b = b + a\)</td><td>The relation between quantities</td><td>The specific numbers</td></tr>
+            <tr><td class="idx">4</td><td>A commutative binary operation</td><td>The structural law alone</td><td>The meaning of addition</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Core vocabulary</h3>
+    <ul>
+      <li><strong>Abstraction</strong> — selective omission: keep what matters for the question, discard the rest.</li>
+      <li><strong>Schema</strong> — a stored skeleton of a situation: roles, relations, and constraints with slots left open.</li>
+      <li><strong>Invariant</strong> — a property that survives a transformation (see section 4).</li>
+      <li><strong>Isomorphism</strong> — two situations with the same relational structure under a relabeling.</li>
+      <li><strong>Induction</strong> — inferring a general rule from instances; <strong>deduction</strong> — applying a rule to an instance; <strong>abduction</strong> — inferring the best explanation for an observation.</li>
+    </ul>
+    <div class="callout note">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Core idea.</strong> Abstraction is lossy compression for thought: it trades fidelity to one case for power across many cases. The skill lies in choosing what to lose.</p>
+    </div>
+  </section>
+  <section id="mechanism" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">2.</span> How pattern recognition works</h2>
+      <button class="sec-anchor" type="button" data-anchor="mechanism" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Recognition runs a pipeline: perception selects features, working memory holds them, and long-term memory supplies candidate schemas. A pattern is experienced when the input <em>matches</em> a schema — or when a mismatch forces a new one to be induced. The bottleneck is working memory. Miller (1956) famously estimated immediate memory at about seven chunks, plus or minus two; Cowan (2001) reanalyzed the evidence and put the pure capacity closer to <strong>four chunks</strong> when rehearsal and grouping are blocked.</p>
+    <p><strong>Chunking</strong> is the escape route: bind several items into one meaningful unit, so four slots hold far more information. Expertise is largely a library of chunks. Chase and Simon (1973) showed that chess masters reconstruct briefly seen game positions far better than beginners, yet lose most of that advantage on random piece arrangements — their memory is for <em>meaningful structure</em>, not raw detail. Chi, Feltovich, and Glaser (1981) found the same divide outside memory: experts sort physics problems by underlying principle, novices by surface features such as pulleys or inclined planes.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" data-caption="Novice versus expert pattern processing" aria-label="Six processing dimensions comparing novices and experts">
+          <thead>
+            <tr><th scope="col">Dimension</th><th scope="col">Novice tendency</th><th scope="col">Expert tendency</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Encoding</th><td>Surface features: colors, words, objects</td><td>Deep structure: relations and constraints</td></tr>
+            <tr><th scope="row">Chunk size</th><td>Many small, separate items</td><td>Few large, meaningful chunks</td></tr>
+            <tr><th scope="row">Search</th><td>Trial and error across options</td><td>Schema-driven: a few promising candidates</td></tr>
+            <tr><th scope="row">Memory for structure</th><td>Weak for both meaningful and random layouts</td><td>Strong for meaningful layouts; far less advantage on random ones</td></tr>
+            <tr><th scope="row">Error detection</th><td>Notices mismatches late</td><td>Violated expectations surface early</td></tr>
+            <tr><th scope="row">Transfer</th><td>Bound to the practiced surface</td><td>Recognizes the same structure in new clothing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Two directions at once.</strong> Recognition is bottom-up (features drive the match) and top-down (expectations prime the match) simultaneously. Expectation makes recognition fast — and makes false positives easy, which is why section 11 exists.</p>
+    </div>
+  </section>
+  <section id="taxonomy" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">3.</span> A taxonomy of patterns</h2>
+      <button class="sec-anchor" type="button" data-anchor="taxonomy" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Patterns are best organized by <em>what varies</em> and <em>what stays fixed</em>. The six families below cover most problems you will meet; each has a characteristic signature and a characteristic first move.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Six pattern families and their signatures" aria-label="Taxonomy of pattern families with signatures, examples, and test formats">
+          <thead>
+            <tr><th scope="col">Family</th><th scope="col">Signature</th><th scope="col">Typical example</th><th scope="col">Where it is tested</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sequential</th><td>Order-dependent progression of terms</td><td>2, 4, 8, 16, …</td><td>Number-series items</td></tr>
+            <tr><th scope="row">Structural–spatial</th><td>Arrangement, symmetry, rotation, part–whole</td><td>Figures completing a 3×3 grid</td><td>Matrix-reasoning items</td></tr>
+            <tr><th scope="row">Relational</th><td>Roles and mappings between entities</td><td>A is to B as C is to D</td><td>Verbal and figural analogies</td></tr>
+            <tr><th scope="row">Temporal–causal</th><td>Event chains, delays, feedback loops</td><td>Symptom timelines; failure cascades</td><td>Diagnostic and debugging tasks</td></tr>
+            <tr><th scope="row">Statistical–latent</th><td>Covariation, base rates, hidden variables</td><td>Noisy trends; confounded groups</td><td>Data analysis and study design</td></tr>
+            <tr><th scope="row">Symbolic–rule</th><td>Parity, encoding, grammar, recurrence</td><td>Ciphers; code regularities</td><td>Rule-induction tasks</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Real problems mix families: a matrix item is structural–spatial on the surface but sequential along each row; a debugging problem is temporal–causal over a symbolic–rule substrate. Classify first, then pick the tool (section 9). Misclassification — treating a relational problem as a sequential one, for example — is the most common source of stuck solvers.</p>
+  </section>
+  <section id="structures" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="h-num">4.</span> Structures and invariants</h2>
+      <button class="sec-anchor" type="button" data-anchor="structures" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A <strong>structure</strong> is parts plus relations plus constraints. What makes a structure recognizable across contexts is its <strong>invariants</strong> — properties that survive transformation. Train yourself to ask, after any change: <em>what did not change?</em></p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Structural invariants and where they appear" aria-label="Five structural invariants with meanings and examples">
+          <thead>
+            <tr><th scope="col">Invariant</th><th scope="col">Meaning</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Symmetry</td><td>Unchanged under a transformation</td><td>A palindrome reads the same reversed</td></tr>
+            <tr><td>Conservation</td><td>A quantity persists through change</td><td>Rearranging coins does not change their count</td></tr>
+            <tr><td>Hierarchy</td><td>Parts nest inside wholes with consistent rules</td><td>Files in folders; clauses in sentences</td></tr>
+            <tr><td>Composition</td><td>Wholes build from parts by fixed operations</td><td>Functions composed from functions; words from morphemes</td></tr>
+            <tr><td>Isomorphism</td><td>Relational structure survives relabeling</td><td>Tic-tac-toe and the sum-to-fifteen number game</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Isomorphism deserves special attention because it is the engine of transfer. The children's game of tic-tac-toe is isomorphic to a number game: two players alternately pick distinct digits from 1–9, and the first to hold three digits summing to 15 wins. The 3×3 magic square provides the relabeling — every line of the square sums to 15 — so every tic-tac-toe strategy transfers exactly. Recognizing the isomorphism converts an unfamiliar game into a solved one.</p>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>Transfer rule.</strong> When two problems share structure, solve once and transfer the solution. When they only share surface, transferring is a trap (section 11).</p>
+    </div>
+  </section>
+  <section id="sequences" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="h-num">5.</span> Sequences and progressions</h2>
+      <button class="sec-anchor" type="button" data-anchor="sequences" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A sequence is a function of position. The productive question is never “what comes next?” but <strong>“what generates each term?”</strong> The families below cover the vast majority of test items and many real-world series.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Sequence families and their generating rules" aria-label="Six sequence families with rules, strategies, and mini examples">
+          <thead>
+            <tr><th scope="col">Family</th><th scope="col">Generating rule</th><th scope="col">Next-term strategy</th><th scope="col">Mini example → next</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arithmetic</td><td>\(a_n = a_1 + (n-1)d\)</td><td>Constant first difference</td><td>5, 9, 13, 17 → 21</td></tr>
+            <tr><td>Geometric</td><td>\(a_n = a_1\, r^{\,n-1}\)</td><td>Constant ratio</td><td>3, 6, 12, 24 → 48</td></tr>
+            <tr><td>Polynomial</td><td>Constant k-th differences</td><td>Difference table until constant</td><td>2, 6, 12, 20 → 30</td></tr>
+            <tr><td>Recursive</td><td>\(F_n = F_{n-1} + F_{n-2}\)</td><td>Unroll the recurrence</td><td>1, 1, 2, 3, 5 → 8</td></tr>
+            <tr><td>Interleaved</td><td>Two alternating subsequences</td><td>Split odd and even positions</td><td>2, 1, 4, 3, 6, 5 → 8</td></tr>
+            <tr><td>Periodic</td><td>Residues repeat modulo m</td><td>Find the period</td><td>2, 1, 2, 1, 2 → 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Mini examples verified: arithmetic d = 4; geometric r = 2; polynomial a(n) = n(n+1); Fibonacci; interleaved odd positions 2, 4, 6, 8; periodic period 2.</p>
+    </div>
+    <h3>Worked example A — one sequence, fully solved</h3>
+    <p>Given: <strong>6, 17, 34, 57, 86, 121, …</strong> First differences are 11, 17, 23, 29, 35 — not constant, so not arithmetic. Ratios are not constant either. Take second differences:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Worked example A difference table" aria-label="Difference table for the sequence 6, 17, 34, 57, 86, 121 with predicted seventh term">
+          <thead>
+            <tr><th scope="col">Term n</th><th scope="col">Value a(n)</th><th scope="col">First difference</th><th scope="col">Second difference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">6</td><td>—</td><td>—</td></tr>
+            <tr><td class="num">2</td><td class="num">17</td><td class="num">11</td><td>—</td></tr>
+            <tr><td class="num">3</td><td class="num">34</td><td class="num">17</td><td class="num">6</td></tr>
+            <tr><td class="num">4</td><td class="num">57</td><td class="num">23</td><td class="num">6</td></tr>
+            <tr><td class="num">5</td><td class="num">86</td><td class="num">29</td><td class="num">6</td></tr>
+            <tr><td class="num">6</td><td class="num">121</td><td class="num">35</td><td class="num">6</td></tr>
+            <tr><td class="num">7</td><td class="num">162</td><td class="num">41</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Row 7 is the prediction, not an observed term. Em dashes mark differences that do not yet exist.</p>
+    </div>
+    <p>The second differences are constant at 6, which identifies a quadratic generator. Fitting \(a_n = An^2 + Bn + C\) gives \(A = 3\), \(B = 2\), \(C = 1\), and every observed term checks:</p>
+    \[ a_n = 3n^2 + 2n + 1 \qquad\Rightarrow\qquad a_7 = 3\cdot 49 + 2\cdot 7 + 1 = 162 \]
+    <p>The next first difference is \(35 + 6 = 41\), and \(121 + 41 = 162\) — the rule and the difference table agree, which is the internal consistency check you should always run.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Finite data underdetermines the rule.</strong> Any finite sequence admits infinitely many continuations. Prefer the simplest rule that fits <em>every</em> given term, state it explicitly, and treat it as a hypothesis until tested (section 12).</p>
+    </div>
+  </section>
+  <section id="relationships" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">6.</span> Relationships and analogies</h2>
+      <button class="sec-anchor" type="button" data-anchor="relationships" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Relational patterns are about <em>roles</em>, not things. In Gentner's (1983) structure-mapping theory, a good analogy maps <strong>relations between objects</strong> from a base domain to a target, while discarding the objects' surface attributes; mappings that carry interconnected, higher-order relations (“systematicity”) are preferred. The water-flow model of electricity is the classic case:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Structure-mapping worked analogy" aria-label="Water-flow to electric-circuit analogy mapped by shared relations">
+          <thead>
+            <tr><th scope="col">Source: water flow</th><th scope="col">Shared relation</th><th scope="col">Target: electric circuit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pump</td><td>Drives the flow</td><td>Battery</td></tr>
+            <tr><td>Pressure difference</td><td>Potential that pushes</td><td>Voltage difference</td></tr>
+            <tr><td>Narrow pipe</td><td>Impedes the flow</td><td>Resistor</td></tr>
+            <tr><td>Flow rate</td><td>Quantity passing per unit time</td><td>Current</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Notice what is <em>not</em> mapped: water is wet, wires are metal — irrelevant attributes. The analogy is powerful precisely because it keeps the causal skeleton and drops the substance.</p>
+    <h3>Solving verbal analogies</h3>
+    <p>Write a <strong>relation sentence</strong> for the given pair, then test each option with the same sentence. “Kitten is to cat” → <em>a kitten is a young cat</em> → “cub is to bear” passes; “cub is to lion” also passes the sentence, so a second constraint (the intended species pairing) decides. When two options survive, the relation sentence was too loose — tighten it.</p>
+    <p>Two more relational workhorses: <strong>transitive inference</strong> (from A &gt; B and B &gt; C, conclude A &gt; C) and <strong>relational integration</strong> — holding several relations in mind at once. Carpenter, Just, and Shell (1990) found that matrix-reasoning difficulty tracks the number of rules to induce and the working-memory load of managing them, not the visual complexity of the figures.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Surface versus structure.</strong> Novices are pulled toward options that look similar; experts test which option preserves the relation. When stuck, say the relation out loud as a sentence — surface similarity stops arguing back.</p>
+    </div>
+  </section>
+  <section id="matrices" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">7.</span> Matrix reasoning</h2>
+      <button class="sec-anchor" type="button" data-anchor="matrices" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Matrix items — the format of Raven's Progressive Matrices — hide rules along rows, columns, and sometimes diagonals. The disciplined approach: encode each cell by its position, hypothesize a row rule, hypothesize a column rule, and accept an answer only if <strong>both</strong> agree.</p>
+    <h3>Worked example B — a 3×3 matrix</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Worked example B three-by-three matrix" aria-label="Three-by-three numeric matrix with one missing cell">
+          <thead>
+            <tr><th scope="col">Row</th><th scope="col">Column 1</th><th scope="col">Column 2</th><th scope="col">Column 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Row 1</th><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+            <tr><th scope="row">Row 2</th><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
+            <tr><th scope="row">Row 3</th><td class="num">10</td><td class="num">11</td><td class="num">?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p><strong>Row hypothesis.</strong> Each row increases by 1: (2, 3, 4), (5, 6, 7), so row 3 predicts \(11 + 1 = 12\). <strong>Column hypothesis.</strong> Column starts are 2, 5, 10 — jumps of 3 then 5, suggesting \(r^2 + 1\); adding the column offset gives the generator:</p>
+    \[ M_{r,c} = r^2 + c \]
+    <p>Check all eight known cells: row 1 gives 2, 3, 4; row 2 gives 5, 6, 7; row 3 gives 10, 11 — all match. The missing cell is \(M_{3,3} = 9 + 3 = 12\). Now test the options against <em>both</em> rules:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Candidate options and rule checks" aria-label="Four candidate answers checked against row and column rules">
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">Value</th><th scope="col">Row rule: +1 across</th><th scope="col">Column rule: r² + c</th><th scope="col">Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">A</td><td class="num">11</td><td>Fails: 11 ≠ 12</td><td>Fails: copies left neighbor</td><td>Reject</td></tr>
+            <tr><td class="idx">B</td><td class="num">12</td><td>Passes: 11 + 1 = 12</td><td>Passes: 9 + 3 = 12</td><td>Accept</td></tr>
+            <tr><td class="idx">C</td><td class="num">13</td><td>Fails: assumes step +2</td><td>Fails: 13 ≠ 12</td><td>Reject</td></tr>
+            <tr><td class="idx">D</td><td class="num">15</td><td>Fails: 10 + 5 misapplied</td><td>Fails: vertical jump used horizontally</td><td>Reject</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Distractors are engineered to satisfy one plausible-but-wrong rule: 11 copies the neighbor, 13 assumes the step grows to +2, and 15 borrows the vertical +5 jump (from 5 to 10) and applies it horizontally to the row start. Requiring two independent rules to agree is what defeats them.</p>
+    <p>For figural matrices, run the same procedure <em>per attribute</em>: count, rotation, shading, and position each carry their own rule. Predict the missing cell before looking at the options — prediction first, matching second.</p>
+    <div class="callout note">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Order of attack.</strong> Rows first, then columns, then diagonals; simple rules before compound ones. If no single rule fits, test combinations (addition of two cells, XOR of shapes) before assuming the item is flawed.</p>
+    </div>
+  </section>
+  <section id="hidden" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="h-num">8.</span> Hidden and latent patterns</h2>
+      <button class="sec-anchor" type="button" data-anchor="hidden" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Hidden patterns are real regularities that the surface representation conceals. Three mechanisms do most of the hiding:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Three hiding mechanisms" aria-label="Mechanisms that hide patterns and the detection moves that expose them">
+          <thead>
+            <tr><th scope="col">Mechanism</th><th scope="col">Description</th><th scope="col">Detection move</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Latent variable</td><td>A common cause drives two visible series</td><td>Ask what third factor could move both</td></tr>
+            <tr><td>Interaction</td><td>A rule holds only inside a subgroup</td><td>Split by candidate moderators and re-test</td></tr>
+            <tr><td>Encoding</td><td>The pattern lives in a transformed representation</td><td>Re-represent: differences, ratios, residues, logs, graphs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Worked example C — a trend hidden in noise</h3>
+    <p>Five paired observations: x = (1, 2, 3, 4, 5), y = (2, 4, 5, 4, 5). The y-series looks irregular, but centering both variables exposes a consistent co-movement:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Worked example C deviation table" aria-label="Paired observations with deviations, products, and squared deviations">
+          <thead>
+            <tr><th scope="col">i</th><th scope="col">x</th><th scope="col">y</th><th scope="col">x − x̄</th><th scope="col">y − ȳ</th><th scope="col">Product</th><th scope="col">(x − x̄)²</th><th scope="col">(y − ȳ)²</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td class="num">1</td><td class="num">2</td><td class="num">-2</td><td class="num">-2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
+            <tr><td class="idx">2</td><td class="num">2</td><td class="num">4</td><td class="num">-1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr><td class="idx">3</td><td class="num">3</td><td class="num">5</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td class="idx">4</td><td class="num">4</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr><td class="idx">5</td><td class="num">5</td><td class="num">5</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">1</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Σ</th><td class="num">15</td><td class="num">20</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">10</td><td class="num">6</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-note">Means: x̄ = 3, ȳ = 4. Bottom row: column sums. Deviation columns sum to zero by construction — a built-in checksum.</p>
+    </div>
+    <p>The Pearson correlation is the summed cross-product normalized by the geometric mean of the squared deviations:</p>
+    \[ r = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum (x_i-\bar{x})^2 \;\sum (y_i-\bar{y})^2}} = \frac{6}{\sqrt{60}} \approx 0.775 \]
+    <p>A strong positive association <em>in this sample</em> — and with n = 5, that is all you may claim. Section 12 covers what would license a stronger statement.</p>
+    <h3>Encoding example — growth that is secretly periodic</h3>
+    <p>The powers of two grow explosively: 2, 4, 8, 16, 32, 64. Viewed modulo 3, the same series is perfectly periodic: 2, 1, 2, 1, 2, 1, and the next residue is 2. Nothing about the numbers changed — only the representation. Choosing the representation <em>is</em> the abstraction step.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Representation first.</strong> If a pattern resists, change coordinates before changing hypotheses: differences, ratios, residues, logarithms, ranks, or a picture. Many “hard” patterns are easy patterns in the wrong clothes.</p>
+    </div>
+  </section>
+  <section id="toolkit" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">9.</span> A formal toolkit</h2>
+      <button class="sec-anchor" type="button" data-anchor="toolkit" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Tools are cheap; choosing the right one is the skill. Match the tool to the family from section 3, and <strong>externalize</strong> every intermediate result — write the difference table, draw the grid, list the residues. With working memory near four chunks (section 2), paper is not a convenience but a component of the algorithm.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Formal toolkit for pattern detection" aria-label="Six formal tools with what they detect and minimal procedures">
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">What it detects</th><th scope="col">Minimal procedure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Finite differences</td><td>Polynomial growth</td><td>Difference successive terms until a row is constant</td></tr>
+            <tr><td>Ratios and logarithms</td><td>Geometric or exponential growth</td><td>Check constant ratio; logs turn it into a straight line</td></tr>
+            <tr><td>Modular residues</td><td>Periodicity and parity</td><td>Reduce terms mod 2, 3, or 10 and look for a cycle</td></tr>
+            <tr><td>Recurrence unrolling</td><td>Recursive rules</td><td>Express each term via its predecessors; test the window</td></tr>
+            <tr><td>Position encoding</td><td>Matrix and grid rules</td><td>Index every cell (r, c); fit a row map and a column map</td></tr>
+            <tr><td>Invariant scan</td><td>Structural rules</td><td>List what stays fixed while the observed parts change</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout note">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>One procedure per family.</strong> Differences for sequences, position encoding for matrices, relation sentences for analogies, re-representation for hidden patterns, and an invariant scan for everything structural. When unsure, run two tools and compare what they say.</p>
+    </div>
+  </section>
+  <section id="workflow" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">10.</span> The detection workflow</h2>
+      <button class="sec-anchor" type="button" data-anchor="workflow" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The workflow below turns pattern hunting from a flash of insight into a repeatable procedure. It applies equally to a test item, a data set, and a bug report.</p>
+    <ol>
+      <li><strong>Observe and encode.</strong> Write down the raw elements with their positions or timestamps; do not interpret yet.</li>
+      <li><strong>Classify the family.</strong> Sequential, structural, relational, temporal, statistical, or symbolic (section 3)?</li>
+      <li><strong>Choose the representation.</strong> Raw values, differences, ratios, residues, ranks, or a picture (section 8).</li>
+      <li><strong>Hypothesize the simplest rule.</strong> State it explicitly as a formula or a relation sentence — never as a vague feeling.</li>
+      <li><strong>Test against every datum.</strong> A rule that fits nine of ten items is a failed rule, not a 90% rule.</li>
+      <li><strong>Predict something unseen.</strong> The next term, the missing cell, a held-out observation — then check the prediction.</li>
+      <li><strong>Generalize or falsify.</strong> If the prediction holds, name the structure and look for transfer; if it fails, return to step 3 with the failure as new information.</li>
+    </ol>
+    <p>Worked examples A, B, and C each ran this loop: encode (tables), classify (sequence / matrix / statistical), represent (differences / positions / deviations), hypothesize (quadratic / row-and-column rules / linear association), test (every term and cell), predict (162, 12, and the residue 2), and only then conclude.</p>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>Predict before you peek.</strong> Looking at the options before forming a prediction converts induction into multiple-choice matching — and distractors are designed to win that game.</p>
+    </div>
+  </section>
+  <section id="errors" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg></span><span class="h-num">11.</span> False patterns and biases</h2>
+      <button class="sec-anchor" type="button" data-anchor="errors" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The recognition engine is biased toward finding patterns, and for good evolutionary reasons. Shermer (2008) calls the tendency <em>patternicity</em>: when the cost of a false positive (hearing wind as a predator) is far below the cost of a false negative (hearing a predator as wind), selection favors seeing patterns everywhere. The brain evolved no built-in error-detection governor — that is what method, replication, and peer review supply.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="False-pattern catalogue" aria-label="Eight false-pattern errors with mechanisms and countermeasures">
+          <thead>
+            <tr><th scope="col">Error</th><th scope="col">Mechanism</th><th scope="col">Countermeasure</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Apophenia and pareidolia</th><td>Meaning perceived in noise; faces in clouds</td><td>Demand an out-of-sample prediction before believing</td></tr>
+            <tr><th scope="row">Clustering illusion</th><td>Random clumps look designed</td><td>Compare against a simulated random baseline</td></tr>
+            <tr><th scope="row">Confirmation bias</th><td>Hits remembered, misses forgotten</td><td>Define in advance what would count as a miss</td></tr>
+            <tr><th scope="row">Overfitting</th><td>A rule memorizes the sample, noise included</td><td>Prefer the simpler rule; validate on held-out data</td></tr>
+            <tr><th scope="row">Texas sharpshooter</th><td>The target is drawn after the shots</td><td>Fix the hypothesis before examining the data</td></tr>
+            <tr><th scope="row">Base-rate neglect</th><td>Prior frequency of the pattern ignored</td><td>Ask how often chance alone produces it</td></tr>
+            <tr><th scope="row">Survivorship</th><td>Only the successes are visible</td><td>Actively search for the silent failures</td></tr>
+            <tr><th scope="row">Small-sample certainty</th><td>A tiny sample feels conclusive</td><td>Quantify uncertainty; collect more observations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout danger">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg>
+      <p><strong>Insight is not evidence.</strong> The feeling that a pattern clicked is a signal about your cognition, not about the world. Treat every click as a hypothesis and route it through section 12.</p>
+    </div>
+  </section>
+  <section id="testing" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">12.</span> Testing and falsifying</h2>
+      <button class="sec-anchor" type="button" data-anchor="testing" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A pattern claim earns trust in proportion to the risks it survived. Five moves, in increasing order of strength:</p>
+    <ul>
+      <li><strong>Total fit.</strong> The rule reproduces every known element exactly. Necessary, never sufficient — overfits also fit totally.</li>
+      <li><strong>Simplicity.</strong> Among rules that fit, prefer the one with the shortest description. A quadratic with three coefficients beats a degree-five polynomial with six that also fits six points.</li>
+      <li><strong>Held-out prediction.</strong> Hide the last known term, fit on the rest, predict it. In worked example A, fitting on the first five terms already forces \(a_6 = 121\).</li>
+      <li><strong>Alternative-rule tournament.</strong> Write down the two or three next-best rules and show exactly where each fails. If none fails, you have not yet earned a unique answer — say so.</li>
+      <li><strong>Independent replication.</strong> New data, new sample, or a second observer. For statistical patterns this is where sample size lives: the worked example C correlation of 0.775 rests on five points, and many random five-point samples produce values that large — the honest claim is “suggestive, in-sample,” nothing more.</li>
+    </ul>
+    <p>For sequences, remember the caution from section 5: finite data underdetermines the continuation, so the deliverable is <em>the simplest defensible rule plus its prediction</em>, not “the” answer. For matrices, the two-independent-rules check plays the role of replication inside a single item.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Falsifiability or it is a story.</strong> If you cannot state an observation that would prove your pattern wrong, you are holding a narrative, not a finding. Write the falsifier down next to the rule.</p>
+    </div>
+  </section>
+  <section id="assessment" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="h-num">13.</span> Measuring the skill</h2>
+      <button class="sec-anchor" type="button" data-anchor="assessment" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Raven's matrices are the classic nonverbal measure of <em>eductive</em> ability — making meaning and extracting relations — and are treated as a marker of fluid reasoning. Carpenter, Just, and Shell (1990) modeled performance as rule induction plus working-memory goal management, which is why the items load so heavily on exactly the skills in sections 5–7.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Assessment methods compared" aria-label="Four assessment approaches with formats and caveats">
+          <thead>
+            <tr><th scope="col">Instrument</th><th scope="col">What it measures</th><th scope="col">Format</th><th scope="col">Caveat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Raven's Advanced Progressive Matrices, Set II</td><td>Eductive (fluid) reasoning at higher ability</td><td>36 matrix items; a 40-minute limit is a common administration</td><td>Practice effects; requires current norms</td></tr>
+            <tr><td>Raven's Standard Progressive Matrices</td><td>General eductive ability across ages</td><td>60 items in five sets of 12</td><td>Ceiling effects for high-ability adults</td></tr>
+            <tr><td>Number-series tasks</td><td>Sequence induction speed and accuracy</td><td>Constructed series items, timed or untimed</td><td>Item quality varies widely</td></tr>
+            <tr><td>Analogy and mapping tasks</td><td>Relational integration</td><td>Verbal or figural pairs to complete</td><td>Vocabulary and knowledge confounds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>For self-development, formal testing matters less than honest local measurement: accuracy on fresh items, time to first hypothesis, and transfer to unpracticed surfaces (section 14). Treat unscored online “IQ tests” as puzzles, not measurements.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Measure transfer, not memorization.</strong> Re-testing the same items measures item memory. Always score yourself on items you have not seen, ideally from a different surface domain.</p>
+    </div>
+  </section>
+  <section id="training" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="h-num">14.</span> Training roadmap</h2>
+      <button class="sec-anchor" type="button" data-anchor="training" title="Copy section link" aria-label="Copy link to section 14">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The trainable core is not “intelligence in general” but a bundle of habits: classify before computing, externalize intermediates, state rules explicitly, predict before peeking, and log errors. Practice them at the edge of your ability, interleave pattern families so the classification step is exercised, and vary surface details so structure — not appearance — becomes the cue.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Eight-week training roadmap" aria-label="Four training phases across eight weeks with weekly and phase hours">
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Weeks</th><th scope="col">Focus</th><th scope="col">Weekly hours</th><th scope="col">Phase hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Foundations</td><td>1–2</td><td>Vocabulary, invariants, representation switching</td><td class="num">4</td><td class="num">8</td></tr>
+            <tr><td>Sequence and matrix drills</td><td>3–4</td><td>Difference tables, row and column rules, prediction-first habit</td><td class="num">5</td><td class="num">10</td></tr>
+            <tr><td>Relational transfer</td><td>5–6</td><td>Analogies across domains, isomorphism hunting</td><td class="num">6</td><td class="num">12</td></tr>
+            <tr><td>Mixed practice and review</td><td>7–8</td><td>Interleaved problem sets, error log, falsification habit</td><td class="num">5</td><td class="num">10</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td>1–8</td><td>All phases</td><td>—</td><td class="num">40</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-note">Illustrative planning figures, not measured outcomes. Phase hours = 2 weeks × weekly hours; total = 40 hours.</p>
+    </div>
+    <h3>What to expect — and what not to</h3>
+    <p>Simons and colleagues' (2016) large review of brain-training research found extensive evidence for improvement on trained tasks, much less for closely related tasks, and little for broad everyday cognition. Plan for <strong>near transfer</strong>: practice the actual target skill (your data analysis, your debugging, your exam format), and expect gains there first.</p>
+    <h3>Illustrative KPIs</h3>
+    <ul>
+      <li>Accuracy at or above 80% on fresh items from trained families; at or above 60% on transfer items from new surfaces.</li>
+      <li>Time-to-first-stated-hypothesis trending down across weeks.</li>
+      <li>Error-log recurrence rate (same mistake twice) trending down.</li>
+      <li>Every claimed pattern in real work carries a written rule and a falsifier.</li>
+    </ul>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Targets are illustrative.</strong> The percentages and hours above are planning scaffolds, not norms. Rebase them on your own baseline in week 1.</p>
+    </div>
+  </section>
+  <section id="applications" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="h-num">15.</span> Applications</h2>
+      <button class="sec-anchor" type="button" data-anchor="applications" title="Copy section link" aria-label="Copy link to section 15">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>The same loop — encode, classify, represent, hypothesize, test, predict — recurs wherever expertise lives. A programmer who sees the same bug shape in three files is doing structural recognition; an analyst who spots that two metrics move together only in one region is doing interaction detection (section 8); a clinician reading a symptom timeline is doing temporal–causal pattern work under base-rate discipline (sections 3 and 11).</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Applications across domains" aria-label="Six domains with the patterns recognized and the payoff">
+          <thead>
+            <tr><th scope="col">Domain</th><th scope="col">Pattern recognized</th><th scope="col">Payoff</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mathematics</td><td>Recurrences, symmetries, invariants</td><td>Proofs and reduction to solved problems</td></tr>
+            <tr><td>Programming</td><td>Design patterns, code smells, loop invariants</td><td>Reuse, safer refactoring, fewer bugs</td></tr>
+            <tr><td>Data analysis</td><td>Trends, seasonality, confounds</td><td>Sound models and honest claims</td></tr>
+            <tr><td>Medicine</td><td>Symptom constellations and timelines</td><td>Faster, safer differential diagnosis</td></tr>
+            <tr><td>Music</td><td>Motifs, harmonic progressions, form</td><td>Memory, anticipation, composition</td></tr>
+            <tr><td>Chess and strategy</td><td>Pawn structures, tactical motifs</td><td>Chunked perception and better plans</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Deliberately collect cross-domain isomorphisms: feedback loops in thermostats and budgets; compounding in interest and skill; queues in hospitals and CPUs. Each mapping you can state as relations (not vibes) enlarges the schema library that section 2 described.</p>
+  </section>
+  <section id="checklist" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span><span class="h-num">16.</span> Operational checklist</h2>
+      <button class="sec-anchor" type="button" data-anchor="checklist" title="Copy section link" aria-label="Copy link to section 16">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Run this checklist before trusting any pattern that will drive a decision — an analysis conclusion, a diagnosis, a design choice, an exam answer under time pressure. It doubles as an audit trail: each check leaves a written artifact.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Operational checklist before trusting a pattern" aria-label="Eight checks with the evidence each should leave behind">
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col">Evidence to record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Family classified</td><td>Chosen family and one-line reason</td></tr>
+            <tr><td class="idx">2</td><td>Representation tried</td><td>Transformations attempted and rejected</td></tr>
+            <tr><td class="idx">3</td><td>Simplest rule stated</td><td>Explicit formula or relation sentence</td></tr>
+            <tr><td class="idx">4</td><td>Fits every datum</td><td>Per-item check marks; zero exceptions</td></tr>
+            <tr><td class="idx">5</td><td>Second independent rule agrees</td><td>Row plus column; rule plus difference table</td></tr>
+            <tr><td class="idx">6</td><td>Out-of-sample prediction made</td><td>Predicted value written before checking</td></tr>
+            <tr><td class="idx">7</td><td>Alternatives ruled out</td><td>Competing rules and where each fails</td></tr>
+            <tr><td class="idx">8</td><td>Chance considered</td><td>Base rate, random baseline, or sample-size note</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>Operating principle.</strong> Name the structure, state the rule, test it on data it has not seen. A pattern is a hypothesis until it survives.</p>
+    </div>
+  </section>
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="17">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">17.</span> References</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 17">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Sources supporting the claims above, checked for reachability on December 7, 2026. Publication details were verified against the linked pages; re-verify before citing in formal work.</p>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://onlinelibrary.wiley.com/doi/abs/10.1207/s15516709cog0702_3" target="_blank" rel="noopener noreferrer">Gentner (1983) — Structure-Mapping: A Theoretical Framework for Analogy<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">onlinelibrary.wiley.com</span>
+        <p>Cognitive Science 7(2), 155–170. Relations, not attributes, are mapped; systematicity prefers higher-order structure.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/13310704/" target="_blank" rel="noopener noreferrer">Miller (1956) — The Magical Number Seven, Plus or Minus Two<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span>
+        <p>Psychological Review 63(2), 81–97. The classic estimate of immediate-memory span; read alongside Cowan.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/11515286/" target="_blank" rel="noopener noreferrer">Cowan (2001) — The Magical Number 4 in Short-Term Memory<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span>
+        <p>Behavioral and Brain Sciences 24(1), 87–114. Reanalysis placing pure working-memory capacity near four chunks.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.sciencedirect.com/science/article/pii/0010028573900042" target="_blank" rel="noopener noreferrer">Chase &amp; Simon (1973) — Perception in Chess<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">sciencedirect.com</span>
+        <p>Cognitive Psychology 4(1), 55–81. Expert memory advantage for structured positions; chunking as the mechanism.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog0502_2" target="_blank" rel="noopener noreferrer">Chi, Feltovich &amp; Glaser (1981) — Categorization and Representation of Physics Problems<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">onlinelibrary.wiley.com</span>
+        <p>Cognitive Science 5(2), 121–152. Experts sort by deep principle; novices by surface features.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/2381998/" target="_blank" rel="noopener noreferrer">Carpenter, Just &amp; Shell (1990) — What One Intelligence Test Measures<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span>
+        <p>Psychological Review 97(3), 404–431. Rule induction and working-memory goals account for Raven difficulty.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.scientificamerican.com/article/patternicity-finding-meaningful-patterns/" target="_blank" rel="noopener noreferrer">Shermer (2008) — Patternicity: Finding Meaningful Patterns in Meaningless Noise<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">scientificamerican.com</span>
+        <p>Scientific American 299(6), 48. Why the brain over-detects patterns, and why method must compensate.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://journals.sagepub.com/doi/abs/10.1177/1529100616661983" target="_blank" rel="noopener noreferrer">Simons et al. (2016) — Do “Brain-Training” Programs Work?<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">journals.sagepub.com</span>
+        <p>Psychological Science in the Public Interest 17(3), 103–186. Extensive near-transfer evidence; little broad far transfer.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://en.wikipedia.org/wiki/Raven%27s_Progressive_Matrices" target="_blank" rel="noopener noreferrer">Raven's Progressive Matrices — overview (tertiary source)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">en.wikipedia.org</span>
+        <p>SPM: 60 items in five sets of 12; APM: Set I of 12 and Set II of 36. Use the manual and norms for formal work.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Pólya (1945) — How to Solve It</span>
+        <p>Classic on heuristic problem solving: understand, plan, carry out, look back. Print reference; no stable free URL is asserted here.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Raven, Raven &amp; Court — Manual for Raven's Progressive Matrices and Vocabulary Scales</span>
+        <p>The controlling test manual and norms; distribution is restricted to qualified users, so no public link is asserted.</p>
+      </li>
+    </ol>
+    <p class="muted">This guide is an educational reference, not psychometric, medical, or legal advice. Test formats, time limits, and norms change; consult the current manual and publisher for any formal assessment.</p>
+  </section>
+  <section id="summary" class="doc-closing">
+    <div class="sec-head" data-ghost="§">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="summary" title="Copy section link" aria-label="Copy link to summary">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <div class="closing-panel">
+      <p>Abstract thinking drops surface detail to keep structure; pattern recognition matches structure against a library of schemas and induces new ones when nothing fits. Classify the family — sequential, structural, relational, temporal, statistical, or symbolic — then pick the matching tool: differences and residues for sequences, position encoding and two agreeing rules for matrices, relation sentences for analogies, re-representation for hidden patterns. Externalize every intermediate result, state the simplest rule that fits all the data, predict something unseen, and consider chance before believing. Train the habits on your real target tasks, expect near transfer first, and keep an error log.</p>
+      <p class="principle">Name the structure, state the rule, test it on data it has not seen — a pattern is a hypothesis until it survives.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+
+</main>
+
+<footer>
+  Reference guide • Abstract Thinking and Pattern Recognition • Generated December 7, 2026
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script>
+/* Page-scoped MathJax pre-configuration (merged by the engine before MathJax loads):
+   unambiguous TeX delimiters only; single-dollar inline math is disabled page-side. */
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>
