@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metacognition and Learning How to Learn — Reference Guide</title>
+<meta name="description" content="A comprehensive reference guide to metacognition and learning how to learn: monitoring, control, evidence-based techniques, calibration, worked examples, and implementation.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>
+/* Page-scoped MathJax policy (declared before the engine merges its defaults).
+   Single-dollar delimiters are intentionally disabled page-side so literal
+   currency text can never collide with TeX. */
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<style>
+/* ---- Page-scoped repairs and containment (shared assets untouched) ---- */
+:root{--measure:74ch;--toc-hover-bg:#E3ECFD;--btn-bg:#FFFFFF;--header-shadow:0 8px 28px rgba(16,27,45,.10);--sticky-shadow:2px 0 6px -2px rgba(16,27,45,.14)}
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+*,::before,::after{box-sizing:border-box}
+.hero>*{position:relative;z-index:1}
+.hero>.hero-watermark{z-index:0}
+#tocBar li{animation-delay:calc(var(--i,0)*22ms)}
+.doc-section p,.doc-section li,.bubble,.ref-card,.callout,.table-toolbar-label,.closing-panel{overflow-wrap:anywhere}
+.toc-toprow,.toc-brand,.table-toolbar-meta{min-width:0}
+pre.tv-pre{max-width:var(--measure);overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;margin:14px 0}
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* Guard against a noscript-hiding block shipped inside the shared stylesheet:
+   re-show controls on screen only; the <noscript> style below still wins when JS is off. */
+@media screen{
+.hero-actions{display:flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+}
+/* Dark theme re-declared with valid selectors (page-scoped A2 guard). */
+:root[data-theme="dark"]{color-scheme:dark;--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;--acc-cyan:#22D3EE;--acc-plum:#A78BFA;--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;--scrim:rgba(2,6,16,.62);--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;--chip-bg:#182238;--chip-line:#2A3757;--header-bg:rgba(11,18,32,.84);--header-line:#24304A;--header-shadow:0 10px 30px rgba(0,0,0,.45);--th-bg:#1A2440;--th-ink:#E7ECF5;--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);--toast-bg:#E7ECF5;--toast-ink:#0B1220;--grain-op:.06;--tenun-op:.38;--ghost-op:.13}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){color-scheme:dark;--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;--acc-cyan:#22D3EE;--acc-plum:#A78BFA;--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;--scrim:rgba(2,6,16,.62);--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;--chip-bg:#182238;--chip-line:#2A3757;--header-bg:rgba(11,18,32,.84);--header-line:#24304A;--header-shadow:0 10px 30px rgba(0,0,0,.45);--th-bg:#1A2440;--th-ink:#E7ECF5;--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);--toast-bg:#E7ECF5;--toast-ink:#0B1220;--grain-op:.06;--tenun-op:.38;--ghost-op:.13}
+}
+:root[data-theme="light"]{color-scheme:light}
+@media print{pre.tv-pre{white-space:pre-wrap;overflow:visible;border-color:#999}}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<span class="anchor-point" id="top" aria-hidden="true"></span>
+<span class="anchor-point" id="daftar-isi" aria-hidden="true"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 2A3.5 3.5 0 0 0 6 5.5C4 6 2.5 7.8 2.5 10c0 1.5.7 2.9 1.8 3.8-.2.6-.3 1.2-.3 1.7A4.5 4.5 0 0 0 8.5 20c.6 1.2 1.9 2 3.5 2s2.9-.8 3.5-2a4.5 4.5 0 0 0 4.5-4.5c0-.5-.1-1.1-.3-1.7 1.1-.9 1.8-2.3 1.8-3.8 0-2.2-1.5-4-3.5-4.5A3.5 3.5 0 0 0 14.5 2c-1 0-1.9.4-2.5 1.1A3.4 3.4 0 0 0 9.5 2z"/><line x1="12" y1="3" x2="12" y2="22"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.24 21h11.52a2 2 0 0 0 1.74-3L14 9V3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M6 8l-4 7a4 4 0 0 0 8 0L6 8zM18 8l-4 7a4 4 0 0 0 8 0l-4-7z"/><path d="M12 3v18M4 7h16M8 21h8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+</defs>
+</svg>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span data-section-count>18 sections</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search the whole document…" aria-label="Search the whole document" autocomplete="off" spellcheck="false">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" title="Clear search" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <nav id="tocBar" aria-label="Section navigation">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#fundamentals"><span class="toc-num">1</span>What metacognition is</a></li>
+          <li style="--i:1"><a class="toc-link" href="#vocabulary"><span class="toc-num">2</span>Core vocabulary</a></li>
+          <li style="--i:2"><a class="toc-link" href="#why"><span class="toc-num">3</span>Why it matters</a></li>
+          <li style="--i:3"><a class="toc-link" href="#monitoring"><span class="toc-num">4</span>Monitoring your learning</a></li>
+          <li style="--i:4"><a class="toc-link" href="#control"><span class="toc-num">5</span>Techniques that work</a></li>
+          <li style="--i:5"><a class="toc-link" href="#cycle"><span class="toc-num">6</span>Plan, monitor, evaluate</a></li>
+          <li style="--i:6"><a class="toc-link" href="#session"><span class="toc-num">7</span>Worked example: one session</a></li>
+          <li style="--i:7"><a class="toc-link" href="#plan"><span class="toc-num">8</span>Worked example: two-week plan</a></li>
+          <li style="--i:8"><a class="toc-link" href="#calibration"><span class="toc-num">9</span>Calibration lab</a></li>
+          <li style="--i:9"><a class="toc-link" href="#difficulties"><span class="toc-num">10</span>Desirable difficulties</a></li>
+          <li style="--i:10"><a class="toc-link" href="#transfer"><span class="toc-num">11</span>Transfer and limits</a></li>
+          <li style="--i:11"><a class="toc-link" href="#motivation"><span class="toc-num">12</span>Motivation and self-regulation</a></li>
+          <li style="--i:12"><a class="toc-link" href="#pitfalls"><span class="toc-num">13</span>Illusions and failure modes</a></li>
+          <li style="--i:13"><a class="toc-link" href="#teaching"><span class="toc-num">14</span>Teaching metacognition</a></li>
+          <li style="--i:14"><a class="toc-link" href="#metrics"><span class="toc-num">15</span>Measurement and KPIs</a></li>
+          <li style="--i:15"><a class="toc-link" href="#roadmap"><span class="toc-num">16</span>Four-week roadmap</a></li>
+          <li style="--i:16"><a class="toc-link" href="#resources"><span class="toc-num">17</span>Tools and resources</a></li>
+          <li style="--i:17"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <div class="hero">
+    <div class="hero-watermark" aria-hidden="true">Ψ</div>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Learning science · Reference guide</p>
+    <h1>Metacognition and Learning How to Learn</h1>
+    <p class="lead">A comprehensive, evidence-oriented guide to thinking about your own thinking: how to monitor what you actually know, choose study strategies that survive testing, calibrate confidence against reality, and build a self-regulated learning practice that compounds over time.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 7 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Scope: students, professionals, educators</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>See references</a>
+    </div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </div>
+  <noscript><p class="table-note">JavaScript is disabled. All content remains readable and printable. Search, theme switching, sorting, copy buttons, and Excel export require JavaScript.</p></noscript>
+
+  <section class="doc-section" id="fundamentals" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="01">
+      <h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></span>What metacognition is</h2>
+      <button class="sec-anchor" type="button" data-anchor="fundamentals" title="Copy link to this section" aria-label="Copy link to section: What metacognition is"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>Metacognition is cognition about cognition</strong> — knowing what you know, knowing how your learning works, and deliberately steering it. The term was introduced by John Flavell in 1979, who described it as knowledge and regulation of one's own cognitive processes. "Learning how to learn" is the practical discipline built on top of it: turning that self-knowledge into better study decisions.</p>
+    <p>A useful mental model separates two layers. The <strong>object level</strong> is the learning itself: reading, solving, recalling, writing. The <strong>meta level</strong> watches and controls that activity: "Do I actually understand this? Will I remember it next week? Should I switch strategies?" Most poor studying is not a failure of effort at the object level; it is a failure of the meta level to notice that the effort is not working.</p>
+    <h3>Flavell's three components</h3>
+    <ul>
+      <li><strong>Metacognitive knowledge</strong> — what you believe about yourself as a learner (person), about the demands of the task (task), and about which strategies exist and when they apply (strategy).</li>
+      <li><strong>Metacognitive regulation</strong> — the executive cycle of <em>planning</em> before a task, <em>monitoring</em> during it, and <em>evaluating</em> after it.</li>
+      <li><strong>Metacognitive experiences</strong> — the felt signals: the feeling of knowing, the tip-of-the-tongue state, a sudden sense of confusion or fluency. These signals are data, but they are noisy data, and learning to interpret them correctly is a core skill.</li>
+    </ul>
+    <h3>What metacognition is not</h3>
+    <p>It is not general intelligence, and it is not the same as cognition: a strong memory does not guarantee accurate self-monitoring. It is also not merely "thinking positively" about learning. Accurate metacognition is frequently uncomfortable — it means discovering that material which feels familiar is not yet retrievable, and acting on that discovery.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Operating principle.</strong> Treat every study session as an experiment: make a prediction, run a strategy, test the outcome, and update. The learner who does this deliberately improves not only the material but the learning process itself.</p></div>
+  </section>
+
+  <section class="doc-section" id="vocabulary" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="02">
+      <h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>Core vocabulary</h2>
+      <button class="sec-anchor" type="button" data-anchor="vocabulary" title="Copy link to this section" aria-label="Copy link to section: Core vocabulary"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>The research literature uses a compact set of terms. Knowing them precisely makes the rest of this guide — and the primary sources in section 18 — much easier to read.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Metacognition terminology" aria-label="Metacognition terminology">
+          <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Everyday example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Metacognitive knowledge</th><td>Beliefs about learners, tasks, and strategies.</td><td>"Essay exams reward connected understanding, not lists."</td></tr>
+            <tr><th scope="row">Metacognitive regulation</th><td>Planning, monitoring, and evaluating one's learning.</td><td>Switching from rereading to self-testing after a failed recall.</td></tr>
+            <tr><th scope="row">Judgment of learning (JOL)</th><td>A prediction, during study, of later memory for an item.</td><td>"I am 80% sure I will recall this formula tomorrow."</td></tr>
+            <tr><th scope="row">Feeling of knowing (FOK)</th><td>A sense that an unrecallable item is nonetheless known.</td><td>"I cannot name it now, but I would recognize it."</td></tr>
+            <tr><th scope="row">Tip-of-the-tongue (TOT)</th><td>A strong, specific FOK with partial retrieval.</td><td>You know the first letter but not the whole word.</td></tr>
+            <tr><th scope="row">Calibration</th><td>Agreement between average confidence and average performance.</td><td>Predicting 70% and scoring 70%.</td></tr>
+            <tr><th scope="row">Resolution</th><td>How well confidence discriminates known from unknown items.</td><td>High-confidence items really are the ones you get right.</td></tr>
+            <tr><th scope="row">Fluency illusion</th><td>Mistaking ease of processing for durable learning.</td><td>Rereading feels smooth, so you assume you know it.</td></tr>
+            <tr><th scope="row">Desirable difficulty</th><td>A study condition that slows acquisition but improves retention.</td><td>Spacing and testing feel harder and work better.</td></tr>
+            <tr><th scope="row">Retrieval practice</th><td>Actively recalling material from memory, then checking.</td><td>Closed-book brain dump followed by correction.</td></tr>
+            <tr><th scope="row">Transfer</th><td>Applying learning to new problems or contexts.</td><td>Using a statistics principle in an unfamiliar domain.</td></tr>
+            <tr><th scope="row">Self-regulated learning</th><td>The broader cycle including motivation, emotion, and environment.</td><td>Scheduling study, managing distraction, reviewing results.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Calibration and resolution are different properties: you can be well calibrated on average yet unable to tell which specific items you know.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="why" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="03">
+      <h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Why learning how to learn matters</h2>
+      <button class="sec-anchor" type="button" data-anchor="why" title="Copy link to this section" aria-label="Copy link to section: Why learning how to learn matters"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Three research findings explain why metacognition deserves its own training rather than being left to develop by accident.</p>
+    <h3>1. Intuition about learning is systematically wrong</h3>
+    <p>When Bjork, Dunlosky, and Kornell reviewed self-regulated learning in 2013, they found that learners widely believe rereading and massed practice are effective, misread fluency as mastery, and stop studying items they believe they know — often prematurely. Surveys of students consistently show that the most popular strategies (rereading, highlighting) are among the least effective, while the most effective (self-testing, spacing) are underused.</p>
+    <h3>2. Strategy choice has large, measurable effects</h3>
+    <p>Dunlosky and colleagues' 2013 review in <em>Psychological Science in the Public Interest</em> rated ten common techniques by the strength of their evidence. Practice testing and distributed practice earned the highest utility ratings across materials, ages, and test formats. In the classic demonstration by Roediger and Karpicke (2006), students who read a passage once and then recalled it repeatedly remembered substantially more a week later than students who reread it repeatedly — even though the rereaders predicted the opposite immediately after study.</p>
+    <h3>3. Miscalibration compounds</h3>
+    <p>Dunlosky and Rawson (2012) showed that overconfident students stop practicing items too early, and that this premature termination directly lowers test scores. Kruger and Dunning's 1999 findings added the widely discussed pattern that the least skilled performers tend to overestimate themselves the most; the size and interpretation of that specific effect remain debated, but the general lesson is robust: <strong>the people who most need to check their understanding are the least likely to feel that they need to</strong>.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Do not trust feelings alone.</strong> Confidence gathered immediately after reading is one of the least reliable predictors of later performance. Replace it with evidence: delayed self-tests, scored predictions, and performance on new problems.</p></div>
+  </section>
+
+  <section class="doc-section" id="monitoring" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="04">
+      <h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Monitoring: judging what you know</h2>
+      <button class="sec-anchor" type="button" data-anchor="monitoring" title="Copy link to this section" aria-label="Copy link to section: Monitoring your learning"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Monitoring is the sensor system of learning. According to Koriat's cue-utilization account (1997), judgments of learning are not direct readouts of memory strength; they are <em>inferences from cues</em> — how fluently the material processes, how familiar it looks, how easily an example comes to mind. Some cues are diagnostic; others are traps.</p>
+    <h3>Diagnostic versus misleading cues</h3>
+    <ul>
+      <li><strong>Misleading:</strong> perceptual fluency (the text is easy to read), recognition familiarity (the answer looks right when you see it), immediate recall right after reading (working memory, not long-term memory), and highlighting-driven "coverage" feelings.</li>
+      <li><strong>Diagnostic:</strong> successful recall after a delay, explaining a concept in your own words without the source, solving a problem you have not seen worked, and correctly predicting which items you will miss.</li>
+    </ul>
+    <h3>The delayed-JOL technique</h3>
+    <p>The single most practical monitoring upgrade is to <strong>delay your judgments</strong>. Make your "will I remember this?" prediction minutes or hours after studying, when the material has left working memory. A delayed attempt recruits long-term memory, so the judgment becomes far more accurate. Practically: study a batch, work on something else, then return and rate each item <em>before</em> looking at the answer — then check.</p>
+    <h3>Comprehension monitoring while reading</h3>
+    <p>Skilled readers run periodic comprehension checks: after each section, look away and state the main claim and its support in one sentence. Failure to produce that sentence is a signal to slow down, re-read selectively, or look up a prerequisite — not a signal of low ability. Error detection is a skill that improves with practice; poor monitors typically fail to notice contradictions and gaps that good monitors catch.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><p><strong>Rule of thumb.</strong> Any check performed while the answer is visible measures recognition. Any check performed from a blank page measures knowledge. Prefer blank pages.</p></div>
+  </section>
+
+  <section class="doc-section" id="control" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="05">
+      <h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span>Control: techniques that actually work</h2>
+      <button class="sec-anchor" type="button" data-anchor="control" title="Copy link to this section" aria-label="Copy link to section: Techniques that actually work"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Monitoring is only useful if it triggers control — changing what you do next. The table below summarizes the utility ratings from Dunlosky et al. (2013), which evaluated each technique across learner ages, materials, tasks, and test formats. Ratings describe the breadth and strength of the evidence, not a guarantee for every situation.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Study technique utility ratings" aria-label="Study technique utility ratings">
+          <thead><tr><th scope="col">Technique</th><th scope="col">Utility</th><th scope="col">What it does</th><th scope="col">Main caveat</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Practice testing</th><td>High</td><td>Retrieval strengthens memory and exposes gaps.</td><td>Needs feedback; low-stakes, frequent.</td></tr>
+            <tr><th scope="row">Distributed practice</th><td>High</td><td>Spreading sessions beats massing them.</td><td>Optimal gap depends on retention interval.</td></tr>
+            <tr><th scope="row">Interleaved practice</th><td>Moderate</td><td>Mixing problem types improves discrimination.</td><td>Feels harder; benefits vary by material.</td></tr>
+            <tr><th scope="row">Elaborative interrogation</th><td>Moderate</td><td>Asking "why is this true?" builds connections.</td><td>Requires some prior knowledge.</td></tr>
+            <tr><th scope="row">Self-explanation</th><td>Moderate</td><td>Explaining steps to yourself integrates knowledge.</td><td>Time cost; needs prompts at first.</td></tr>
+            <tr><th scope="row">Rereading</th><td>Low</td><td>Second pass feels fluent.</td><td>Little durable gain over one careful read.</td></tr>
+            <tr><th scope="row">Highlighting</th><td>Low</td><td>Marks text for later attention.</td><td>Over-marking harms inference; no recall demand.</td></tr>
+            <tr><th scope="row">Summarizing</th><td>Low</td><td>Condenses material in your own words.</td><td>Helpful only with training in summarizing.</td></tr>
+            <tr><th scope="row">Keyword mnemonic</th><td>Low</td><td>Links terms to sound-alike images.</td><td>Narrow to vocabulary; poor long-term retention.</td></tr>
+            <tr><th scope="row">Imagery for text</th><td>Low</td><td>Visualizing while reading.</td><td>Benefits limited to specific imageable texts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">"Low utility" means weak general evidence, not "never useful." Summarizing, for example, becomes valuable once the skill itself is trained.</p>
+    </div>
+    <h3>How to run the two high-utility techniques well</h3>
+    <p><strong>Retrieval practice:</strong> close the book; write or say everything you can about the target; then compare against the source and mark misses. Free recall, flashcards with genuine recall before flipping, and practice questions all qualify. Feedback is essential — retrieving an error without correction can entrench it.</p>
+    <p><strong>Spaced practice:</strong> revisit material across increasing gaps rather than in one sitting. Cepeda and colleagues' 2006 synthesis of hundreds of experiments confirmed the spacing effect and showed that the best gap scales with how long you need to remember: longer retention targets call for longer gaps. For an exam a month away, gaps of days to a week or two are a reasonable starting heuristic; there is no single universal schedule.</p>
+  </section>
+
+  <section class="doc-section" id="cycle" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="06">
+      <h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg></span>The plan–monitor–evaluate cycle</h2>
+      <button class="sec-anchor" type="button" data-anchor="cycle" title="Copy link to this section" aria-label="Copy link to section: The plan, monitor, evaluate cycle"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Metacognitive regulation becomes practical as a repeatable loop around every study block.</p>
+    <h3>Before: plan</h3>
+    <ul>
+      <li><strong>Analyze the task.</strong> What will the test or performance actually demand — recall, explanation, problem solving, transfer? Study in that mode.</li>
+      <li><strong>Set a specific goal.</strong> "Be able to derive the formula and solve three unseen problems" beats "study chapter 4."</li>
+      <li><strong>Select strategies and allocate time.</strong> Choose retrieval and spacing by default; budget minutes per activity; decide in advance what evidence will count as success.</li>
+      <li><strong>Predict.</strong> Write a quick confidence estimate for the target. This creates the baseline that calibration (section 9) needs.</li>
+    </ul>
+    <h3>During: monitor</h3>
+    <ul>
+      <li>Run comprehension checks at section boundaries; state the idea from memory in one sentence.</li>
+      <li>Notice confusion early and act: slow down, find the prerequisite, or change representation (diagram, example, counterexample).</li>
+      <li>Track time against the plan; if an activity is producing no retrievable output, switch rather than persist by inertia.</li>
+    </ul>
+    <h3>After: evaluate</h3>
+    <ul>
+      <li>Test from a blank page and score it. Compare outcome to prediction.</li>
+      <li>Attribute results honestly: strategy choice and effort allocation are controllable; "I'm just bad at this" is not an actionable attribution.</li>
+      <li>Log one adjustment for next time. An <strong>exam wrapper</strong> is the formal version: after any test, review which errors came from gaps in knowledge, misread questions, or poor preparation strategy — and commit to specific changes.</li>
+    </ul>
+    <pre class="tv-pre" tabindex="0">STUDY LOG (one line per block)
+date | topic | goal | strategy | minutes | predicted % | actual % | next adjustment
+2026-12-07 | Bayes rule | derive + 3 problems | retrieval+spacing | 60 | 80 | 60 | add prerequisite drill</pre>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Why the log works.</strong> It converts vague feelings into a prediction–outcome record. Within two weeks you will see your own bias pattern — most people discover consistent overconfidence — and can correct allocation decisions with data instead of mood.</p></div>
+  </section>
+
+  <section class="doc-section" id="session" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="07">
+      <h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Worked example: redesigning one study session</h2>
+      <button class="sec-anchor" type="button" data-anchor="session" title="Copy link to this section" aria-label="Copy link to section: Worked example, one study session"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>Scenario (illustrative).</strong> A learner has 60 minutes for a statistics chapter on conditional probability. The default plan — read and highlight for an hour — is replaced with a metacognitively structured session. All figures below are illustrative planning values, chosen to be simple; the minutes sum to exactly 60.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Sixty-minute session plan" aria-label="Sixty-minute session plan">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Activity</th><th scope="col" class="num">Minutes</th><th scope="col">Metacognitive function</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Preview headings; write 3 questions you expect answered; predict mastery %.</td><td class="num">5</td><td>Planning, goal setting, baseline prediction.</td></tr>
+            <tr><td class="idx">2</td><td>Read actively; after each subsection, self-explain the key idea aloud.</td><td class="num">20</td><td>Comprehension monitoring, elaboration.</td></tr>
+            <tr><td class="idx">3</td><td>Close the book; write everything you remember; derive the main formula.</td><td class="num">10</td><td>Retrieval practice, gap detection.</td></tr>
+            <tr><td class="idx">4</td><td>Check recall against the text; correct errors; re-test missed items once.</td><td class="num">10</td><td>Feedback, error repair.</td></tr>
+            <tr><td class="idx">5</td><td>Retrieve last week's related material (spaced review flashcards).</td><td class="num">10</td><td>Distributed practice, interleaving old topics.</td></tr>
+            <tr><td class="idx">6</td><td>Score yourself, update the prediction log, schedule the next gap.</td><td class="num">5</td><td>Evaluation, calibration, planning.</td></tr>
+            <tr><th scope="row">Total</th><td>One structured session</td><td class="num">60</td><td>Plan → monitor → evaluate, fully covered.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">20 of the 60 minutes are pure retrieval (phases 3 and 5), and phase 4 adds feedback — versus zero retrieval minutes in a read-and-highlight hour.</p>
+    </div>
+    <p>Expect the session to <em>feel</em> worse than rereading: recall will be partial and corrections will sting. That discomfort is the difficulty doing its job (section 10). The success criterion is not comfort; it is the scored blank-page output and a logged prediction.</p>
+  </section>
+
+  <section class="doc-section" id="plan" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="08">
+      <h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg></span>Worked example: a two-week, multi-topic plan</h2>
+      <button class="sec-anchor" type="button" data-anchor="plan" title="Copy link to this section" aria-label="Copy link to section: Worked example, two-week plan"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>Scenario (illustrative).</strong> Ten hours of study are available across 14 days for four topics (A–D) before an exam. Priorities weight the budget; every topic gets both learning time and retrieval time, and every topic is revisited after a gap. Row and column totals below tie exactly.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Two-week time allocation matrix" aria-label="Two-week time allocation matrix">
+          <thead><tr><th scope="col">Topic</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Learn (h)</th><th scope="col" class="num">Retrieve (h)</th><th scope="col" class="num">Total (h)</th><th scope="col" class="num">Sessions</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A. Core theory (hardest)</th><td class="num">30%</td><td class="num">1.5</td><td class="num">1.5</td><td class="num">3.0</td><td class="num">4</td></tr>
+            <tr><th scope="row">B. Methods</th><td class="num">30%</td><td class="num">1.5</td><td class="num">1.5</td><td class="num">3.0</td><td class="num">4</td></tr>
+            <tr><th scope="row">C. Applications</th><td class="num">20%</td><td class="num">1.0</td><td class="num">1.0</td><td class="num">2.0</td><td class="num">3</td></tr>
+            <tr><th scope="row">D. Definitions and facts</th><td class="num">20%</td><td class="num">1.0</td><td class="num">1.0</td><td class="num">2.0</td><td class="num">3</td></tr>
+            <tr><th scope="row">Total</th><td class="num">100%</td><td class="num">5.0</td><td class="num">5.0</td><td class="num">10.0</td><td class="num">14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fourteen sessions over fourteen days ≈ one short session per day. Half of all study time is retrieval — a deliberate inversion of the typical read-heavy split. First column stays visible when the table scrolls on narrow screens.</p>
+    </div>
+    <h3>Spacing ladder for the hardest topic</h3>
+    <p>Topic A's four sessions plus a final mixed review can follow an expanding ladder like the one below. The intervals are an <strong>illustrative heuristic</strong>, consistent with the spacing literature's general finding (Cepeda et al., 2006) rather than a prescription; lengthen gaps for longer retention targets.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Expanding spacing ladder" aria-label="Expanding spacing ladder">
+          <thead><tr><th scope="col">Review</th><th scope="col" class="num">Day</th><th scope="col" class="num">Gap (days)</th><th scope="col">Focus</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">R1</td><td class="num">1</td><td class="num">—</td><td>Initial learning + same-day retrieval.</td></tr>
+            <tr><td class="idx">R2</td><td class="num">3</td><td class="num">2</td><td>Blank-page recall; repair misses.</td></tr>
+            <tr><td class="idx">R3</td><td class="num">7</td><td class="num">4</td><td>Recall + two unseen problems.</td></tr>
+            <tr><td class="idx">R4</td><td class="num">14</td><td class="num">7</td><td>Interleaved mixed set across A–D.</td></tr>
+            <tr><td class="idx">R5</td><td class="num">30</td><td class="num">16</td><td>Post-exam retention check (if lasting knowledge matters).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Each review starts with retrieval <em>before</em> re-exposure. Re-reading first would re-create the fluency illusion the review is meant to defeat.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="calibration" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="09">
+      <h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Calibration lab: measuring your overconfidence</h2>
+      <button class="sec-anchor" type="button" data-anchor="calibration" title="Copy link to this section" aria-label="Copy link to section: Calibration lab"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Calibration is trainable. The protocol: before checking each answer on a practice set, record a confidence probability \(p_i\) (as a fraction between 0 and 1). After checking, record the outcome \(o_i\) (1 for correct, 0 for incorrect). Two summary numbers describe your accuracy about your accuracy.</p>
+    <p>The <strong>calibration gap</strong> compares mean confidence with mean performance over \(N\) items:</p>
+    <p>\[ \text{gap} \;=\; \frac{1}{N}\sum_{i=1}^{N} p_i \;-\; \frac{1}{N}\sum_{i=1}^{N} o_i \]</p>
+    <p>The <strong>Brier score</strong> penalizes confident errors more than tentative ones (lower is better; 0 is perfect):</p>
+    <p>\[ \text{Brier} \;=\; \frac{1}{N}\sum_{i=1}^{N}\left(p_i - o_i\right)^2 \]</p>
+    <h3>Worked example (illustrative, exact arithmetic)</h3>
+    <p>Five delayed predictions on five practice items. Every derived value in the table is computed from the five rows; totals tie exactly.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Calibration log worked example" aria-label="Calibration log worked example">
+          <thead><tr><th scope="col">Item</th><th scope="col" class="num">Predicted \(p_i\)</th><th scope="col" class="num">Outcome \(o_i\)</th><th scope="col" class="num">\((p_i-o_i)^2\)</th><th scope="col">Reading</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td class="num">90%</td><td class="num">1</td><td class="num">0.01</td><td>Confident and correct — well placed.</td></tr>
+            <tr><td class="idx">2</td><td class="num">80%</td><td class="num">1</td><td class="num">0.04</td><td>Confident and correct.</td></tr>
+            <tr><td class="idx">3</td><td class="num">70%</td><td class="num">0</td><td class="num">0.49</td><td>Confident error — the costly kind.</td></tr>
+            <tr><td class="idx">4</td><td class="num">60%</td><td class="num">1</td><td class="num">0.16</td><td>Underconfident success.</td></tr>
+            <tr><td class="idx">5</td><td class="num">50%</td><td class="num">0</td><td class="num">0.25</td><td>Appropriately uncertain.</td></tr>
+            <tr><th scope="row">Mean</th><td class="num">70%</td><td class="num">60%</td><td class="num">0.19</td><td>Gap = +10 percentage points overconfident.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Checks: predictions sum to 350%, so the mean is 70%. Outcomes sum to 3 of 5 = 60%. Squared errors sum to 0.01 + 0.04 + 0.49 + 0.16 + 0.25 = 0.95; divided by 5 = 0.19.</p>
+    </div>
+    <h3>How to use the numbers</h3>
+    <ul>
+      <li>A persistent <strong>positive gap</strong> means you will tend to stop studying too early. Add a safety margin: keep practicing until delayed retrieval succeeds, not until confidence feels high.</li>
+      <li>A high Brier score driven by a few confident errors (like item 3) flags <em>specific</em> illusions — often familiar-looking material. Tag those items for extra spaced retrieval.</li>
+      <li>Track the trend across weeks, not single sessions; five items is a demonstration, while stable estimates need dozens of predictions.</li>
+    </ul>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Pair with delayed JOLs.</strong> Make predictions after a delay, from memory, before revealing answers. Immediate predictions inflate the gap because they ride on fluency rather than retrievability.</p></div>
+  </section>
+
+  <section class="doc-section" id="difficulties" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Desirable difficulties and interleaving</h2>
+      <button class="sec-anchor" type="button" data-anchor="difficulties" title="Copy link to this section" aria-label="Copy link to section: Desirable difficulties and interleaving"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Robert Bjork's concept of <strong>desirable difficulties</strong> resolves the central paradox of learning science: conditions that make performance improve <em>fastest during practice</em> are often not the conditions that produce the most <em>durable and flexible learning</em>. Rereading and blocked practice create fast visible gains that fade; spacing, testing, and mixing create slower visible gains that last.</p>
+    <h3>Interleaving: mixing to learn discrimination</h3>
+    <p>Blocked practice (AAABBBCCC) lets you apply the same procedure on autopilot. Interleaved practice (ABCBCACAB) forces you to first <em>identify which kind of problem this is</em> — exactly the skill a real exam or real life demands, because problems do not arrive labeled by chapter. Studies of mathematics practice (e.g., Rohrer and Taylor, 2007) found that shuffling problem types lowered practice performance but raised test performance substantially.</p>
+    <ul>
+      <li><strong>Interleave related, confusable categories:</strong> problem types in mathematics, artists' styles, diagnostic categories, grammar rules.</li>
+      <li><strong>Block briefly first when novice:</strong> a short initial block to acquire the procedure, then mix. Interleaving presupposes something to interleave.</li>
+      <li><strong>Expect the dip:</strong> interleaved sessions feel worse. Judge the method by delayed test results, not by session comfort.</li>
+    </ul>
+    <h3>The difficulty checklist</h3>
+    <p>A difficulty is <em>desirable</em> when it triggers effortful processes you can actually perform: retrieval you can partly succeed at, variation you can compare, spacing you can survive. It is <em>undesirable</em> when it merely adds load without engagement — a noisy room, an unreadable font for a struggling reader, or problems far beyond current skill. The metacognitive question is always: <strong>does this difficulty make me do the mental work the test will require?</strong></p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Performance ≠ learning.</strong> Current fluency is a measure of today's conditions; learning is a change that survives delay and transfer. Never evaluate a strategy by how the practice session felt.</p></div>
+  </section>
+
+  <section class="doc-section" id="transfer" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>Transfer, prior knowledge, and honest limits</h2>
+      <button class="sec-anchor" type="button" data-anchor="transfer" title="Copy link to this section" aria-label="Copy link to section: Transfer, prior knowledge, and honest limits"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>A complete guide states where its advice bends. Several boundary conditions matter for metacognitive strategy choice.</p>
+    <h3>Prior knowledge changes what works</h3>
+    <p>Elaborative interrogation and self-explanation depend on having knowledge to elaborate <em>with</em>. Complete novices often learn more from studying worked examples than from struggling through open problems; as competence grows, the balance shifts toward generation and problem solving. Metacognitively: monitor your success rate. If free problem solving produces mostly failure and frustration, step back to worked examples with self-explanation, then return.</p>
+    <h3>Transfer is specific, not automatic</h3>
+    <p><strong>Near transfer</strong> (same structure, new surface details) is achievable with varied practice; <strong>far transfer</strong> (across domains) is rare and hard. Studying logic does not automatically make you a better reasoner about politics. To promote transfer: vary contexts deliberately, articulate the underlying principle in domain-free language, and practice mapping the principle onto unfamiliar situations. Then <em>test</em> transfer with genuinely new problems — the only honest measure.</p>
+    <h3>Effects are averages, not guarantees</h3>
+    <p>Utility ratings summarize evidence across studies; individual results vary with material, motivation, and baseline skill. Some popular claims deserve explicit caution: growth-mindset interventions show small average academic effects in large meta-analyses (Sisk et al., 2018), with benefits concentrated in specific contexts such as at-risk students; "learning styles" matching (teaching visual learners visually) lacks credible support and should not drive strategy. Treat confident, sweeping claims about learning — including any in this guide — as hypotheses to verify against your own logged outcomes.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope note.</strong> This guide synthesizes established cognitive-psychology findings as of 7 December 2026. It is educational reference material, not a substitute for domain instruction, and effect sizes in real settings will vary.</p></div>
+  </section>
+
+  <section class="doc-section" id="motivation" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Motivation and self-regulation</h2>
+      <button class="sec-anchor" type="button" data-anchor="motivation" title="Copy link to this section" aria-label="Copy link to section: Motivation and self-regulation"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Metacognition sits inside the larger system of <strong>self-regulated learning</strong>, which also manages motivation, emotion, time, and environment. A perfect strategy executed zero times learns nothing.</p>
+    <h3>Design the start, not just the plan</h3>
+    <ul>
+      <li><strong>Implementation intentions:</strong> specify when, where, and how — "After morning coffee at my desk, I open the flashcard deck for ten minutes." Concrete cues reliably beat vague intentions.</li>
+      <li><strong>Shrink the entry cost:</strong> commit to a five-minute retrieval warm-up. Starting is the expensive part; momentum handles much of the rest.</li>
+      <li><strong>Time-boxing (e.g., Pomodoro-style 25/5 blocks):</strong> a practical heuristic for protecting attention. Its value is behavioral — bounded, distraction-free blocks — rather than a magic interval; adapt block length to your task and evidence from your log.</li>
+    </ul>
+    <h3>Handle the emotional data</h3>
+    <p>Confusion, frustration, and the sting of failed recall are normal signals of effortful learning, not verdicts on ability. Reframe them: "This is what encoding feels like." Attribute outcomes to <em>strategy and allocation</em> — both controllable — rather than fixed traits. When anxiety spikes before a test, expressive writing about worries for a few minutes has shown benefit in controlled studies; regardless of technique, the metacognitive move is to notice the state and deploy a pre-planned response instead of spiraling.</p>
+    <h3>Protect the environment</h3>
+    <p>Attention is the bottleneck resource. Remove the phone from reach, use full-screen materials, and single-task: so-called multitasking is rapid switching with measurable costs. Schedule the hardest retrieval work at your personal peak-alertness window and defend it like a meeting.</p>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Identity follows evidence.</strong> The most durable motivation is a growing prediction log that shows your calibration improving and your delayed recall rising. Competence, demonstrated to yourself, is the best fuel.</p></div>
+  </section>
+
+  <section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Illusions and failure modes</h2>
+      <button class="sec-anchor" type="button" data-anchor="pitfalls" title="Copy link to this section" aria-label="Copy link to section: Illusions and failure modes"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Most study failures are predictable biases, each with a specific countermeasure. Use this table as a diagnostic checklist when a plan is underperforming.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Learning illusions and countermeasures" aria-label="Learning illusions and countermeasures">
+          <thead><tr><th scope="col">Illusion</th><th scope="col">How it feels</th><th scope="col">Why it misleads</th><th scope="col">Countermeasure</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fluency illusion</th><td>"This reads so easily now."</td><td>Processing ease reflects the text, not your memory.</td><td>Blank-page retrieval after a delay.</td></tr>
+            <tr><th scope="row">Stability bias</th><td>"I know it today, so I'll know it next month."</td><td>Forgetting is invisible from inside the present.</td><td>Spacing ladder; schedule future checks.</td></tr>
+            <tr><th scope="row">Foresight bias</th><td>"It's obvious — I'd get it on the test."</td><td>Judging with the answer in view inflates predictions.</td><td>Predict only from the cue, answer hidden.</td></tr>
+            <tr><th scope="row">Hindsight bias</th><td>"I basically knew that."</td><td>After seeing the answer, it feels previously known.</td><td>Record predictions in writing before feedback.</td></tr>
+            <tr><th scope="row">Overconfidence at low skill</th><td>"I'm comfortably above average."</td><td>Weak skill includes weak self-assessment.</td><td>External benchmarks: scored tests, calibration log.</td></tr>
+            <tr><th scope="row">Planning fallacy</th><td>"Two hours will cover all four chapters."</td><td>Estimates ignore friction and past overruns.</td><td>Use logged actual times; add explicit buffer.</td></tr>
+            <tr><th scope="row">Multitasking illusion</th><td>"I study fine with tabs and chats open."</td><td>Switching costs are felt as effort, not as loss.</td><td>Single-task blocks; compare scored output.</td></tr>
+            <tr><th scope="row">Coverage = mastery</th><td>"I highlighted every key line."</td><td>Marks record attention, not retrievability.</td><td>Convert highlights into questions; self-test.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Every countermeasure shares one structure: replace an internal feeling with an external, delayed, scored check.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="teaching" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Teaching and building team metacognition</h2>
+      <button class="sec-anchor" type="button" data-anchor="teaching" title="Copy link to this section" aria-label="Copy link to section: Teaching and building team metacognition"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Metacognition is teachable, and the teaching methods mirror the individual ones — made visible and social.</p>
+    <h3>For teachers and trainers</h3>
+    <ul>
+      <li><strong>Model the meta level.</strong> Think aloud while solving: what you notice, what confuses you, which strategy you choose and why — including dead ends and recovery. Students rarely see expert monitoring; show it.</li>
+      <li><strong>Embed low-stakes retrieval.</strong> Open class with a five-minute cumulative quiz from memory; give feedback immediately. Frequency and spacing matter more than stakes.</li>
+      <li><strong>Require predictions.</strong> Before revealing answers, have learners commit to confidence estimates. This builds the calibration habit and generates discussion-worthy confident errors.</li>
+      <li><strong>Use exam wrappers.</strong> After each assessment, a short structured reflection: how did you prepare, which error types occurred, what will you change? Revisit the commitments before the next assessment.</li>
+      <li><strong>Teach the science explicitly.</strong> A brief, honest presentation of the fluency illusion and the testing effect increases buy-in for strategies that feel harder.</li>
+    </ul>
+    <h3>For teams and workplaces</h3>
+    <p>Run project retrospectives as organizational exam wrappers: predicted versus actual timelines (calibration), error classification, and one committed process change. Pair work with teach-back — the person who learned a tool explains it to the team from memory, and gaps surface publicly and cheaply. Normalize "I don't know yet, here's how I'll find out" as a status, and reward accurate forecasting rather than confident guessing.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Feedback design.</strong> Feedback should target the task and the strategy ("your recall missed the boundary conditions — add a comparison example"), not the person. Strategy-level feedback is what converts a grade into regulation skill.</p></div>
+  </section>
+
+  <section class="doc-section" id="metrics" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Measurement and KPIs for your learning practice</h2>
+      <button class="sec-anchor" type="button" data-anchor="metrics" title="Copy link to this section" aria-label="Copy link to section: Measurement and KPIs"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>What gets measured gets regulated. The dashboard below tracks the learning <em>process</em>, not just outcomes. Targets are illustrative starting points — personalize them from your own baseline, and expect noisy estimates until you have dozens of observations.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Learning practice KPI dashboard" aria-label="Learning practice KPI dashboard">
+          <thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Illustrative target</th><th scope="col">Cadence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Calibration gap</th><td>Mean predicted % minus mean scored %.</td><td>Within ±5 points.</td><td>Weekly, ≥20 items.</td></tr>
+            <tr><th scope="row">Brier score</th><td>Mean squared error of confidence judgments.</td><td>≤ 0.15 and falling.</td><td>Weekly.</td></tr>
+            <tr><th scope="row">Delayed retrieval success</th><td>% of items recalled after ≥2-day gap, first attempt.</td><td>≥ 80% before stopping study.</td><td>Per topic.</td></tr>
+            <tr><th scope="row">Retrieval share</th><td>Share of study minutes spent recalling vs reviewing.</td><td>≥ 40% of minutes.</td><td>Per session log.</td></tr>
+            <tr><th scope="row">Spacing adherence</th><td>% of planned spaced reviews completed on schedule.</td><td>≥ 90%.</td><td>Weekly.</td></tr>
+            <tr><th scope="row">Transfer probe</th><td>Score on unseen problems in a new surface context.</td><td>Improving trend.</td><td>Per unit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Beware Goodhart effects: do not inflate confidence scores or choose easy transfer probes to make the dashboard pretty. The metrics exist to expose reality, not to decorate it.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Four-week implementation roadmap</h2>
+      <button class="sec-anchor" type="button" data-anchor="roadmap" title="Copy link to this section" aria-label="Copy link to section: Four-week implementation roadmap"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Adopt the system in layers rather than all at once. Each week adds one habit on top of the previous ones; the exit criterion is evidence, not calendar time.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Four-week adoption roadmap" aria-label="Four-week adoption roadmap">
+          <thead><tr><th scope="col">Week</th><th scope="col">New habit</th><th scope="col">Concrete actions</th><th scope="col">Exit criterion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Baseline</th><td>Prediction log</td><td>Study as usual, but log predicted vs actual % on every practice item; note strategies used.</td><td>≥ 30 logged predictions; bias direction identified.</td></tr>
+            <tr><th scope="row">2. Retrieval + spacing</th><td>Blank-page recall; spacing ladder</td><td>Replace second readings with closed-book recall + feedback; schedule reviews at expanding gaps.</td><td>Retrieval share ≥ 40%; ladder running for 2+ topics.</td></tr>
+            <tr><th scope="row">3. Depth</th><td>Self-explanation; interleaving</td><td>Explain steps aloud while studying worked examples; mix related problem types in practice sets.</td><td>Interleaved set completed; transfer probe attempted.</td></tr>
+            <tr><th scope="row">4. Review loop</th><td>Wrapper + dashboard</td><td>Run an exam-style wrapper on a practice test; compute gap and Brier; commit to two adjustments.</td><td>Written adjustments scheduled into next cycle.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">After week 4, the cycle repeats at a higher baseline. Revisit section 15 monthly and retire habits that your data shows are not earning their minutes.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="resources" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="17">
+      <h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span>Tools and resources</h2>
+      <button class="sec-anchor" type="button" data-anchor="resources" title="Copy link to this section" aria-label="Copy link to section: Tools and resources"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Tools do not replace strategy; they operationalize it. These are widely used, well-aligned options. Links open in a new tab; verify current availability when you use them.</p>
+    <ul class="ref-list">
+      <li class="ref-card"><a href="https://www.coursera.org/learn/learning-how-to-learn" target="_blank" rel="noopener noreferrer">Learning How to Learn (Coursera course)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">coursera.org</span><p>Barbara Oakley and Terrence Sejnowski's popular free-to-audit course covering focused/diffuse modes, chunking, procrastination, and memory — a gentle on-ramp to this guide's themes.</p></li>
+      <li class="ref-card"><a href="https://apps.ankiweb.net" target="_blank" rel="noopener noreferrer">Anki (spaced-repetition flashcards)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">apps.ankiweb.net</span><p>Free, open-source flashcard software that schedules reviews automatically. Write cards that demand genuine recall, keep them atomic, and always attempt before flipping.</p></li>
+      <li class="ref-card"><a href="https://www.retrievalpractice.org" target="_blank" rel="noopener noreferrer">RetrievalPractice.org — guides for teachers and students<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">retrievalpractice.org</span><p>Practical, research-based strategies and printable guides for retrieval practice, spacing, and feedback, maintained by cognitive scientist Pooja K. Agarwal and colleagues.</p></li>
+      <li class="ref-card plain"><span class="ref-title">Make It Stick: The Science of Successful Learning</span><p>Brown, Roediger, and McDaniel (Harvard University Press, 2014). The standard book-length synthesis of retrieval practice, spacing, interleaving, and calibration for general readers. Available in print and library collections; no single stable free URL.</p></li>
+      <li class="ref-card plain"><span class="ref-title">A plain notebook or spreadsheet</span><p>The highest-leverage tool in this guide costs nothing: the prediction log from section 6 and the calibration math from section 9 need only dated rows and honest arithmetic.</p></li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="18">
+      <h2><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy link to this section" aria-label="Copy link to section: References"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Primary scientific sources underlying this guide. DOI links resolve to the publishers' canonical records. Citations reflect the published literature; confirm details against the sources when quoting formally.</p>
+    <ul class="ref-list">
+      <li class="ref-card"><a href="https://doi.org/10.1037/0003-066X.34.10.906" target="_blank" rel="noopener noreferrer">Flavell (1979) — Metacognition and cognitive monitoring<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>American Psychologist, 34(10), 906–911. The founding paper defining metacognitive knowledge and experiences.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013) — Improving students' learning with effective learning techniques<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Psychological Science in the Public Interest, 14(1), 4–58. Source of the utility ratings in section 5.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke (2006) — Test-enhanced learning<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Psychological Science, 17(3), 249–255. Repeated retrieval beats repeated reading at a delay, despite opposite predictions.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener noreferrer">Cepeda et al. (2006) — Distributed practice in verbal recall tasks<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Psychological Bulletin, 132(3), 354–380. Quantitative synthesis of the spacing effect and retention-interval dependence.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1146/annurev-psych-113011-143823" target="_blank" rel="noopener noreferrer">Bjork, Dunlosky &amp; Kornell (2013) — Self-regulated learning: beliefs, techniques, and illusions<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Annual Review of Psychology, 64, 417–444. Review of student misbeliefs and desirable difficulties.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1037/0096-3445.126.4.349" target="_blank" rel="noopener noreferrer">Koriat (1997) — Monitoring one's own knowledge during study<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Journal of Experimental Psychology: General, 126(4), 349–370. The cue-utilization account of judgments of learning.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1037/0022-3514.77.6.1121" target="_blank" rel="noopener noreferrer">Kruger &amp; Dunning (1999) — Unskilled and unaware of it<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Journal of Personality and Social Psychology, 77(6), 1121–1134. The overconfidence-at-low-skill pattern; magnitude and mechanism remain debated.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1016/j.learninstruc.2011.08.003" target="_blank" rel="noopener noreferrer">Dunlosky &amp; Rawson (2012) — Overconfidence produces underachievement<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Learning and Instruction, 22(4), 271–280. Inaccurate monitoring leads to premature termination of practice.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1007/s11251-007-9015-8" target="_blank" rel="noopener noreferrer">Rohrer &amp; Taylor (2007) — The shuffling of mathematics problems improves learning<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Instructional Science, 35, 481–498. Interleaved mathematics practice lowers practice performance but raises test performance.</p></li>
+      <li class="ref-card"><a href="https://doi.org/10.1177/0956797617739704" target="_blank" rel="noopener noreferrer">Sisk et al. (2018) — To what extent are growth mind-sets important to academic achievement?<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>Psychological Science, 29(4), 549–571. Two meta-analyses showing small average effects with context-specific benefits.</p></li>
+    </ul>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Re-verification note.</strong> Reference metadata here reflects the published record as known at generation time (7 December 2026); links were not live-fetched in this build. Re-check any citation before formal use.</p></div>
+  </section>
+
+  <div class="closing-panel">
+    <h2 style="margin-top:0">Summary</h2>
+    <p>Learning how to learn reduces to one disciplined loop: <strong>predict, practice with retrieval and spacing, test after a delay, compare, and adjust.</strong> Your feelings of fluency are unreliable witnesses; blank pages, delayed tests, and a written prediction log are reliable ones. Choose difficulty that makes you do the mental work the real task demands, calibrate confidence against scored outcomes, and let the evidence — not comfort — decide when you are done studying.</p>
+    <p class="principle">Monitor with tests, not feelings.</p>
+    <p class="principle">Space and mix, even though it feels slower.</p>
+    <p class="principle">Log predictions; let calibration data run your schedule.</p>
+  </div>
+  <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>
+  Commissioned reference guide (authored content, not a transcript) · Metacognition and Learning How to Learn · Generated 7 December 2026 · Tables Viewer v2.1 design · Shared assets: style_chat.css, script_chat.js, xlsx.full.min.js
+</footer>
+
+<button id="backToTop" type="button" title="Back to top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script>
+/* Derived values + integrity check. Runs before the engine so toolbar
+   captions pick up the dynamically assigned table numbers. */
+(function () {
+  try {
+    var secs = document.querySelectorAll('#mainContent .doc-section');
+    var badge = document.querySelector('[data-section-count]');
+    if (badge) badge.textContent = secs.length + ' sections';
+    var tables = document.querySelectorAll('.doc-table');
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i];
+      var c = t.getAttribute('data-caption') || t.getAttribute('aria-label') || ('Table ' + (i + 1));
+      if (!/^Table \d/.test(c)) t.setAttribute('data-caption', 'Table ' + (i + 1) + ' \u00B7 ' + c);
+    }
+    var links = document.querySelectorAll('#tocBar a[href^="#"]');
+    if (window.console && links.length !== secs.length)
+      console.warn('TOC/section parity mismatch:', links.length, 'links vs', secs.length, 'sections');
+  } catch (e) {}
+})();
+</script>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
