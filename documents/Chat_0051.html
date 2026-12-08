@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<!--
+  Chat_0005.html — Tables Viewer v2.1
+  Location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\Chat_0005.html
+  Assets   : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\assets\
+             style_chat.css · script_chat.js · xlsx.full.min.js (lazy-loaded by the engine)
+  Content  : Mode G reference guide — Reusable Industry Data Models (The Data Model Resource Book, Vol. 2, Ch. 1–10)
+  Repair   : assets/style_chat.css carries the no-JS fallback inside "@media all"; the screen-only
+             html.js repair layer below restores controls when scripting is active. No asset edited.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A comprehensive English reference guide to reusable industry data models from The Data Model Resource Book, Volume 2: foundations, manufacturing, telecommunications, health care, insurance, financial services, professional services, travel, e-commerce, cross-industry reuse, governance, and worked examples.">
+<title>Reusable Industry Data Models — A Comprehensive Guide</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+}
+
+/* ── Page-scoped containment fixes (shared assets untouched) ─────────────── */
+html{overflow-x:hidden;overflow-x:clip}
+@media (max-width:1000px){.hero-watermark{display:none}}
+.doc-section p,.doc-section li,.bubble,.ref-card,.callout p,.table-toolbar-label,.hero .lead{overflow-wrap:anywhere}
+</style>
+<script> /* Pre-paint bootstrap: marks scripting available (gates repair layer) and applies stored theme. */ (function(){var d=document.documentElement;d.className+=" js"; try{var m=localStorage.getItem("uiMode"); if(m==="dark")d.setAttribute("data-theme","dark"); else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})(); </script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 000 5M12 8s1.5-5 4-5a2.5 2.5 0 010 5"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>17 sections</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search the guide…" autocomplete="off" spellcheck="false" aria-label="Search text and table rows across the document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#overview" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>Why reusable industry data models</a></li>
+          <li style="--i:1"><a class="toc-link" href="#vocabulary" style="--acc:var(--acc-cyan)"><span class="toc-num">2</span>Entities, attributes, and naming</a></li>
+          <li style="--i:2"><a class="toc-link" href="#relationships" style="--acc:var(--acc-emerald)"><span class="toc-num">3</span>Relationships, keys, and notation</a></li>
+          <li style="--i:3"><a class="toc-link" href="#design-levels" style="--acc:var(--acc-amber)"><span class="toc-num">4</span>Logical, physical, and dimensional design</a></li>
+          <li style="--i:4"><a class="toc-link" href="#manufacturing" style="--acc:var(--acc-cyan)"><span class="toc-num">5</span>Manufacturing</a></li>
+          <li style="--i:5"><a class="toc-link" href="#telecom" style="--acc:var(--acc-plum)"><span class="toc-num">6</span>Telecommunications</a></li>
+          <li style="--i:6"><a class="toc-link" href="#healthcare" style="--acc:var(--acc-emerald)"><span class="toc-num">7</span>Health care</a></li>
+          <li style="--i:7"><a class="toc-link" href="#insurance" style="--acc:var(--acc-amber)"><span class="toc-num">8</span>Insurance</a></li>
+          <li style="--i:8"><a class="toc-link" href="#financial" style="--acc:var(--acc-blue)"><span class="toc-num">9</span>Financial services</a></li>
+          <li style="--i:9"><a class="toc-link" href="#professional-services" style="--acc:var(--acc-plum)"><span class="toc-num">10</span>Professional services</a></li>
+          <li style="--i:10"><a class="toc-link" href="#travel" style="--acc:var(--acc-cyan)"><span class="toc-num">11</span>Travel</a></li>
+          <li style="--i:11"><a class="toc-link" href="#ecommerce" style="--acc:var(--acc-emerald)"><span class="toc-num">12</span>E-commerce</a></li>
+          <li style="--i:12"><a class="toc-link" href="#cross-industry" style="--acc:var(--acc-blue)"><span class="toc-num">13</span>Cross-industry reuse and modularization</a></li>
+          <li style="--i:13"><a class="toc-link" href="#governance" style="--acc:var(--acc-plum)"><span class="toc-num">14</span>Data quality, governance, and regulation</a></li>
+          <li style="--i:14"><a class="toc-link" href="#roadmap" style="--acc:var(--acc-amber)"><span class="toc-num">15</span>Implementation roadmap and reuse KPIs</a></li>
+          <li style="--i:15"><a class="toc-link" href="#mistakes" style="--acc:var(--acc-red)"><span class="toc-num">16</span>Common mistakes and edge cases</a></li>
+          <li style="--i:16"><a class="toc-link" href="#references" style="--acc:var(--acc-emerald)"><span class="toc-num">17</span>References and sources</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>§</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Data architecture</p>
+    <h1>Reusable Industry Data Models</h1>
+    <p class="lead">A comprehensive guide to the industry data models of <em>The Data Model Resource Book, Volume 2</em> — universal foundations, eight industry chapters, cross-industry reuse, governance, and worked examples — synthesized from the ten chapter study files.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 8 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Scope: Chapters 1–10 · Volume 2</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF
+      </button>
+      <button id="copyTextBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text
+      </button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>References</a>
+    </div>
+    <noscript>
+      <div class="callout warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme toggle, copy, and Excel export require JavaScript.</p>
+      </div>
+    </noscript>
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
+  </section>
+
+  <section id="overview" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">1.</span> Why reusable industry data models</h2>
+      <button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A reusable industry data model is a tested starting pattern for the information an enterprise needs to run its business. Instead of rediscovering the same structures for parties, products, orders, shipments, work, invoices, and accounts on every project, a team begins from a library of universal concepts and then adapts them to its own processes, terminology, legal environment, and strategy. <em>The Data Model Resource Book, Volume 2</em> extends the broadly applicable enterprise models of Volume 1 into selected industries — manufacturing, telecommunications, health care, insurance, financial services, professional services, travel, and e-commerce — and closes with guidance on applying those models in real enterprises. This guide synthesizes the ten chapter study files into one connected reference.</p>
+    <p>Reuse is not blind copying. A reference model encodes assumptions about identifiers, relationships, and lifecycles that may not hold in a particular organization. The value of the library is a disciplined head start that improves analysis and design efficiency, while every selected construct still has to be checked against real requirements. Connecting applications without resolving semantic differences simply transmits inconsistent data faster.</p>
+    <h3>What reuse gives — and what it demands</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Benefits of reuse and the obligations they create" aria-label="Reuse benefits and obligations">
+          <thead><tr><th scope="col">Benefit</th><th scope="col">What it means</th><th scope="col">Obligation it creates</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Less reinvention</th><td>Common entities and relationships are already designed.</td><td>Validate fit against local processes and rules.</td></tr>
+            <tr><th scope="row">Consistent definitions</th><td>Shared vocabulary across departments and systems.</td><td>Govern names, meanings, and identifiers centrally.</td></tr>
+            <tr><th scope="row">Integration readiness</th><td>Overlapping information is modeled once and related explicitly.</td><td>Assign ownership and reconcile authoritative sources.</td></tr>
+            <tr><th scope="row">Adaptability</th><td>Stable core concepts survive product and scope changes.</td><td>Provide controlled extension points, not catch-all fields.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>General versus specific industry models</h3>
+    <p>A specific model uses the precise terminology of a narrow business and can be simpler to implement while the scope stays stable. A general industry model keeps shared structures reusable across related segments, so diversification or acquisition extends the model rather than replacing it. Generality must be controlled: a model that tries to represent every variation with ambiguous optional fields becomes hard to understand. Choose breadth from strategy and credible future needs, and keep enough structure to support real business rules.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>The central principle.</strong> Use reusable models as structured starting points for integrated, coherent information systems — begin with common enterprise concepts, understand the industry-specific changes, and validate the result against actual processes and strategy.</p>
+    </div>
+  </section>
+
+  <section id="vocabulary" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">2.</span> Entities, attributes, and naming</h2>
+      <button class="sec-anchor" type="button" data-anchor="vocabulary" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>An <strong>entity</strong> is a significant person, object, event, place, arrangement, or concept about which the enterprise must maintain information — ORDER, PARTY, PRODUCT, SHIPMENT, WORK EFFORT. The entity names a type of thing; each occurrence is one instance, such as order 23987. Entity names are meaningful singular nouns, and the suffix TYPE marks a managed classification (ORDER TYPE) rather than a transaction. An <strong>attribute</strong> describes a characteristic of an entity; a value deserves its own entity when it has independent identity, relationships, lifecycle, or governance.</p>
+    <h3>Naming conventions that carry meaning</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Attribute naming conventions" aria-label="Attribute naming conventions">
+          <thead><tr><th scope="col">Term</th><th scope="col">Intended meaning</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ID</th><td>System-generated unique identifier, designed to stay stable.</td><td>Customer ID</td></tr>
+            <tr><th scope="row">Code</th><td>User-defined mnemonic or meaningful unique value.</td><td>Geographic code</td></tr>
+            <tr><th scope="row">Name</th><td>Proper noun identifying a person, organization, or place.</td><td>Organization name</td></tr>
+            <tr><th scope="row">Description</th><td>Explanatory text for an identifier or code.</td><td>Status description</td></tr>
+            <tr><th scope="row">From date</th><td>Inclusive beginning of a date range.</td><td>Effective from date</td></tr>
+            <tr><th scope="row">Thru date</th><td>Inclusive end of a date range.</td><td>Effective thru date</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A description is not a stable key unless a rule explicitly guarantees uniqueness.</p>
+    </div>
+    <h3>Subtypes and supertypes</h3>
+    <p>A supertype holds the identity, attributes, and relationships common to its subtypes; each subtype adds what is specific to that category. ORGANIZATION may split into LEGAL ORGANIZATION and INFORMAL ORGANIZATION; a corporation may be a further subtype. Use subtypes when categories share identity but differ materially in structure or behavior; a simple type code may suffice when only classification differs. A subtype set should be <strong>complete</strong> (covers every occurrence) and <strong>mutually exclusive</strong> (one occurrence fits one subtype) within a classification scheme — an OTHER subtype can provide a controlled extension point, but it needs review and definition. Independent classification axes (for example customer-originated versus internal, and product-related versus work-related) are separate subtype sets, not one exclusive list.</p>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Model what the enterprise needs to manage.</strong> The existence of something in the real world does not justify storing it. Include information when there is a defined need to maintain, use, govern, or report it; unnecessary data raises complexity, privacy exposure, and maintenance cost.</p>
+    </div>
+  </section>
+
+  <section id="relationships" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="h-num">3.</span> Relationships, keys, and notation</h2>
+      <button class="sec-anchor" type="button" data-anchor="relationships" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A <strong>relationship</strong> expresses a meaningful business association between entities, readable in both directions — a shipment is shipped from a postal address; an order is composed of order items. It is more than a technical join: optionality, cardinality, identifying behavior, and temporal qualification are business rules that developers and stakeholders must validate together.</p>
+    <h3>Notation legend</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Diagram notation markers and their meaning" aria-label="Notation legend">
+          <thead><tr><th scope="col">Marker</th><th scope="col">Meaning</th><th scope="col">Implementation note</th></tr></thead>
+          <tbody>
+            <tr><td># (hash)</td><td>Primary-identifier attribute.</td><td>Becomes part of the primary key.</td></tr>
+            <tr><td>* (asterisk)</td><td>Mandatory attribute.</td><td>NOT NULL or equivalent validation.</td></tr>
+            <tr><td>o (circle)</td><td>Optional attribute.</td><td>Nullable when the rule allows.</td></tr>
+            <tr><td>Dotted line</td><td>Optional relationship end.</td><td>Foreign key may be null at that end.</td></tr>
+            <tr><td>Continuous line</td><td>Mandatory relationship end.</td><td>Participation enforced by constraint or process.</td></tr>
+            <tr><td>Crow's foot</td><td>The many side of a relationship.</td><td>Foreign key on the many-side table.</td></tr>
+            <tr><td>Tilde-marked line</td><td>Identifying relationship; parent key enters child key.</td><td>Composite primary key.</td></tr>
+            <tr><td>Arc</td><td>Exclusive alternative relationships.</td><td>Exactly one alternative populated.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Optionality is directional: assess each end separately.</p>
+    </div>
+    <h3>Optionality, cardinality, and time</h3>
+    <p>Optionality states whether an occurrence must participate; cardinality states how many related occurrences are permitted (one-to-one, one-to-many, many-to-many). A relationship that looks one-to-one today may be one-to-many <em>over time</em> when history is retained — an order has one current status but many status events across its lifecycle. Read both ends, and decide explicitly whether the model records current state, history, or both.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Relationship patterns and their relational implementations" aria-label="Relationship patterns">
+          <thead><tr><th scope="col">Pattern</th><th scope="col">Business rule</th><th scope="col">Relational implementation</th><th scope="col">Caution</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One-to-one</th><td>Each occurrence relates to at most one other.</td><td>Shared or migrated key with uniqueness.</td><td>Often one-to-many over time.</td></tr>
+            <tr><th scope="row">One-to-many</th><td>One parent, many children.</td><td>Parent key migrates as foreign key to child.</td><td>Never repeat child columns on the parent row.</td></tr>
+            <tr><th scope="row">Many-to-many</th><td>Both sides relate to multiple occurrences.</td><td>Intersection (associative) entity with both keys.</td><td>The association itself may carry attributes.</td></tr>
+            <tr><th scope="row">Recursive one-to-many</th><td>Hierarchy within one entity.</td><td>Self-referencing foreign key.</td><td>Define root, depth, and cycle rules.</td></tr>
+            <tr><th scope="row">Recursive many-to-many</th><td>Multiple links within one entity.</td><td>Self-referencing associative entity.</td><td>Classify link type; detect circular dependencies.</td></tr>
+            <tr><th scope="row">Exclusive arc</th><td>One of several alternative relationships.</td><td>Nullable foreign keys plus check constraint or supertype.</td><td>Enforce beyond the user interface.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Keys and intersection entities</h3>
+    <p>In an identifying relationship the parent key becomes part of the child's primary key — ORDER ITEM may be identified by order ID plus item sequence, unique within an order rather than across the enterprise. When children need stable independent identity across systems, a surrogate identifier can be added while retaining a unique constraint on the parent-plus-sequence combination. An intersection entity such as PARTY CONTACT MECHANISM resolves a many-to-many association and gives relationship-specific facts (from date, purpose, preferred indicator, verification status) an unambiguous home.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Interpret diagrams carefully.</strong> Treating every line as a simple join, reading cardinality from one direction only, ignoring identifying relationships, or assuming a logical diagram shows every physical foreign-key column are common sources of defective implementations.</p>
+    </div>
+  </section>
+
+  <section id="design-levels" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">4.</span> Logical, physical, and dimensional design</h2>
+      <button class="sec-anchor" type="button" data-anchor="design-levels" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Modeling progresses through three stages with distinct purposes. The <strong>conceptual</strong> model identifies major business concepts and high-level relationships. The <strong>logical</strong> model adds detailed entities, attributes, identifiers, relationship rules, and constraints while remaining technology-independent. The <strong>physical</strong> model specifies tables, columns, keys, indexes, and platform-specific objects. The stages may iterate in agile delivery, but traceability from business need to design decision to deployed structure should survive every transition. Reverse engineering can recover a logical understanding from an existing schema, although original business intent may need to be rediscovered.</p>
+    <h3>Normalization and denormalization</h3>
+    <p>A normalized logical model clarifies which entity owns each fact and reduces update anomalies and inconsistent copies. A physical transaction database may deliberately denormalize for response time, volume, or access patterns; a data warehouse may denormalize descriptive data into dimensions to simplify analysis. Both are trade-offs, not substitutes for sound modeling: any duplicated value creates refresh, lineage, and reconciliation obligations, and historical meaning must be preserved intentionally rather than by accident.</p>
+    <h3>Star schemas and the grain contract</h3>
+    <p>A star schema organizes a central fact table of events or measurements around dimension tables that filter, group, and label analysis. The <strong>grain</strong> — exactly what one fact row represents — must be declared before dimensions or measures are chosen, and different grains must not be mixed in one fact table. Surrogate keys give warehouse-controlled identity independent of source keys; slowly changing dimension policies decide whether history is overwritten (Type 1) or versioned with effective dates (Type 2); role-playing dimensions let one date dimension serve order, ship, and delivery roles; factless fact tables record presence or association; bridge tables resolve many-to-many dimension relationships but require allocation or distinct-count rules to avoid double counting.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Dimensional building blocks" aria-label="Dimensional building blocks">
+          <thead><tr><th scope="col">Building block</th><th scope="col">Purpose</th><th scope="col">Key rule</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fact table</th><td>Records events, measurements, or snapshots.</td><td>One declared grain; measures valid at that grain.</td></tr>
+            <tr><th scope="row">Dimension table</th><td>Describes context for filtering and grouping.</td><td>Unique row identity; consistent meaning.</td></tr>
+            <tr><th scope="row">Surrogate key</th><td>Warehouse-controlled row identity.</td><td>Retain source keys for lineage and reconciliation.</td></tr>
+            <tr><th scope="row">Type 1 SCD</th><td>Overwrite with the latest description.</td><td>Use only when history is not needed.</td></tr>
+            <tr><th scope="row">Type 2 SCD</th><td>Version members with effective dates.</td><td>Facts join to the version valid at event time.</td></tr>
+            <tr><th scope="row">Role-playing dimension</th><td>One dimension, several analytical roles.</td><td>Name each role so users filter the right date.</td></tr>
+            <tr><th scope="row">Factless fact table</th><td>Records presence, participation, or association.</td><td>Row counts answer the question; define duplicate rules.</td></tr>
+            <tr><th scope="row">Bridge table</th><td>Resolves many-to-many dimension links.</td><td>Define allocation or counting to prevent inflation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Worked check — grain multiplication</h3>
+    <p>Suppose one account holds a balance of USD 5,000 and has four transactions totaling USD 3,000. Joining the account snapshot directly to the transaction rows repeats the balance on every joined row, so a naive sum quadruples it. The transaction total is unaffected because it already lives at the transaction grain. The remedy is separate fact tables (or careful aggregation), not a bigger dashboard.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Grain multiplication worked check" aria-label="Grain multiplication check">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Naive join result (USD)</th><th scope="col">Correct result (USD)</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td>Account balance</td><td class="num">20,000</td><td class="num">5,000</td><td>Balance repeated across 4 joined rows.</td></tr>
+            <tr><td>Transaction amount sum</td><td class="num">3,000</td><td class="num">3,000</td><td>Already at transaction grain.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative figures. Recomputed: 5,000 × 4 = 20,000; 1,200 + 800 + 450 + 550 = 3,000.</p>
+    </div>
+    <div class="callout danger">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg>
+      <p><strong>Mixed grain is a major cause of incorrect aggregation.</strong> If a fact table mixes order-level and line-level rows, or balances with events, summing repeats amounts. Declare the grain, keep grains separate, and reconcile analytical totals to trusted source calculations.</p>
+    </div>
+  </section>
+
+  <section id="manufacturing" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="h-num">5.</span> Manufacturing</h2>
+      <button class="sec-anchor" type="button" data-anchor="manufacturing" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A manufacturing model connects the parties, parts, engineering specifications, bills of materials, orders, inventory, production work, and performance analysis needed to design, source, build, distribute, and support physical products. Its central distinction is between a <strong>PRODUCT</strong> (the commercial offering marketed or sold), a <strong>PART</strong> (the type of physical item), and an <strong>inventory item</strong> (an individual tracked unit). One finished good can support several product offerings with different names, prices, or support plans, so engineering truth attaches to the part while commercial information attaches to the product.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="PART subtypes in context" aria-label="Part subtypes">
+          <thead><tr><th scope="col">Subtype</th><th scope="col">Definition</th><th scope="col">Contextual note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Finished good</th><td>A part ready to be shipped as a product.</td><td>May be marketed through several products.</td></tr>
+            <tr><th scope="row">Raw material</th><td>A component on which the enterprise has performed no manufacturing work.</td><td>Lowest level here; may be a finished good for its supplier.</td></tr>
+            <tr><th scope="row">Subassembly</th><td>Partially completed through the enterprise's own work.</td><td>Generally neither sold nor purchased in that state.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Engineering specifications and changes</h3>
+    <p>Specifications describe the physical item and therefore belong primarily to the part, reusable across product offerings. SPECIFICATION TYPE standardizes recurring requirements; PART SPECIFICATION records what applies to a particular part; status history tracks requested, designed, tested, and approved stages with responsible parties. Engineering changes move through <strong>request → notice → release</strong>; a proposed or announced change is not effective before release. ENGINEERING CHANGE IMPACT records the many-to-many links to affected specifications and BOMs, and party roles (requestor, analyst, approver) support segregation of duties.</p>
+    <h3>Four views of the bill of materials</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="BOM views by business function" aria-label="BOM views">
+          <thead><tr><th scope="col">View</th><th scope="col">Purpose</th><th scope="col">What it preserves</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Engineering</th><td>The designed component structure and specifications.</td><td>Design intent and approved revisions.</td></tr>
+            <tr><th scope="row">Manufacturing</th><td>A practical production structure within engineering constraints.</td><td>Cost, availability, and assembly method choices.</td></tr>
+            <tr><th scope="row">Marketing</th><td>Commercial packages and promotional bundles.</td><td>Offer composition without distorting the physical BOM.</td></tr>
+            <tr><th scope="row">Service</th><td>The actual configuration of a deployed unit.</td><td>As-built and as-maintained history for traceability.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A standard BOM expresses what should be built; an item configuration records what was actually built or installed. Keep both.</p>
+    </div>
+    <p>Substitutions must be governed by engineering compatibility, quality, and regulatory rules, and actual use of a substitute is reflected in the produced item's configuration. Inventory <strong>ownership</strong> is recorded separately from location: consignment stock may sit in one party's warehouse while owned by another, and ownership cannot safely be inferred from invoices or payments alone.</p>
+    <h3>Process plans, production runs, and MRP</h3>
+    <p>A process plan is a standard template (production-run types, process types, process-step types as WORK EFFORT TYPE subtypes) describing expected methods and resources; a PRODUCTION RUN records actual execution with status events, facilities, assigned parties, consumed inventory, and fixed assets used. Work requirements and runs relate many-to-many through WORK REQUIREMENT FULFILLMENT, and rework is a distinct associated effort rather than an overwrite. Material requirements planning translates demand and product structure into time-phased net needs; its recommendations are only as reliable as the BOM, inventory, and lead-time data.</p>
+    <h3>Worked example — MRP explosion (illustrative)</h3>
+    <p>Demand for 100 units of finished good FG-100 drives dependent demand. Each FG-100 uses 2 × SA-20 and 3 × RM-30; each SA-20 uses 4 × RM-40. Dependent demand is computed from planned production of the parent, and net requirements subtract on-hand and scheduled receipts.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="MRP explosion worked example" aria-label="MRP explosion example">
+          <thead><tr><th scope="col">Item</th><th scope="col">Per parent</th><th scope="col">Gross req.</th><th scope="col">On hand</th><th scope="col">Sched. receipts</th><th scope="col">Net req.</th><th scope="col">Planned order</th></tr></thead>
+          <tbody>
+            <tr><td>FG-100</td><td class="idx">—</td><td class="num">100</td><td class="num">10</td><td class="num">0</td><td class="num">90</td><td class="num">90</td></tr>
+            <tr><td>SA-20</td><td class="idx">2</td><td class="num">180</td><td class="num">40</td><td class="num">0</td><td class="num">140</td><td class="num">140</td></tr>
+            <tr><td>RM-30</td><td class="idx">3</td><td class="num">270</td><td class="num">50</td><td class="num">100</td><td class="num">120</td><td class="num">120</td></tr>
+            <tr><td>RM-40</td><td class="idx">4</td><td class="num">560</td><td class="num">120</td><td class="num">0</td><td class="num">440</td><td class="num">440</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: FG net 100−10=90; SA gross 90×2=180, net 180−40=140; RM-30 gross 90×3=270, net 270−50−100=120; RM-40 gross 140×4=560, net 560−120=440. Integer quantities; no rounding.</p>
+    </div>
+    <h3>Worked example — production-run variance (illustrative)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Production-run variance example" aria-label="Production variance example">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Standard</th><th scope="col">Actual</th><th scope="col">Variance</th><th scope="col">Variance %</th></tr></thead>
+          <tbody>
+            <tr><td>Cost (USD)</td><td class="num">12,000</td><td class="num">12,900</td><td class="num">+900</td><td class="num">+7.5%</td></tr>
+            <tr><td>Duration (min)</td><td class="num">480</td><td class="num">510</td><td class="num">+30</td><td class="num">+6.25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: 12,900−12,000=900 (7.5%); 510−480=30 (6.25%). Of 1,500 units produced, 45 rejected → 3.0% rejection rate. The production-run star schema analyzes cost, duration, quantity, and rejects by part, plant, time, responsible party, and run type.</p>
+    </div>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Do not collapse manufacturing distinctions.</strong> Treating a product offering as the physical part, a part type as an individual inventory item, one BOM for every purpose, or inferring ownership from warehouse location removes the distinctions the model exists to preserve.</p>
+    </div>
+  </section>
+
+  <section id="telecom" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="h-num">6.</span> Telecommunications</h2>
+      <button class="sec-anchor" type="button" data-anchor="telecom" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A telecommunications model connects the commercial offering to the physical and logical infrastructure that delivers it, and then connects actual service use to billing and analysis. It adapts generic party roles and adds <strong>telecommunications carrier</strong> and <strong>billing agent</strong> roles: carriers depend on one another to complete service, and the organization that supplies a service may differ from the one that issues the bill. Network <strong>components</strong> are individual elements, <strong>assemblies</strong> are configured groupings, and <strong>circuits</strong> are logical communications configurations — distinct layers that together explain whether a service can be supplied at a location and what capacity it consumes.</p>
+    <h3>Products, deployments, and usage</h3>
+    <p>Product features and their applicability are many-to-many, with feature interactions expressing incompatibility and dependency. A <strong>deployment</strong> is an instance of a product actually placed into service for a customer or location — distinct from the catalogue definition — and links through deployment implementations to the network assemblies involved. Availability is a decision assembled from infrastructure, existing deployments, compatibility, policy, and current load versus capability, not a catalogue flag.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Deployment usage subtypes" aria-label="Usage subtypes">
+          <thead><tr><th scope="col">Subtype</th><th scope="col">Records</th><th scope="col">Typical measure</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Call detail</th><td>Individual communications events with both endpoints and start/end times.</td><td>Duration per event.</td></tr>
+            <tr><th scope="row">Volume usage</th><td>A measured quantity consumed over a period.</td><td>Quantity + unit of measure.</td></tr>
+            <tr><th scope="row">Time-period usage</th><td>Access or service active over a defined interval.</td><td>Period of activity.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Quantity and unit must be interpreted together; STANDARD TIME PERIOD lets many records share reusable period boundaries.</p>
+    </div>
+    <p>Call detail stores both called-from and called-to identifiers because a single deployment identifier cannot unambiguously represent both directions. Usage relates to invoice items many-to-many through DEPLOYMENT USAGE BILLING: one invoice item may aggregate several usage records, and a usage record may be rebilled after a correction. Not all recorded usage is billable — the relationship is optional — and BILLING AGENT ASSIGNMENT carries from/thru dates so responsibility can change during a deployment's life while historical invoices retain the agent that actually issued them.</p>
+    <h3>Worked example — usage to invoice (illustrative)</h3>
+    <p>A web-hosting charge combines storage volume and website hits into one invoice item. Each component remains traceable to its usage record and pricing basis.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Usage-to-invoice worked example" aria-label="Usage to invoice example">
+          <thead><tr><th scope="col">Component</th><th scope="col">Quantity</th><th scope="col">Unit</th><th scope="col">Rate (USD)</th><th scope="col">Amount (USD)</th></tr></thead>
+          <tbody>
+            <tr><td>Hosted storage</td><td class="num">27</td><td>MB</td><td class="num">1.00</td><td class="num">27.00</td></tr>
+            <tr><td>Website hits</td><td class="num">1,350</td><td>hits</td><td class="num">0.001</td><td class="num">1.35</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td></td><td></td><td class="num">28.35</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: 27 × 1.00 = 27.00; 1,350 × 0.001 = 1.35; total 28.35. The deployment-usage star schema analyzes quantity and billing amount by customer, usage type, unit, product, facility, and time, with separate start-time and end-time roles.</p>
+    </div>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Keep operational and financial measures distinct.</strong> Quantity describes consumption; billing amount describes the commercial result after pricing, eligibility, and discounts. A provider may record usage that is never billed, or bill several usage records together.</p>
+    </div>
+  </section>
+
+  <section id="healthcare" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="h-num">7.</span> Health care</h2>
+      <button class="sec-anchor" type="button" data-anchor="healthcare" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A health care model organizes the parties, roles, facilities, services, clinical delivery, claims, payments, referrals, and outcome analysis needed to coordinate care, obtain reimbursement, and evaluate results. It distinguishes a <strong>patient</strong> (receiving care) from an <strong>insured individual</strong> (covered under a policy), an individual <strong>practitioner</strong> from a <strong>provider organization</strong>, and the <strong>insurance provider</strong> (bears risk) from the <strong>payor</strong> (remits payment) and <strong>third-party administrator</strong> (processes). Network participation links provider organizations; practice affiliation links practitioners to providers — different facts that should not be inferred from one another.</p>
+    <h3>Levels of the care process</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Incident, episode, visit, and delivery" aria-label="Care process levels">
+          <thead><tr><th scope="col">Level</th><th scope="col">Represents</th><th scope="col">Why it is separate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Incident</th><td>An event or circumstance relevant to the patient's health.</td><td>May inform risk even without a claim.</td></tr>
+            <tr><th scope="row">Episode</th><td>A course of care for a health problem.</td><td>Enables longitudinal outcome analysis.</td></tr>
+            <tr><th scope="row">Visit</th><td>An encounter between patient and provider.</td><td>Records context once for several services.</td></tr>
+            <tr><th scope="row">Delivery</th><td>A specific service, procedure, or item supplied.</td><td>Independently coded, priced, and claimed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Diagnosis codes describe the condition; claim service codes (for example CPT, HCPCS, revenue codes) describe what is claimed; diagnosis-related groups combine clinical and service information for a payment-related grouping. The chapter uses generic supertypes so the logical model can accommodate different code standards and versions, while operational coding must follow the payer and jurisdiction's current requirements. A claim carries header information and items linked to deliveries through an intersection, with status history, resubmissions, and responsible roles preserved.</p>
+    <h3>Worked example — claim settlement (illustrative)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Claim settlement components example" aria-label="Claim settlement example">
+          <thead><tr><th scope="col">Component</th><th scope="col">Amount (USD)</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Submitted charge</td><td class="num">1,200</td><td>Amount billed for the delivery.</td></tr>
+            <tr><td>Deductible</td><td class="num">200</td><td>Applied to the insured's deductible.</td></tr>
+            <tr><td>Disallowed</td><td class="num">150</td><td>Not paid, for a stated reason.</td></tr>
+            <tr><td>Claim payment</td><td class="num">850</td><td>Amount actually paid by the payor.</td></tr>
+          </tbody>
+          <tfoot><tr><td>Check: 200 + 150 + 850</td><td class="num">1,200</td><td>Ties to the submitted charge.</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: 200 + 150 + 850 = 1,200. Settlement detail explains why billed and reimbursed amounts differ.</p>
+    </div>
+    <p>Insurance policies are agreement subtypes (group and individual) with covered-individual relationships; payment subtypes distinguish insurance receipts, patient receipts, and supplier disbursements; payment applications record allocation across deliveries or invoices. Referral data separates a practitioner's usual referring pattern from an actual patient referral event. The episode-outcome data mart analyzes episodes, visits, deliveries, average episode length, and charges by episode type, diagnosis, incident, time, practitioner, provider, and patient type — with a defined grain so multi-visit episodes are not double counted.</p>
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      <p><strong>Privacy and interchange standards are separate obligations.</strong> The chapter points to HIPAA and Health Level Seven (HL7) as important resources for health-data security and interchange. A logical data model is a design aid, not itself an interchange standard or a substitute for applicable privacy and security requirements; verify the current rules for your jurisdiction.</p>
+    </div>
+  </section>
+
+  <section id="insurance" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">8.</span> Insurance</h2>
+      <button class="sec-anchor" type="button" data-anchor="insurance" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>An insurance model balances customer protection with the insurer's exposure to loss, operating costs, and financial capacity. It separates the <strong>insurance provider</strong> (underwrites and bears risk) from agencies, brokers, and third-party administrators, and distinguishes a <strong>dependent</strong> (related to a primary insured, possibly eligible) from a <strong>beneficiary</strong> (designated to receive benefits), and a <strong>suspect</strong> (targeted for marketing) from a <strong>prospect</strong> (has shown interest). Party roles may be held by persons or organizations as the business requires.</p>
+    <h3>Product configuration and underwriting</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Insurance product configuration layers" aria-label="Product configuration layers">
+          <thead><tr><th scope="col">Layer</th><th scope="col">Answers</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Coverage type</th><td>What kind of loss is protected.</td><td>Bodily injury, collision, dental.</td></tr>
+            <tr><th scope="row">Coverage level</th><td>The extent or amount of protection.</td><td>Alternative limits or deductibles.</td></tr>
+            <tr><th scope="row">Product feature</th><td>Additional conditions or options.</td><td>In-network requirement for a co-payment.</td></tr>
+            <tr><th scope="row">Product rule</th><td>Governing conditions, internal or regulatory.</td><td>Maximum limit effective from a date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Rules need an owner, effective period, and traceable source; commercial flexibility cannot override applicable legal restrictions.</p>
+    </div>
+    <p>Underwriting evaluates the likelihood and severity of loss through risk-analysis work efforts and actuarial analyses. <strong>Community-based rating</strong> applies standardized rates to a defined group; <strong>experience-based rating</strong> assesses a particular risk case by case. Rates are associated with products, coverage, features, and insured asset types, and qualified by geography, party type, and risk level; a rate without its selection criteria and effective period is not reproducible.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Application, quote, and policy" aria-label="Application quote policy">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Represents</th><th scope="col">Key control</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Application</th><td>The request and requested coverages.</td><td>Status history and roles preserved.</td></tr>
+            <tr><th scope="row">Quote</th><td>A proposed price on stated assumptions.</td><td>Versioning; not proof of active coverage.</td></tr>
+            <tr><th scope="row">Policy</th><td>The accepted contractual agreement.</td><td>Use the version and endorsements effective at loss.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>A premium schedule records expected amounts and due dates; POLICY ITEM PREMIUM BILLING records actual invoicing, so missed, partial, duplicate, or corrected billings are visible. Incidents may be retained even without a claim; claims link to the incident and the policy effective at the loss date, and each claim item is evaluated separately. Settlement records requested, evaluated, and paid amounts with reasons. For example, a claim requesting USD 10,000 and paying USD 7,500 leaves a USD 2,500 shortfall, while a USD 300 processing cost is a separate administrative measure — requested loss, paid settlement, and processing cost must not be conflated. Claims analysis feeds back into rating and underwriting, and reserve adequacy is governed by applicable actuarial and regulatory frameworks.</p>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Preserve contractual and risk traceability.</strong> Confusing products with policy commitments, insured parties with beneficiaries, agents with underwriters, or risk bearers with payors — and losing policy, rate, or rule history — undermines the ability to explain premiums and coverage after a loss.</p>
+    </div>
+  </section>
+
+  <section id="financial" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="h-num">9.</span> Financial services</h2>
+      <button class="sec-anchor" type="button" data-anchor="financial" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A financial services model connects customers and their roles, objectives and plans, product definitions and settings, regulations, agreements, accounts, transactions, work efforts, notifications, risk analysis, and analytical reporting. PARTY identity is stable while roles (customer, investor, loan customer, prospect, shareholder, financial institution, regulator, syndicator) describe capacity; syndication distributes exposure among participating institutions under a controlling syndicator without implying that the coordinator owns every participant's share.</p>
+    <h3>Three layers that must not be conflated</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Product, agreement, and account" aria-label="Product agreement account">
+          <thead><tr><th scope="col">Layer</th><th scope="col">Represents</th><th scope="col">Authoritative evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Financial product</th><td>The reusable offering, features, and functional settings.</td><td>Approved product definition and version.</td></tr>
+            <tr><th scope="row">Financial agreement</th><td>The customer-specific contractual arrangement.</td><td>Executed agreement and amendments.</td></tr>
+            <tr><th scope="row">Financial account</th><td>The operational record of balances and activity.</td><td>Reconciled transaction and ledger systems.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Needs, objectives, and plans are captured separately so product selection is traceable to the customer's stated circumstances; plan roles distinguish participation from decision-making authority. Product categories roll up for reporting without erasing operationally significant differences; functional settings configure how reusable features behave; regulations, internal rules, and product features are separate layers linked for traceability. Account roles, relationships, media, and status each carry effective dates and evidence, and ownership, transaction authority, information access, and servicing responsibility are not assumed to coincide.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Account transaction statuses" aria-label="Transaction statuses">
+          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">Reporting treatment</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pending</th><td>Initiated, not yet validated or posted.</td><td>Excluded from posted-activity reports.</td></tr>
+            <tr><th scope="row">Posted</th><td>Accepted into the authoritative activity record.</td><td>Included under the institution's process.</td></tr>
+            <tr><th scope="row">Rejected</th><td>Did not proceed.</td><td>Retained for investigation, not counted as activity.</td></tr>
+            <tr><th scope="row">Reversed</th><td>Correction of a previously recognized transaction.</td><td>Linked to the original; avoid double counting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Transaction relationships preserve chains (transfer legs, payment and reversal, purchase and settlement); cross-provider activity keeps external references separate from internal identifiers.</p>
+    </div>
+    <p>Transaction tasks and account notifications are modeled as work with triggers, recipients, channels, and outcomes — sending a message and proving delivery are different events. Analysis tasks evaluate a <strong>party target</strong> or an <strong>account target</strong> using recorded parameters, weights, and assessment dates; a score without its inputs, method, and date is difficult to interpret, and a party-level result should not be generalized to every account. Market segments support grouped analysis but do not replace individual assessment. Account and transaction star schemas require explicit grain, status filters, and reconciliation to source systems.</p>
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      <p><strong>Governance frameworks referenced by the chapter.</strong> The chapter points to the EDM Council Financial Industry Business Ontology (FIBO) for shared vocabulary, the Basel Committee BCBS 239 principles for risk data aggregation and reporting, and the OCC revised 2026 model risk management guidance for model governance. Applicability depends on the institution and jurisdiction; confirm current requirements before relying on them.</p>
+    </div>
+  </section>
+
+  <section id="professional-services" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="h-num">10.</span> Professional services</h2>
+      <button class="sec-anchor" type="button" data-anchor="professional-services" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Professional services firms sell expertise, time, and defined deliverables. The model connects clients and professionals, service products and required skills, requests and proposals, engagements and their items, agreements, delivery work, service entries, deliverables, invoices, and profitability analysis. A <strong>professional</strong> describes capability; <strong>employee</strong> or <strong>contractor</strong> describes the work relationship; the same person may hold both. The <strong>bill-to client</strong> pays while the <strong>delivery client</strong> receives the work — they may differ.</p>
+    <h3>Service products and engagement structure</h3>
+    <p>Services are <strong>deliverable-based</strong> (a predefined work product) or <strong>time-and-materials</strong> (billed by effort and resources). Skill requirements link products to capabilities many-to-many. Requests, requests for proposal, and provider quotes are linked but distinct; proposal versions and client acceptance are preserved so only the authorized accepted version defines committed scope. An <strong>engagement</strong> organizes the committed work; <strong>engagement items</strong> break it into separately managed components with their own rates, dates, and billing approaches; engagement rates are effective-dated and approved so invoices are reproducible.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Service entry types" aria-label="Service entry types">
+          <thead><tr><th scope="col">Entry type</th><th scope="col">Records</th><th scope="col">Required evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Time entry</th><td>Work performed, professional, date, duration, rate type.</td><td>Approval; applicable rate; engagement item.</td></tr>
+            <tr><th scope="row">Expense entry</th><td>Reimbursable or project expense.</td><td>Receipts; contractual permission; allocation.</td></tr>
+            <tr><th scope="row">Materials usage</th><td>Supplies or items consumed.</td><td>Item, quantity, unit, source, engagement.</td></tr>
+            <tr><th scope="row">Deliverable turnover</th><td>A work product transferred to the client.</td><td>Version, delivery date, recipient, acceptance status.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Delivery and acceptance are not the same event; acceptance may trigger milestone billing and closure.</p>
+    </div>
+    <p>Work efforts organize phases and tasks; service entries record measurable activity against them. Invoices may aggregate time, expenses, materials, and work efforts, and may bill a defined percentage of a completed phase — cumulative billed amounts must reconcile to the engagement's permitted total, and every line stays traceable to approved source evidence.</p>
+    <h3>Worked example — time-entry margin (illustrative)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Time-entry margin worked example" aria-label="Margin example">
+          <thead><tr><th scope="col">Component</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            <tr><td>Hours billed</td><td class="num">30</td><td>Approved time entries.</td></tr>
+            <tr><td>Billing rate (USD/hour)</td><td class="num">150</td><td>Applicable engagement rate.</td></tr>
+            <tr><td>Dollars billed (USD)</td><td class="num">4,500</td><td>30 × 150.</td></tr>
+            <tr><td>Cost (USD)</td><td class="num">2,700</td><td>30 × 90 cost rate.</td></tr>
+            <tr><td>Gross margin (USD)</td><td class="num">1,800</td><td>4,500 − 2,700.</td></tr>
+            <tr><td>Gross margin %</td><td class="num">40.0%</td><td>1,800 ÷ 4,500.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: 30×150=4,500; 30×90=2,700; margin 1,800 (40.0%). The time-entry star schema analyzes billed dollars, hours, cost, and margin by professional, client, project, rate type, day, and engagement-item type. Publish the formula and denominator; distinguish billed from collected and gross from net.</p>
+    </div>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Control scope, confidentiality, and subcontracting.</strong> Scope changes must flow through commercial and delivery approval before work is treated as committed; client confidentiality requires engagement-level access controls; subcontractors extend capacity but the firm remains accountable to the client.</p>
+    </div>
+  </section>
+
+  <section id="travel" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">11.</span> Travel</h2>
+      <button class="sec-anchor" type="button" data-anchor="travel" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A travel model spans the whole journey — researching, booking, paying, traveling, handling service issues, and recognizing loyalty activity — rather than only the sale of a ticket. It separates <strong>traveler</strong>, <strong>passenger</strong>, <strong>individual payer</strong>, and <strong>travel-account member</strong> roles (the traveler is not necessarily the payer), captures preferences with effective history, and distinguishes a reusable product definition from a <strong>scheduled offering</strong> (a specific departure or stay) and from the reservation or actual experience involving it. Availability is specific to an offering and time interval.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="The commercial chain and fulfillment" aria-label="Travel commercial chain">
+          <thead><tr><th scope="col">Object</th><th scope="col">Represents</th><th scope="col">Relationship</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reservation</th><td>The requested or confirmed arrangement.</td><td>Contains separately managed items.</td></tr>
+            <tr><th scope="row">Sale</th><td>The commercial transaction.</td><td>Links booking to payment evidence.</td></tr>
+            <tr><th scope="row">Payment</th><td>Settlement through a method or transaction.</td><td>Often precedes the journey.</td></tr>
+            <tr><th scope="row">Ticket</th><td>Entitlement to a transportation service.</td><td>Linked to the later experience.</td></tr>
+            <tr><th scope="row">Coupon</th><td>Proof of payment or entitlement.</td><td>Alternative to post-delivery invoicing.</td></tr>
+            <tr><th scope="row">Travel experience</th><td>Actual service delivery, with events and spots.</td><td>May exist without a prior reservation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Because travel is often prepaid, tickets and coupons may link to the later experience instead of a post-delivery invoice; invoicing remains available for corporate or credit arrangements. A travel experience contains events (check-in, boarding, baggage, checkout) with status history, staff roles, and accommodation spots, enabling service recovery and asset-level investigation. Feedback links to the experience or a specific event. Loyalty programs define rules and qualifying factors; travel accounts record member activity as a ledger, and rules and factors are effective-dated so historical transactions retain their original basis.</p>
+    <h3>Worked example — loyalty ledger (illustrative)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Loyalty account ledger example" aria-label="Loyalty ledger example">
+          <thead><tr><th scope="col">Activity</th><th scope="col">Points</th><th scope="col">Running balance</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><td>Opening balance</td><td class="idx">—</td><td class="num">23,100</td><td>Prior ledger.</td></tr>
+            <tr><td>Earned — paid flight 2,400 miles × 1</td><td class="num">+2,400</td><td class="num">25,500</td><td>Travel experience.</td></tr>
+            <tr><td>Award flight (factor excludes earning)</td><td class="num">0</td><td class="num">25,500</td><td>Program factor.</td></tr>
+            <tr><td>Redeemed — round trip</td><td class="num">−25,000</td><td class="num">500</td><td>Redemption rule.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: 23,100 + 2,400 − 25,000 = 500. A stored balance must reconcile to its activity ledger.</p>
+    </div>
+    <p>Passenger-transportation star schemas measure experiences, sales, comments, satisfaction, on-time performance, and minutes late by provider, product, class, facilities, vehicle, and day; hotel and car-rental schemas reuse experience, sales, and satisfaction measures but omit punctuality, which has no clear meaning for a stay or rental. Measures must match the service being evaluated.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Model valid exceptions explicitly.</strong> A walk-in guest can receive a travel experience without a reservation; cancellations and rebookings preserve the original commitment and link the replacement. Do not fabricate upstream records merely to satisfy a foreign-key assumption.</p>
+    </div>
+  </section>
+
+  <section id="ecommerce" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="h-num">12.</span> E-commerce</h2>
+      <button class="sec-anchor" type="button" data-anchor="ecommerce" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>An e-commerce model represents the people and organizations interacting with a digital storefront, the content and products presented, the needs and subscriptions expressed, and the activity recorded by web servers — connected to existing party, product, order, invoice, shipment, work-effort, and accounting structures. It distinguishes <strong>visitor</strong>, <strong>prospect</strong>, <strong>customer</strong>, <strong>subscriber</strong>, and <strong>referrer</strong> roles, and represents automated agents (crawlers, monitors) separately so bot traffic is not mistaken for customer interest. An anonymous visitor can still have a party identifier and interaction history without a known name.</p>
+    <h3>Hits, page views, visits, and identity</h3>
+    <p>A <strong>server hit</strong> is one request; a <strong>page view</strong> may generate many hits for HTML, images, scripts, and styles; a <strong>visit</strong> is a session-like grouping derived by an explicit inactivity rule (for example a 30-minute timeout) that should reflect site behavior and be documented as an analytical assumption. These measures answer different questions and must not be used interchangeably.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Identity signals and their limits" aria-label="Identity signals">
+          <thead><tr><th scope="col">Signal</th><th scope="col">What it supports</th><th scope="col">Limitation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IP address</th><td>Short-term technical attribute; aggregate network analysis.</td><td>Shared gateways, proxies, dynamic assignment — not a person.</td></tr>
+            <tr><th scope="row">First-party cookie</th><td>Recognizing a returning browser.</td><td>Can be deleted, blocked, reset, or shared.</td></tr>
+            <tr><th scope="row">Authenticated login</th><td>Associating activity with an account.</td><td>May be absent on public pages or shared across users.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Identity resolution should combine signals with confidence rules and provenance, and respect consent and privacy requirements.</p>
+    </div>
+    <p>Web content is the managed information context; objects are reusable electronic assets linked to products, features, and content through usage relationships. User logins connect parties to protected or personalized access, with preferences that customize presentation but never override security, accessibility, or required disclosures. A <strong>need</strong> records an interest or requirement (possibly inferred from behavior); a <strong>subscription</strong> is a formal ongoing arrangement with recorded origin, contact mechanism, and permission — behavioral interest is not automatically marketing permission. Subscription activity is the distribution event; fulfillment pieces are recipient-level delivery records.</p>
+    <p>Server-hit star schemas analyze request-level activity by visitor, ISP, referrer, content, user agent, login, product, and time; web-visit schemas analyze grouped sessions and conversion. Referrer analysis connects traffic origin with downstream engagement and sales, but attribution conclusions depend on documented rules and valid denominators that account for bots, duplicates, and windows.</p>
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      <p><strong>Privacy governs behavioral data.</strong> Browsing records can reveal interests, habits, and location clues. The chapter references the EU General Data Protection Regulation (Regulation (EU) 2016/679) for principles on purpose, necessity, transparency, and security; pseudonymous identifiers can still be personal data. Confirm the applicable law for your jurisdictions and roles.</p>
+    </div>
+  </section>
+
+  <section id="cross-industry" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">13.</span> Cross-industry reuse and modularization</h2>
+      <button class="sec-anchor" type="button" data-anchor="cross-industry" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Most enterprises do not fit neatly into one industry chapter. The recommended approach is to identify the reusable constructs that match actual capabilities and combine them — from several industry models and from the common enterprise models of Volume 1 — while keeping shared definitions consistent. Telecommunications network constructs can inform oil-and-gas facilities management; manufacturing bills of materials and product associations serve distributors that bundle, substitute, or track compatibility; reservation and ticketing patterns apply to sports and entertainment events; risk-assessment work tasks serve insurers and venture investors alike; professional-services time and deliverable models support goods businesses that also install, maintain, or consult; and web constructs support any organization with a digital channel.</p>
+    <h3>Modularization and the shared core</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Reusable modules across industries" aria-label="Reusable modules">
+          <thead><tr><th scope="col">Module</th><th scope="col">Reused in</th><th scope="col">Shared pattern</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Time and activity tracking</th><td>Professional services, maintenance, projects.</td><td>Who, what, when, and effort recorded.</td></tr>
+            <tr><th scope="row">Parts bill of materials</th><td>Manufacturers, distributors, repair vendors.</td><td>Composition, substitution, revision.</td></tr>
+            <tr><th scope="row">Reservations and ticketing</th><td>Travel, sports and entertainment.</td><td>Capacity, booking, entitlement, admission.</td></tr>
+            <tr><th scope="row">Risk-assessment work tasks</th><td>Insurance, venture capital, lending.</td><td>Assessment, evidence, criteria, decision.</td></tr>
+            <tr><th scope="row">Web subscriptions and visits</th><td>Any organization with a web channel.</td><td>Needs, subscriptions, visits, identity.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Organizing these patterns as modules with clear purpose, entities, dependencies, and extension points makes them easier to discover and recombine. Establish a stable shared core for genuinely common concepts and governed extensions for local variation; renaming entities without validating cardinality, lifecycle, and constraints transfers hidden assumptions rather than achieving reuse.</p>
+    <h3>Worked example — bridge allocation (illustrative)</h3>
+    <p>Product P1 (sales USD 1,000) belongs to categories C1 and C2; product P2 (sales USD 600) belongs to C2 only. A naive category join repeats P1's full sales under both categories, inflating the total. An explicit 50/50 allocation preserves the true total.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Bridge allocation worked example" aria-label="Bridge allocation example">
+          <thead><tr><th scope="col">Product</th><th scope="col">True sales (USD)</th><th scope="col">Categories</th><th scope="col">Naive C1</th><th scope="col">Naive C2</th><th scope="col">Allocated C1</th><th scope="col">Allocated C2</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td class="num">1,000</td><td>C1, C2</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">500</td><td class="num">500</td></tr>
+            <tr><td>P2</td><td class="num">600</td><td>C2</td><td class="num">0</td><td class="num">600</td><td class="num">0</td><td class="num">600</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td class="num">1,600</td><td></td><td class="num">1,000</td><td class="num">1,600</td><td class="num">500</td><td class="num">1,100</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-note">Recomputed: naive category sum 1,000 + 1,600 = 2,600 ≠ true 1,600; allocated 500 + 1,100 = 1,600 ties. Define allocation or distinct-count rules before reporting across overlapping categories.</p>
+    </div>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Understand the business before choosing structures.</strong> A technically neat star schema can still be semantically wrong. Document classification rules, relationship cardinalities, and fact-table grain before defining measures, and validate every reuse decision against observed data and real scenarios.</p>
+    </div>
+  </section>
+
+  <section id="governance" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="h-num">14.</span> Data quality, governance, and regulation</h2>
+      <button class="sec-anchor" type="button" data-anchor="governance" title="Copy section link" aria-label="Copy link to section 14">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A reusable model remains reliable only with governance: accountable owners for key entities and definitions, controlled reference data, unique identifiers, effective-dated relationships, append-only status history, referential integrity, lineage, reconciliation, and exception ownership. Operational and analytical layers must share governed definitions and reconcile to trusted sources; a dashboard is not reliable merely because its calculations execute without error.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Data quality control matrix" aria-label="Control matrix">
+          <thead><tr><th scope="col">Risk</th><th scope="col">Preventive control</th><th scope="col">Detective control</th><th scope="col">Owner</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Duplicate party identities</th><td>Matching rules and unique identifiers.</td><td>Duplicate analysis.</td><td>Data steward</td></tr>
+            <tr><th scope="row">Stale effective-dated rules</th><td>Versioned rules with approvals.</td><td>Effective-date exception report.</td><td>Product owner</td></tr>
+            <tr><th scope="row">Missing status history</th><td>Append-only status events.</td><td>Gap and sequence checks.</td><td>Process owner</td></tr>
+            <tr><th scope="row">Unreconciled billing</th><td>Traceable entry-to-invoice links.</td><td>Reconciliation exceptions.</td><td>Finance</td></tr>
+            <tr><th scope="row">Mixed-grain aggregation</th><td>Declared grain; separate fact tables.</td><td>Join-multiplication tests.</td><td>Analytics lead</td></tr>
+            <tr><th scope="row">Uncontrolled access</th><td>Role-based permissions.</td><td>Access logs and reviews.</td><td>Security / compliance</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3>Regulatory and standards context (as of 8 December 2026)</h3>
+    <p>The chapters point to several external frameworks. The Basel Committee's <strong>BCBS 239</strong> principles (issued 9 January 2013) address effective risk data aggregation and risk reporting, particularly for global systemically important banks. The OCC's <strong>Bulletin 2026-13</strong> (17 April 2026, with the Federal Reserve and FDIC) revised interagency model risk management guidance, rescinding the 2011 guidance; it sets a risk-based approach, excludes generative and agentic AI from scope, is expected to be most relevant to organizations with over USD 30 billion in assets, and does not set enforceable standards. The EU <strong>General Data Protection Regulation</strong> (Regulation (EU) 2016/679) governs personal-data processing relevant to e-commerce and travel identity data. The EDM Council's <strong>FIBO</strong> provides a shared financial vocabulary, and W3C <strong>PROV</strong> offers a provenance model. These are references, not automatic compliance: confirm applicability and current text for your jurisdiction and re-verify before adopting them into contracts or SOPs.</p>
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      <p><strong>Re-verify regulatory claims.</strong> Regulatory status above reflects sources checked on 8 December 2026. Implementing rules, scope thresholds, and superseding issuances change; legal and compliance specialists must confirm interpretation before rules are activated.</p>
+    </div>
+  </section>
+
+  <section id="roadmap" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">15.</span> Implementation roadmap and reuse KPIs</h2>
+      <button class="sec-anchor" type="button" data-anchor="roadmap" title="Copy section link" aria-label="Copy link to section 15">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Adapting a reference model is a controlled validation process, not a rename-and-copy exercise. Describe the target process and the information it must retain; map candidate constructs; test cardinality, lifecycle, terminology, and constraints against real scenarios; classify each construct as reusable as-is, reusable with extension, or unsuitable; reconcile overlaps and ownership; and validate with business and technical stakeholders using representative transactions and reporting questions.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Adaptation phases and exit evidence" aria-label="Adaptation phases">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Key activities</th><th scope="col">Exit evidence</th></tr></thead>
+          <tbody>
+            <tr><td>1. Scope and capabilities</td><td>Map processes, entities, events, and rules.</td><td>Capability map.</td></tr>
+            <tr><td>2. Select and fit-gap</td><td>Classify fit / extend / map / exclude / investigate.</td><td>Fit-gap register.</td></tr>
+            <tr><td>3. Reconcile and integrate</td><td>Shared definitions, keys, and ownership.</td><td>Integration matrix.</td></tr>
+            <tr><td>4. Logical validation</td><td>Scenario tests including exceptions.</td><td>Signed-off logical model.</td></tr>
+            <tr><td>5. Physical and analytical design</td><td>Schema, grain, lineage, and controls.</td><td>Tested physical / warehouse design.</td></tr>
+            <tr><td>6. Govern and evolve</td><td>Versioning, KPIs, and feedback.</td><td>Change control and reuse metrics.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Evidence before reuse: process descriptions, business rules, sample records, relationship counts, classification policies, exception cases, and reporting definitions.</p>
+    </div>
+    <h3>Measuring reuse value</h3>
+    <p>Judge reuse by outcomes, not copying volume. Useful indicators include time spent on requirements analysis, design decisions reused, defects found in model review, data-quality issues after deployment, integration effort, change-request volume, and stakeholder acceptance. A module copied frequently but requiring extensive rework may not be valuable; feed lessons back into the library so future projects benefit from verified improvements.</p>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+      <p><strong>A model is a maintained business asset.</strong> Regular review against current products, regulations, processes, and user workarounds keeps the model useful. Prioritize changes by business impact, risk, cost, and strategic value, then approve through governance and test before implementation.</p>
+    </div>
+  </section>
+
+  <section id="mistakes" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg></span><span class="h-num">16.</span> Common mistakes and edge cases</h2>
+      <button class="sec-anchor" type="button" data-anchor="mistakes" title="Copy section link" aria-label="Copy link to section 16">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Most serious modeling errors arise from collapsing distinct business concepts or missing lifecycle controls. The catalogue below collects the recurring mistakes across the ten chapters and the corrections that prevent them.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Common mistakes, consequences, and corrections" aria-label="Mistake catalogue">
+          <thead><tr><th scope="col">No.</th><th scope="col">Mistake</th><th scope="col">Consequence</th><th scope="col">Correction</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Product offering treated as the physical part.</td><td>Duplicated definitions; inconsistent specifications.</td><td>Separate PRODUCT, PART, and inventory item.</td></tr>
+            <tr><td class="idx">2</td><td>Payer assumed to be the end user.</td><td>Misdirected invoices; wrong analysis.</td><td>Model bill-to, ship-to, and end-user roles.</td></tr>
+            <tr><td class="idx">3</td><td>Ownership inferred from location.</td><td>Incorrect stock valuation and reporting.</td><td>Explicit ownership relationship.</td></tr>
+            <tr><td class="idx">4</td><td>Only current status stored.</td><td>Lost audit trail; unexplained delays.</td><td>Append-only status history.</td></tr>
+            <tr><td class="idx">5</td><td>One BOM for every purpose.</td><td>Design, production, and service confusion.</td><td>Purpose-specific views plus actual configuration.</td></tr>
+            <tr><td class="idx">6</td><td>Anonymous visits merged on a weak signal.</td><td>False identity; privacy risk.</td><td>Multi-signal resolution with confidence rules.</td></tr>
+            <tr><td class="idx">7</td><td>Mixed fact grains.</td><td>Double-counted totals.</td><td>Declare grain; keep grains separate.</td></tr>
+            <tr><td class="idx">8</td><td>Many-to-many treated as one-to-many.</td><td>Lost links or inflated measures.</td><td>Intersection or bridge plus allocation rules.</td></tr>
+            <tr><td class="idx">9</td><td>Renaming without validating rules.</td><td>Hidden assumptions; costly defects.</td><td>Validate cardinality, lifecycle, and constraints.</td></tr>
+            <tr><td class="idx">10</td><td>Usage equated with billing.</td><td>Incorrect charges.</td><td>Optional usage-to-billing link; pricing rules.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout danger">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg>
+      <p><strong>Prevention is cheaper than correction.</strong> Clear business glossary, explicit entity boundaries, controlled reference data, scenario-based validation, data-quality rules, lineage, and change governance prevent the majority of these defects before they reach production reporting or integration.</p>
+    </div>
+  </section>
+
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="17">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">17.</span> References and sources</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 17">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>This guide is an authored reference synthesizing the ten chapter study files; it is not a transcript. Sources below were checked for reachability on 8 December 2026. Regulatory and standards claims should be re-verified against the current primary text before adoption.</p>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://www.oreilly.com/library/view/the-data-model/9780471353485/" target="_blank" rel="noopener noreferrer">O'Reilly — The Data Model Resource Book, Volume 2<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">oreilly.com</span>
+        <p>Book page for the source text (ISBN 9780471353485); industry models and applications.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://books.wiley.com/authors/len-silverston/vol-2-book/" target="_blank" rel="noopener noreferrer">Wiley — Volume 2 Book Description<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">books.wiley.com</span>
+        <p>Publisher description: industry-specific extensions to the Volume 1 universal models (March 2001).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.ibm.com/docs/en/ida/9.2.x?topic=modeling-logical-data-models" target="_blank" rel="noopener noreferrer">IBM — Logical data models<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ibm.com</span>
+        <p>Technology-independent logical modeling: entities, attributes, identifiers, subtypes, and constraints.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/24.3/dmdug/data-modeler-concepts-usage.html" target="_blank" rel="noopener noreferrer">Oracle — Data Modeler Concepts and Usage<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">docs.oracle.com</span>
+        <p>Entities, attributes, unique identifiers, inheritances, relations, and exclusive arcs.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema" target="_blank" rel="noopener noreferrer">Microsoft Learn — Star schema guidance<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">learn.microsoft.com</span>
+        <p>Fact and dimension design, surrogate keys, SCD types, role-playing and factless facts, bridges.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many" target="_blank" rel="noopener noreferrer">Microsoft Learn — Many-to-many relationship guidance<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">learn.microsoft.com</span>
+        <p>Bridging tables, filter propagation, and non-additive measures across many-to-many links.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/" target="_blank" rel="noopener noreferrer">Kimball Group — Grain<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">kimballgroup.com</span>
+        <p>Declare the grain before dimensions or facts; do not mix grains in one fact table.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/" target="_blank" rel="noopener noreferrer">Kimball Group — Four-Step Dimensional Design Process<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">kimballgroup.com</span>
+        <p>Select the business process, declare the grain, identify dimensions, identify facts.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.w3.org/TR/prov-overview/" target="_blank" rel="noopener noreferrer">W3C — PROV Overview<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">w3.org</span>
+        <p>Provenance model for entities, activities, and agents (Working Group Note, 30 April 2013).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/" target="_blank" rel="noopener noreferrer">EUR-Lex — Regulation (EU) 2016/679 (GDPR)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">eur-lex.europa.eu</span>
+        <p>EU General Data Protection Regulation; primary legal text, in force.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://edmcouncil.org/financial-industry-business-ontology/" target="_blank" rel="noopener noreferrer">EDM Council — Financial Industry Business Ontology (FIBO)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">edmcouncil.org</span>
+        <p>Shared, governed vocabulary for financial concepts and relationships.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank" rel="noopener noreferrer">Basel Committee — BCBS 239 Principles<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">bis.org</span>
+        <p>Principles for effective risk data aggregation and risk reporting (9 January 2013).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html" target="_blank" rel="noopener noreferrer">OCC — Bulletin 2026-13, Model Risk Management: Revised Guidance<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">occ.gov</span>
+        <p>Revised interagency model risk guidance (17 April 2026); rescinds the 2011 guidance.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Silverston, Len. The Data Model Resource Book, Volume 2 (Wiley, 2001)</span>
+        <p>Controlling text for the ten chapter study files (Chapter_01–Chapter_10) synthesized in this guide. The chapter files also cite a private Box share for Chapter 5 and a European Commission GDPR-principles page; the Box share is not a stable public URL and the Commission page returned “page not found” when checked, so neither is linked here. EUR-Lex is used as the GDPR primary source.</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Scope of verification.</strong> All linked references above resolved when checked. Figures in worked examples are illustrative and were recomputed programmatically; they are not statistics from any source system.</p>
+    </div>
+  </section>
+
+  <section id="closing" style="--sec-acc:var(--acc-emerald);margin:54px 0">
+    <div class="sec-head" data-ghost="§">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="closing" title="Copy section link" aria-label="Copy link to Summary">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <div class="closing-panel">
+      <p>Reusable industry data models accelerate sound design when they are treated as validated starting patterns rather than finished schemas. Begin with the common enterprise concepts — parties and roles, products, agreements, orders, work, invoices, and accounts — then add the industry-specific structures that the business genuinely requires: parts and BOMs in manufacturing, networks and deployments in telecommunications, episodes and claims in health care, coverage and policies in insurance, accounts and transactions in financial services, engagements and service entries in professional services, offerings and experiences in travel, and visits and subscriptions in e-commerce.</p>
+      <p>Across every industry the same disciplines apply: separate identity from role, definition from instance, and commitment from fulfillment; preserve effective-dated history and status events; declare fact-table grain before measures; handle many-to-many relationships explicitly; and reconcile analytical outputs to trusted operational sources. Combine constructs across chapters where capabilities overlap, and govern the shared core with controlled extensions.</p>
+      <p class="principle">Understand the business data first; reuse selectively; validate with evidence; and keep commercial promises, delivery evidence, and financial outcomes aligned.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+</main>
+<footer>
+  Reference guide • Reusable Industry Data Models (The Data Model Resource Book, Vol. 2, Ch. 1–10) • Authored 8 December 2026 • Tables Viewer v2.1
+</footer>
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>
