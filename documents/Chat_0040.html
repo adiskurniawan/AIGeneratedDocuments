@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal Auditing & Financial Compliance &mdash; Reference Guide</title>
+<meta name="description" content="A comprehensive English reference guide on internal auditing and financial compliance: principles, risk and sampling, worked examples, costing, allocation, regulation, controls, and implementation. Tables Viewer v2.1.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},
+options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};
+</script>
+<style>
+/* Page-scoped containment & math-delimiter policy (shared assets unmodified). */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.bubble,.ref-card,.ref-card p,.callout,.callout p,
+.table-toolbar-label,.hero .lead,.toc-brand-text{overflow-wrap:anywhere;word-break:break-word}
+.toc-toprow,.tv-search-wrap,.toc-scroll-wrap,.table-toolbar-meta,.toc-brand{min-width:0}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+.math-display{max-width:var(--measure)}
+/* Decorative watermark escape interval solved: right:-30px on the centered 920px
+   column escapes the viewport below ~980px; hide across the whole interval. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+@media (max-width:360px){.hero-actions{gap:8px}.hero-quicklinks{gap:12px}}
+</style>
+</head>
+<body>
+<span id="top" class="anchor-point"></span>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="8"/><path d="M6 17H3v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6h-3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/><path d="M7 21h10"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></symbol></defs></svg>
+<header id="stickyMainHeader">
+ <div class="toc-header-inner">
+  <div class="toc-toprow">
+   <a class="toc-brand" href="#top" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+    <span class="toc-brand-text"><strong>Internal Auditing</strong><span>Tables Viewer v2.1</span></span>
+   </a>
+   <div class="tv-search-wrap" id="searchWrap">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="searchBox" type="search" placeholder="Search the document&hellip;" aria-label="Search the document" autocomplete="off">
+    <span class="search-count" id="searchCount" hidden></span>
+    <button type="button" id="searchClear" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <kbd class="search-kbd">/</kbd>
+   </div>
+   <button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Switch to dark theme">
+    <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+   </button>
+  </div>
+  <div class="toc-scroll-wrap">
+   <nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:1"><a class="toc-link" href="#concepts"><span class="toc-num">1</span>What internal auditing is</a></li>
+<li style="--i:2"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Principles and the Three Lines Model</a></li>
+<li style="--i:3"><a class="toc-link" href="#classification"><span class="toc-num">3</span>Classifying audits and controls</a></li>
+<li style="--i:4"><a class="toc-link" href="#methods"><span class="toc-num">4</span>Risk, materiality, and sampling</a></li>
+<li style="--i:5"><a class="toc-link" href="#documentation"><span class="toc-num">5</span>Documentation and workpapers</a></li>
+<li style="--i:6"><a class="toc-link" href="#workflow"><span class="toc-num">6</span>The audit workflow</a></li>
+<li style="--i:7"><a class="toc-link" href="#worked-single"><span class="toc-num">7</span>Worked example: auditing receivables</a></li>
+<li style="--i:8"><a class="toc-link" href="#worked-matrix"><span class="toc-num">8</span>Worked matrix: the risk-based plan</a></li>
+<li style="--i:9"><a class="toc-link" href="#loaded-cost"><span class="toc-num">9</span>Loaded cost of an engagement</a></li>
+<li style="--i:10"><a class="toc-link" href="#shared-pools"><span class="toc-num">10</span>Shared pools and secondary distribution</a></li>
+<li style="--i:11"><a class="toc-link" href="#edge-cases"><span class="toc-num">11</span>Edge cases and judgment calls</a></li>
+<li style="--i:12"><a class="toc-link" href="#regimes"><span class="toc-num">12</span>Regulatory regimes</a></li>
+<li style="--i:13"><a class="toc-link" href="#entries"><span class="toc-num">13</span>Accounting entries for audit findings</a></li>
+<li style="--i:14"><a class="toc-link" href="#budget-actual"><span class="toc-num">14</span>Budget versus actual and true-ups</a></li>
+<li style="--i:15"><a class="toc-link" href="#controls-evidence"><span class="toc-num">15</span>Controls and audit evidence</a></li>
+<li style="--i:16"><a class="toc-link" href="#risks"><span class="toc-num">16</span>Common risks and pitfalls</a></li>
+<li style="--i:17"><a class="toc-link" href="#roadmap"><span class="toc-num">17</span>Implementation roadmap and KPIs</a></li>
+<li style="--i:18"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li>
+   </ul></nav>
+   <div class="toc-fade left" aria-hidden="true"></div>
+   <div class="toc-fade right" aria-hidden="true"></div>
+  </div>
+ </div>
+ <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style><div class="callout warn" style="margin:16px 24px"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+<span id="daftar-isi" class="anchor-point"></span>
+<main id="mainContent">
+<header class="hero">
+ <p class="eyebrow"><span class="eyebrow-dot"></span>Internal Auditing &middot; Reference Guide</p>
+ <h1>Internal Auditing & Financial Compliance</h1>
+ <p class="lead">A comprehensive reference on independent assurance and financial compliance: concepts, principles, classification, risk and sampling methods, documentation, the audit workflow, worked examples, engagement costing, shared-pool allocation, regulatory regimes, accounting entries, controls and evidence, and implementation.</p>
+ <ul class="meta-badges">
+  <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 9 December 2026</li>
+  <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+  <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: concepts, controls, worked examples, regulation</li>
+ </ul>
+ <div class="hero-actions">
+  <button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+  <button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
+ </div>
+ <div class="hero-quicklinks">
+  <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+  <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+ </div>
+ <div class="hero-watermark" aria-hidden="true">&sect;</div>
+ <div class="tenun-band" aria-hidden="true"></div>
+</header>
+<section class="doc-section" id="concepts" style="--sec-acc:var(--acc-blue)">
+ <div class="sec-head" data-ghost="01">
+  <h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>What internal auditing is</h2>
+  <button type="button" class="sec-anchor" data-anchor="concepts" title="Copy link to this section" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Internal auditing is an <strong>independent, objective assurance and consulting activity</strong> designed to add value and improve an organization&rsquo;s operations. It helps an organization accomplish its objectives by bringing a systematic, disciplined approach to evaluate and improve the effectiveness of <strong>risk management, control, and governance</strong> processes. Financial compliance is the closely related discipline of ensuring that the organization&rsquo;s financial conduct and reporting obey applicable laws, regulations, standards, and internal policy.</p><p>Three words carry most of the meaning. <strong>Assurance</strong> is an objective examination of evidence to provide an independent opinion on a subject. <strong>Independence</strong> is freedom from conditions that threaten the ability to carry out work unbiased; it is achieved through organizational status and objectivity. <strong>Objectivity</strong> is an impartial mental attitude that lets auditors believe their work product without compromising quality. An auditor who reports on a control they designed last quarter lacks objectivity, even if perfectly honest.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Core vocabulary" aria-label="Core vocabulary">
+   <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Why it matters</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Assurance</th><td>Independent opinion on a subject based on evidence</td><td>The core output of internal audit</td></tr>
+    <tr><th scope="row">Consulting</th><td>Advisory work agreed with the client</td><td>Adds value without assuming management responsibility</td></tr>
+    <tr><th scope="row">Audit universe</th><td>The set of auditable activities, processes, and risks</td><td>Defines the scope from which the plan is drawn</td></tr>
+    <tr><th scope="row">Materiality</th><td>Magnitude of an omission or misstatement that could influence decisions</td><td>Sets how much error is tolerable</td></tr>
+    <tr><th scope="row">Control</th><td>A measure that modifies risk</td><td>The object most audits test</td></tr>
+    <tr><th scope="row">Finding</th><td>A condition, criterion, cause, and effect</td><td>The unit of an audit result</td></tr>
+    <tr><th scope="row">Risk appetite</th><td>The amount of risk an organization is willing to accept</td><td>Anchors which risks deserve audit attention</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Vocabulary follows the IIA Global Internal Audit Standards (2024) and standard assurance practice.</p>
+</div><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Assurance versus consulting.</strong> Assurance engagements form an independent conclusion; consulting engagements advise. The same function does both, but must not let advisory work erode the independence of later assurance over the same activity.</p></div>
+</section>
+
+<section class="doc-section" id="principles" style="--sec-acc:var(--acc-plum)">
+ <div class="sec-head" data-ghost="02">
+  <h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Principles and the Three Lines Model</h2>
+  <button type="button" class="sec-anchor" data-anchor="principles" title="Copy link to this section" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>The IIA <em>Global Internal Audit Standards</em> (released 9 January 2024, effective 9 January 2025) organize the profession into <strong>five domains</strong> and <strong>fifteen principles</strong>: Purpose of Internal Auditing; Ethics and Professionalism; Governing the Internal Audit Function; Managing the Internal Audit Function; and Performing Internal Audit Services. The ethics principles &mdash; integrity, objectivity, competency, due professional care, and confidentiality &mdash; govern every engagement.</p><p>The <strong>Three Lines Model</strong> (IIA, 2020; glossary updated 2024) clarifies who does what. It replaces the older &ldquo;three lines of defense&rdquo; metaphor with a governance view: management owns and manages risk, a second line provides expertise and challenge, and internal audit provides independent assurance to the governing body. The lines are about roles, not rigid silos; collaboration is expected, but internal audit&rsquo;s independence is protected.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Three Lines Model" aria-label="Three Lines Model">
+   <thead><tr><th scope="col">Line</th><th scope="col">Role</th><th scope="col">Accountability</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">First line</th><td>Management and process owners</td><td>Own and manage risk; execute controls daily</td></tr>
+    <tr><th scope="row">Second line</th><td>Risk, compliance, and control specialists</td><td>Provide expertise, support, monitor, and challenge</td></tr>
+    <tr><th scope="row">Third line</th><td>Internal audit</td><td>Independent and objective assurance to the board</td></tr>
+    <tr><th scope="row">Governing body</th><td>Board / audit committee</td><td>Oversight, accountability, and resource authorization</td></tr>
+    <tr><th scope="row">External providers</th><td>External audit, regulators</td><td>Additional assurance; not part of the three lines</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">After the IIA Three Lines Model position paper (2020). Internal audit reports functionally to the board and administratively to senior management.</p>
+</div><div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>Independence is structural.</strong> The chief audit executive should report functionally to the board (which approves the charter, plan, and budget) and administratively to the CEO or equivalent. Reporting only to the CFO whose reporting is being audited is a classic independence defect.</p></div>
+</section>
+
+<section class="doc-section" id="classification" style="--sec-acc:var(--acc-cyan)">
+ <div class="sec-head" data-ghost="03">
+  <h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Classifying audits and controls</h2>
+  <button type="button" class="sec-anchor" data-anchor="classification" title="Copy link to this section" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Audits are classified by <strong>objective</strong>, and controls by <strong>function and timing</strong>. Naming the type sets the criteria, the evidence, and the reporting path. A financial audit tests assertions in the statements; a compliance audit tests adherence to a rule; an operational audit tests efficiency and effectiveness; an IT audit tests systems and general controls; a forensic engagement investigates suspected wrongdoing to an evidentiary standard suitable for legal proceedings.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Audit types" aria-label="Audit types">
+   <thead><tr><th scope="col">Type</th><th scope="col">Primary question</th><th scope="col">Typical criteria</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Financial</th><td>Are the statements fairly stated?</td><td>GAAP / IFRS, auditing standards</td></tr>
+    <tr><th scope="row">Compliance</th><td>Are rules and laws followed?</td><td>Statutes, regulations, policy</td></tr>
+    <tr><th scope="row">Operational</th><td>Is the process efficient and effective?</td><td>Objectives, benchmarks, budgets</td></tr>
+    <tr><th scope="row">IT / systems</th><td>Are systems reliable and secure?</td><td>ITGC, security frameworks</td></tr>
+    <tr><th scope="row">Forensic</th><td>What happened, and who is responsible?</td><td>Rules of evidence, law</td></tr>
+    <tr><th scope="row">Integrated (ICFR)</th><td>Is internal control over reporting effective?</td><td>COSO, PCAOB AS 2201</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><p>Controls are also classified by what they do and when. <strong>Preventive</strong> controls stop an error or fraud before it occurs (segregation of duties, system edit checks). <strong>Detective</strong> controls find what already happened (reconciliations, exception reports). <strong>Corrective</strong> controls fix and restore (backup recovery, adjusting entries). Effective systems combine preventive and detective controls; a detective control alone leaves a window of exposure.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-680" data-caption="Control types" aria-label="Control types">
+   <thead><tr><th scope="col">By function</th><th scope="col">Example</th><th scope="col">By automation</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Preventive</th><td>Segregation of duties; approval limits</td><td>Manual, automated, or IT-dependent</td></tr>
+    <tr><th scope="row">Detective</th><td>Bank reconciliation; exception review</td><td>Manual or automated</td></tr>
+    <tr><th scope="row">Corrective</th><td>Adjusting entries; disaster recovery</td><td>Manual or automated</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">PCAOB AS 2201 Appendix A treats preventive and detective controls as complementary; effective ICFR usually includes both.</p>
+</div>
+</section>
+
+<section class="doc-section" id="methods" style="--sec-acc:var(--acc-amber)">
+ <div class="sec-head" data-ghost="04">
+  <h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Risk, materiality, and sampling</h2>
+  <button type="button" class="sec-anchor" data-anchor="methods" title="Copy link to this section" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>A risk-based audit does not test everything. It concentrates effort where the risk of material misstatement or non-compliance is greatest. Three measurement bases drive the work: <strong>risk assessment</strong> (which areas), <strong>materiality</strong> (how much error matters), and <strong>sampling</strong> (how many items to test).</p><h3>Materiality benchmarks</h3><p>Materiality is a matter of professional judgment, but practice uses quantitative benchmarks as a starting point. Common bases are a percentage of revenue, total assets, or pre-tax profit. <strong>Performance materiality</strong> is set below overall materiality to reduce the chance that the aggregate of uncorrected and undetected misstatements exceeds materiality. A <strong>clearly trivial</strong> threshold marks items too small to accumulate.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-620" data-caption="Illustrative materiality bases" aria-label="Illustrative materiality bases">
+   <thead><tr><th scope="col">Benchmark</th><th scope="col">Typical range</th><th scope="col">Used when</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Revenue</th><td class="num">0.5% &ndash; 1%</td><td>Stable, high-volume operations</td></tr>
+    <tr><th scope="row">Total assets</th><td class="num">0.5% &ndash; 1%</td><td>Asset-heavy or financial entities</td></tr>
+    <tr><th scope="row">Pre-tax profit</th><td class="num">5% &ndash; 10%</td><td>Profit-oriented, stable earnings</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Illustrative ranges only; the engagement partner sets actual materiality with judgment. Worked numbers in Section 7 use 0.5% of revenue.</p>
+</div><h3>Sampling approaches</h3><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Sampling methods" aria-label="Sampling methods">
+   <thead><tr><th scope="col">Method</th><th scope="col">Basis</th><th scope="col">Best for</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Statistical (attribute)</th><td>Probability / binomial</td><td>Tests of controls (deviation rates)</td></tr>
+    <tr><th scope="row">Monetary-unit (MUS)</th><td>Probability proportional to size</td><td>Substantive tests of balances</td></tr>
+    <tr><th scope="row">Classical variables</th><td>Normal theory / ratio</td><td>Substantive tests with many items</td></tr>
+    <tr><th scope="row">Non-statistical</th><td>Auditor judgment</td><td>Low-volume or targeted testing</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><p>For a zero-deviation attribute plan, the sample size that gives confidence \(1-\alpha\) that the true deviation rate is below the tolerable rate \(p\) satisfies \((1-p)^{n}\le\alpha\). Solving for \(n\):</p><p class="math-display">\[ n \;\ge\; \frac{\ln \alpha}{\ln(1-p)} \]</p><p>With tolerable rate \(p=0.05\) and \(\alpha=0.10\) (90% confidence), \(n=45\): \(0.95^{45}=0.0994\le0.10\), while \(0.95^{44}=0.1047>0.10\). Finding zero deviations in 45 items supports reliance on the control at that confidence.</p><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Sampling risk is real.</strong> A sample can mislead. Sampling risk is the chance the conclusion from the sample differs from the conclusion if the whole population were tested. Non-sampling risk (wrong procedure, missed error) is controlled by competence and supervision, not by sample size.</p></div>
+</section>
+
+<section class="doc-section" id="documentation" style="--sec-acc:var(--acc-emerald)">
+ <div class="sec-head" data-ghost="05">
+  <h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Documentation and workpapers</h2>
+  <button type="button" class="sec-anchor" data-anchor="documentation" title="Copy link to this section" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Workpapers are the record that links the engagement&rsquo;s objectives to the work performed, the evidence obtained, and the conclusions reached. They must stand on their own: an experienced auditor with no prior connection to the engagement should be able to understand the nature, timing, extent, and results of the procedures, and who performed and reviewed them.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Documentation requirements" aria-label="Documentation requirements">
+   <thead><tr><th scope="col">Artifact</th><th scope="col">Must show</th><th scope="col">Retention driver</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Audit charter</th><td>Purpose, authority, independence, scope</td><td>Board approval; permanent file</td></tr>
+    <tr><th scope="row">Risk assessment & plan</th><td>Universe, scoring, prioritization, resources</td><td>Annual plan; board approval</td></tr>
+    <tr><th scope="row">Engagement workpapers</th><td>Objectives, procedures, evidence, conclusions</td><td>Engagement file; review trail</td></tr>
+    <tr><th scope="row">Findings & report</th><td>Condition, criterion, cause, effect, recommendation</td><td>Issued report; management response</td></tr>
+    <tr><th scope="row">Follow-up log</th><td>Action plans, owners, due dates, closure evidence</td><td>Until issues are resolved</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><p>Retention is not optional. Under the Sarbanes-Oxley Act &sect;802 (18 U.S.C. &sect;1520), accountants auditing an issuer must keep audit or review workpapers for <strong>five years</strong> from the end of the fiscal period in which the audit or review concluded, and SEC rules extend retention to related records. Internal functions commonly adopt equal or longer periods by policy.</p><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The five-part finding.</strong> A well-formed finding states the <em>condition</em> (what is), the <em>criterion</em> (what should be), the <em>cause</em> (why it happened), the <em>effect</em> (the risk or impact), and a <em>recommendation</em>. Missing the criterion turns a finding into an opinion; missing the cause turns the recommendation into a guess.</p></div>
+</section>
+
+<section class="doc-section" id="workflow" style="--sec-acc:var(--acc-blue)">
+ <div class="sec-head" data-ghost="06">
+  <h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>The audit workflow</h2>
+  <button type="button" class="sec-anchor" data-anchor="workflow" title="Copy link to this section" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>An engagement moves through four phases. Each phase has a deliverable and a review gate; nothing advances until the prior gate is met. The workflow is iterative &mdash; fieldwork often sends the auditor back to refine the risk assessment &mdash; but the gates keep quality and independence intact.</p><ol>
+<li><strong>Plan.</strong> Understand the activity, assess risk, set objectives and materiality, design procedures, and issue an engagement memo.</li>
+<li><strong>Fieldwork.</strong> Perform walkthroughs, tests of controls, and substantive procedures; gather sufficient, appropriate evidence; document findings.</li>
+<li><strong>Report.</strong> Validate findings with management, agree action plans and owners, and issue the report to the board and management.</li>
+<li><strong>Follow up.</strong> Track remediation, verify closure with evidence, and report overdue items to the audit committee.</li>
+</ol><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Phases, deliverables, and gates" aria-label="Phases, deliverables, and gates">
+   <thead><tr><th scope="col">Phase</th><th scope="col">Key deliverable</th><th scope="col">Review gate</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Planning</th><td>Engagement memo & program</td><td>Manager approves scope and risk</td></tr>
+    <tr><th scope="row">Fieldwork</th><td>Workpapers & draft findings</td><td>Evidence sufficiency review</td></tr>
+    <tr><th scope="row">Reporting</th><td>Final report & action plans</td><td>CAE signs; management agrees</td></tr>
+    <tr><th scope="row">Follow-up</th><td>Closure evidence & status log</td><td>Verified remediation, not promises</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Closure means evidence.</strong> An issue is closed when remediation is verified by re-testing or inspection, not when management says it is done. The follow-up log should record the evidence that supports closure.</p></div>
+</section>
+
+<section class="doc-section" id="worked-single" style="--sec-acc:var(--acc-blue)">
+ <div class="sec-head" data-ghost="07">
+  <h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Worked example: auditing receivables</h2>
+  <button type="button" class="sec-anchor" data-anchor="worked-single" title="Copy link to this section" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>This single-unit example audits accounts receivable for a company with revenue of USD 180,000,000. It walks from materiality to a substantive projection and a conclusion. All figures are illustrative and recomputed; amounts are in USD.</p><h3>Step 1 &mdash; Set materiality</h3><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-620" data-caption="Materiality calculation" aria-label="Materiality calculation">
+   <thead><tr><th scope="col">Measure</th><th scope="col">Basis</th><th scope="col">Amount (USD)</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Overall (planning) materiality</th><td>0.5% of revenue</td><td class="num">900,000</td></tr>
+    <tr><th scope="row">Performance materiality</th><td>75% of overall</td><td class="num">675,000</td></tr>
+    <tr><th scope="row">Clearly trivial threshold</th><td>5% of performance</td><td class="num">33,750</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Revenue USD 180,000,000. 180,000,000 &times; 0.005 = 900,000; &times; 0.75 = 675,000; &times; 0.05 = 33,750.</p>
+</div><h3>Step 2 &mdash; Substantive ratio projection</h3><p>The receivable balance is USD 12,000,000. A sample with book value USD 1,800,000 is audited to USD 1,773,000, a known overstatement of USD 27,000. The ratio of misstatement to book value in the sample is \(r=\frac{27{,}000}{1{,}800{,}000}=0.015\) (1.5%). Projecting that ratio across the population:</p><p class="math-display">\[ \hat{M} \;=\; \frac{\sum (b_i - a_i)}{\sum b_i}\times B \;=\; 0.015 \times 12{,}000{,}000 \;=\; 180{,}000 \]</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-560" data-caption="Substantive projection" aria-label="Substantive projection">
+   <thead><tr><th scope="col">Item</th><th scope="col">Amount (USD)</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Population book value</th><td class="num">12,000,000</td></tr>
+    <tr><th scope="row">Sample book value</th><td class="num">1,800,000</td></tr>
+    <tr><th scope="row">Sample audited value</th><td class="num">1,773,000</td></tr>
+    <tr><th scope="row">Known misstatement (sample)</th><td class="num">27,000</td></tr>
+    <tr><th scope="row">Projected misstatement (population)</th><td class="num">180,000</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Projected USD 180,000 equals 26.7% of performance materiality (675,000).</p>
+</div><h3>Step 3 &mdash; Conclude</h3><p>The projected misstatement of USD 180,000 is below performance materiality (USD 675,000) but well above the clearly trivial threshold (USD 33,750). The auditor accumulates it, proposes an adjustment for the known USD 27,000, extends testing to understand the cause, and evaluates whether the pattern indicates a control deficiency. A projected error approaching materiality would instead trigger a qualified conclusion or expanded procedures.</p><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Projection is an estimate, not a booked entry.</strong> Only known misstatements are proposed for adjustment with certainty; projected misstatement informs the conclusion about the balance and may require more evidence. Do not book a projection as if it were an identified error.</p></div>
+</section>
+
+<section class="doc-section" id="worked-matrix" style="--sec-acc:var(--acc-plum)">
+ <div class="sec-head" data-ghost="08">
+  <h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Worked matrix: the risk-based plan</h2>
+  <button type="button" class="sec-anchor" data-anchor="worked-matrix" title="Copy link to this section" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>The matrix example builds an annual audit plan from the audit universe. Each unit is scored on <strong>Impact</strong> (I), <strong>Likelihood</strong> (L), and <strong>Control gap</strong> (C), each 1&ndash;5. The weighted score uses weights 0.5, 0.3, and 0.2:</p><p class="math-display">\[ s_u \;=\; 0.5\,I_u \;+\; 0.3\,L_u \;+\; 0.2\,C_u \]</p><p>Units scoring 4.00 or higher are High priority (audited annually); 3.00&ndash;3.99 are Medium (two-year cycle); below 3.00 are Low (three-year cycle). Rows are ordered by score, so the top of the table is the plan&rsquo;s first call on resources.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Audit universe risk matrix" aria-label="Audit universe risk matrix">
+   <thead><tr><th scope="col">Audit unit</th><th scope="col">I</th><th scope="col">L</th><th scope="col">C</th><th scope="col">Score</th><th scope="col">Priority</th><th scope="col">Cycle</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Revenue & receivables</th><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">4.50</td><td>High</td><td>Annual</td></tr>
+    <tr><th scope="row">Financial close & reporting</th><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">4.20</td><td>High</td><td>Annual</td></tr>
+    <tr><th scope="row">Procure-to-pay</th><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3.80</td><td>Medium</td><td>2-year cycle</td></tr>
+    <tr><th scope="row">Treasury & cash</th><td class="num">5</td><td class="num">2</td><td class="num">3</td><td class="num">3.70</td><td>Medium</td><td>2-year cycle</td></tr>
+    <tr><th scope="row">IT general controls</th><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">3.70</td><td>Medium</td><td>2-year cycle</td></tr>
+    <tr><th scope="row">Inventory & cost of sales</th><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">3.30</td><td>Medium</td><td>2-year cycle</td></tr>
+    <tr><th scope="row">Payroll</th><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">3.00</td><td>Medium</td><td>2-year cycle</td></tr>
+    <tr><th scope="row">Fixed assets</th><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2.00</td><td>Low</td><td>3-year cycle</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Weights 0.5 / 0.3 / 0.2. Example: Revenue 0.5&times;5 + 0.3&times;4 + 0.2&times;4 = 4.50 (High, annual). Scores recomputed; ties broken by impact then likelihood.</p>
+</div><p>The plan is more than a ranking. The chief audit executive overlays mandatory audits (regulatory cycles), emerging risks, and management requests, then checks that the available hours cover the committed work. The matrix makes the trade-offs explicit: a low-scoring unit deferred this year is a documented decision, not an oversight.</p><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why control gap is a factor.</strong> Two units with identical impact and likelihood deserve different attention if one has strong controls and the other does not. Including the control gap directs effort toward the weaker environment, where residual risk is highest.</p></div>
+</section>
+
+<section class="doc-section" id="loaded-cost" style="--sec-acc:var(--acc-amber)">
+ <div class="sec-head" data-ghost="09">
+  <h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Loaded cost of an engagement</h2>
+  <button type="button" class="sec-anchor" data-anchor="loaded-cost" title="Copy link to this section" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>To budget an audit, build the <strong>fully loaded hourly rate</strong> from compensation and productive time, then price the engagement. A rate that uses only base salary understates cost; a rate that divides by paid hours rather than productive hours overstates availability.</p><p class="math-display">\[ r \;=\; \frac{C_{\text{loaded}}}{H_{\text{productive}}} \]</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-560" data-caption="Loaded rate build-up (senior auditor)" aria-label="Loaded rate build-up (senior auditor)">
+   <thead><tr><th scope="col">Component</th><th scope="col">Value</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Base salary (USD)</th><td class="num">96,000</td></tr>
+    <tr><th scope="row">Benefits & payroll taxes (30%)</th><td class="num">28,800</td></tr>
+    <tr><th scope="row">Fully loaded annual cost (USD)</th><td class="num">124,800</td></tr>
+    <tr><th scope="row">Gross paid hours</th><td class="num">2,080</td></tr>
+    <tr><th scope="row">Less leave / holidays</th><td class="num">(200)</td></tr>
+    <tr><th scope="row">Less training</th><td class="num">(160)</td></tr>
+    <tr><th scope="row">Less administration</th><td class="num">(120)</td></tr>
+    <tr><th scope="row">Productive hours</th><td class="num">1,600</td></tr>
+    <tr><th scope="row">Loaded hourly rate (USD)</th><td class="num">78.00</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">124,800 &divide; 1,600 = 78.00 per productive hour. Illustrative.</p>
+</div><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-680" data-caption="Engagement budget" aria-label="Engagement budget">
+   <thead><tr><th scope="col">Role</th><th scope="col">Hours</th><th scope="col">Rate (USD)</th><th scope="col">Cost (USD)</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Partner / quality review</th><td class="num">20</td><td class="num">150</td><td class="num">3,000</td></tr>
+    <tr><th scope="row">Audit manager</th><td class="num">40</td><td class="num">110</td><td class="num">4,400</td></tr>
+    <tr><th scope="row">Senior auditor</th><td class="num">120</td><td class="num">78</td><td class="num">9,360</td></tr>
+    <tr><th scope="row">Staff auditor</th><td class="num">160</td><td class="num">60</td><td class="num">9,600</td></tr>
+    <tr><th scope="row"><strong>Labor subtotal</strong></th><td class="num"><strong>340</strong></td><td class="num"></td><td class="num"><strong>26,360</strong></td></tr>
+    <tr><th scope="row">Travel</th><td class="num"></td><td class="num"></td><td class="num">4,500</td></tr>
+    <tr><th scope="row">Data & software</th><td class="num"></td><td class="num"></td><td class="num">1,200</td></tr>
+    <tr><th scope="row"><strong>Total engagement cost</strong></th><td class="num"></td><td class="num"></td><td class="num"><strong>32,060</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Labor 26,360 + expenses 5,700 = 32,060. Rates are illustrative loaded rates by role.</p>
+</div><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Productive hours, not paid hours.</strong> Dividing loaded cost by 2,080 paid hours would give USD 60.00 and silently assume auditors are productive every paid hour. Using 1,600 productive hours gives the honest USD 78.00 and prevents chronic under-budgeting.</p></div>
+</section>
+
+<section class="doc-section" id="shared-pools" style="--sec-acc:var(--acc-cyan)">
+ <div class="sec-head" data-ghost="10">
+  <h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Shared pools and secondary distribution</h2>
+  <button type="button" class="sec-anchor" data-anchor="shared-pools" title="Copy link to this section" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Compliance and internal-audit costs are partly <strong>shared pools</strong> that serve several business units. Allocating them fairly matters for unit profitability, transfer pricing, and accountability. The <strong>step-down method</strong> allocates pools in sequence, recognizing that one support pool serves another before both are charged to operating units.</p><p>Here the Compliance & Legal pool (USD 120,000) serves IT Security and three units; IT Security (direct USD 80,000) then serves the three units. Compliance & Legal is allocated first; IT Security&rsquo;s pool grows by what it receives, then is allocated on. Amounts in USD.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Step-down allocation" aria-label="Step-down allocation">
+   <thead><tr><th scope="col">Cost source</th><th scope="col">Retail</th><th scope="col">Commercial</th><th scope="col">Treasury</th><th scope="col">IT Security</th><th scope="col">Total</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Direct unit costs</th><td class="num">150,000</td><td class="num">110,000</td><td class="num">70,000</td><td class="num">&mdash;</td><td class="num">330,000</td></tr>
+    <tr><th scope="row">Compliance & Legal (120,000)</th><td class="num">54,000</td><td class="num">36,000</td><td class="num">18,000</td><td class="num">12,000</td><td class="num">120,000</td></tr>
+    <tr><th scope="row">IT Security (80,000 + 12,000)</th><td class="num">46,000</td><td class="num">27,600</td><td class="num">18,400</td><td class="num">&mdash;</td><td class="num">92,000</td></tr>
+    <tr><th scope="row"><strong>Fully loaded unit cost</strong></th><td class="num"><strong>250,000</strong></td><td class="num"><strong>173,600</strong></td><td class="num"><strong>106,400</strong></td><td class="num">&mdash;</td><td class="num"><strong>530,000</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Compliance split 45/30/15% to units and 10% to IT. IT pool 92,000 split 50/30/20%. Column and row totals tie to 530,000.</p>
+</div><p>The order matters. Allocating IT Security first would ignore the compliance support it consumes and under-charge the units that drive legal work. The step-down is a one-way approximation; the reciprocal method solves simultaneous equations when support flows run both ways, but step-down is usually sufficient and far easier to explain.</p><div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><p><strong>Allocation bases must be defensible.</strong> Choose a base that causes the cost (headcount, transactions, users) and document it. An arbitrary base shifts profit between units and can distort transfer-pricing and tax positions; consistency period to period is itself a control.</p></div>
+</section>
+
+<section class="doc-section" id="edge-cases" style="--sec-acc:var(--acc-red)">
+ <div class="sec-head" data-ghost="11">
+  <h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Edge cases and judgment calls</h2>
+  <button type="button" class="sec-anchor" data-anchor="edge-cases" title="Copy link to this section" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Real engagements rarely follow the textbook. The situations below force judgment, escalation, or a change of scope. The auditor&rsquo;s response is governed by standards, not convenience.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Edge cases and responses" aria-label="Edge cases and responses">
+   <thead><tr><th scope="col">Situation</th><th scope="col">Risk</th><th scope="col">Response</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Suspected fraud</th><td>Concealment, management override</td><td>Escalate to CAE / audit committee; consider forensic specialists; preserve evidence</td></tr>
+    <tr><th scope="row">Scope limitation</th><td>Cannot obtain sufficient evidence</td><td>Disclose; modify or disclaim the conclusion; do not imply assurance not obtained</td></tr>
+    <tr><th scope="row">Related-party transactions</th><td>Non-arm&rsquo;s-length terms</td><td>Test authorization and disclosure; assess substance over form</td></tr>
+    <tr><th scope="row">Going-concern doubt</th><td>Misstated basis of accounting</td><td>Evaluate management&rsquo;s plans and disclosures; extend procedures</td></tr>
+    <tr><th scope="row">Subsequent events</th><td>Post-balance-sheet changes</td><td>Extend review to report date; assess adjustment vs disclosure</td></tr>
+    <tr><th scope="row">Whistleblower allegation</th><td>Retaliation, uninvestigated claims</td><td>Protect confidentiality; route to independent investigation; track to closure</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><p><strong>Management override is the residual risk.</strong> Even strong controls can be overridden by senior management. AS 2201 requires attention to controls over journal entries, unusual transactions, and estimates precisely because override defeats ordinary segregation of duties.</p></div>
+</section>
+
+<section class="doc-section" id="regimes" style="--sec-acc:var(--acc-plum)">
+ <div class="sec-head" data-ghost="12">
+  <h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Regulatory regimes</h2>
+  <button type="button" class="sec-anchor" data-anchor="regimes" title="Copy link to this section" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Financial compliance sits on a stack of frameworks and laws. The table summarizes the controlling instruments most relevant to internal audit and financial compliance, stated <strong>as of 9 December 2026</strong>; re-verify before relying on them, because standards and thresholds change.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Controlling regimes (as of 9 Dec 2026)" aria-label="Controlling regimes (as of 9 Dec 2026)">
+   <thead><tr><th scope="col">Instrument</th><th scope="col">Status / date</th><th scope="col">What it governs</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">IIA Global Internal Audit Standards</th><td>Effective 9 Jan 2025</td><td>Professional practice of internal audit (5 domains, 15 principles)</td></tr>
+    <tr><th scope="row">COSO Internal Control&mdash;Integrated Framework</th><td>2013 (superseded 1992 on 15 Dec 2014)</td><td>5 components, 17 principles; ICFR criteria</td></tr>
+    <tr><th scope="row">COSO ERM&mdash;Integrating with Strategy and Performance</th><td>2017</td><td>5 components, 20 principles; enterprise risk</td></tr>
+    <tr><th scope="row">Sarbanes-Oxley Act &sect;302 / &sect;404</th><td>Pub. L. 107-204 (2002)</td><td>Officer certification; management ICFR assessment</td></tr>
+    <tr><th scope="row">PCAOB AS 2201</th><td>Amendments effective 15 Dec 2026</td><td>Integrated audit of ICFR (top-down, material weakness)</td></tr>
+    <tr><th scope="row">Basel &mdash; The internal audit function in banks</th><td>bcbs223, 28 Jun 2012</td><td>20 principles; bank internal audit and supervision</td></tr>
+    <tr><th scope="row">U.S. FCPA (and FEPA, 2024)</th><td>1977, as amended</td><td>Anti-bribery; books, records, and internal accounting controls</td></tr>
+    <tr><th scope="row">UK Bribery Act 2010 (c.23)</th><td>2010</td><td>Bribery, foreign officials, failure to prevent (&sect;7)</td></tr>
+    <tr><th scope="row">Uniform Guidance 2 CFR 200.501</th><td>Threshold from FY beg. &ge; 1 Oct 2024</td><td>Single audit at USD 1,000,000 of Federal awards</td></tr>
+    <tr><th scope="row">ISO 19011 (auditing management systems)</th><td>2018 ed. withdrawn May 2026; 2026 ed. current</td><td>Audit principles and programme management</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Sources verified reachable 9 December 2026; see References. ISO 19011:2018 was withdrawn 27 May 2026 and replaced by ISO 19011:2026.</p>
+</div><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Dates and thresholds move.</strong> The single-audit threshold rose to USD 1,000,000 for fiscal years beginning on or after 1 October 2024 (89 FR 30136). ISO 19011 changed edition in 2026. Always cite the current numbering and effective date, and note the former value where it changed.</p></div>
+</section>
+
+<section class="doc-section" id="entries" style="--sec-acc:var(--acc-emerald)">
+ <div class="sec-head" data-ghost="13">
+  <h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Accounting entries for audit findings</h2>
+  <button type="button" class="sec-anchor" data-anchor="entries" title="Copy link to this section" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>When testing identifies a misstatement, the auditor proposes an adjusting journal entry. The entries below illustrate common corrections; amounts are illustrative and in USD. Each entry keeps the accounting equation in balance (debits equal credits).</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Illustrative adjusting entries" aria-label="Illustrative adjusting entries">
+   <thead><tr><th scope="col">Finding</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Amount (USD)</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Unrecorded accrued expense</th><td>Expense</td><td>Accrued liabilities</td><td class="num">18,000</td></tr>
+    <tr><th scope="row">Revenue recognized before delivery (cutoff)</th><td>Revenue</td><td>Contract liability / deferred revenue</td><td class="num">27,000</td></tr>
+    <tr><th scope="row">Understated allowance for doubtful accounts</th><td>Credit-loss expense</td><td>Allowance for doubtful accounts</td><td class="num">45,000</td></tr>
+    <tr><th scope="row">Misclassified capital expenditure</th><td>Repairs & maintenance expense</td><td>Fixed assets</td><td class="num">12,000</td></tr>
+    <tr><th scope="row">Overstated inventory (obsolescence)</th><td>Cost of sales / write-down</td><td>Inventory reserve</td><td class="num">30,000</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Each row is a balanced entry (debit = credit). Entries correct condition to criterion; they do not book projected misstatements.</p>
+</div><p>Internal-audit and compliance costs themselves are expensed as incurred (salaries, software, professional fees); they are period costs, not capitalized assets. When a shared pool is allocated to units for management reporting, the allocation is a memorandum reclassification, not a new external transaction &mdash; the consolidated expense is unchanged.</p><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Proposed versus posted.</strong> The auditor proposes; management posts. If management refuses a material adjustment, the auditor evaluates the effect on the conclusion and communicates it to the audit committee. The entry table is a proposal log, not the general ledger.</p></div>
+</section>
+
+<section class="doc-section" id="budget-actual" style="--sec-acc:var(--acc-amber)">
+ <div class="sec-head" data-ghost="14">
+  <h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Budget versus actual and true-ups</h2>
+  <button type="button" class="sec-anchor" data-anchor="budget-actual" title="Copy link to this section" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Two comparisons keep an audit function honest: engagement <strong>budget versus actual</strong> (did the work cost what was planned?) and allocation <strong>true-ups</strong> (were shared pools charged on estimates that actuals now correct?).</p><h3>Engagement budget versus actual</h3><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-680" data-caption="Budget vs actual (Section 9 engagement)" aria-label="Budget vs actual (Section 9 engagement)">
+   <thead><tr><th scope="col">Measure</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Variance</th><th scope="col">%</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Hours</th><td class="num">340</td><td class="num">368</td><td class="num">+28</td><td class="num">8.2%</td></tr>
+    <tr><th scope="row">Labor (USD)</th><td class="num">26,360</td><td class="num">28,636</td><td class="num">+2,276</td><td class="num">8.6%</td></tr>
+    <tr><th scope="row">Expenses (USD)</th><td class="num">5,700</td><td class="num">6,100</td><td class="num">+400</td><td class="num">7.0%</td></tr>
+    <tr><th scope="row"><strong>Total (USD)</strong></th><td class="num"><strong>32,060</strong></td><td class="num"><strong>34,736</strong></td><td class="num"><strong>+2,676</strong></td><td class="num"><strong>8.3%</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Variance = actual &minus; budget; % = variance &divide; budget. Total overrun 2,676 = 8.3% of 32,060.</p>
+</div><h3>Shared-pool true-up</h3><p>Pools were allocated on budget (Compliance USD 120,000, IT direct USD 80,000). Actuals came in higher (USD 126,000 and USD 84,000) and usage shares shifted. The true-up charges each unit the difference between its actual and budgeted share.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-620" data-caption="Allocation true-up (USD)" aria-label="Allocation true-up (USD)">
+   <thead><tr><th scope="col">Unit</th><th scope="col">Budgeted share</th><th scope="col">Actual share</th><th scope="col">True-up</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Retail</th><td class="num">100,000</td><td class="num">103,740</td><td class="num">+3,740</td></tr>
+    <tr><th scope="row">Commercial</th><td class="num">63,600</td><td class="num">68,040</td><td class="num">+4,440</td></tr>
+    <tr><th scope="row">Treasury</th><td class="num">36,400</td><td class="num">38,220</td><td class="num">+1,820</td></tr>
+    <tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>200,000</strong></td><td class="num"><strong>210,000</strong></td><td class="num"><strong>+10,000</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Total true-up 10,000 equals the pool overruns (6,000 + 4,000). Shares recomputed; column totals tie.</p>
+</div><div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>True-ups close the loop.</strong> A true-up is not a penalty; it corrects an estimate so unit costs reflect actual consumption. Document the revised bases, post the reclassification, and feed the variance back into next year&rsquo;s budget so estimates improve.</p></div>
+</section>
+
+<section class="doc-section" id="controls-evidence" style="--sec-acc:var(--acc-blue)">
+ <div class="sec-head" data-ghost="15">
+  <h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Controls and audit evidence</h2>
+  <button type="button" class="sec-anchor" data-anchor="controls-evidence" title="Copy link to this section" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Evidence must be <strong>sufficient</strong> (enough) and <strong>appropriate</strong> (relevant and reliable). Reliability follows a hierarchy: evidence from independent external sources, obtained directly by the auditor, in original form, is stronger than internally generated, indirect, or oral evidence. The assertions being tested determine what counts as relevant.</p><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Evidence hierarchy (strongest first)" aria-label="Evidence hierarchy (strongest first)">
+   <thead><tr><th scope="col">Evidence</th><th scope="col">Why relatively strong</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Auditor re-performance / physical inspection</th><td>Direct, independent of the entity</td></tr>
+    <tr><th scope="row">External confirmation received directly</th><td>Independent third party, auditor-controlled</td></tr>
+    <tr><th scope="row">External documents held by the entity</th><td>Independent origin, but custody risk</td></tr>
+    <tr><th scope="row">Internal documents under strong controls</th><td>Reliable when controls are effective</td></tr>
+    <tr><th scope="row">Inquiry / oral representation</th><td>Corroborate; rarely sufficient alone</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div><p>The financial-statement assertions map tests to objectives: <strong>existence or occurrence</strong>, <strong>completeness</strong>, <strong>valuation or allocation</strong>, <strong>rights and obligations</strong>, and <strong>presentation and disclosure</strong>. A confirmation addresses existence and rights; a cutoff test addresses completeness and occurrence; a recomputation addresses valuation.</p><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Absence of error is not proof of control.</strong> AS 2201 is explicit: a control&rsquo;s effectiveness cannot be inferred from the absence of misstatements found by substantive testing. The control must be tested directly. Substantive results inform risk assessment, not a substitute for tests of controls.</p></div>
+</section>
+
+<section class="doc-section" id="risks" style="--sec-acc:var(--acc-red)">
+ <div class="sec-head" data-ghost="16">
+  <h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Common risks and pitfalls</h2>
+  <button type="button" class="sec-anchor" data-anchor="risks" title="Copy link to this section" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>The failures below recur across functions. Each is a threat to the value or credibility of internal audit; naming them is the first control against them.</p><ul>
+<li><strong>Impaired independence</strong> &mdash; auditing your own prior work, or reporting only to the management you audit.</li>
+<li><strong>Checkbox compliance</strong> &mdash; testing that a control exists on paper rather than that it operates effectively.</li>
+<li><strong>Familiarity threat</strong> &mdash; long tenure with an auditee eroding professional skepticism.</li>
+<li><strong>Scope creep or capture</strong> &mdash; letting management set the scope so the hard risks are excluded.</li>
+<li><strong>Over-reliance on inquiry</strong> &mdash; accepting explanations without corroborating evidence.</li>
+<li><strong>Stale risk assessment</strong> &mdash; rolling forward last year&rsquo;s plan while the business and its risks change.</li>
+<li><strong>Findings without root cause</strong> &mdash; recommendations that treat symptoms, so issues recur.</li>
+<li><strong>Closure on promises</strong> &mdash; marking issues closed without verifying remediation.</li>
+</ul><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The quietest risk is relevance.</strong> A function can be perfectly compliant with standards yet audit the wrong things. If the plan does not touch the risks that could materially harm the organization, technical quality does not save it.</p></div>
+</section>
+
+<section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-emerald)">
+ <div class="sec-head" data-ghost="17">
+  <h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Implementation roadmap and KPIs</h2>
+  <button type="button" class="sec-anchor" data-anchor="roadmap" title="Copy link to this section" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Building or strengthening a function follows a sequence: mandate, then universe, then plan, then capability, then measurement. Each step produces an artifact the board can see.</p><ol>
+<li><strong>Charter and mandate.</strong> Board-approved charter establishing independence, authority, and scope.</li>
+<li><strong>Audit universe and risk assessment.</strong> A scored map of auditable activities and risks.</li>
+<li><strong>Risk-based plan.</strong> A resourced annual plan approved by the audit committee.</li>
+<li><strong>Methodology and capability.</strong> Workpaper standards, tools, and a competent, trained team.</li>
+<li><strong>Quality assurance.</strong> Internal monitoring and periodic external quality assessment.</li>
+<li><strong>Measurement and reporting.</strong> KPIs and a dashboard to the board.</li>
+</ol><div class="table-shell">
+ <div class="table-container">
+  <table class="doc-table tw-760" data-caption="Illustrative KPIs" aria-label="Illustrative KPIs">
+   <thead><tr><th scope="col">KPI</th><th scope="col">Formula</th><th scope="col">Illustrative result</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Plan completion</th><td>Audits done &divide; planned</td><td>19 &divide; 20 = 95.0%</td></tr>
+    <tr><th scope="row">Issue closure rate</th><td>Issues closed &divide; raised</td><td>84 &divide; 96 = 87.5%</td></tr>
+    <tr><th scope="row">High-risk coverage</th><td>Key risks audited &divide; total (3-yr)</td><td>26 &divide; 30 = 86.7%</td></tr>
+    <tr><th scope="row">Report timeliness</th><td>Reports issued within target &divide; total</td><td>Track per engagement</td></tr>
+    <tr><th scope="row">Budget discipline</th><td>Actual &divide; budget hours</td><td>See Section 14 variance</td></tr>
+   </tbody>
+  </table>
+ </div>
+  <p class="table-note">Illustrative figures, not empirical benchmarks. KPIs measure activity and follow-through; they do not by themselves measure assurance quality.</p>
+</div><div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Measure outcomes, not just output.</strong> Counting audits and findings rewards activity. Pair them with outcome measures &mdash; verified closure, reduced repeat findings, and board confidence &mdash; so the function is judged on the assurance it actually delivers.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+ <div class="sec-head" data-ghost="18">
+  <h2><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References</h2>
+  <button type="button" class="sec-anchor" data-anchor="references" title="Copy link to this section" aria-label="Copy link to section 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+ </div>
+<p>Primary sources verified reachable as of 9 December 2026. Concepts summarized here are standard in the cited literature and standards; worked numbers are illustrative computations, not empirical data. Regulatory statements are dated and should be re-verified before reliance.</p><ol class="ref-list">
+<li class="ref-card"><a href="https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/" target="_blank" rel="noopener noreferrer">Institute of Internal Auditors &mdash; Global Internal Audit Standards (2024)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">theiia.org</span><p>Five domains and fifteen principles; released 9 Jan 2024, effective 9 Jan 2025. Source of Sections 1&ndash;2.</p></li>
+<li class="ref-card"><a href="https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/" target="_blank" rel="noopener noreferrer">The IIA &mdash; The Three Lines Model (2020, updated 2024)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">theiia.org</span><p>Governance roles of management, second line, and internal audit. Source of Section 2.</p></li>
+<li class="ref-card"><a href="https://www.coso.org/guidance-on-ic" target="_blank" rel="noopener noreferrer">COSO &mdash; Internal Control&mdash;Integrated Framework (2013)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">coso.org</span><p>Five components and seventeen principles; the recognized ICFR framework. Source of Sections 3 and 15.</p></li>
+<li class="ref-card"><a href="https://www.coso.org/guidance-erm" target="_blank" rel="noopener noreferrer">COSO &mdash; Enterprise Risk Management (2017)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">coso.org</span><p>Integrating with Strategy and Performance; five components, twenty principles.</p></li>
+<li class="ref-card"><a href="https://pcaobus.org/oversight/standards/auditing-standards/details/AS2201" target="_blank" rel="noopener noreferrer">PCAOB &mdash; AS 2201, An Audit of Internal Control Over Financial Reporting<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pcaobus.org</span><p>Top-down integrated audit; material weakness; assertions. Source of Sections 3, 11, and 15.</p></li>
+<li class="ref-card"><a href="https://www.govinfo.gov/content/pkg/PLAW-107publ204/html/PLAW-107publ204.htm" target="_blank" rel="noopener noreferrer">U.S. Sarbanes-Oxley Act of 2002 (Pub. L. 107-204)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">govinfo.gov</span><p>Sections 302, 404, and 802 (workpaper retention). Source of Sections 5 and 12.</p></li>
+<li class="ref-card"><a href="https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act" target="_blank" rel="noopener noreferrer">U.S. Department of Justice &mdash; Foreign Corrupt Practices Act Unit<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">justice.gov</span><p>Anti-bribery and accounting provisions; FEPA (2024). Source of Section 12.</p></li>
+<li class="ref-card"><a href="https://www.bis.org/publ/bcbs223.htm" target="_blank" rel="noopener noreferrer">Basel Committee &mdash; The internal audit function in banks (bcbs223)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">bis.org</span><p>Twenty principles for bank internal audit and supervision (June 2012).</p></li>
+<li class="ref-card"><a href="https://www.iso.org/standard/70017.html" target="_blank" rel="noopener noreferrer">ISO 19011 &mdash; Guidelines for auditing management systems<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">iso.org</span><p>Audit principles and programme management; 2018 ed. withdrawn May 2026, replaced by ISO 19011:2026.</p></li>
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/part-200/section-200.501" target="_blank" rel="noopener noreferrer">2 CFR 200.501 &mdash; Uniform Guidance audit requirements<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Single audit threshold USD 1,000,000 (FY beginning on/after 1 Oct 2024). Source of Section 12.</p></li>
+<li class="ref-card plain"><span class="ref-title">UK Bribery Act 2010 (c.23)</span><span class="ref-domain">legislation.gov.uk</span><p>Sections 1, 2, 6, and 7 (failure of commercial organisations to prevent bribery). Named controlling statute; cited without a deep link.</p></li>
+</ol>
+</section>
+<section class="closing-wrap" aria-label="Summary">
+ <h2 style="font-family:var(--font-serif);font-size:clamp(20px,2.4vw,25px);margin:54px 0 14px">Summary</h2>
+ <div class="closing-panel">
+  <p>Internal auditing turns independence into assurance: it examines evidence objectively and reports on risk, control, and governance to the governing body. Financial compliance keeps the organization&rsquo;s financial conduct and reporting inside the lines drawn by law, standards, and policy. The discipline is systematic &mdash; assess risk, set materiality, test controls and balances with sufficient appropriate evidence, document a five-part finding, agree action, and verify closure. Costing, allocation, budget-versus-actual, and true-ups keep the function itself accountable, while the regulatory stack (IIA, COSO, SOX, PCAOB, Basel, FCPA, Uniform Guidance) sets the criteria. Measure outcomes, protect independence, and re-verify the rules as they change.</p>
+  <p class="principle">Assurance is earned by evidence and independence &mdash; not by activity, and not by management&rsquo;s say-so.</p>
+ </div>
+ <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+</section>
+</main>
+<footer>
+ Reference guide &middot; Internal Auditing & Financial Compliance &middot; Compiled 9 December 2026 &middot; Tables Viewer v2.1 &middot; Authored content, not a conversation transcript.
+</footer>
+<button type="button" id="backToTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>
