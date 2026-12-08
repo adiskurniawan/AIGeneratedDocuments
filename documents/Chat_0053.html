@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<!--
+  Chat_0005_Universal_Data_Modeling_Patterns.html — Tables Viewer v2.1
+  Location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\
+  Assets   : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\assets\
+             style_chat.css · script_chat.js · xlsx.full.min.js (lazy-loaded by the engine)
+  Content  : Mode G reference guide authored from Docu_0433_01–10 (Chapters 1–10).
+  Repair   : screen-only html.js-gated override restores controls hidden by the
+             asset's @media all noscript block; containment layer adds root clip,
+             a 1000px watermark hide, and overflow-wrap. No asset file is edited.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Comprehensive English reference guide to universal data-modeling patterns: roles, hierarchies, classifications, statuses, contact mechanisms, and business rules, with generalization levels, worked examples, governance, and adoption.">
+<title>Universal Data Modeling Patterns</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+}
+/* ── Guide-specific computed containment (page-scoped; assets untouched) ───── */
+html{overflow-x:hidden;overflow-x:clip}
+@media (max-width:1000px){.hero-watermark{display:none}}
+.closing-section{margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.doc-section p,.doc-section li,.bubble,.ref-card,.callout,.table-toolbar-label,.hero .lead,.closing-panel p{overflow-wrap:anywhere}
+.hero-quicklinks{flex-wrap:wrap}
+</style>
+<script>
+/* Pre-paint bootstrap: marks scripting as available (gates the repair layer)
+   and applies the stored theme before first paint. The full engine stays external. */
+(function(){var d=document.documentElement;d.className+=" js";
+try{var m=localStorage.getItem("uiMode");
+if(m==="dark")d.setAttribute("data-theme","dark");
+else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+<script>
+/* Page-scoped MathJax delimiter policy: disable single-dollar and double-dollar
+   delimiters so literal currency text can never be parsed as TeX (A12 remedy).
+   The engine merges this config over its defaults before loading MathJax. */
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},
+options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};
+</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#foundations">Skip to content</a>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>13 sections</span></span></a>
+      <div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search document..." autocomplete="off" spellcheck="false" aria-label="Search document">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#foundations" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>Foundations</a></li>
+          <li style="--i:1"><a class="toc-link" href="#er-conventions" style="--acc:var(--acc-cyan)"><span class="toc-num">2</span>ER conventions</a></li>
+          <li style="--i:2"><a class="toc-link" href="#declarative-roles" style="--acc:var(--acc-plum)"><span class="toc-num">3</span>Declarative roles</a></li>
+          <li style="--i:3"><a class="toc-link" href="#contextual-roles" style="--acc:var(--acc-amber)"><span class="toc-num">4</span>Contextual roles</a></li>
+          <li style="--i:4"><a class="toc-link" href="#recursions" style="--acc:var(--acc-emerald)"><span class="toc-num">5</span>Hierarchies &amp; recursion</a></li>
+          <li style="--i:5"><a class="toc-link" href="#classifications" style="--acc:var(--acc-red)"><span class="toc-num">6</span>Classifications</a></li>
+          <li style="--i:6"><a class="toc-link" href="#statuses" style="--acc:var(--acc-blue)"><span class="toc-num">7</span>Statuses</a></li>
+          <li style="--i:7"><a class="toc-link" href="#contact-mechanisms" style="--acc:var(--acc-cyan)"><span class="toc-num">8</span>Contact mechanisms</a></li>
+          <li style="--i:8"><a class="toc-link" href="#business-rules" style="--acc:var(--acc-plum)"><span class="toc-num">9</span>Business rules</a></li>
+          <li style="--i:9"><a class="toc-link" href="#applying-patterns" style="--acc:var(--acc-amber)"><span class="toc-num">10</span>Applying patterns</a></li>
+          <li style="--i:10"><a class="toc-link" href="#socializing-patterns" style="--acc:var(--acc-emerald)"><span class="toc-num">11</span>Socializing patterns</a></li>
+          <li style="--i:11"><a class="toc-link" href="#worked-examples" style="--acc:var(--acc-blue)"><span class="toc-num">12</span>Worked examples</a></li>
+          <li style="--i:12"><a class="toc-link" href="#references" style="--acc:var(--acc-cyan)"><span class="toc-num">13</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>§</span>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide • Enterprise data architecture</p>
+    <h1>Universal Data Modeling Patterns</h1>
+    <p class="lead">A comprehensive English guide to the universal patterns of The Data Model Resource Book, Volume 3 — roles, hierarchies, classifications, statuses, contact mechanisms, and business rules — with generalization levels, worked examples, implementation guidance, governance, and adoption practice.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 9 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Scope: Volume 3 · Chapters 1–10</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>13 sections · 15 tables</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>View references</a>
+    </div>
+    <noscript>
+      <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, the theme toggle, copy, and Excel export require JavaScript.</p></div>
+    </noscript>
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
+  </section>
+
+  <section id="foundations" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">1.</span> Foundations of Universal Patterns</h2>
+      <button class="sec-anchor" type="button" data-anchor="foundations" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A universal data-modeling pattern is a reusable structural template for a recurring information requirement. Organizations repeatedly face similar needs — statuses, classifications, party roles, hierarchies, contact details, business rules — yet often redesign them from scratch, consuming analyst time, increasing consulting and development cost, and producing inconsistent structures across systems. A pattern resource supplies tested alternatives that teams can use to evaluate existing models, extend common models, and design new structures. The authors' consulting heuristic is that a typical model contains roughly one-third common constructs, one-third industry-specific constructs, and one-third organization-specific constructs; this is an empirical observation, not a mathematical law, and their estimate that patterns apply to well over half of many constructs should be read the same way.</p><p>A Universal Data Model is a reusable model for a subject area such as orders or invoices; a Universal Pattern is the more fundamental structure beneath many such models — the dovetail joint that can appear in many pieces of furniture rather than one complete table-and-chair design. Like an engineering blueprint, a pattern preserves proven structural knowledge while still requiring site-specific validation: universality means broad applicability of a structure, not identical implementation in every enterprise.</p><ul><li><strong>Standards and toolkit:</strong> set modeling conventions and jump-start new or extended models.</li><li><strong>Common structures:</strong> support reusable interfaces and shared database routines.</li><li><strong>Evaluation:</strong> translate patterns into testable requirements for vendor selection and legacy review.</li><li><strong>Capability:</strong> train data professionals and guide prototypes and enterprise-wide models.</li></ul><p>The chapter identifies two purposes of a data model that can pull in different directions: illustrating and communicating information requirements, and providing a sound foundation for database design. Business stakeholders often understand specific models with familiar fields; designers may need generalized structures that accommodate new types. Audience and viewpoint (illustrated with the Zachman Framework) should guide the chosen level. The authors deliberately organize patterns by degree of generalization rather than by contested conceptual/logical/physical labels.</p><p>Generalization is not abstraction (removing detail, like a map) and not normalization (organizing dependencies so attributes depend on the key, the whole key, and nothing but the key). It transforms specific structures into broader ones that represent more variations through data instances. Model differences fall into three kinds of variability: <em>construct</em> (attributes versus entities for the same concept), <em>vertical</em> (different generalization levels), and <em>horizontal</em> (different category boundaries at the same level). Hybrid patterns combine specific clarity with generalized flexibility, but must define one authoritative representation and governed mappings — not uncontrolled duplicate storage.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Pattern families in Volume 3" aria-label="Universal pattern families and the chapters that develop them">
+          <thead><tr><th scope="col">Family</th><th scope="col">Core question</th><th scope="col">Chapter</th></tr></thead>
+          <tbody>
+            <tr><td>Declarative roles</td><td>What general capacity does a party have with the enterprise?</td><td class="num">2</td></tr>
+            <tr><td>Contextual roles</td><td>How does a party participate in a specific business context?</td><td class="num">3</td></tr>
+            <tr><td>Hierarchies and recursions</td><td>How do instances of the same entity relate to one another?</td><td class="num">4</td></tr>
+            <tr><td>Classifications</td><td>How are entities grouped into controlled categories?</td><td class="num">5</td></tr>
+            <tr><td>Statuses</td><td>What state is an entity in, and when did it apply?</td><td class="num">6</td></tr>
+            <tr><td>Contact mechanisms</td><td>How can a party or other entity be reached?</td><td class="num">7</td></tr>
+            <tr><td>Business rules</td><td>What directives govern behavior and decisions?</td><td class="num">8</td></tr>
+            <tr><td>Adjacent patterns</td><td>Names, identifiers, transactions/events, authorizations (mentioned, not developed)</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Patterns are starting points.</strong> A pattern is a reusable guide, not a finished universal schema. Validate meaning, constraints, and context with business stakeholders; adapt rather than copy blindly.</p>
+    </div>
+  </section>
+
+  <section id="er-conventions" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">2.</span> ER Design Conventions</h2>
+      <button class="sec-anchor" type="button" data-anchor="er-conventions" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>An entity is something of significance about which the enterprise wants to store information; names are uppercase singular nouns (ORDER, PARTY) shown as rounded boxes. Supertypes hold common characteristics; subtypes inherit them and add specialized features — ORGANIZATION with LEGAL ORGANIZATION and INFORMAL ORGANIZATION subtypes, where a taxation identifier belongs only to the legal subtype. Subtypes at a classification level should be mutually exclusive and complete; test membership with real examples, including exceptional cases. Place each attribute at the highest level where it is valid for every subtype, and never duplicate a common attribute across subtypes.</p><p>A primary key identifies an occurrence; a foreign key carries that identity into a related entity. A unique identifier may be composite: PARTY CONTACT MECHANISM uses party ID, contact mechanism ID, and a from-date because the same pair can recur over time. An ellipsis in a diagram signals omitted attributes for clarity, not unimportant ones. Relationships should read as meaningful sentences in both directions: an ORDER is composed of ORDER ITEMs; each ORDER ITEM belongs to one ORDER.</p><p>Optionality states whether participation is required: each SHIPMENT must have one originating POSTAL ADDRESS (mandatory, solid line), while a postal address may exist without any shipment (optional, dashed line). Cardinality states how many occurrences may relate; a crow's foot marks the many side. Time scope changes apparent multiplicity — one current status now, many status records over time — so add phrases such as “over time” and define effective periods. Many-to-many relationships are resolved through associative entities that carry their own attributes and keys. An exclusive arc (XOR) allows exactly one alternative relationship: an INVENTORY ITEM is located either at a FACILITY or within a CONTAINER, never both; enforce the rule in the database or application, not only on the diagram.</p><p>Illustration tables show sample instances with column labels such as ORDER.ORDER ID and parenthetical context (for example, currency). The book uses a slightly modified Barker's Notation (associated with Oracle Designer) with explicit PK/FK markers and data types; the same semantics can be translated to Information Engineering, IDEF1X, or UML. Choose a notation standard deliberately and document local modifications.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="ER convention quick reference" aria-label="Entity-relationship conventions and the rules each one must satisfy">
+          <thead><tr><th scope="col">Construct</th><th scope="col">Convention</th><th scope="col">Rule to validate</th></tr></thead>
+          <tbody>
+            <tr><td>Entity</td><td>UPPERCASE singular noun</td><td>Stable identity and agreed definition</td></tr>
+            <tr><td>Supertype / subtype</td><td>Nested boxes; inheritance</td><td>Complete and mutually exclusive classification</td></tr>
+            <tr><td>Attribute</td><td>Placed at highest valid level</td><td>No duplicated common attributes</td></tr>
+            <tr><td>Key</td><td>PK / FK markers; composite identifiers</td><td>Business uniqueness, including time when relevant</td></tr>
+            <tr><td>Relationship</td><td>Named in both directions</td><td>Optionality and cardinality from business rules</td></tr>
+            <tr><td>Exclusive arc</td><td>XOR across alternative relationships</td><td>Exactly one alternative; enforced constraint</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="declarative-roles" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">3.</span> Declarative Roles: Party Identity and Role Patterns</h2>
+      <button class="sec-anchor" type="button" data-anchor="declarative-roles" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A declarative role states the part a person or organization plays in relation to the enterprise as a whole — customer, supplier, employee, contractor, partner — independent of any particular transaction. It answers “What role does this party have with us?” rather than “What did this party do in this shipment?” If each application keeps separate customer, supplier, and employee records, the enterprise loses sight of the fact that one real-world party may hold several roles, duplicating due diligence and sending inconsistent communications.</p><p>The PARTY supertype provides a common identity point for people and organizations. Level 1 models each role as a separate entity (CUSTOMER, SUPPLIER, EMPLOYEE): direct and business-friendly, but common party attributes are repeated and can drift. Level 2 separates PARTY from role entities; the foreign key from each role to PARTY is mandatory, so a role cannot exist without a valid party, and common attributes are stored once while role-specific attributes stay with the role. Level 3 adds a generalized PARTY ROLE supertype and a ROLE TYPE catalogue: new roles with no unique attributes can be introduced as governed data rather than new tables.</p><p>The rule of thumb: every PARTY ROLE subtype should have a corresponding ROLE TYPE instance, but not every ROLE TYPE needs a subtype. Use a subtype when the role has genuinely specialized attributes, relationships, or behavior; use a type value when the common structure suffices. Role applicability to people versus organizations can be modeled with ORGANIZATION PARTY ROLE / PERSON PARTY ROLE subtypes, or with a VALID PARTY TYPE ROLE TYPE intersection entity when eligibility rules change frequently. ROLE TYPE hierarchies (Person Role, Organization Role; Order roles, Shipment roles) support browsing and governance; multiple classification schemes may require many-to-many associations rather than one parent hierarchy.</p><p>A generalized PARTY ROLE also anchors role-to-role relationships (PARTY RELATIONSHIP) and can link ROLE TYPE to authorization or privilege structures. Keep business roles distinct from system security roles: least privilege, separation of duties, approval, and periodic recertification still apply. Migration from separate role records requires profiling, identity-resolution rules, preserved source identifiers and lineage, and downstream testing.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Declarative role pattern levels" aria-label="Comparison of the three declarative role pattern levels">
+          <thead><tr><th scope="col">Level</th><th scope="col">Structure</th><th scope="col">Strength</th><th scope="col">Cost / best fit</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Separate CUSTOMER / SUPPLIER / EMPLOYEE entities</td><td>Immediate business clarity</td><td>Duplicates party data; stable roles, rare overlap</td></tr>
+            <tr><td class="idx">2</td><td>PARTY + role entities; mandatory role-to-PARTY foreign key</td><td>Shared identity stored once; explicit role semantics</td><td>More abstract; moderate, understood role sets</td></tr>
+            <tr><td class="idx">3</td><td>PARTY ROLE supertype + ROLE TYPE catalogue</td><td>Data-driven roles; reusable relationships and classification</td><td>Governance burden; dynamic enterprises with many roles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contextual-roles" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="h-num">4.</span> Contextual Roles: Participation in a Defined Context</h2>
+      <button class="sec-anchor" type="button" data-anchor="contextual-roles" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A contextual role describes how a party participates in a particular business activity or entity: bill-to customer on one order, ship-to customer on another, project sponsor on Project A and project worker on Project B. Keep three concepts distinct — the party (who), the contextual entity (the order, shipment, or project), and the role (the capacity). A declarative role may be reused contextually, but some roles exist only in a context (a received-by clerk on a shipment) and need no global declaration; conversely, an enterprise may prequalify organizations as eligible ship-to customers before any order exists.</p><p>Level 1 has two variants: attributes that characterize participation, and relationships that connect parties to contextual entities. Level 2 generalizes participation into reusable structures (including a PARTY-only alternative); Level 3 supports many role types through common structures; the hybrid keeps explicit structures for high-value roles such as project lead while a generic mechanism handles evolving assignments. Boundaries must be governed so the same role is not represented inconsistently in two ways.</p><p>Multiplicity flows from business rules: one party may hold several roles in one context (technical writer and reviewer), and several parties may share one role (co-sponsors with a primary contact). Store participation facts — assignment dates, status, responsibility, sequence — on the assignment, not on PARTY. Apply the independence test: if the value can change for one context without changing the party's general identity, it belongs to the participation record. Effective dates distinguish current from historical incumbents; define interval boundaries, gaps, and overlap rules so responsibility can be reconstructed at the time of a past decision.</p><p>Separate role type (a reusable definition) from role assignment (an instance), and govern the type catalogue with stable identifiers, definitions, permitted contexts, required attributes, and a synonym policy — free-text role labels produce unreliable aggregation. Distinguish an assignment (enduring responsibility) from an event (what actually happened, such as a receipt). In a warehouse, model assignments as a bridge with an explicit grain of party-role-context-period to avoid double counting. Data-quality checks should cover orphaned references, unknown types, invalid date ranges, duplicate active assignments, and prohibited overlaps.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Contextual roles by business context" aria-label="Typical contextual roles for orders, shipments, projects, and cases">
+          <thead><tr><th scope="col">Context</th><th scope="col">Typical roles</th><th scope="col">Modeling note</th></tr></thead>
+          <tbody>
+            <tr><td>Order</td><td>Buyer, bill-to, ship-to, payer, authorized contact</td><td>Different parties may hold each role; central payment versus branch delivery</td></tr>
+            <tr><td>Shipment</td><td>Shipper, carrier, consignee, receiver, freight payer, handling agent</td><td>Dates, status, and evidence belong to each participation</td></tr>
+            <tr><td>Project</td><td>Sponsor, lead, worker, reviewer, risk owner</td><td>Effective-dated assignments; HR job title is not the project role</td></tr>
+            <tr><td>Contract / case</td><td>Approver, advisor, executor</td><td>Context-only roles may need no enterprise-wide declaration</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="recursions" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">5.</span> Hierarchies, Aggregations, and Recursive Relationships</h2>
+      <button class="sec-anchor" type="button" data-anchor="recursions" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A recursive relationship connects occurrences of the same entity class — organization to subsidiary, project to sub-work-effort, part to component, shipment to dependent shipment. Role names (parent/child, predecessor/successor) are essential because both ends share one definition. Recursion does not automatically imply a tree: the chapter distinguishes three forms with materially different semantics. A <strong>hierarchy</strong> expresses ownership-like dependence, so retiring the owner may require retiring or reassigning dependents. An <strong>aggregation</strong> groups members without owning their lifecycle: when the European Economic Community was superseded by the European Union, member countries continued to exist; an obsolete bill of materials does not invalidate reusable parts. A <strong>peer-to-peer</strong> association (one shipment needed to fulfill another) has no owner; deleting one peer should close only the association. Deletion behavior — cascade, restrict, detach, reassign, or soft-retire — must follow the form, never the parent-child label alone.</p><p>Level 1 uses separate entities per known level (COUNTRY/STATE/CITY; PROJECT/PHASE/TASK), making level-specific rules explicit but requiring schema changes for new levels. Repeated measures at several levels need defined meaning: a project estimate may include management overhead and need not equal the sum of task estimates; apparent date inconsistencies may reflect different definitions. Level 2 generalizes to a self-referencing structure (often a parent foreign key adjacency list) supporting variable depth; the foreign key alone does not prevent cycles, enforce one root, or limit depth. The expanded Level 2 pattern lets one entity participate in several association types — breakdown, precedence, version — instead of one ambiguous parent link. Level 3 stores an explicit ENTITY ASSOCIATION with an association type, separating the kind of relationship from the rules that govern it.</p><p>A bill of materials is the canonical aggregation: recursive queries multiply quantity-per-assembly along each path and sum repeated components across branches, with cycle detection. Distinguish a strict tree from a business hierarchy (which may allow multiple parents or effective-dated links) from a general graph. Recursive many-to-many links need two role-distinct foreign keys and a uniqueness rule; choose a single parent column only for simple single-parent trees. Effective dates, data-quality controls, scoped traversal, indexing, and representative workload testing keep recursive queries safe — and safeguards must not silently truncate results needed for financial or compliance decisions.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Recursive association rules" aria-label="Five association rules for recursive relationships and their testable conditions">
+          <thead><tr><th scope="col">Rule</th><th scope="col">Meaning</th><th scope="col">Testable condition</th></tr></thead>
+          <tbody>
+            <tr><td>Substitution</td><td>One member may replace another in a defined context</td><td>Eligibility checked for product, revision, date, and approval</td></tr>
+            <tr><td>Exclusion</td><td>A deliberate prohibition is recorded</td><td>Scope, reason, authority, and period stored; absence is not exclusion</td></tr>
+            <tr><td>Concurrent</td><td>Activities must occur together or overlap</td><td>Timing rule evaluated; violations flagged</td></tr>
+            <tr><td>Precedent</td><td>A prerequisite must be satisfied before a dependent starts</td><td>Completion condition checked; overrides authorized and audited</td></tr>
+            <tr><td>Complementary</td><td>Activities reinforce one another</td><td>Support relationship for planning; not a timing constraint</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="classifications" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="h-num">6.</span> Classifications, Taxonomies, and Flexible Category Structures</h2>
+      <button class="sec-anchor" type="button" data-anchor="classifications" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A classification assigns an entity to a controlled group according to a defined business characteristic; a descriptive attribute merely records a property. The boundary depends on purpose: colour may be a product feature or a merchandising classification. An indicator (often Yes/No) is narrower still — unknown, pending, not collected, and not applicable must not be collapsed into “No,” because absence of evidence is not a negative fact. Distinguish the dimension (Product Family) from the category value (Disk Drives), and a taxonomy (an organized collection of categories, possibly hierarchical) from the act of categorization.</p><p>Before choosing a pattern, clarify the base entity, every classification perspective, permitted values, mandatory versus optional assignment, single versus multiple membership, hierarchy needs, temporal behavior, scheme provider, and value ownership. Level 1 stores values as attributes (ProductType, ProductFamily, ProductLine1, ProductLine2): excellent for workshops and prototypes, but repeating columns and repeated labels create update anomalies and a repeating group. Level 2 moves each perspective into its own entity (PRODUCT TYPE, PRODUCT FAMILY, PRODUCT LINE) referenced by foreign keys or associative entities; values are maintained independently and reused, but new dimensions require schema changes. Level 3 generalizes to ENTITY CATEGORY TYPE (the dimension), ENTITY CATEGORY (the value), and ENTITY CATEGORY CLASSIFICATION (the assignment), so new dimensions arrive as data — at the price of metadata, validation, and governance.</p><p>Every category must reference its type, and hierarchy links must respect type compatibility: Home Use is not a child of Laptop Computers merely because both are category values. The rollups-and-schemes extension adds classification schemes, provider provenance, and explicit multiple rollup relationships (sales reporting versus support reporting), with effective dates. Treat similarly named values from different providers as distinct until a governed crosswalk records exact, broader, narrower, or approximate correspondence; preserve source identifiers and versions.</p><p>Define mutual exclusivity per scheme and period, or permit multiple membership explicitly with a primary flag and distinct-count reporting so multi-classified entities do not inflate totals. Govern names, stable codes, definitions, synonyms, and inclusion notes; version releases; retire categories with mappings rather than deleting history. The ONS Taxonomy Best Practice Framework stresses purpose, complexity, balance, ownership, accessibility, interoperability, well-defined terms, revision, and metadata — a taxonomy is fit for the users and decisions it serves, not merely tidy on a diagram.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Residual and exceptional classification states" aria-label="Meaning and treatment of other, unknown, not applicable, and not classified">
+          <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Treatment</th></tr></thead>
+          <tbody>
+            <tr><td>Other / n.e.c.</td><td>A valid case exists outside the listed values</td><td>Defined residual scope; monitor for design gaps</td></tr>
+            <tr><td>Unknown</td><td>The correct value cannot be determined</td><td>Remediation queue; never report as a negative fact</td></tr>
+            <tr><td>Not applicable</td><td>The dimension does not apply to this entity</td><td>Explicit null semantics distinct from missing data</td></tr>
+            <tr><td>Not classified</td><td>No assignment has been made yet</td><td>Pending workflow state with owner and due date</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="statuses" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="h-num">7.</span> Statuses, Lifecycles, and Governed Transitions</h2>
+      <button class="sec-anchor" type="button" data-anchor="statuses" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A status represents a condition of an entity at a point or period in time — Open, Suspended, Received, Confirmed, Discontinued — and can drive workflow, eligibility, reporting, and service commitments. A useful status model answers three questions: which statuses are allowed, which apply to a particular instance now or at a relevant past moment, and when each became effective or ceased. Distinguish the status (the resulting condition) from the event that caused it (order submission, delivery confirmation); model an event separately when its own identity, actors, and evidence matter.</p><p>One entity can legitimately hold several current statuses across independent dimensions: an account may be Open and Active; an order Entered and Pending Inventory. A single current-status field works only for a genuinely single-valued, mutually exclusive lifecycle where history is unnecessary or captured elsewhere. Level 1 keeps status close to one entity; Level 2 provides a reusable current-status structure; Level 3 records status occurrences over time; Level 4 separates status types and occurrences from the entity types that use them so many domains share one framework. Choose the least complex level that meets verified requirements.</p><p>A status type defines allowable meaning (reusable reference data); a status occurrence records that a particular entity had that status. Govern types with stable identifiers, definitions, owners, and permitted use. Type validity (when a value may be assigned) differs from occurrence validity (when the condition applied); document inclusive versus exclusive through-dates and the open-ended convention. Use point timestamps for events and intervals for durations; distinguish planned from actual; derive statuses from authoritative sources rather than storing drifting copies, or persist governed snapshots. For example, an order Received at 09:00 Monday and Confirmed at 11:00 Tuesday has an approval latency of 26 hours — a metric that is only meaningful with consistent event definitions, time-zone handling, and rules for pauses and reopened cases.</p><p>The Status Category Pattern groups types into contexts (Order Fulfillment, Order Schedule); the Multi Rollup and Rules Pattern records relationships between types with rules: precedence, compatibility, exclusion, implication, substitution, and obsolescence. Keep association structure separate from behavioral rules. Audit trails should record prior and new status, effective time versus recorded time, actor, reason, source event, and any override. Integration mappings must be semantic, not label translation; report current state, as-of state, and period transitions as three distinct questions.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Status pattern levels" aria-label="Comparison of the four status pattern levels">
+          <thead><tr><th scope="col">Level</th><th scope="col">Structure</th><th scope="col">Best fit</th><th scope="col">Watch-out</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Entity-specific status type and timing</td><td>One bounded lifecycle</td><td>Definitions diverge when repeated across entities</td></tr>
+            <tr><td class="idx">2</td><td>Reusable current-status structure</td><td>Consistent current assignment</td><td>Limited concurrency and history</td></tr>
+            <tr><td class="idx">3</td><td>Status occurrences over time</td><td>History, duration, as-of queries</td><td>Current-state rules and interval integrity</td></tr>
+            <tr><td class="idx">4</td><td>Cross-entity status framework</td><td>Enterprise-wide standardization</td><td>Abstract relationships; weaker foreign-key enforcement</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-mechanisms" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="h-num">8.</span> Contact Mechanisms and Geographic Structures</h2>
+      <button class="sec-anchor" type="button" data-anchor="contact-mechanisms" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A contact mechanism is the information used to establish communication — postal address, telephone or mobile number, fax, email, website — not the physical device. A telephone is equipment; the number is the mechanism. A facility is a physical place with its own attributes; it may have contact mechanisms but is not one. Contact mechanisms belong to people, organizations, facilities, orders, shipments, and invoices: an order can carry a shipment-notification number and a payment-follow-up address that differ from the customer's master details, and those transaction-specific values must stay attached to the transaction.</p><p>Keep five classification dimensions separate. Type identifies the mechanism; usage distinguishes business versus personal context; purpose describes the intended task (billing inquiries, returns, shipment notification); priority expresses preference; location labels where it applies (home, office, branch). One mechanism may serve several purposes through purpose associations rather than duplicated values, and one mechanism may be shared by several parties (a switchboard or reception email) — contact details are supporting identity evidence, not universally reliable unique identifiers, and storing a value does not prove identity, consent, or authorization.</p><p>Specific patterns are easier to understand and validate for stable, bounded needs; generalized patterns accommodate new mechanism types through governed reference data but shift complexity into type-specific validation and metadata. Validate format separately from verification: a syntactically valid international number or email is not necessarily assigned, reachable, or owned by the party. Manage lifecycle with effective dates and status so past transactions remain explainable, balanced against privacy and data-minimization duties. Non-solicitation indicators need scope by channel, purpose, jurisdiction, and time; directions, delivery instructions, and telephone extensions are complementary data that should not overload the core address or number fields.</p><p>Postal addresses require geographic-boundary patterns: physical territories versus logical administrative or postal classifications, whose boundaries may not coincide. International addresses differ in component order, naming, and presence — province, prefecture, district, postal town — so a fixed national template misplaces or rejects valid data. Model address parts flexibly with country-specific rules while preserving display, validation, and delivery functions.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Contact-mechanism classification dimensions" aria-label="Five independent classification dimensions for contact mechanisms">
+          <thead><tr><th scope="col">Dimension</th><th scope="col">Question answered</th><th scope="col">Example values</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td>What kind of mechanism is it?</td><td>Postal address, telephone, mobile, fax, email, web</td></tr>
+            <tr><td>Usage</td><td>In which context is it intended?</td><td>Business, personal, both</td></tr>
+            <tr><td>Purpose</td><td>What task is it approved for?</td><td>Billing inquiries, returns, shipment notification</td></tr>
+            <tr><td>Priority</td><td>Which is preferred for this purpose?</td><td>Primary, secondary (context-specific)</td></tr>
+            <tr><td>Location</td><td>Where does it apply?</td><td>Home, office, branch</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="business-rules" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="h-num">9.</span> Business Rules: Statements, Factors, Outcomes, and Governance</h2>
+      <button class="sec-anchor" type="button" data-anchor="business-rules" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>A business rule is a directive, constraint, or condition that guides behavior or determines what should happen in defined circumstances — an order requires at least one order item; a discount applies only to qualifying purchases; a complaint triggers a prescribed response. Rules and data are interdependent: a rule evaluates facts about entities, events, time, and geography, and its application determines valid data or recorded outcomes. Look for conditional language (if, then, when, unless), thresholds, eligibility criteria, and decisions repeated manually by different employees.</p><p>Capture an identifiable rule with a precise business statement, its classification, the factors that influence it, and the possible outcomes; add governance attributes (owner, effective period, status, source authority, version, rationale, approval, review date) when operations require them. Factors should reuse semantically equivalent existing entities (PRODUCT, CUSTOMER, GEOGRAPHIC BOUNDARY) rather than duplicate definitions; generalized factors are appropriate for thresholds or temporary conditions that are not durable enterprise concepts. Outcomes describe what should result — a price, reorder quantity, classification, or required action — and must be distinguished from event records showing what actually happened.</p><p>The chapter omits a Level 1 attribute-only pattern because factors and outcomes are commonly entities; Level 2 provides a domain-specific structure (pricing, replenishment, event response) that subject-matter experts can validate; Level 3 generalizes rules, factors, and outcomes for an enterprise repository. Decision tables make condition-to-outcome combinations reviewable and expose gaps, overlaps, and contradictions; define hit policies where several rows could match. OMG's DMN standard complements the data model by specifying decision logic, while SBVR supports precise business vocabulary and rule semantics — neither replaces ownership, approval, or enforcement.</p><p>Define thresholds with data type, unit, currency, inclusivity, precision, and null treatment; test values at every boundary. Resolve overlapping rules through governed precedence (priority, specificity, authority), never accidental execution order. Missing factor data needs an explicit, risk-appropriate outcome — clarification, safe default, or manual review — not an invented value. Distinguish built-in exceptions from authorized overrides, recording reason, authority, date, scope, and result. Version rules with effective dates, retain audit evidence linking rule version, inputs, outcome, and execution, and automate only clear, repeatable decisions with suitable data, explainability, and oversight.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Anatomy of a business-rule record" aria-label="Components of a governed business-rule record with examples">
+          <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Statement</td><td>Precise, testable directive</td><td>Each order must contain one or more order items</td></tr>
+            <tr><td>Classification</td><td>Retrieval and governance</td><td>Discount rule; eligibility rule; event-response rule</td></tr>
+            <tr><td>Factor</td><td>Circumstance influencing application or result</td><td>Customer type, quantity band, region, date</td></tr>
+            <tr><td>Outcome</td><td>Prescribed result for a combination of factors</td><td>Price, discount, reorder quantity, escalation</td></tr>
+            <tr><td>Governance attributes</td><td>Control and traceability</td><td>Owner, version, effective dates, approval, review date</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="applying-patterns" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="h-num">10.</span> Applying Patterns Across Enterprise Needs</h2>
+      <button class="sec-anchor" type="button" data-anchor="applying-patterns" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Chapter 9 follows one evolving scenario — Sands Distribution, a distributor that has acquired companies with inconsistent customer data — through prototype, application, enterprise, warehouse, and master-data models. The continuing scenario shows that model changes respond to newly understood requirements: more statuses, deeper hierarchies, additional order roles, shared contact mechanisms, flexible classifications, and data-quality rules. Requirements discovery is iterative; a prototype exposes omissions that interviews alone did not reveal.</p><p>A prototype or scope statement optimizes communication: mostly specific Level 1 constructs let stakeholders validate customer identity, parent companies, contacts, status, and classifications. The application model then generalizes where change is real — PARTY and PARTY ROLE, recursive customer hierarchies, a generalized ORDER ROLE association, reusable contact mechanisms, and status history — while enforcing role cardinality and constraints. The enterprise model establishes shared semantics across subject areas, documents specific and generalized alternatives without storing the same facts twice, and serves as a quality checkpoint for application designs; deviations are assessed and governed, not automatically rejected.</p><p>For analytics, a relational warehouse approach integrates detailed source data into common enterprise entities before marts are built; semantic reconciliation (definitions, matching, source authority) matters as much as normalization. A star schema organizes facts around a declared grain — ORDER ITEM is a natural candidate for order amount and quantity analysis — with dimensions for descriptive context. Declare the grain before measures and dimensions; use conformed dimensions across processes; understand classification multiplicity and geographic variation before flattening; remember that balances are often semi-additive across time.</p><p>Master data management combines data cleanup, an MDM capability, and data governance: designate the system of record per attribute, define matching and survivorship rules with provenance and reversal for false merges, and fund stewardship. Generalized structures make new roles, statuses, and classifications easy to insert, so governed data-change processes and quality rules must bound that flexibility. Finally, physical design remains a separate decision: supertype/subtype structures can become supertype-plus-subtype tables, subtype-only tables, combined tables, or hybrids, chosen against volume, workload, indexing, and integrity needs without silently changing logical semantics.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Model forms and their pattern choices" aria-label="How pattern generalization differs across prototype, application, enterprise, warehouse, and MDM forms">
+          <thead><tr><th scope="col">Form</th><th scope="col">Primary purpose</th><th scope="col">Typical generalization</th><th scope="col">Key risk</th></tr></thead>
+          <tbody>
+            <tr><td>Prototype / scope</td><td>Validate requirements with stakeholders</td><td>Specific (Level 1)</td><td>Mistaken for the production schema</td></tr>
+            <tr><td>Application</td><td>Run transactions and lifecycle behavior</td><td>Mixed Levels 2–3</td><td>Flexibility without operable constraints</td></tr>
+            <tr><td>Enterprise</td><td>Shared semantics across domains</td><td>Generalized</td><td>Abstraction without stewardship</td></tr>
+            <tr><td>Relational warehouse</td><td>Integrate detailed source data</td><td>Normalized / generalized</td><td>Unresolved semantic conflicts</td></tr>
+            <tr><td>Star schema</td><td>Analytical access and aggregation</td><td>Dimensional</td><td>Wrong grain; non-conformed dimensions</td></tr>
+            <tr><td>MDM</td><td>Coordinated, trusted master data</td><td>Generalized plus rules</td><td>Technology without governance</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="socializing-patterns" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span><span class="h-num">11.</span> Socializing Patterns and Proving Value</h2>
+      <button class="sec-anchor" type="button" data-anchor="socializing-patterns" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Reusable patterns create value only when people accept and apply them appropriately. The chapter contrasts Company A, where mandates and abstract messaging produced paper compliance — teams submitted logical models to satisfy review but implemented different physical structures — with Company B, where the data group positioned patterns as a service that saved projects time and improved delivery, building cumulative momentum. Four interdependent principles follow: understand motivations and work toward meeting them; develop a clear, common, compelling vision; develop trust; and manage conflict effectively.</p><p>Motivations differ by role: a project manager may prize schedule certainty, a modeler design autonomy, an application owner package compatibility, an executive lower cost. The chapter's four wants — control, approval, security, separateness — are inquiry lenses beneath technical objections, not labels to assign permanently. Treat every objection as a hypothesis: request the requirement, evidence, or constraint, and distinguish legitimate design concerns from preference while recognizing they can coexist. A service posture supplies reusable model examples, mappings, implementation templates, office hours, and rapid consultation, making the compliant path easier than workarounds.</p><p>Trust has two objects: the pattern (tested, documented with limitations, maintained) and its advocates (listen, disclose trade-offs, respond, correct flawed guidance). Transparency about purpose, owner, approval, alternatives, and exception criteria makes standards explainable; consistency means applying transparent criteria, not identical solutions everywhere. Separate task conflict from relationship conflict, reframe disagreements as shared problems, seek win-win options such as governed mapping layers or phased adoption, and understand each party's best alternative to a negotiated agreement (BATNA) without coercion. Classify patterns as mandatory, recommended, or experimental by impact and maturity, with a governed exception process; integrate selection early in the lifecycle; train for applied competence; and sustain adoption through champions and institutional processes rather than one-time campaigns. Executive sponsorship enables but cannot replace these principles.</p><p>Distinguish adoption, compliance, and effective use, and measure all three. The chapter frames value as EDM ROI = contribution to profit minus the cost of the EDM: benefits include modeling time saved, fewer foundational errors, lower maintenance, flexibility, and integration; costs include learning, socialization, governance, tooling, and migration. Establish baselines, avoid double counting, separate measured savings from forecasts, and review ROI at project close-out. Deloitte's 2026 change-management research (verified 9 December 2026) reports a median 4:1 return on change-management investment, reinforcing that adoption effort is itself an investment to be funded and measured.</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Four principles for socializing patterns" aria-label="The four universal principles with key questions and practical actions">
+          <thead><tr><th scope="col">Principle</th><th scope="col">Key question</th><th scope="col">Practical action</th></tr></thead>
+          <tbody>
+            <tr><td>Understand motivations</td><td>What does each stakeholder need or fear?</td><td>Stakeholder interview guide; objection log with evidence</td></tr>
+            <tr><td>Clear, common, compelling vision</td><td>Why does this matter to each audience?</td><td>One-paragraph vision tested with a PM, steward, and executive</td></tr>
+            <tr><td>Develop trust</td><td>Are the pattern and the team reliable?</td><td>Pilots, published limitations, responsive support</td></tr>
+            <tr><td>Manage conflict</td><td>How do we resolve disagreement fairly?</td><td>Shared problem statement; evidence; escalation path</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="worked-examples" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="h-num">12.</span> Worked Examples</h2>
+      <button class="sec-anchor" type="button" data-anchor="worked-examples" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Two illustrative examples make the patterns concrete. Both are recomputed programmatically; figures are illustrative, not forecasts. Rounding policy: quantities are exact integers; monetary figures are whole USD thousands; the ROI percentage is rounded to one decimal place.</p><h3>Example 1 — Single-unit bill-of-materials explosion (Chapter 4)</h3><p>Finished product P contains two assemblies A and one direct component C; each A contains three C and one D. A recursive traversal multiplies quantity-per-assembly along every path and sums repeated components across branches:</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Bill-of-materials structure" aria-label="Illustrative parent-component structure for product P">
+          <thead><tr><th scope="col">Parent</th><th scope="col">Component</th><th scope="col">Qty per assembly</th><th scope="col">Level</th></tr></thead>
+          <tbody>
+            <tr><td>P</td><td>A</td><td class="num">2</td><td class="num">1</td></tr>
+            <tr><td>A</td><td>C</td><td class="num">3</td><td class="num">2</td></tr>
+            <tr><td>A</td><td>D</td><td class="num">1</td><td class="num">2</td></tr>
+            <tr><td>P</td><td>C</td><td class="num">1</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative single-level and two-level links; quantities are integers.</p>
+    </div><p>\[ Q_{\mathrm{total}}(c) \;=\; \sum_{p \in \mathrm{paths}(c)} \; \prod_{e \in p} q_e \]</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Explosion result" aria-label="Total component requirements for one unit of product P">
+          <thead><tr><th scope="col">Component</th><th scope="col">Paths</th><th scope="col">Calculation</th><th scope="col">Total qty</th></tr></thead>
+          <tbody>
+            <tr><td>C</td><td>P→A→C; P→C</td><td>(2 × 3) + (1 × 1)</td><td class="num">7</td></tr>
+            <tr><td>D</td><td>P→A→D</td><td>2 × 1</td><td class="num">2</td></tr>
+            <tr><td>A</td><td>P→A</td><td>2</td><td class="num">2</td></tr>
+          </tbody><tfoot><tr><td>Total leaf components (C + D)</td><td></td><td></td><td class="num">9</td></tr></tfoot>
+        </table>
+      </div>
+    </div><h3>Example 2 — Pattern-adoption ROI matrix (Chapter 10)</h3><p>An enterprise estimates annual benefits of adopting shared party, classification, and status patterns across three workstreams, against the cost of the adoption program. Benefits are stated in USD thousands:</p><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Annual benefit matrix (USD thousands)" aria-label="Illustrative annual benefits by workstream and benefit type">
+          <thead><tr><th scope="col">Workstream</th><th scope="col">Modeling effort saved</th><th scope="col">Rework avoided</th><th scope="col">Integration maintenance saved</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Customer</th><td class="num">40</td><td class="num">60</td><td class="num">30</td><td class="num">130</td></tr>
+            <tr><th scope="row">Order</th><td class="num">25</td><td class="num">45</td><td class="num">20</td><td class="num">90</td></tr>
+            <tr><th scope="row">Product</th><td class="num">30</td><td class="num">50</td><td class="num">25</td><td class="num">105</td></tr>
+          </tbody><tfoot><tr><td>Total</td><td class="num">95</td><td class="num">155</td><td class="num">75</td><td class="num">325</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-note">Illustrative figures in USD thousands; row and column totals tie exactly.</p>
+    </div><div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Adoption program costs (USD thousands)" aria-label="Illustrative one-year costs of the pattern-adoption program">
+          <thead><tr><th scope="col">Cost item</th><th scope="col">USD thousands</th></tr></thead>
+          <tbody>
+            <tr><td>Training and enablement</td><td class="num">45</td></tr>
+            <tr><td>Governance and stewardship</td><td class="num">60</td></tr>
+            <tr><td>Migration and tooling</td><td class="num">80</td></tr>
+          </tbody><tfoot><tr><td>Total</td><td class="num">185</td></tr></tfoot>
+        </table>
+      </div>
+    </div><p>Net benefit is 325 − 185 = 140 (USD thousands). The return on investment is:</p><p>\[ \mathrm{ROI} \;=\; \frac{B - C}{C} \times 100\% \;=\; \frac{140}{185} \times 100\% \;\approx\; 75.7\% \]</p><div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Illustrative only.</strong> These figures demonstrate the calculation method, not a measured result. Establish baselines, attribute benefits conservatively, avoid double counting, and review actuals at close-out before presenting an investment case.</p>
+    </div>
+  </section>
+
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">13.</span> References and Further Reading</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <p>Primary and supporting sources for the patterns, conventions, and governance practices in this guide. Links marked verified were fetched on 9 December 2026; the remaining links are carried from the Docu_0433 study notes and should be re-checked before formal citation. Re-verify regulatory and standards references (ISO/IEC 11179, OMG DMN/SBVR, IRS, CMS) against current editions before relying on them.</p><ol class="ref-list"><li class="ref-card">
+        <a href="https://www.wiley.com/en-in/the-data-model-resource-book-volume-3-universal-patterns-for-data-modeling-p-9780470178454" target="_blank" rel="noopener noreferrer">Wiley — The Data Model Resource Book, Volume 3: Universal Patterns for Data Modeling<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">wiley.com</span>
+        <p>Silverston &amp; Agnew, December 2008, 640 pages, ISBN 978-0-470-17845-4. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.oreilly.com/library/view/the-data-model/9780470178454/" target="_blank" rel="noopener noreferrer">O&#x27;Reilly — The Data Model Resource Book, Volume 3 (online edition)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">oreilly.com</span>
+        <p>Chapter-level access to the pattern text. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://doi.org/10.1145/320434.320440" target="_blank" rel="noopener noreferrer">Peter Chen — The Entity-Relationship Model: Toward a Unified View of Data (1976)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">doi.org</span>
+        <p>Foundational ER paper. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener noreferrer">PostgreSQL Documentation — 5.5 Constraints<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">postgresql.org</span>
+        <p>Check, not-null, unique, primary-key, foreign-key, and exclusion constraints. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.postgresql.org/docs/current/queries-with.html" target="_blank" rel="noopener noreferrer">PostgreSQL Documentation — 7.8 WITH Queries (Common Table Expressions)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">postgresql.org</span>
+        <p>Recursive queries for hierarchies and parts explosion. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://docs.snowflake.com/en/user-guide/queries-hierarchical" target="_blank" rel="noopener noreferrer">Snowflake — Querying Hierarchical Data<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">snowflake.com</span>
+        <p>JOINs, recursive CTEs, and CONNECT BY; parts-explosion example. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.ons.gov.uk/methodology/classificationsandstandards/taxonomybestpracticeframework" target="_blank" rel="noopener noreferrer">ONS — Taxonomy Best Practice Framework<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ons.gov.uk</span>
+        <p>Principles for evaluating taxonomies; last updated 6 April 2022. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://unstats.un.org/unsd/classifications/bestpractices/" target="_blank" rel="noopener noreferrer">UN Statistics Division — Classification Best Practices<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">unstats.un.org</span>
+        <p>International statistical classification guidance. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.iso.org/standard/78914.html" target="_blank" rel="noopener noreferrer">ISO/IEC 11179-1:2023 — Metadata registries (MDR) — Part 1: Framework<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">iso.org</span>
+        <p>Edition 4, published 2023-01; supersedes ISO/IEC 11179-1:2015. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.omg.org/spec/DMN/1.6" target="_blank" rel="noopener noreferrer">OMG — Decision Model and Notation (DMN) 1.6<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">omg.org</span>
+        <p>Decision requirements and decision logic, including decision tables. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/" target="_blank" rel="noopener noreferrer">Kimball Group — Dimensional Modeling Techniques<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">kimballgroup.com</span>
+        <p>Grain, conformed dimensions, slowly changing dimensions, bridge tables. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/" target="_blank" rel="noopener noreferrer">DAMA International — Data Management Body of Knowledge (DMBOK)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">dama.org</span>
+        <p>Data governance, stewardship, and master-data management context. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema" target="_blank" rel="noopener noreferrer">Microsoft Learn — Understand star schema and the importance for Power BI<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">learn.microsoft.com</span>
+        <p>Fact grain, dimensions, and relationship design. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://learn.microsoft.com/power-bi/guidance/fabric-adoption-roadmap-change-management" target="_blank" rel="noopener noreferrer">Microsoft Learn — Change management in the adoption roadmap<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">learn.microsoft.com</span>
+        <p>Adoption, sponsorship, and enablement practice. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.deloitte.com/us/en/insights/topics/business-strategy-growth/change-management-roi.html" target="_blank" rel="noopener noreferrer">Deloitte Insights — The 4:1 change management return most organizations are leaving on the table<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">deloitte.com</span>
+        <p>19 October 2026; median 4:1 ROI for change-management investment. Cited in source notes as &#x27;The ROI of change management&#x27;; URL now serves this article. Verified 9 December 2026.</p>
+      </li><li class="ref-card">
+        <a href="https://www.gartner.com/en/documents/5260663" target="_blank" rel="noopener noreferrer">Gartner — How to Drive Business Stakeholder Engagement in Data Governance<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">gartner.com</span>
+        <p>Stakeholder engagement for governance. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.edmcouncil.org/" target="_blank" rel="noopener noreferrer">EDM Council<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">edmcouncil.org</span>
+        <p>Enterprise data-management community and standards. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.zifa.com/" target="_blank" rel="noopener noreferrer">Zachman International<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">zifa.com</span>
+        <p>The Zachman Framework for enterprise architecture. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.irs.gov/irm/part2/irm_02-005-013" target="_blank" rel="noopener noreferrer">IRS — Internal Revenue Manual 2.5.13, Database Design Techniques and Deliverables<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">irs.gov</span>
+        <p>Data-modeling deliverables and normalization guidance. Link carried from source study notes.</p>
+      </li><li class="ref-card">
+        <a href="https://www.cms.gov/Research-Statistics-Data-and-Systems/CMS-Information-Technology/DataAdmin/downloads/LogicalDataDesign.pdf" target="_blank" rel="noopener noreferrer">CMS — Logical Data Design and Normalization<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">cms.gov</span>
+        <p>Logical design and valid-domain rules. Link carried from source study notes.</p>
+      </li><li class="ref-card plain">
+        <span class="ref-title">The Sedona Method (Dwoskin) — source of the four wants</span>
+        <p>Referenced in Chapter 10 for control, approval, security, and separateness; no stable primary URL verified.</p>
+      </li><li class="ref-card plain">
+        <span class="ref-title">Barker&#x27;s Notation / Oracle Designer</span>
+        <p>The book&#x27;s slightly modified ER notation; see Chapter 1 conventions and notation discussion.</p>
+      </li></ol><div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Provenance and use.</strong> This document is an authored English reference guide (Mode G) synthesized from the Docu_0433_01–10 study-note series covering Chapters 1–10 of The Data Model Resource Book, Volume 3. It is not a transcript. It is general guidance, not legal, tax, or vendor-specific advice; validate patterns against your own requirements, constraints, and governance.</p>
+    </div>
+  </section>
+
+  <section id="closing" class="closing-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="§">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="closing" title="Copy section link" aria-label="Copy link to Summary">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+    <div class="closing-panel">
+      <p>Universal patterns turn recurring modeling problems into governed design choices. Separate party identity from declarative and contextual roles; choose hierarchy, aggregation, or peer semantics before deletion rules; keep classification dimensions, category values, and assignments distinct; model status types and occurrences with explicit time; treat contact mechanisms as purpose-aware, shared, and privacy-bound; and capture business rules as statements, factors, and outcomes. Select the least generalized level that meets evidenced requirements, bound flexibility with rules and stewardship, and prove value through implementation outcomes and a credible ROI case.</p>
+      <p class="principle">A pattern is a starting point, not a verdict: validate meaning, constraints, time, keys, and adoption against the enterprise that will use it.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+
+</main>
+
+<footer>
+  HTML document • Universal Data Modeling Patterns • Reference guide generated 9 December 2026 • Authored from Docu_0433_01–10 (Chapters 1–10)
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>
