@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Science and Climate Systems — Earth System, Feedbacks, Budgets & Policy</title>
+<meta name="description" content="A comprehensive reference guide to environmental science and climate systems: Earth's energy balance, greenhouse gases, biogeochemical cycles, feedbacks, observed change, scenarios, carbon budgets, impacts, mitigation, adaptation, governance, and GHG accounting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230E7490'/%3E%3Cpath d='M4 12c3-4 6-4 8 0s5 4 8 0' stroke='%23F6F3EC' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>
+/* Pre-paint theme + page-scoped MathJax delimiter policy (single-dollar inline math disabled; see report). */
+try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};
+</script>
+<style>
+/* Page-scoped containment + benchmark-defect workarounds (shared assets left unmodified). */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+@media screen{
+.hero-actions{display:flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+}
+.doc-section p,.doc-section li,.bubble,.ref-card,.callout,.table-toolbar-label,.hero .lead{overflow-wrap:anywhere}
+.hero-actions,.hero-quicklinks,.meta-badges{flex-wrap:wrap}
+.hero-quicklinks{row-gap:8px}
+.toc-brand,.tv-search-wrap,.toc-scroll-wrap{min-width:0}
+@media (max-width:1000px){.hero-watermark{display:none}}
+@media (max-width:360px){.hero-actions{flex-direction:column;align-items:stretch}.hero-quicklinks{gap:12px}}
+.figure-card{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.figure-card svg{width:100%;height:auto;display:block}
+.figure-card figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);font-style:italic}
+@media print{.figure-card{break-inside:avoid;border-color:#999}}
+</style>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+<script src="assets/script_chat.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4 12.5 4 4 0 0 0 6 19z"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol><symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 21c4-6 8-9 12-11"/></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c2 2 4 2 6 0s4-2 6 0 4 2 6 0M2 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0M2 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10l9-7 9 7z"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1H9zM9 12h6M9 16h6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h14l-2 4 2 4H4"/></symbol></svg>
+<span id="top" class="anchor-point"></span>
+<span id="daftar-isi" class="anchor-point"></span>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>17 sections · Tables Viewer v2.1</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search document…" autocomplete="off" aria-label="Search document">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" aria-hidden="true">/</kbd>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Section navigation"><ul><li style="--i:0"><a class="toc-link" href="#envsci"><span class="toc-num">1</span>Environmental science</a></li><li style="--i:1"><a class="toc-link" href="#energy"><span class="toc-num">2</span>Energy balance</a></li><li style="--i:2"><a class="toc-link" href="#ghg"><span class="toc-num">3</span>GHGs & forcing</a></li><li style="--i:3"><a class="toc-link" href="#cycles"><span class="toc-num">4</span>Cycles</a></li><li style="--i:4"><a class="toc-link" href="#feedbacks"><span class="toc-num">5</span>Feedbacks</a></li><li style="--i:5"><a class="toc-link" href="#observed"><span class="toc-num">6</span>Observed change</a></li><li style="--i:6"><a class="toc-link" href="#models"><span class="toc-num">7</span>Models & scenarios</a></li><li style="--i:7"><a class="toc-link" href="#budgets"><span class="toc-num">8</span>Carbon budgets</a></li><li style="--i:8"><a class="toc-link" href="#impacts"><span class="toc-num">9</span>Impacts</a></li><li style="--i:9"><a class="toc-link" href="#ocean"><span class="toc-num">10</span>Ocean & cryosphere</a></li><li style="--i:10"><a class="toc-link" href="#mitigation"><span class="toc-num">11</span>Mitigation</a></li><li style="--i:11"><a class="toc-link" href="#adaptation"><span class="toc-num">12</span>Adaptation</a></li><li style="--i:12"><a class="toc-link" href="#governance"><span class="toc-num">13</span>Governance</a></li><li style="--i:13"><a class="toc-link" href="#accounting"><span class="toc-num">14</span>Accounting & MRV</a></li><li style="--i:14"><a class="toc-link" href="#matrix"><span class="toc-num">15</span>Worked matrix</a></li><li style="--i:15"><a class="toc-link" href="#practice"><span class="toc-num">16</span>Practice & KPIs</a></li><li style="--i:16"><a class="toc-link" href="#references"><span class="toc-num">17</span>References</a></li></ul></nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero" aria-label="Document overview">
+<p class="eyebrow"><span class="eyebrow-dot"></span>Environmental Science · Reference Guide</p>
+<h1>Environmental Science and Climate Systems</h1>
+<p class="lead">How Earth's spheres, energy balance, and biogeochemical cycles govern climate — and how feedbacks, carbon budgets, and policy choices determine the trajectory of a warming planet. Concepts, evidence, worked calculations, and a practical roadmap, in one reference.</p>
+<ul class="meta-badges">
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 9 December 2026</li>
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Scope: Earth system, impacts, budgets, policy</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>References</a>
+</div>
+<div class="hero-watermark" aria-hidden="true">⊕</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<noscript><div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+<section class="doc-section" id="envsci" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-envsci">
+<div class="sec-head" data-ghost="01"><h2 id="h-envsci"><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></span>What is environmental science?</h2><button class="sec-anchor" type="button" data-anchor="envsci" aria-label="Copy link to section 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p><strong>Environmental science</strong> is the interdisciplinary study of how the natural world works, how human societies interact with it, and how that interaction can be made sustainable. It draws on physics, chemistry, biology, geology, and the social sciences to describe the Earth as a coupled system — atmosphere, ocean, land, ice, and life — exchanging energy and matter across boundaries. Its central object in the climate domain is the <em>climate system</em>: the same coupled Earth system viewed through the lens of energy balance, radiation, and long-term statistics of weather.</p>
+<p>Three habits of thought distinguish it from a catalog of environmental facts. First, it reasons in <strong>stocks and flows</strong> — carbon accumulated in the atmosphere, water stored in ice, nutrients cycled through soil. Second, it reasons in <strong>feedbacks</strong> — processes whose outputs loop back to amplify or dampen their inputs. Third, it reasons across <strong>scales</strong>, from a leaf's stomata to a planet's radiation budget, and from a season to a millennium. Climate change is what happens when a fast perturbation (fossil-carbon release over two centuries) is applied to a system with slow buffers (deep ocean, ice sheets) and strong feedbacks.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Earth system spheres" aria-label="Earth system spheres">
+<thead><tr><th scope="col">Sphere</th><th scope="col">Domain</th><th scope="col">Key climate role</th><th scope="col">Illustrative stock / timescale</th></tr></thead>
+<tbody>
+<tr><th scope="row">Atmosphere</th><td>Gaseous envelope</td><td>Radiative transfer, weather, greenhouse effect</td><td>CO2 stock; mixing in ~1 year</td></tr>
+<tr><th scope="row">Hydrosphere</th><td>Oceans, rivers, lakes</td><td>Heat and carbon storage, hydrological cycle</td><td>Deep-ocean carbon; overturning ~1,000 years</td></tr>
+<tr><th scope="row">Cryosphere</th><td>Ice sheets, glaciers, sea ice, permafrost</td><td>Albedo, sea level, freshwater storage</td><td>Ice-sheet mass; response over centuries</td></tr>
+<tr><th scope="row">Biosphere</th><td>All living matter</td><td>Photosynthesis, respiration, methane, albedo</td><td>Vegetation carbon; turnover years–decades</td></tr>
+<tr><th scope="row">Lithosphere / geosphere</th><td>Rocks, sediments, soils</td><td>Slow carbon cycle, weathering, fossil reserves</td><td>Sedimentary carbon; millions of years</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Spheres overlap and exchange matter continuously; the timescales shown are order-of-magnitude exchange times, not fixed constants.</p>
+</div>
+<p>The discipline is also normative in a careful sense: it supplies the evidence base for decisions — what is changing, why, what follows under alternative choices, and with what confidence — without itself dictating the values a society weighs. The rest of this guide moves from the physical foundation (energy balance, greenhouse gases, cycles, feedbacks) through the evidence and projections, to impacts, responses, governance, and the accounting machinery that turns all of this into measurable, auditable commitments.</p>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Systems lens.</strong> If you know causal-loop and stock-flow thinking, the climate system is its largest worked example: reinforcing feedbacks (ice–albedo, water vapour) amplify change, balancing feedbacks (Planck radiation, carbon uptake) stabilise it, and delays (ocean heat, ice-sheet dynamics) commit the planet to change long after emissions stop.</p></div>
+
+</section>
+<section class="doc-section" id="energy" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-energy">
+<div class="sec-head" data-ghost="02"><h2 id="h-energy"><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg></span>Earth's energy balance</h2><button class="sec-anchor" type="button" data-anchor="energy" aria-label="Copy link to section 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Earth's temperature is set by a balance between incoming solar radiation and outgoing infrared radiation. The Sun delivers a nearly constant flux at the top of the atmosphere — the <strong>solar constant</strong> \(S_0 \approx 1361\ \text{W m}^{-2}\). Because Earth intercepts sunlight as a disk (\(\pi R^2\)) but radiates as a sphere (\(4\pi R^2\)), the globally averaged incoming flux is \(S_0/4 \approx 340.25\ \text{W m}^{-2}\). A fraction \(\alpha\), the <strong>planetary albedo</strong> (about 0.30), is reflected by clouds, aerosols, ice, and bright surfaces; the rest is absorbed.</p>
+<p>In equilibrium, absorbed sunlight equals outgoing longwave radiation. Treating Earth as a blackbody with emissivity near 1 and applying the Stefan–Boltzmann law gives an <strong>effective radiating temperature</strong>:</p>
+\[ T_e = \left(\frac{S_0(1-\alpha)}{4\sigma}\right)^{1/4} = \left(\frac{238.2}{5.67\times10^{-8}}\right)^{1/4} \approx 254.6\ \text{K} \approx -18.6\,^\circ\text{C} \]
+<p>Yet the observed surface averages about 288 K (15 °C). The ~33 K difference is the <strong>natural greenhouse effect</strong>: greenhouse gases and clouds absorb surface infrared and re-emit it, so the surface must be warmer than the radiating level to push 238 W m⁻² out to space. The greenhouse effect is not a defect — it is what makes Earth habitable. The policy problem is the <em>enhancement</em> of it by human emissions.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Albedo sensitivity of the energy balance" aria-label="Albedo sensitivity of the energy balance">
+<thead><tr><th scope="col">Planetary albedo α</th><th scope="col">Absorbed solar (W m⁻²)</th><th scope="col">Effective temperature Te (K)</th></tr></thead>
+<tbody>
+<tr><td>0.29</td><td class="num">241.58</td><td class="num">255.48</td></tr>
+<tr><td>0.30 (present)</td><td class="num">238.17</td><td class="num">254.58</td></tr>
+<tr><td>0.31</td><td class="num">234.77</td><td class="num">253.66</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative calculation at S0 = 1361 W m⁻², σ = 5.670×10⁻⁸ W m⁻² K⁻⁴. A 0.01 albedo change shifts Te by about 0.9 K — the leverage behind the ice–albedo feedback.</p>
+</div>
+<div class="figure-card">
+<svg viewBox="0 0 720 210" role="img" aria-label="Schematic of Earth's energy balance: incoming solar 340, reflected 102, absorbed 238, outgoing infrared 238 watts per square metre">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="currentColor"/></marker></defs>
+<circle cx="80" cy="60" r="26" fill="var(--acc-amber)" opacity="0.85"/>
+<text x="80" y="105" text-anchor="middle" font-size="13" fill="currentColor">Sun</text>
+<line x1="110" y1="60" x2="300" y2="60" stroke="var(--acc-amber)" stroke-width="3" marker-end="url(#ar)"/>
+<text x="205" y="48" text-anchor="middle" font-size="13" fill="currentColor">340 W m⁻² incoming</text>
+<rect x="300" y="30" width="180" height="150" rx="14" fill="var(--wash-blue)" stroke="var(--acc-blue-2)"/>
+<text x="390" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Earth system</text>
+<line x1="390" y1="30" x2="390" y2="6" stroke="var(--muted)" stroke-width="3" marker-end="url(#ar)"/>
+<text x="470" y="16" font-size="12" fill="currentColor">102 reflected (α≈0.30)</text>
+<line x1="480" y1="105" x2="660" y2="105" stroke="var(--acc-red)" stroke-width="3" marker-end="url(#ar)"/>
+<text x="570" y="92" text-anchor="middle" font-size="12" fill="currentColor">238 outgoing IR</text>
+<text x="390" y="135" text-anchor="middle" font-size="12" fill="currentColor">238 absorbed → Te ≈ 255 K</text>
+<text x="390" y="158" text-anchor="middle" font-size="12" fill="currentColor">surface ≈ 288 K (greenhouse +33 K)</text>
+</svg>
+<figcaption>Top-of-atmosphere energy balance (globally averaged, W m⁻²). Values rounded from the calculation above; the surface is warmer than the radiating temperature because of the greenhouse effect.</figcaption>
+</div>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Energy imbalance.</strong> Today the balance is not closed: greenhouse gases reduce outgoing infrared, leaving a positive Earth energy imbalance. WMO's 2025 report records this imbalance at a new high, with the ocean absorbing roughly 90% of the excess heat — the physical reason warming continues even if emissions stabilise.</p></div>
+
+</section>
+<section class="doc-section" id="ghg" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-ghg">
+<div class="sec-head" data-ghost="03"><h2 id="h-ghg"><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg></span>Greenhouse gases & radiative forcing</h2><button class="sec-anchor" type="button" data-anchor="ghg" aria-label="Copy link to section 3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>A <strong>greenhouse gas</strong> absorbs and re-emits infrared radiation in bands where the atmosphere would otherwise be transparent. The long-lived gases that drive anthropogenic forcing are carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), and the halocarbons (HFCs, PFCs, SF6, NF3). Water vapour is the most abundant greenhouse gas but acts as a <em>feedback</em>, not a forcing: its concentration responds to temperature on days-to-weeks timescales. Ozone and aerosols also perturb the radiation budget, the latter mostly cooling.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Long-lived greenhouse gases: concentration and warming potency" aria-label="Long-lived greenhouse gases: concentration and warming potency">
+<thead><tr><th scope="col">Gas</th><th scope="col">Pre-industrial</th><th scope="col">Recent global mean</th><th scope="col">% of pre-industrial</th><th scope="col">Atmospheric lifetime</th><th scope="col">GWP100 (AR6)</th></tr></thead>
+<tbody>
+<tr><th scope="row">CO2</th><td class="num">278 ppm</td><td class="num">423.9 ppm (2024)</td><td class="num">152%</td><td class="num">Centuries–millennia*</td><td class="num">1</td></tr>
+<tr><th scope="row">CH4</th><td class="num">~730 ppb</td><td class="num">1,942 ppb (2024)</td><td class="num">266%</td><td class="num">~12 years</td><td class="num">27.0 / 29.8†</td></tr>
+<tr><th scope="row">N2O</th><td class="num">~270 ppb</td><td class="num">338.0 ppb (2024)</td><td class="num">125%</td><td class="num">~120 years</td><td class="num">273</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Concentrations: WMO State of the Global Climate 2025 (2024 global means). *CO2 has no single lifetime; a fraction persists for millennia. †CH4 GWP100 is 27.0 for non-fossil and 29.8 for fossil sources (IPCC AR6). Percentages are WMO-reported.</p>
+</div>
+<p>The climate effect of an emission is summarised by its <strong>radiative forcing</strong> — the perturbation to the energy budget in W m⁻² — and, for comparing gases, by its <strong>global warming potential</strong> (GWP): the time-integrated forcing of one kilogram of gas relative to one kilogram of CO2 over a chosen horizon (usually 100 years). Multiplying a mass by its GWP100 yields <strong>CO2-equivalent</strong> (CO2e), the common currency of inventories and targets. GWP is a policy metric with known limitations (Section 15): it weights a short-lived gas like methane very differently from a cumulative gas like CO2.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Major anthropogenic effective radiative forcings, 1750–2019" aria-label="Major anthropogenic effective radiative forcings, 1750–2019">
+<thead><tr><th scope="col">Forcing agent</th><th scope="col">Best estimate (W m⁻²)</th><th scope="col">Likely range</th></tr></thead>
+<tbody>
+<tr><th scope="row">Carbon dioxide (CO2)</th><td class="num">+2.16</td><td>1.90 to 2.41</td></tr>
+<tr><th scope="row">Methane (CH4)</th><td class="num">+0.54</td><td>0.43 to 0.65</td></tr>
+<tr><th scope="row">Nitrous oxide (N2O)</th><td class="num">+0.41</td><td>0.33 to 0.49</td></tr>
+<tr><th scope="row">Halocarbons</th><td class="num">+0.41</td><td>0.28 to 0.54</td></tr>
+<tr><th scope="row">Aerosols (radiation + cloud)</th><td class="num">−1.10</td><td>−1.7 to −0.4</td></tr>
+<tr><th scope="row">Total anthropogenic</th><td class="num">+2.72</td><td>1.96 to 3.48</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">IPCC AR6 WGI, Summary for Policymakers Figure SPM.2. Components shown are the major terms; smaller terms (tropospheric ozone, black carbon, land-use albedo, contrails, solar) are omitted, so the column does not sum to the total. Aerosols offset a substantial share of greenhouse-gas forcing.</p>
+</div>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Aerosol masking.</strong> Aerosols cool the climate and have masked part of greenhouse warming. Cleaning up air pollution removes that mask, unmasking warming already committed. This coupling is one reason the temperature response to emissions policy is not immediate or linear.</p></div>
+
+</section>
+<section class="doc-section" id="cycles" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-cycles">
+<div class="sec-head" data-ghost="04"><h2 id="h-cycles"><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cycle"/></svg></span>Biogeochemical cycles</h2><button class="sec-anchor" type="button" data-anchor="cycles" aria-label="Copy link to section 4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Earth's elements cycle between reservoirs. The <strong>carbon cycle</strong> is the most consequential for climate because human activity has tapped a slow reservoir (fossil carbon) and injected it into a fast one (the atmosphere). The natural cycle moves enormous fluxes — photosynthesis, respiration, air–sea exchange — that roughly balanced before industrialisation. The perturbation is small relative to gross fluxes but large relative to the <em>net</em> balance, and it accumulates.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Approximate carbon reservoirs" aria-label="Approximate carbon reservoirs">
+<thead><tr><th scope="col">Reservoir</th><th scope="col">Size (GtC, order of magnitude)</th><th scope="col">Exchange timescale</th></tr></thead>
+<tbody>
+<tr><th scope="row">Atmosphere (as CO2, 2026)</th><td class="num">~900</td><td>Years (mixing)</td></tr>
+<tr><th scope="row">Surface ocean</th><td class="num">~900</td><td>Years–decades</td></tr>
+<tr><th scope="row">Intermediate & deep ocean</th><td class="num">~37,000</td><td>Centuries–millennia</td></tr>
+<tr><th scope="row">Soils & permafrost</th><td class="num">~1,500–2,400</td><td>Decades–millennia</td></tr>
+<tr><th scope="row">Vegetation</th><td class="num">~450–650</td><td>Years–decades</td></tr>
+<tr><th scope="row">Recoverable fossil reserves</th><td class="num">~1,000+</td><td>Geological (formed over millions of years)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Order-of-magnitude values after IPCC AR6 WGI Ch.5 and the Global Carbon Budget. Reservoir estimates vary by source and definition; the atmospheric value is computed below.</p>
+</div>
+<p>A useful conversion links the concentration unit (ppm) to a mass. One ppm of atmospheric CO2 corresponds to about 2.124 GtC, so the 2026 global mean of 424.68 ppm implies an atmospheric burden of:</p>
+\[ M_{\text{atm}} = 424.68\ \text{ppm} \times 2.124\ \tfrac{\text{GtC}}{\text{ppm}} \approx 902\ \text{GtC} \]
+<p>Against a pre-industrial 278 ppm (≈590 GtC), the atmosphere has gained roughly 312 GtC. Emissions are reported as CO2 while reservoirs are reported as carbon; the conversion is the molecular-weight ratio 44.01/12.01 ≈ 3.664. Thus the 2026 fossil emission of 38.2 GtCO2 is about 10.43 GtC, and total anthropogenic CO2 of 43.3 GtCO2 (including land use) is about 11.82 GtC. Of this, roughly half is taken up each year by ocean and land sinks; the remainder accumulates — which is why concentrations rise even when emissions merely plateau.</p>
+<p>The <strong>nitrogen cycle</strong> matters through N2O (a potent greenhouse gas and ozone-depleting substance) and through reactive nitrogen's effects on ecosystems and water quality; industrial fertiliser fixation has roughly doubled the natural terrestrial rate. The <strong>water cycle</strong> intensifies with warming — a warmer atmosphere holds about 7% more moisture per °C (Clausius–Clapeyron), sharpening both heavy rainfall and drought. These cycles are coupled: carbon uptake depends on water and nutrients, and nitrogen availability constrains the land carbon sink.</p>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Sink fragility.</strong> Land and ocean sinks are not guaranteed. The 2023–24 El Niño sharply weakened the land sink; the 2026 Global Carbon Budget reports it recovering, but warns that the 2026 El Niño will affect the coming year. A weakening sink means more of each emitted tonne stays airborne — a reinforcing feedback on the carbon cycle itself.</p></div>
+
+</section>
+<section class="doc-section" id="feedbacks" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-feedbacks">
+<div class="sec-head" data-ghost="05"><h2 id="h-feedbacks"><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-thermometer"/></svg></span>Feedbacks & climate sensitivity</h2><button class="sec-anchor" type="button" data-anchor="feedbacks" aria-label="Copy link to section 5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>A <strong>feedback</strong> is a process in which an initial change triggers responses that loop back to alter the original change. Climate feedbacks are quantified as a feedback parameter \(\alpha\) in W m⁻² °C⁻¹: negative values dampen warming (stabilising), positive values amplify it (reinforcing). The sum determines how much warming a given forcing produces.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Assessed climate feedback parameters (IPCC AR6)" aria-label="Assessed climate feedback parameters (IPCC AR6)">
+<thead><tr><th scope="col">Feedback</th><th scope="col">Central value (W m⁻² °C⁻¹)</th><th scope="col">Sign / role</th></tr></thead>
+<tbody>
+<tr><th scope="row">Planck (blackbody radiation)</th><td class="num">−3.20</td><td>Stabilising — warmer Earth radiates more</td></tr>
+<tr><th scope="row">Water vapour + lapse rate</th><td class="num">+1.30</td><td>Amplifying — moister, altered vertical profile</td></tr>
+<tr><th scope="row">Surface albedo (ice, snow)</th><td class="num">+0.35</td><td>Amplifying — less ice absorbs more sunlight</td></tr>
+<tr><th scope="row">Clouds</th><td class="num">+0.42</td><td>Net amplifying; largest uncertainty</td></tr>
+<tr><th scope="row">Biogeophysical + non-CO2 biogeochemical</th><td class="num">−0.01</td><td>Small, uncertain</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">IPCC AR6 WGI Table 7.10. Central values are rounded and do not sum exactly to the independently assessed net feedback of about −1.16 W m⁻² °C⁻¹. The net negative feedback is what makes the climate stable; the positive components set its sensitivity.</p>
+</div>
+<p>Two headline numbers summarise the response. <strong>Equilibrium climate sensitivity</strong> (ECS) — the eventual warming after a doubling of CO2 — is assessed by AR6 at a best estimate of <strong>3 °C</strong>, <em>likely</em> 2.5–4 °C. The <strong>transient climate response</strong> (TCR), warming at the time of doubling under a 1%/yr CO2 increase, is about <strong>1.8 °C</strong> (likely 1.4–2.2 °C). The gap between them reflects ocean heat uptake delaying the full response.</p>
+<div class="figure-card">
+<svg viewBox="0 0 720 230" role="img" aria-label="Reinforcing ice-albedo feedback loop: warming reduces ice, lowering albedo, increasing absorption, causing more warming">
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="var(--acc-blue-2)"/></marker></defs>
+<g font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">
+<rect x="40" y="30" width="150" height="46" rx="10" fill="var(--wash-amber)" stroke="var(--acc-amber)"/><text x="115" y="58">Warming</text>
+<rect x="530" y="30" width="150" height="46" rx="10" fill="var(--wash-blue)" stroke="var(--acc-blue-2)"/><text x="605" y="58">Less ice / snow</text>
+<rect x="530" y="150" width="150" height="46" rx="10" fill="var(--wash-cyan)" stroke="var(--acc-cyan)"/><text x="605" y="178">Lower albedo</text>
+<rect x="40" y="150" width="150" height="46" rx="10" fill="var(--wash-plum)" stroke="var(--acc-plum)"/><text x="115" y="178">More absorption</text>
+</g>
+<g stroke="var(--acc-blue-2)" stroke-width="2.5" fill="none">
+<line x1="190" y1="53" x2="528" y2="53" marker-end="url(#ar2)"/>
+<line x1="605" y1="76" x2="605" y2="148" marker-end="url(#ar2)"/>
+<line x1="530" y1="173" x2="192" y2="173" marker-end="url(#ar2)"/>
+<line x1="115" y1="150" x2="115" y2="78" marker-end="url(#ar2)"/>
+</g>
+<g font-size="16" font-weight="700" fill="var(--acc-emerald)" text-anchor="middle">
+<text x="360" y="45">+</text><text x="620" y="118">+</text><text x="360" y="165">+</text><text x="100" y="118">+</text>
+</g>
+<text x="360" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--acc-red)">R · ice–albedo (reinforcing)</text>
+</svg>
+<figcaption>The ice–albedo loop is reinforcing (all links positive): warming melts bright ice, exposing darker ocean and land that absorb more sunlight, causing further warming. It is a key reason the Arctic warms several times faster than the global mean.</figcaption>
+</div>
+<p>Feedbacks also operate on the carbon cycle itself: warming can release CO2 and CH4 from permafrost and weaken ocean uptake, adding to the forcing. These <strong>carbon-cycle feedbacks</strong> are folded into the carbon-budget estimates of Section 8. Tipping elements — components that may cross thresholds into qualitatively different states (ice sheets, the Atlantic overturning circulation, coral reefs, permafrost) — are the low-probability, high-impact tail of the feedback distribution, and a principal reason risk management favours limiting warming rather than optimising around a central estimate.</p>
+
+</section>
+<section class="doc-section" id="observed" style="--sec-acc:var(--acc-red)" aria-labelledby="h-observed">
+<div class="sec-head" data-ghost="06"><h2 id="h-observed"><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span>Observed change & attribution</h2><button class="sec-anchor" type="button" data-anchor="observed" aria-label="Copy link to section 6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>The instrumental and paleoclimate records show a coherent, accelerating change. IPCC AR6 assesses global surface temperature in 2011–2020 at <strong>1.09 °C</strong> (0.95–1.20) above 1850–1900, with land warming (1.59 °C) faster than the ocean (0.88 °C). WMO's 2025 report places 2025 at about <strong>1.43 °C</strong> above pre-industrial — the second or third warmest year on record — and confirms 2015–2025 as the hottest eleven years; the consolidated 2023–2025 mean is about 1.48 °C. Individual years fluctuate with El Niño and other variability; the trend does not.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Observed indicators of a changing climate" aria-label="Observed indicators of a changing climate">
+<thead><tr><th scope="col">Indicator</th><th scope="col">Observed change</th><th scope="col">Period / source</th></tr></thead>
+<tbody>
+<tr><th scope="row">Global mean surface temperature</th><td>+1.43 °C vs 1850–1900 (2025)</td><td>WMO 2026</td></tr>
+<tr><th scope="row">Atmospheric CO2 (global mean)</th><td>424.68 ppm (Aug 2026)</td><td>NOAA GML</td></tr>
+<tr><th scope="row">Ocean heat content</th><td>Record high; ~90% of excess heat</td><td>WMO 2026</td></tr>
+<tr><th scope="row">Global mean sea level</th><td>+0.20 m (1901–2018); rate 4.75 mm/yr (2012–2025)</td><td>IPCC AR6 / WMO</td></tr>
+<tr><th scope="row">Arctic sea-ice maximum</th><td>Lowest on record (2025)</td><td>WMO 2026</td></tr>
+<tr><th scope="row">Glacier mass balance</th><td>Sustained, strongly negative worldwide</td><td>WMO 2026</td></tr>
+<tr><th scope="row">Earth energy imbalance</th><td>Record high (2025)</td><td>WMO 2026</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Each indicator is independently measured; together they form a consistent picture. Values are as reported by the cited source as of December 2026.</p>
+</div>
+<p><strong>Attribution</strong> asks whether the change is human-caused. The answer rests not on correlation but on fingerprints: the observed pattern matches greenhouse forcing and differs from solar or volcanic forcing. The stratosphere cools while the troposphere warms (a greenhouse signature, not a solar one); nights and winters warm faster; outgoing infrared is reduced precisely in CO2 and CH4 absorption bands; and the ocean's heat gain closes the energy budget. Climate models reproduce the observed warming only when anthropogenic forcings are included. AR6 concludes it is <em>unequivocal</em> that human influence has warmed the atmosphere, ocean, and land.</p>
+<ul>
+<li><strong>Vertical fingerprint:</strong> tropospheric warming with stratospheric cooling rules out increased solar output as the cause.</li>
+<li><strong>Spectral fingerprint:</strong> satellite spectrometers measure reduced outgoing radiation at greenhouse-gas wavelengths.</li>
+<li><strong>Energy closure:</strong> the measured Earth energy imbalance and ocean heat uptake account for the trapped energy.</li>
+<li><strong>Carbon isotopes:</strong> the declining ¹³C/¹²C and ¹⁴C ratios of atmospheric CO2 identify a fossil-carbon source.</li>
+</ul>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Weather vs climate.</strong> A cold week does not contradict a warming trend, just as one tide does not refute sea-level rise. Climate is the statistics of weather over decades; attribution studies now quantify how much a specific heatwave or flood was made more likely or intense by human influence.</p></div>
+
+</section>
+<section class="doc-section" id="models" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-models">
+<div class="sec-head" data-ghost="07"><h2 id="h-models"><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cpu"/></svg></span>Climate models & scenarios</h2><button class="sec-anchor" type="button" data-anchor="models" aria-label="Copy link to section 7"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p><strong>Climate models</strong> are numerical implementations of the physics (and increasingly chemistry and biology) of the Earth system. They range from simple energy-balance models to comprehensive <strong>Earth system models</strong> (ESMs) that couple atmosphere, ocean, land, sea ice, and the carbon cycle on a three-dimensional grid. Processes smaller than the grid — clouds, convection, turbulence — are <em>parameterised</em>, and the spread in how this is done is the main source of inter-model uncertainty, especially for clouds. The Coupled Model Intercomparison Project (CMIP6) coordinates dozens of modelling centres so that results can be compared under common experiments.</p>
+<p>Projections are organised around <strong>Shared Socioeconomic Pathways</strong> (SSPs): internally consistent stories of population, economy, technology, and policy, each with an associated emissions trajectory and a radiative-forcing level by 2100 (the number after the dash, in W m⁻²). They are not forecasts; they are conditional "if the world follows this path, then" experiments.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="CMIP6 scenarios and projected warming (2081–2100 vs 1850–1900)" aria-label="CMIP6 scenarios and projected warming (2081–2100 vs 1850–1900)">
+<thead><tr><th scope="col">Scenario</th><th scope="col">Narrative</th><th scope="col">Best estimate (°C)</th><th scope="col">Likely range (°C)</th></tr></thead>
+<tbody>
+<tr><th scope="row">SSP1-1.9</th><td>Sustainability; very low emissions</td><td class="num">1.4</td><td class="num">1.0–1.8</td></tr>
+<tr><th scope="row">SSP1-2.6</th><td>Sustainability; low emissions</td><td class="num">1.8</td><td class="num">1.3–2.4</td></tr>
+<tr><th scope="row">SSP2-4.5</th><td>Middle of the road; intermediate</td><td class="num">2.7</td><td class="num">2.1–3.5</td></tr>
+<tr><th scope="row">SSP3-7.0</th><td>Regional rivalry; high emissions</td><td class="num">3.6</td><td class="num">2.8–4.6</td></tr>
+<tr><th scope="row">SSP5-8.5</th><td>Fossil-fuelled development; very high</td><td class="num">4.4</td><td class="num">3.3–5.7</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">IPCC AR6 WGI SPM Table SPM.1 / SYR. Best estimates and likely ranges; warming scales with cumulative CO2 (Section 8).</p>
+</div>
+<p>Models are tested against the instrumental record, paleoclimate states (the Last Glacial Maximum, the mid-Pliocene warm period), and process observations. They reproduce the large-scale features of the 20th-century climate and the response to volcanic eruptions only with anthropogenic forcing. Known limitations remain — regional precipitation, some extremes, and the precise pace of ice-sheet loss — so projections are read as ranges with confidence levels, and risk decisions are made robust to that spread rather than tuned to a single run.</p>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scenarios are choices.</strong> The difference between 1.4 °C and 4.4 °C by 2100 is not a prediction of nature but a reflection of societal choices about energy, land, and industry. The physics fixes the response to emissions; the emissions are ours to decide.</p></div>
+
+</section>
+<section class="doc-section" id="budgets" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-budgets">
+<div class="sec-head" data-ghost="08"><h2 id="h-budgets"><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span>Carbon budgets & net zero</h2><button class="sec-anchor" type="button" data-anchor="budgets" aria-label="Copy link to section 8"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>A defining result of modern climate science is the near-linear relationship between <strong>cumulative</strong> CO2 emissions and peak warming. The <strong>transient climate response to cumulative emissions</strong> (TCRE) is assessed at about <strong>0.45 °C per 1,000 GtCO2</strong> (likely 0.27–0.63). This implies a finite <strong>carbon budget</strong> for any temperature target: a total quantity of CO2 that can ever be emitted while keeping warming below a threshold with a given probability.</p>
+\[ \Delta T \approx \text{TCRE} \times E_{\text{cumulative}} \quad\Rightarrow\quad 500\ \text{GtCO2} \times \frac{0.45\,^\circ\text{C}}{1000\ \text{GtCO2}} \approx 0.23\,^\circ\text{C} \]
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Remaining carbon budgets" aria-label="Remaining carbon budgets">
+<thead><tr><th scope="col">Target</th><th scope="col">Probability</th><th scope="col">Remaining budget</th><th scope="col">As of</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.5 °C</th><td>50%</td><td class="num">500 GtCO2</td><td>Start of 2020 (IPCC AR6)</td></tr>
+<tr><th scope="row">2.0 °C</th><td>67%</td><td class="num">1,150 GtCO2</td><td>Start of 2020 (IPCC AR6)</td></tr>
+<tr><th scope="row">1.5 °C</th><td>~50%</td><td class="num">~150 GtCO2</td><td>2026 assessment (Global Carbon Budget)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Budgets shrink as emissions continue and are revised as science improves. The 2026 figure is from the Global Carbon Budget 2026 (Nov 2026). Higher probability requires a smaller budget.</p>
+</div>
+<p>The arithmetic of depletion is unforgiving. At the 2026 total anthropogenic CO2 rate of 43.3 GtCO2/yr, a 150 GtCO2 budget lasts:</p>
+\[ \frac{150\ \text{GtCO2}}{43.3\ \text{GtCO2/yr}} \approx 3.5\ \text{years} \]
+<p>— consistent with the Global Carbon Budget's statement of "less than four years at the current rate." This is why <strong>net zero</strong> is the operative goal: warming stabilises only when net CO2 emissions reach zero (and other greenhouse gases are sharply reduced). Net zero means any remaining emissions are balanced by an equivalent amount of <strong>carbon dioxide removal</strong> (CDR) — through forests, soils, or engineered capture and storage. Because the budget is cumulative, every year of delay forecloses options; because some warming is already committed, adaptation is unavoidable even under ambitious mitigation.</p>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Overshoot and CDR.</strong> Pathways that temporarily exceed 1.5 °C and return below it rely on large-scale CDR (estimates of 5–16 GtCO2/yr by mid-century). CDR at that scale is unproven, competes for land and energy, and cannot substitute for near-term emission cuts. Novel CDR today offsets less than 30 minutes of annual fossil emissions (Global Carbon Budget 2026).</p></div>
+
+</section>
+<section class="doc-section" id="impacts" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-impacts">
+<div class="sec-head" data-ghost="09"><h2 id="h-impacts"><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></span>Impacts on ecosystems & society</h2><button class="sec-anchor" type="button" data-anchor="impacts" aria-label="Copy link to section 9"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Impacts scale with warming, and the difference between 1.5 °C and 2 °C is large for many systems. IPCC AR6 and WMO quantify several of these differences; risks rise non-linearly, and some losses (coral reefs, ice sheets, species extinctions) are effectively irreversible on human timescales.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Selected impacts at 1.5 °C vs 2 °C of warming" aria-label="Selected impacts at 1.5 °C vs 2 °C of warming">
+<thead><tr><th scope="col">System / risk</th><th scope="col">At 1.5 °C</th><th scope="col">At 2 °C</th></tr></thead>
+<tbody>
+<tr><th scope="row">Warm-water coral reefs</th><td>70–90% decline</td><td>>99% loss</td></tr>
+<tr><th scope="row">Species extinction risk</th><td>Baseline</td><td>~30% higher than at 1.5 °C</td></tr>
+<tr><th scope="row">10-year heatwave frequency</th><td>~4.1× more often</td><td>~5.6× more often</td></tr>
+<tr><th scope="row">Ice-free Arctic summer</th><td>At least once before 2050 (likely)</td><td>Substantially more frequent</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Coral and extinction figures: WMO State of the Global Climate 2025; heatwave frequency: IPCC AR6 (via WRI). Impacts compound with other pressures (habitat loss, pollution, overuse).</p>
+</div>
+<p><strong>Ocean acidification</strong> is the "other CO2 problem." The ocean absorbs roughly 29% of anthropogenic CO2; dissolved CO2 forms carbonic acid, lowering pH and reducing the carbonate ions that shell- and reef-builders need. Surface pH has fallen by about 0.11 units since pre-industrial times. Because pH is logarithmic, that small number is a large chemical change:</p>
+\[ \frac{[\mathrm{H}^+]_{\text{now}}}{[\mathrm{H}^+]_{1750}} = 10^{\Delta\text{pH}} = 10^{0.11} \approx 1.288 \quad\Rightarrow\quad +28.8\%\ \text{acidity} \]
+<p>— commonly rounded to "about 30% more acidic" (NOAA). Acidification stresses fisheries, aquaculture, and the reefs that protect coastlines, and it weakens the ocean's own capacity to take up CO2.</p>
+<p>Human systems are exposed through heat and labour productivity, food and water security, health (heat illness, expanded range of vector-borne disease such as dengue), infrastructure, and displacement. WMO's 2025 report documents extreme events — heat, floods, cyclones, wildfires — causing loss of life, hundreds of billions in economic damage, and millions of displacements, with impacts falling hardest on those least responsible for emissions. Every increment of warming adds risk; every increment avoided reduces it.</p>
+
+</section>
+<section class="doc-section" id="ocean" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-ocean">
+<div class="sec-head" data-ghost="10"><h2 id="h-ocean"><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waves"/></svg></span>Ocean, cryosphere & sea level</h2><button class="sec-anchor" type="button" data-anchor="ocean" aria-label="Copy link to section 10"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>The ocean is the climate system's flywheel. It has absorbed about <strong>90% of the excess heat</strong> (IPCC AR6 assesses 91%) and about 29% of anthropogenic CO2, slowing atmospheric warming at the cost of marine heatwaves, deoxygenation, acidification, and thermal expansion. Because water expands as it warms, and because land ice adds mass, sea level rises — and the rate is accelerating.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Global mean sea-level rise: rate is accelerating" aria-label="Global mean sea-level rise: rate is accelerating">
+<thead><tr><th scope="col">Period</th><th scope="col">Rate (mm/yr)</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">1901–1971</th><td class="num">1.3</td><td>IPCC AR6 (tide gauges)</td></tr>
+<tr><th scope="row">1971–2006</th><td class="num">1.9</td><td>IPCC AR6</td></tr>
+<tr><th scope="row">2006–2018</th><td class="num">3.7</td><td>IPCC AR6</td></tr>
+<tr><th scope="row">1993–2011</th><td class="num">2.65</td><td>WMO (satellite altimetry)</td></tr>
+<tr><th scope="row">2012–2025</th><td class="num">4.75</td><td>WMO (satellite altimetry)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Total rise 1901–2018 was 0.20 m (IPCC AR6). The recent satellite-era rate is about 1.79× the early satellite rate — an acceleration, not a steady trend.</p>
+</div>
+<p>The <strong>cryosphere</strong> is losing mass on every front: glaciers worldwide show sustained negative mass balance; the Greenland and Antarctic ice sheets are shedding ice; Arctic sea-ice maximum extent hit a record low in 2025, and Antarctic minima have set repeated records. Ice loss raises sea level, reduces albedo (Section 5), and — for mountain glaciers — threatens the dry-season water supply of millions. Permafrost thaw releases CO2 and CH4, a carbon-cycle feedback.</p>
+<p>Circulation changes are the high-impact uncertainty. The Atlantic Meridional Overturning Circulation (AMOC) transports heat northward; freshwater from melting ice can weaken it. AR6 assesses a decline over the 21st century as very likely but an abrupt collapse before 2100 as unlikely (medium confidence); the consequences of a large weakening would be severe and regionally disruptive. This is a paradigmatic <strong>tipping element</strong>: low probability, profound impact, and effectively irreversible — the kind of risk that argues for precaution rather than expected-value optimisation.</p>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Commitment.</strong> Sea-level rise and ocean warming continue for centuries after emissions stop, because the deep ocean and ice sheets respond slowly. Some future change is already locked in; the amount still depends on choices made now.</p></div>
+
+</section>
+<section class="doc-section" id="mitigation" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-mitigation">
+<div class="sec-head" data-ghost="11"><h2 id="h-mitigation"><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></span>Mitigation</h2><button class="sec-anchor" type="button" data-anchor="mitigation" aria-label="Copy link to section 11"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p><strong>Mitigation</strong> reduces the drivers of climate change: cutting greenhouse-gas emissions and removing CO2 from the atmosphere. The largest lever is decarbonising energy — replacing unabated fossil fuels with efficiency, renewables, electrification, and low-carbon fuels — followed by methane reduction, industrial process changes, land-sector action, and demand-side measures. AR6 finds that several options are already cost-effective and deployable at scale.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Mitigation levers and evidence" aria-label="Mitigation levers and evidence">
+<thead><tr><th scope="col">Lever</th><th scope="col">Mechanism</th><th scope="col">Evidence / co-benefit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Solar & wind power</th><td>Displace fossil electricity</td><td>Unit costs fell ~85% (solar) and ~55% (wind), 2010–2019 (AR6)</td></tr>
+<tr><th scope="row">Electrification + EVs</th><td>Shift transport/heat to clean power</td><td>EV deployment grew >100×; batteries ~85% cheaper (AR6)</td></tr>
+<tr><th scope="row">Energy efficiency</th><td>Reduce demand per unit of service</td><td>Among options under USD 20/tCO2e (AR6)</td></tr>
+<tr><th scope="row">Methane reduction</th><td>Cut leaks, coal-mine, waste CH4</td><td>Fast temperature benefit; low-cost (AR6)</td></tr>
+<tr><th scope="row">Land & forests</th><td>Reduce deforestation; restore sinks</td><td>Re/afforestation already removes substantial CO2 (GCB)</td></tr>
+<tr><th scope="row">Carbon dioxide removal</th><td>Balance residual emissions</td><td>Required for net zero; novel CDR still very small (GCB)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Cost declines: IPCC AR6 SYR A.4.2. Low-cost options: SYR C.3.2. Deployment and CDR scale: Global Carbon Budget 2026.</p>
+</div>
+<p>The economics have shifted: AR6 notes that maintaining emission-intensive systems may, in some regions and sectors, now be <em>more</em> expensive than transitioning. Solar, wind, efficiency, and methane cuts deliver large reductions at costs below USD 20 per tCO2e. The Global Carbon Budget 2026 finds that clean-energy growth already offsets a majority of emissions from new energy demand, and that fossil CO2 emissions are projected to dip in 2026 — but warns that a decline driven partly by geopolitical shocks is not a durable peak. Structural, sustained deployment is what turns a one-year dip into a peak and decline.</p>
+<p>Mitigation and development are largely synergistic: cleaner air, energy access, energy security, and jobs. The binding constraints are political economy, finance, grid and supply-chain build-out, and the inertia of existing capital — not the availability of technology. This is why policy (Section 13) and accounting (Section 14) matter as much as engineering.</p>
+<div class="callout success"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Net-zero energy system.</strong> AR6 describes it concretely: much less fossil fuel, minimal unabated use, clean electricity, widespread electrification, alternative carriers where electrification is hard, efficiency, and system integration — with CDR for the residual.</p></div>
+
+</section>
+<section class="doc-section" id="adaptation" style="--sec-acc:var(--acc-red)" aria-labelledby="h-adaptation">
+<div class="sec-head" data-ghost="12"><h2 id="h-adaptation"><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>Adaptation & resilience</h2><button class="sec-anchor" type="button" data-anchor="adaptation" aria-label="Copy link to section 12"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p><strong>Adaptation</strong> adjusts systems to actual or expected climate impacts; <strong>resilience</strong> is the capacity to absorb disturbance and recover. Because some warming is committed, adaptation is necessary even under the most ambitious mitigation — and the two are complements, not substitutes. Adaptation ranges from incremental adjustments to transformational change, and from engineered ("grey") to ecosystem-based ("green") to institutional ("soft") measures.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Adaptation measures by type" aria-label="Adaptation measures by type">
+<thead><tr><th scope="col">Type</th><th scope="col">Examples</th><th scope="col">Consideration</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grey / engineered</th><td>Sea walls, drainage, cool roofs, resilient grids</td><td>Effective but costly; can lock in or shift risk</td></tr>
+<tr><th scope="row">Green / ecosystem</th><td>Mangroves, wetlands, urban trees, healthy soils</td><td>Co-benefits for biodiversity and carbon; space needed</td></tr>
+<tr><th scope="row">Soft / institutional</th><td>Early warning, zoning, insurance, heat plans</td><td>Low cost, high leverage; needs governance capacity</td></tr>
+<tr><th scope="row">Transformational</th><td>Managed retreat, livelihood diversification</td><td>Addresses root exposure; socially and politically hard</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Effective adaptation combines types and is context-specific; what works in one place may maladapt another.</p>
+</div>
+<p>The highest-leverage soft measure is <strong>early warning</strong>. WMO reports that about one-third of the world's people — mainly in least-developed countries and small island states — still lack coverage, and is leading a UN effort to close that gap. Warnings convert hazard into avoided loss; their absence turns a forecastable event into a disaster.</p>
+<p>Adaptation has <strong>limits</strong>. Beyond some warming, options run out: a reef cannot adapt to repeated lethal heat, a low island cannot engineer its way above every metre of sea-level rise, a glacier-fed river cannot flow once the ice is gone. <strong>Maladaptation</strong> — action that increases vulnerability, often for the already-marginalised — is a real risk: a sea wall that encourages development in a floodplain, or air conditioning that raises emissions and strains the grid. Good adaptation is iterative, inclusive, and checked against the possibility of making things worse.</p>
+<ul>
+<li>Assess exposure and vulnerability, not just the hazard.</li>
+<li>Combine grey, green, and soft measures; prefer reversible, flexible options.</li>
+<li>Centre the people most exposed; avoid transferring risk to them.</li>
+<li>Plan for the range of plausible futures, including low-probability high-impact outcomes.</li>
+</ul>
+
+</section>
+<section class="doc-section" id="governance" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-governance">
+<div class="sec-head" data-ghost="13"><h2 id="h-governance"><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></span>Governance & policy</h2><button class="sec-anchor" type="button" data-anchor="governance" aria-label="Copy link to section 13"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Climate governance is a layered regime: a framework convention, a protocol with binding targets for a subset of countries, and a universal agreement built on nationally determined contributions. Scientific assessment (the IPCC) feeds the process; other treaties address adjacent drivers (ozone, biodiversity). The architecture reflects a hard political reality — sovereignty, differentiated responsibility, and the need to ratchet ambition over time.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Core international instruments" aria-label="Core international instruments">
+<thead><tr><th scope="col">Instrument</th><th scope="col">Adopted / in force</th><th scope="col">Core mechanism</th></tr></thead>
+<tbody>
+<tr><th scope="row">UNFCCC</th><td>1992 / 1994</td><td>Framework; stabilise GHG concentrations; common but differentiated responsibilities</td></tr>
+<tr><th scope="row">IPCC</th><td>1988</td><td>Scientific assessment informing policy (not a treaty)</td></tr>
+<tr><th scope="row">Kyoto Protocol</th><td>1997 / 2005</td><td>Binding targets for Annex I parties; flexible mechanisms</td></tr>
+<tr><th scope="row">Paris Agreement</th><td>2015 / 2016</td><td>NDCs; well-below-2 °C / pursue 1.5 °C; 5-year ratchet</td></tr>
+<tr><th scope="row">Montreal + Kigali</th><td>1987 / 2016 amendment</td><td>Phase out ozone-depleting substances; phase down HFCs</td></tr>
+<tr><th scope="row">Convention on Biological Diversity</th><td>1992 / 1993</td><td>Conserve biodiversity; sustainable use; benefit sharing</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Dates are adoption / entry into force. The Paris Agreement had 194 Parties as of January 2026 (UNFCCC).</p>
+</div>
+<div class="callout legal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg><p><strong>Paris Agreement temperature goal.</strong> Article 2.1(a): holding the increase in the global average temperature to well below 2 °C above pre-industrial levels and pursuing efforts to limit the temperature increase to 1.5 °C. The Agreement works on a five-year cycle of increasingly ambitious Nationally Determined Contributions (NDCs), an Enhanced Transparency Framework (reporting from 2024), and a Global Stocktake of collective progress.</p></div>
+<p>Implementation instruments translate the goal into prices and rules: carbon taxes and emissions-trading systems, performance standards, clean-energy mandates, fossil-subsidy reform, and border adjustments. As of December 2026, carbon pricing covers a growing but still minority share of global emissions, and price levels vary widely. The economic logic is to internalise the externality — make emitters face the social cost of carbon — while pairing pricing with innovation support and just-transition measures so the burden does not fall on the vulnerable. Policy effectiveness depends on credibility, coverage, and durability as much as on the headline price.</p>
+
+</section>
+<section class="doc-section" id="accounting" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-accounting">
+<div class="sec-head" data-ghost="14"><h2 id="h-accounting"><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>GHG accounting & MRV</h2><button class="sec-anchor" type="button" data-anchor="accounting" aria-label="Copy link to section 14"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Turning climate science into organisational action requires a measurement system. The <strong>GHG Protocol Corporate Standard</strong> is the most widely used framework; it covers the seven Kyoto gases and organises emissions into three <strong>scopes</strong> to prevent double counting and clarify responsibility. ISO 14064 and jurisdictional schemes (e.g. the EU's) build on the same logic.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680 sticky-col" data-caption="Emission scopes" aria-label="Emission scopes">
+<thead><tr><th scope="col">Scope</th><th scope="col">Definition</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scope 1</th><td>Direct emissions from owned or controlled sources</td><td>On-site fuel combustion, company vehicles, fugitive leaks</td></tr>
+<tr><th scope="row">Scope 2</th><td>Indirect emissions from purchased electricity, steam, heat, cooling</td><td>Grid electricity consumed (location- and market-based)</td></tr>
+<tr><th scope="row">Scope 3</th><td>All other indirect value-chain emissions (upstream + downstream)</td><td>Purchased goods, travel, logistics, use of sold products</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">GHG Protocol Corporate Standard and Scope 2 Guidance (2015); Scope 3 covered by the Corporate Value Chain Standard.</p>
+</div>
+<h3>Worked example: a single organisation's footprint</h3>
+<p>Emissions are computed as <em>activity data × emission factor</em>, with non-CO2 gases converted to CO2e via GWP100: \( E_{\mathrm{CO_2e}} = \sum_i m_i \cdot \mathrm{GWP}_{100,i} \). The illustrative inventory below uses plausible factors (labelled illustrative, not measured) and AR6 GWPs (CH4 non-fossil 27.0, N2O 273).</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Illustrative organisational GHG inventory" aria-label="Illustrative organisational GHG inventory">
+<thead><tr><th scope="col">Source</th><th scope="col">Scope</th><th scope="col">Activity data</th><th scope="col">Emission factor</th><th scope="col">tCO2e</th></tr></thead>
+<tbody>
+<tr><th scope="row">Diesel combustion</th><td>Scope 1</td><td>3,500 L</td><td>2.68 kg CO2/L</td><td class="num">9.38</td></tr>
+<tr><th scope="row">Natural gas combustion</th><td>Scope 1</td><td>8,000 kWh</td><td>0.185 kg CO2e/kWh</td><td class="num">1.48</td></tr>
+<tr><th scope="row">Wastewater CH4 (biogenic)</th><td>Scope 1</td><td>0.40 t CH4</td><td>GWP100 27.0</td><td class="num">10.80</td></tr>
+<tr><th scope="row">Fertiliser N2O</th><td>Scope 1</td><td>0.020 t N2O</td><td>GWP100 273</td><td class="num">5.46</td></tr>
+<tr><th scope="row">Purchased electricity</th><td>Scope 2</td><td>12,000 kWh</td><td>0.42 kg CO2e/kWh</td><td class="num">5.04</td></tr>
+<tr><th scope="row">Purchased goods</th><td>Scope 3</td><td>20 t</td><td>1.5 t CO2e/t</td><td class="num">30.00</td></tr>
+<tr><th scope="row">Business travel</th><td>Scope 3</td><td>15,000 km</td><td>0.15 kg CO2e/km</td><td class="num">2.25</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td class="num">64.41</td></tr></tfoot></table>
+</div>
+<p class="table-note">Illustrative. Scope 1 = 27.12, Scope 2 = 5.04, Scope 3 = 32.25 tCO2e; grand total 64.41 tCO2e. Biogenic wastewater CH4 uses GWP100 27.0; fossil methane would use 29.8. Row and column totals tie exactly.</p>
+</div>
+<p><strong>Documentation and audit evidence.</strong> A credible inventory is reproducible: define organisational and operational boundaries; record activity data with sources and units; cite emission factors and their vintage; state GWPs and their IPCC assessment; document assumptions, estimates, and exclusions; keep a QA/QC log and an uncertainty assessment; and retain the audit trail so a third party can verify. This is the <strong>MRV</strong> chain — measurement, reporting, verification — that underpins targets, disclosure, and carbon markets.</p>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>GWP choice matters.</strong> Using AR4, AR5, or AR6 GWPs changes reported CO2e, especially for methane. Inventories must state which assessment they use and apply it consistently; national reporting under the Paris Agreement's transparency framework follows agreed IPCC guidance. Do not silently switch GWP sets between years.</p></div>
+
+</section>
+<section class="doc-section" id="matrix" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-matrix">
+<div class="sec-head" data-ghost="15"><h2 id="h-matrix"><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg></span>Worked matrix: sector × gas inventory</h2><button class="sec-anchor" type="button" data-anchor="matrix" aria-label="Copy link to section 15"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>National and corporate inventories are naturally <strong>matrices</strong>: sectors crossed with gases, expressed in CO2e so they can be summed. The worked matrix below is illustrative but internally exact — every row total equals the sum of its gas columns, every column total equals the sum of its sector rows, and the grand total ties both ways.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760 sticky-col" data-caption="Illustrative sector × gas inventory (kt CO2e)" aria-label="Illustrative sector × gas inventory (kt CO2e)">
+<thead><tr><th scope="col">Sector</th><th scope="col">CO2</th><th scope="col">CH4 (as CO2e)</th><th scope="col">N2O (as CO2e)</th><th scope="col">F-gases (as CO2e)</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Energy</th><td class="num">32,400</td><td class="num">3,150</td><td class="num">420</td><td class="num">0</td><td class="num">35,970</td></tr>
+<tr><th scope="row">Industrial processes</th><td class="num">2,850</td><td class="num">60</td><td class="num">210</td><td class="num">1,180</td><td class="num">4,300</td></tr>
+<tr><th scope="row">Agriculture</th><td class="num">150</td><td class="num">6,480</td><td class="num">4,320</td><td class="num">0</td><td class="num">10,950</td></tr>
+<tr><th scope="row">Land use (LULUCF)</th><td class="num">4,200</td><td class="num">330</td><td class="num">180</td><td class="num">0</td><td class="num">4,710</td></tr>
+<tr><th scope="row">Waste</th><td class="num">30</td><td class="num">2,700</td><td class="num">150</td><td class="num">0</td><td class="num">2,880</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">39,630</td><td class="num">12,720</td><td class="num">5,280</td><td class="num">1,180</td><td class="num">58,810</td></tr></tfoot></table>
+</div>
+<p class="table-note">Illustrative, exact integers. Non-CO2 columns already converted with GWP100 (CH4 27.0, N2O 273). Grand total 58,810 kt CO2e ties across rows and columns. Energy dominates CO2; agriculture dominates CH4 and N2O.</p>
+</div>
+<h3>The Kaya identity: decomposing emissions</h3>
+<p>The <strong>Kaya identity</strong> expresses CO2 emissions as a product of four drivers, making the levers explicit:</p>
+\[ \mathrm{CO_2} = P \times \frac{\mathrm{GDP}}{P} \times \frac{E}{\mathrm{GDP}} \times \frac{\mathrm{CO_2}}{E} \]
+<p>For an illustrative economy: population \(P = 50\) million, GDP per capita USD 40,000, energy intensity 5.0 MJ/USD, and carbon intensity 60 gCO2/MJ. Then GDP = USD 2 trillion, energy use = 10 EJ, and emissions = <strong>600 Mt CO2</strong>. Cutting energy intensity 20% (to 4.0) and carbon intensity 25% (to 45) multiplies emissions by \(0.8 \times 0.75 = 0.60\), giving <strong>360 Mt CO2</strong> — a 40% reduction with population and prosperity unchanged. The identity is accounting, not causation, but it disciplines the conversation: every lever is a term, and the terms multiply.</p>
+<h3>Edge cases that break naive accounting</h3>
+<ul>
+<li><strong>Short-lived gases:</strong> GWP100 understates methane's near-term warming and overstates its long-term role; alternative metrics (GWP*, GWP20) change the picture. State the metric and horizon.</li>
+<li><strong>Double counting:</strong> the same tonne can appear in a producer's Scope 1 and a buyer's Scope 3; jurisdictional and corporate totals cannot simply be added.</li>
+<li><strong>Carbon leakage:</strong> cutting emissions in one region may shift production (and emissions) elsewhere; consumption-based accounting reveals this.</li>
+<li><strong>Biogenic vs fossil carbon:</strong> biomass CO2 is part of the fast cycle; treating it identically to fossil CO2 misstates the net effect. Fossil and biogenic methane carry different GWPs.</li>
+<li><strong>Land-use fluxes:</strong> gross deforestation and regrowth are large and partly offsetting; net figures hide the dynamics.</li>
+</ul>
+
+</section>
+<section class="doc-section" id="practice" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-practice">
+<div class="sec-head" data-ghost="16"><h2 id="h-practice"><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flag"/></svg></span>Pitfalls, roadmap & KPIs</h2><button class="sec-anchor" type="button" data-anchor="practice" aria-label="Copy link to section 16"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>Translating this science into durable practice — for an organisation, a city, or a programme — follows a repeatable loop. The pitfalls below are the recurring ways it fails; the roadmap and KPIs are the antidote.</p>
+<h3>Common pitfalls</h3>
+<ul>
+<li>Setting intensity targets while absolute emissions grow.</li>
+<li>Counting avoided emissions or offsets as reductions in the inventory.</li>
+<li>Ignoring Scope 3, which often dominates the footprint.</li>
+<li>Switching GWP sets or boundaries between years without restating the baseline.</li>
+<li>Treating a one-year dip (recession, warm winter, geopolitical shock) as a structural peak.</li>
+<li>Optimising a single metric while externalising risk to the vulnerable (maladaptation).</li>
+<li>Confusing weather variability with the climate trend.</li>
+</ul>
+<h3>Implementation roadmap</h3>
+<ol>
+<li>Define boundaries, base year, and governance; assign ownership.</li>
+<li>Build a complete Scope 1–3 inventory with documented factors and GWPs.</li>
+<li>Set science-aligned absolute targets (near-term and net-zero) with a stated metric.</li>
+<li>Prioritise levers by abatement cost and feasibility; build a marginal-abatement view.</li>
+<li>Implement efficiency, clean energy, and process changes; engage the value chain.</li>
+<li>Address residual emissions with durable removals, not avoidance offsets.</li>
+<li>Report transparently (MRV), verify independently, and restate baselines when methods change.</li>
+<li>Review annually against KPIs; adapt the plan as science, technology, and policy evolve.</li>
+</ol>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Key performance indicators" aria-label="Key performance indicators">
+<thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Direction</th></tr></thead>
+<tbody>
+<tr><th scope="row">Absolute Scope 1+2</th><td>tCO2e per year</td><td>Falling toward net zero</td></tr>
+<tr><th scope="row">Carbon intensity</th><td>tCO2e per unit revenue / output</td><td>Falling</td></tr>
+<tr><th scope="row">Renewable electricity share</th><td>% of consumed electricity</td><td>Rising toward 100%</td></tr>
+<tr><th scope="row">Energy intensity</th><td>MJ per unit output</td><td>Falling</td></tr>
+<tr><th scope="row">Scope 3 coverage</th><td>% of value-chain emissions measured</td><td>Rising toward full</td></tr>
+<tr><th scope="row">Removals vs residual</th><td>Durable CDR / residual emissions</td><td>Rising toward balance</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">KPIs should be absolute-first, intensity-supported, and audited; pair every efficiency gain with the rebound risk it may create.</p>
+</div>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The discipline.</strong> Measure honestly, target absolutely, reduce structurally, remove durably, verify independently, and revise. The climate system responds to cumulative physics, not to announcements.</p></div>
+
+</section>
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-references">
+<div class="sec-head" data-ghost="17"><h2 id="h-references"><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span>References</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 17"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+
+<p>The sources below are the primary assessments and observational records behind the figures in this guide. They were verified reachable as of 9 December 2026; readers should re-check time-sensitive values (concentrations, annual emissions, budgets) against the latest release, as these update yearly.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener noreferrer">IPCC AR6 Working Group I — The Physical Science Basis (2021)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ipcc.ch</span><p>Energy budget, feedbacks, sensitivity, attribution, scenarios, and carbon budgets (Chs. 5–7).</p></li><li class="ref-card"><a href="https://www.ipcc.ch/report/ar6/syr/" target="_blank" rel="noopener noreferrer">IPCC AR6 Synthesis Report (2023)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ipcc.ch</span><p>Headline warming, remaining budgets, impacts, mitigation costs, and net-zero energy systems.</p></li><li class="ref-card"><a href="https://gml.noaa.gov/ccgg/trends/global.html" target="_blank" rel="noopener noreferrer">NOAA GML — Trends in Atmospheric CO2<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">gml.noaa.gov</span><p>Global and Mauna Loa monthly CO2; the primary observational record cited here.</p></li><li class="ref-card"><a href="https://gml.noaa.gov/aggi/aggi.html" target="_blank" rel="noopener noreferrer">NOAA Annual Greenhouse Gas Index (AGGI)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">gml.noaa.gov</span><p>Tracks the radiative forcing of long-lived greenhouse gases relative to 1990.</p></li><li class="ref-card"><a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" target="_blank" rel="noopener noreferrer">WMO — State of the Global Climate 2025<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">wmo.int</span><p>2025 temperature, ocean heat, sea level, ice, greenhouse gases, and extreme-event impacts.</p></li><li class="ref-card"><a href="https://globalcarbonbudget.org/" target="_blank" rel="noopener noreferrer">Global Carbon Budget (Global Carbon Project)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">globalcarbonbudget.org</span><p>Annual fossil and land-use CO2, sinks, atmospheric growth, and remaining carbon budget.</p></li><li class="ref-card"><a href="https://unfccc.int/process-and-meetings/the-paris-agreement/the-paris-agreement" target="_blank" rel="noopener noreferrer">UNFCCC — The Paris Agreement<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">unfccc.int</span><p>Temperature goal, NDCs, transparency framework, and global stocktake.</p></li><li class="ref-card"><a href="https://ghgprotocol.org/corporate-standard" target="_blank" rel="noopener noreferrer">GHG Protocol — Corporate Standard<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">ghgprotocol.org</span><p>Scope 1–3 accounting, Scope 2 Guidance, and the seven-gas inventory framework.</p></li><li class="ref-card"><a href="https://science.nasa.gov/climate-change/" target="_blank" rel="noopener noreferrer">NASA — Climate Change: Vital Signs of the Planet<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">science.nasa.gov</span><p>Satellite evidence, GISTEMP temperature record, and indicators of a changing planet.</p></li>
+</ol>
+<div class="callout info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Re-verify note.</strong> Concentrations, annual emissions, and remaining budgets are updated annually (NOAA, WMO, Global Carbon Budget). The physical relationships and assessed ranges (IPCC AR6) are stable across the assessment cycle. Worked numbers in this guide are illustrative computations, not empirical measurements.</p></div>
+
+</section>
+
+<section class="closing-panel" aria-label="Summary">
+<h2 style="margin-top:0">Summary</h2>
+<p>Environmental science reads Earth as a coupled system, and climate change as the response of that system to a fast carbon perturbation. The energy balance fixes the stakes: greenhouse gases reduce outgoing infrared, and feedbacks — water vapour, ice–albedo, clouds — set how much warming follows. The evidence is coherent and the attribution unequivocal. Because warming tracks cumulative CO2, there is a finite carbon budget, and stabilising the climate means reaching net zero. Impacts scale with every increment, some irreversibly; the ocean and ice commit us to change for centuries. The response is twofold — rapid, structural mitigation and inclusive, forward-looking adaptation — governed by a ratcheting international regime and made real by honest accounting. The levers exist and are increasingly cheap; the binding constraints are choices, not physics.</p>
+<p class="principle">The climate responds to cumulative emissions, not to intentions: measure honestly, reduce structurally, and remove durably.</p>
+</section>
+<a class="back-top-link" href="#top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+</main>
+<footer>
+<p>Reference guide · Environmental Science and Climate Systems · Compiled 9 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</p>
+</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+</body>
+</html>

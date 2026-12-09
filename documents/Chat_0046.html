@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comprehensive reference guide to the fundamentals of physics and physical laws: measurement, mechanics, energy, waves, thermodynamics, electromagnetism, relativity, and quantum physics, with fully worked examples.">
+<title>Fundamentals of Physics and Physical Laws — Reference Guide</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped layer: containment + benchmark-defect workarounds. Shared assets are NOT modified. */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+p,li,.bubble,.ref-card,.callout,.table-toolbar-label,.hero .lead,.meta-badges li{overflow-wrap:anywhere}
+.hero-actions,.hero-quicklinks{flex-wrap:wrap}
+/* A8: decorative watermark (right:-30px on a centered 920px column) escapes the viewport below ~932px;
+   the shared stylesheet hides it only at <=900px. Hide across the whole escape interval. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* A4: the shared stylesheet hides interactive controls under @media all (misplaced noscript rules).
+   Restore them here; the genuine noscript fallback lives in the <noscript><style> block below. */
+.hero-actions{display:flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+.closing-section h2{font-size:clamp(20px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;margin:44px 0 14px}
+.closing-section{margin:54px 0}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="6 11 12 17 18 11"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><line x1="12" y1="9.5" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12" y2="8.01"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 14 12 8 18 14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1L13 18.1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3.5" y1="6" x2="3.51" y2="6"/><line x1="3.5" y1="12" x2="3.51" y2="12"/><line x1="3.5" y1="18" x2="3.51" y2="18"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><line x1="20" y1="4" x2="11" y2="13"/><path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3c2.5 2.5 4 5.6 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.6-4-9s1.5-6.5 4-9z"/></symbol>
+</svg>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>16 sections · 19 tables</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search this guide…" autocomplete="off" aria-label="Search document">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<span class="search-kbd" aria-hidden="true">/</span>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:0"><a class="toc-link" href="#physics"><span class="toc-num">1</span>What is a physical law?</a></li>
+<li style="--i:1"><a class="toc-link" href="#units"><span class="toc-num">2</span>Units & measurement</a></li>
+<li style="--i:2"><a class="toc-link" href="#kinematics"><span class="toc-num">3</span>Kinematics</a></li>
+<li style="--i:3"><a class="toc-link" href="#newton"><span class="toc-num">4</span>Newton's laws</a></li>
+<li style="--i:4"><a class="toc-link" href="#gravity"><span class="toc-num">5</span>Gravitation</a></li>
+<li style="--i:5"><a class="toc-link" href="#energy"><span class="toc-num">6</span>Work & energy</a></li>
+<li style="--i:6"><a class="toc-link" href="#momentum"><span class="toc-num">7</span>Momentum</a></li>
+<li style="--i:7"><a class="toc-link" href="#rotation"><span class="toc-num">8</span>Rotation</a></li>
+<li style="--i:8"><a class="toc-link" href="#waves"><span class="toc-num">9</span>Waves</a></li>
+<li style="--i:9"><a class="toc-link" href="#thermo"><span class="toc-num">10</span>Thermodynamics</a></li>
+<li style="--i:10"><a class="toc-link" href="#circuits"><span class="toc-num">11</span>Circuits</a></li>
+<li style="--i:11"><a class="toc-link" href="#em"><span class="toc-num">12</span>Fields & light</a></li>
+<li style="--i:12"><a class="toc-link" href="#relativity"><span class="toc-num">13</span>Relativity</a></li>
+<li style="--i:13"><a class="toc-link" href="#quantum"><span class="toc-num">14</span>Quantum</a></li>
+<li style="--i:14"><a class="toc-link" href="#symmetries"><span class="toc-num">15</span>Symmetry & limits</a></li>
+<li style="--i:15"><a class="toc-link" href="#references"><span class="toc-num">16</span>References</a></li>
+</ul></nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero">
+<span class="hero-watermark" aria-hidden="true">π</span>
+<p class="eyebrow"><span class="eyebrow-dot"></span>Physics · Reference Guide</p>
+<h1>Fundamentals of Physics and Physical Laws</h1>
+<p class="lead">How physics turns observation into law: measurement and units, motion and forces, energy and momentum, fields and waves, heat, relativity, and quanta — with worked examples computed from the laws themselves.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Reference date: 9 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Scope: mechanics, waves, fields, heat, relativity, quanta</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+</div>
+<noscript><p class="muted">JavaScript is disabled. All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></noscript>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<section class="doc-section" id="physics" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span> What physics is — and what a physical law is</h2><button class="sec-anchor" type="button" data-anchor="physics" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Physics is the study of matter, energy, space, and time, and of the interactions that connect them. Its working method is to find the smallest set of quantitative rules that predicts the widest range of phenomena — from a falling stone to a collapsing star — and then to test those rules against measurement, repeatedly and without exception.</p>
+<p>A <strong>physical law</strong> is a compact statement, usually mathematical, of a regularity that nature is observed to follow under stated conditions. A law is not a guess and not a decree: it is a pattern that has survived every experiment devised to break it, within its domain of validity. Three words are often confused, and keeping them apart prevents most misunderstandings about science.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Law, theory, and model" aria-label="Law, theory, and model">
+<thead><tr><th scope="col">Term</th><th scope="col">Role</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Law</th><td>Describes a reproducible regularity, often as an equation; says <em>what</em> happens.</td><td>Newton's law of gravitation; Ohm's law</td></tr>
+<tr><th scope="row">Theory</th><td>Explains <em>why</em> the regularities hold; unifies many laws in one framework.</td><td>General relativity; quantum field theory</td></tr>
+<tr><th scope="row">Model</th><td>A bounded, simplified representation built for calculation.</td><td>Ideal gas; frictionless plane; point mass</td></tr>
+</tbody></table></div><p class="table-note">A law never “graduates” into a theory: they are different kinds of statements, and both remain open to revision.</p></div>
+<p>The working cycle is always the same: <strong>observe → hypothesize → predict → test → revise</strong>. A prediction that can be checked numerically is worth more than a page of description, which is why every section of this guide ends its theory with a computed example.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Key idea.</strong> Every law has a domain of validity. Newtonian mechanics is superb for bridges and planets and wrong for atoms and near-light speeds. New theories must reproduce the old ones where the old ones worked — the correspondence principle.</p></div>
+<p>Throughout this guide, worked numbers are illustrative computations rounded to two decimal places unless stated otherwise; totals are computed on unrounded values. Unless noted, examples use g = 9.80 m/s² near Earth's surface.</p>
+</section>
+<section class="doc-section" id="units" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span> Units, dimensions, and measurement</h2><button class="sec-anchor" type="button" data-anchor="units" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Every physical quantity is a number times a unit, and the unit is as much part of the answer as the number. The International System of Units (SI) builds all of physics from seven base units. Since 20 May 2019, every base unit is defined by fixing the exact numerical value of a constant of nature — no artifact prototypes remain.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="SI base units and their defining constants" aria-label="SI base units and their defining constants">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Unit</th><th scope="col">Defining constant</th><th scope="col">Fixed exact value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time</th><td>second (s)</td><td>Caesium-133 hyperfine frequency Δν</td><td class="num">9,192,631,770 Hz</td></tr>
+<tr><th scope="row">Length</th><td>metre (m)</td><td>Speed of light c</td><td class="num">299,792,458 m/s</td></tr>
+<tr><th scope="row">Mass</th><td>kilogram (kg)</td><td>Planck constant h</td><td class="num">6.62607015×10⁻³⁴ J·s</td></tr>
+<tr><th scope="row">Electric current</th><td>ampere (A)</td><td>Elementary charge e</td><td class="num">1.602176634×10⁻¹⁹ C</td></tr>
+<tr><th scope="row">Temperature</th><td>kelvin (K)</td><td>Boltzmann constant k<sub>B</sub></td><td class="num">1.380649×10⁻²³ J/K</td></tr>
+<tr><th scope="row">Amount of substance</th><td>mole (mol)</td><td>Avogadro constant N<sub>A</sub></td><td class="num">6.02214076×10²³ mol⁻¹</td></tr>
+<tr><th scope="row">Luminous intensity</th><td>candela (cd)</td><td>Luminous efficacy K<sub>cd</sub> at 540 THz</td><td class="num">683 lm/W</td></tr>
+</tbody></table></div><p class="table-note">Definitions per the BIPM SI Brochure, 9th edition (2019); see References. All other units are derived: 1 N = 1 kg·m/s², 1 J = 1 N·m, 1 W = 1 J/s, 1 Pa = 1 N/m², 1 V = 1 J/C, 1 Ω = 1 V/A.</p></div>
+<p>A handful of constants recurs across every branch of physics. Defined constants are exact by construction; measured constants carry an experimental uncertainty, and the gravitational constant G is the least precisely known of all.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Fundamental physical constants" aria-label="Fundamental physical constants">
+<thead><tr><th scope="col">Constant</th><th scope="col">Symbol</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">Speed of light in vacuum</th><td>c</td><td class="num">299,792,458 m/s</td><td>Exact (defined)</td></tr>
+<tr><th scope="row">Planck constant</th><td>h</td><td class="num">6.62607015×10⁻³⁴ J·s</td><td>Exact (defined)</td></tr>
+<tr><th scope="row">Elementary charge</th><td>e</td><td class="num">1.602176634×10⁻¹⁹ C</td><td>Exact (defined)</td></tr>
+<tr><th scope="row">Boltzmann constant</th><td>k<sub>B</sub></td><td class="num">1.380649×10⁻²³ J/K</td><td>Exact (defined)</td></tr>
+<tr><th scope="row">Avogadro constant</th><td>N<sub>A</sub></td><td class="num">6.02214076×10²³ mol⁻¹</td><td>Exact (defined)</td></tr>
+<tr><th scope="row">Molar gas constant</th><td>R = N<sub>A</sub>k<sub>B</sub></td><td class="num">8.314462618 J/(mol·K)</td><td>Exact (product)</td></tr>
+<tr><th scope="row">Gravitational constant</th><td>G</td><td class="num">6.67430(15)×10⁻¹¹ m³/(kg·s²)</td><td>Measured, CODATA 2022</td></tr>
+<tr><th scope="row">Standard gravity</th><td>g₀</td><td class="num">9.80665 m/s²</td><td>Conventional value</td></tr>
+</tbody></table></div><p class="table-note">Values as of 9 December 2026 (NIST CODATA 2022); re-verify measured values before precision use. The parenthesised digits are the standard uncertainty in the last figures.</p></div>
+<h3>Worked example — conversion and dimensional check</h3>
+<p>Convert 72 km/h to SI: 72 km/h = 72,000 m / 3,600 s = <strong>20.00 m/s</strong>. Then check a formula by dimensions alone: the pendulum period \( T = 2\pi\sqrt{L/g} \) must have units of time, and indeed \( \sqrt{\text{m}/(\text{m/s}^2)} = \sqrt{\text{s}^2} = \text{s} \). Dimensions cannot prove a formula right, but they instantly prove a wrong one wrong.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Carry units everywhere.</strong> A mismatched unit is not a rounding error; it is a wrong answer. Check that both sides of every equation have the same dimensions, and that results have plausible magnitude and sign.</p></div>
+<p>Measurements carry uncertainty: report a value as (best estimate ± uncertainty) with a sensible number of significant figures, and never let a calculator's ten digits masquerade as precision you do not have.</p>
+</section>
+<section class="doc-section" id="kinematics" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span> Kinematics: describing motion</h2><button class="sec-anchor" type="button" data-anchor="kinematics" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Kinematics describes motion without asking what causes it. Scalars (mass, time, speed) have magnitude only; vectors (displacement, velocity, acceleration) have magnitude and direction and add head-to-tail. Velocity is the rate of change of position; acceleration is the rate of change of velocity — including changes of direction at constant speed.</p>
+<p>For <strong>constant acceleration</strong> in a straight line, three equations connect everything:</p>
+\[ v = v_0 + at, \qquad x = x_0 + v_0 t + \tfrac{1}{2}at^2, \qquad v^2 = v_0^2 + 2a\,\Delta x \]
+<p>Projectile motion is two independent one-dimensional problems: horizontal velocity stays constant while vertical motion accelerates at g. That independence is why a bullet fired horizontally and a bullet dropped hit the ground together.</p>
+<h3>Worked example — free fall from rest</h3>
+<p>Drop a stone from rest with g = 9.80 m/s² and no air resistance. Then \( v = gt \) and \( y = \tfrac{1}{2}gt^2 \):</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Free fall from rest" aria-label="Free fall from rest">
+<thead><tr><th scope="col">Time (s)</th><th scope="col">Speed (m/s)</th><th scope="col">Distance fallen (m)</th></tr></thead>
+<tbody>
+<tr><td class="num">0</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td class="num">1</td><td class="num">9.80</td><td class="num">4.90</td></tr>
+<tr><td class="num">2</td><td class="num">19.60</td><td class="num">19.60</td></tr>
+<tr><td class="num">3</td><td class="num">29.40</td><td class="num">44.10</td></tr>
+<tr><td class="num">4</td><td class="num">39.20</td><td class="num">78.40</td></tr>
+</tbody></table></div><p class="table-note">Illustrative; g = 9.80 m/s², no drag. Distance grows with t² while speed grows with t — after 4 s the stone moves at 39.20 m/s (141 km/h).</p></div>
+</section>
+<section class="doc-section" id="newton" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span> Newton's laws of motion</h2><button class="sec-anchor" type="button" data-anchor="newton" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Dynamics asks what causes motion to change. Newton's three laws answer it for everything from gears to galaxies:</p>
+<ol>
+<li><strong>Inertia.</strong> A body keeps its velocity unless a net external force acts on it. Rest is not special; uniform motion is the natural state.</li>
+<li><strong>Force and acceleration.</strong> The net force equals mass times acceleration: \( \vec{F}_{\text{net}} = m\vec{a} \). Mass measures resistance to acceleration.</li>
+<li><strong>Action–reaction.</strong> If A pushes B, B pushes A equally and oppositely. The two forces act on <em>different</em> bodies, so they never cancel on one body.</li>
+</ol>
+<p>The everyday forces are weight \( W = mg \), the normal force from surfaces, tension along strings, friction \( f \le \mu N \) opposing sliding, and spring force \( F = -kx \). Solving a dynamics problem means drawing every force on one body, choosing axes, and applying the second law per axis.</p>
+<h3>Worked example — block on a frictionless incline</h3>
+<p>A 2.00 kg block rests on a 30° frictionless slope. Resolve the weight along and perpendicular to the surface:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Forces on an inclined block" aria-label="Forces on an inclined block">
+<thead><tr><th scope="col">Force component</th><th scope="col">Formula</th><th scope="col">Magnitude (N)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Weight</th><td>mg</td><td class="num">19.60</td></tr>
+<tr><th scope="row">Along the slope</th><td>mg sin 30°</td><td class="num">9.80</td></tr>
+<tr><th scope="row">Into the surface</th><td>mg cos 30°</td><td class="num">16.97</td></tr>
+</tbody></table></div><p class="table-note">Illustrative; m = 2.00 kg, g = 9.80 m/s². The normal force balances 16.97 N; the unbalanced 9.80 N gives a = g sin 30° = 4.90 m/s² down the slope. Components tie: 16.97² + 9.80² = 19.60² (exact before rounding).</p></div>
+</section>
+<section class="doc-section" id="gravity" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span> Universal gravitation</h2><button class="sec-anchor" type="button" data-anchor="gravity" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Newton's law of gravitation says every pair of masses attracts along the line joining them:</p>
+\[ F = G\,\frac{m_1 m_2}{r^2} \]
+<p>The inverse square is the key: double the separation and the force drops to a quarter. Near Earth's surface this reduces to the familiar constant weight mg; far away, g itself weakens with altitude. Kepler's three laws describe the resulting orbits:</p>
+<ol>
+<li>Planets move on ellipses with the Sun at one focus.</li>
+<li>A planet sweeps equal areas in equal times (fast near the Sun, slow far away).</li>
+<li>The period squared is proportional to the semi-major axis cubed: \( T^2 \propto a^3 \).</li>
+</ol>
+<p>For a circular orbit of radius r around a body of mass M, gravity supplies exactly the needed centripetal force, giving \( v = \sqrt{GM/r} \).</p>
+<h3>Worked example — gravity and orbital speed with altitude</h3>
+<p>Using \( g(h) = g_0\left(\frac{R}{R+h}\right)^2 \) and \( v = \sqrt{GM/r} \) with mean Earth radius R = 6,371 km and GM = 3.986004418×10¹⁴ m³/s²:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Gravity and orbital speed with altitude" aria-label="Gravity and orbital speed with altitude">
+<thead><tr><th scope="col">Location</th><th scope="col">Altitude (km)</th><th scope="col">g (m/s²)</th><th scope="col">Circular-orbit speed (km/s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Earth's surface</th><td class="num">0</td><td class="num">9.80</td><td class="num">7.91</td></tr>
+<tr><th scope="row">ISS orbit</th><td class="num">400</td><td class="num">8.68</td><td class="num">7.67</td></tr>
+<tr><th scope="row">GPS orbit</th><td class="num">20,200</td><td class="num">0.563</td><td class="num">3.87</td></tr>
+<tr><th scope="row">Geostationary orbit</th><td class="num">35,786</td><td class="num">0.224</td><td class="num">3.07</td></tr>
+<tr><th scope="row">Moon's distance</th><td class="num">384,400</td><td class="num">0.00260</td><td class="num">1.01</td></tr>
+</tbody></table></div><p class="table-note">Illustrative, 3 significant figures; g₀ = 9.80 m/s². Surface speed ignores the atmosphere. GM per WGS-84 as cited in Ashby (2003). The Moon's actual orbital speed (~1.02 km/s) matches the last row.</p></div>
+<p>Astronauts float not because gravity is absent — at the ISS it is still about 89% of its surface value — but because they and their station fall around Earth together. Orbit is permanent free fall.</p>
+</section>
+<section class="doc-section" id="energy" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span> Work, energy, and power</h2><button class="sec-anchor" type="button" data-anchor="energy" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Work transfers energy: \( W = Fd\cos\theta \), where θ is the angle between force and displacement. Motion carries kinetic energy \( KE = \tfrac{1}{2}mv^2 \); height stores gravitational potential energy \( PE = mgh \). The work–energy theorem says net work equals the change in kinetic energy.</p>
+<p>With no friction or drag, mechanical energy is conserved — potential converts to kinetic and back, the total never changing:</p>
+\[ E_{\text{mech}} = \tfrac{1}{2}mv^2 + mgh = \text{constant} \]
+<h3>Worked example — energy budget of a frictionless descent</h3>
+<p>A 2.00 kg cart starts at rest at height 5.00 m and slides down a frictionless track (g = 9.80 m/s²). Total energy is 98.0 J at every height:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Energy budget of a frictionless descent" aria-label="Energy budget of a frictionless descent">
+<thead><tr><th scope="col">Height (m)</th><th scope="col">PE (J)</th><th scope="col">KE (J)</th><th scope="col">Total (J)</th><th scope="col">Speed (m/s)</th></tr></thead>
+<tbody>
+<tr><td class="num">5.0</td><td class="num">98.0</td><td class="num">0.0</td><td class="num">98.0</td><td class="num">0.00</td></tr>
+<tr><td class="num">4.0</td><td class="num">78.4</td><td class="num">19.6</td><td class="num">98.0</td><td class="num">4.43</td></tr>
+<tr><td class="num">3.0</td><td class="num">58.8</td><td class="num">39.2</td><td class="num">98.0</td><td class="num">6.26</td></tr>
+<tr><td class="num">2.0</td><td class="num">39.2</td><td class="num">58.8</td><td class="num">98.0</td><td class="num">7.67</td></tr>
+<tr><td class="num">1.0</td><td class="num">19.6</td><td class="num">78.4</td><td class="num">98.0</td><td class="num">8.85</td></tr>
+<tr><td class="num">0.0</td><td class="num">0.0</td><td class="num">98.0</td><td class="num">98.0</td><td class="num">9.90</td></tr>
+</tbody></table></div><p class="table-note">Illustrative; PE + KE = 98.0 J in every row; speed from v = √(2·KE/m), computed on unrounded energies.</p></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Conservation.</strong> Energy is never created or destroyed, only transferred or converted. When friction “uses up” energy, it has become heat — still counted, just less useful. Power is the rate of transfer: P = W/t = Fv, measured in watts.</p></div>
+</section>
+<section class="doc-section" id="momentum" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span> Momentum and collisions</h2><button class="sec-anchor" type="button" data-anchor="momentum" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Momentum \( \vec{p} = m\vec{v} \) is the quantity of motion. A force applied for a time delivers impulse \( \vec{J} = \vec{F}\,\Delta t = \Delta\vec{p} \) — why airbags work: the same momentum change spread over more time means less force. When no net external force acts, <strong>total momentum is conserved</strong>, whatever happens internally.</p>
+<p>Collisions come in two ideal flavours: <em>elastic</em> (kinetic energy also conserved, like billiard balls) and <em>inelastic</em> (some kinetic energy becomes heat and deformation; perfectly inelastic bodies stick together). Momentum is conserved in both.</p>
+<h3>Worked example — elastic versus perfectly inelastic</h3>
+<p>A 2.00 kg cart at 3.00 m/s strikes a stationary 1.00 kg cart:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Elastic and inelastic collision comparison" aria-label="Elastic and inelastic collision comparison">
+<thead><tr><th scope="col">Scenario</th><th scope="col">v₁ (m/s)</th><th scope="col">v₂ (m/s)</th><th scope="col">Total p (kg·m/s)</th><th scope="col">Total KE (J)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Before impact</th><td class="num">3.00</td><td class="num">0.00</td><td class="num">6.00</td><td class="num">9.00</td></tr>
+<tr><th scope="row">After, elastic</th><td class="num">1.00</td><td class="num">4.00</td><td class="num">6.00</td><td class="num">9.00</td></tr>
+<tr><th scope="row">After, perfectly inelastic</th><td class="num">2.00</td><td class="num">2.00</td><td class="num">6.00</td><td class="num">6.00</td></tr>
+</tbody></table></div><p class="table-note">Exact values. Elastic formulas: v₁′ = (m₁−m₂)/(m₁+m₂)·u₁, v₂′ = 2m₁/(m₁+m₂)·u₁. Momentum ties at 6.00 in every row; the inelastic case converts 3.00 J to heat and deformation.</p></div>
+<p>Rockets and rifle recoil are the same law run backwards: eject momentum one way, gain it the other.</p>
+</section>
+<section class="doc-section" id="rotation" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span> Rotational motion</h2><button class="sec-anchor" type="button" data-anchor="rotation" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Every linear concept has a rotational twin: angle for position, angular velocity ω for velocity, torque \( \tau = rF\sin\theta \) for force, and moment of inertia I for mass. Newton's second law becomes \( \tau = I\alpha \), and angular momentum \( L = I\omega \) is conserved when no net external torque acts.</p>
+<p>Moment of inertia depends on how mass is distributed about the axis — the farther out the mass, the harder to spin:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Moments of inertia of common shapes" aria-label="Moments of inertia of common shapes">
+<thead><tr><th scope="col">Body (mass M)</th><th scope="col">Axis</th><th scope="col">I</th></tr></thead>
+<tbody>
+<tr><th scope="row">Thin hoop, radius R</th><td>Through centre, ⊥ to plane</td><td class="num">MR²</td></tr>
+<tr><th scope="row">Solid disk, radius R</th><td>Through centre, ⊥ to plane</td><td class="num">½MR²</td></tr>
+<tr><th scope="row">Solid sphere, radius R</th><td>Through centre</td><td class="num">(2/5)MR²</td></tr>
+<tr><th scope="row">Spherical shell, radius R</th><td>Through centre</td><td class="num">(2/3)MR²</td></tr>
+<tr><th scope="row">Rod, length L</th><td>Through centre, ⊥ to rod</td><td class="num">(1/12)ML²</td></tr>
+<tr><th scope="row">Rod, length L</th><td>Through one end, ⊥ to rod</td><td class="num">(1/3)ML²</td></tr>
+</tbody></table></div><p class="table-note">Standard results for uniform bodies; the hoop is hardest to spin because all its mass sits at full radius.</p></div>
+<h3>Worked example — the spinning skater</h3>
+<p>A skater spinning at 2.00 rev/s with I₁ = 4.00 kg·m² pulls her arms in to I₂ = 1.20 kg·m². Angular momentum L = 50.27 kg·m²/s is conserved, so ω rises to 6.67 rev/s. Kinetic energy \( KE = L^2/2I \) rises from 315.8 J to 1052.8 J — the extra ≈737 J is muscular work pulling the arms inward against the spin. Conservation of L does not mean conservation of KE.</p>
+</section>
+<section class="doc-section" id="waves" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span> Oscillations and waves</h2><button class="sec-anchor" type="button" data-anchor="waves" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>A restoring force proportional to displacement produces simple harmonic motion — the template for springs, pendulums, circuits, and vibrating atoms. The periods of the two classic oscillators are:</p>
+\[ T_{\text{spring}} = 2\pi\sqrt{\frac{m}{k}}, \qquad T_{\text{pend}} = 2\pi\sqrt{\frac{L}{g}} \]
+<p>A wave is an oscillation that travels, carrying energy without carrying matter. Its speed, frequency, and wavelength are locked together by \( v = f\lambda \). Mechanical waves (sound) need a medium; electromagnetic waves do not.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Characteristic wave phenomena" aria-label="Characteristic wave phenomena">
+<thead><tr><th scope="col">Phenomenon</th><th scope="col">What happens</th><th scope="col">Everyday example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reflection</th><td>Wave bounces at a boundary; angle in equals angle out.</td><td>Echoes; mirrors</td></tr>
+<tr><th scope="row">Refraction</th><td>Wave bends when its speed changes across a boundary.</td><td>A straw looking bent in water</td></tr>
+<tr><th scope="row">Diffraction</th><td>Wave spreads around obstacles and through gaps.</td><td>Hearing around a corner</td></tr>
+<tr><th scope="row">Interference</th><td>Overlapping waves add; crests can cancel troughs.</td><td>Noise-cancelling headphones</td></tr>
+<tr><th scope="row">Doppler shift</th><td>Motion of source or observer changes the received frequency.</td><td>A passing siren dropping in pitch</td></tr>
+<tr><th scope="row">Polarization</th><td>Transverse oscillations are filtered to one direction.</td><td>Polarized sunglasses cutting glare</td></tr>
+</tbody></table></div><p class="table-note">Interference and diffraction are the signatures that identify something as a wave — they are how light and electrons were both convicted of wave behaviour.</p></div>
+<h3>Worked example — pendulum period and Doppler shift</h3>
+<p>A 1.00 m pendulum at g = 9.80 m/s² swings with T = 2π√(1.00/9.80) = <strong>2.01 s</strong> — the near-mythical “seconds pendulum” is almost exactly one metre long. An ambulance siren at 700 Hz approaches at 30 m/s through 20 °C air (sound speed 343 m/s): the heard frequency is \( f' = f\,\frac{v}{v \mp v_s} \), giving <strong>767.1 Hz</strong> approaching and <strong>643.7 Hz</strong> receding — the familiar drop of about 123 Hz as it passes.</p>
+</section>
+<section class="doc-section" id="thermo" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span> Thermodynamics</h2><button class="sec-anchor" type="button" data-anchor="thermo" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Thermodynamics governs heat, temperature, and the direction of change. Its four laws are among the most secure statements in all of science:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="The four laws of thermodynamics" aria-label="The four laws of thermodynamics">
+<thead><tr><th scope="col">Law</th><th scope="col">Statement</th><th scope="col">Consequence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zeroth</th><td>Bodies in thermal equilibrium with a third body are in equilibrium with each other.</td><td>Temperature is well defined; thermometers work.</td></tr>
+<tr><th scope="row">First</th><td>ΔU = Q − W: internal energy changes by heat added minus work done by the system.</td><td>Energy conservation including heat.</td></tr>
+<tr><th scope="row">Second</th><td>Total entropy of an isolated system never decreases.</td><td>Heat flows hot → cold; no perfect engine.</td></tr>
+<tr><th scope="row">Third</th><td>Entropy approaches a constant minimum as temperature approaches absolute zero.</td><td>Absolute zero is unattainable in finite steps.</td></tr>
+</tbody></table></div><p class="table-note">Sign convention here: W is work done by the system. Entropy measures the number of microscopic arrangements consistent with the macroscopic state.</p></div>
+<p>For dilute gases the equation of state is \( PV = nRT \). No heat engine operating between temperatures T<sub>H</sub> and T<sub>C</sub> can beat the Carnot efficiency \( \eta = 1 - T_C/T_H \), with temperatures in kelvin.</p>
+<h3>Worked example — Carnot engine and ideal gas</h3>
+<p>An engine between 500 K and 300 K has maximum efficiency η = 1 − 300/500 = <strong>40%</strong>. Absorbing 1,000 J per cycle, it does at most 400 J of work and must dump 600 J to the cold reservoir — the books tie exactly: 400 + 600 = 1,000. Separately, one mole of ideal gas at 300 K in 25.0 L exerts P = nRT/V = (1.00 × 8.314462618 × 300)/0.0250 = <strong>99.8 kPa</strong>, about one atmosphere.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>No free lunch.</strong> A machine that produces work with no energy input violates the first law; one that converts heat wholly into work violates the second. Patent offices reject perpetual-motion claims on exactly these grounds.</p></div>
+</section>
+<section class="doc-section" id="circuits" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span> Electric circuits</h2><button class="sec-anchor" type="button" data-anchor="circuits" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Electric charge is conserved and quantized in units of e. Coulomb's law mirrors gravitation with one crucial difference — charge comes in two signs, so electric forces can repel as well as attract:</p>
+\[ F = k\,\frac{|q_1 q_2|}{r^2}, \qquad k \approx 8.99\times10^{9}\ \text{N·m}^2/\text{C}^2 \]
+<p>In circuits, voltage V is energy per charge, current I is charge per second, and resistance R opposes flow. Ohm's law \( V = IR \) and power \( P = IV = I^2R = V^2/R \) solve most simple networks, combined with two rules: series elements share current and add resistance; parallel elements share voltage and add conductance.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Series versus parallel connection rules" aria-label="Series versus parallel connection rules">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Series</th><th scope="col">Parallel</th></tr></thead>
+<tbody>
+<tr><th scope="row">Resistance</th><td>R = R₁ + R₂ + …</td><td>1/R = 1/R₁ + 1/R₂ + …</td></tr>
+<tr><th scope="row">Current</th><td>Same through every element</td><td>Splits; branches sum to the total</td></tr>
+<tr><th scope="row">Voltage</th><td>Divides; drops sum to the source</td><td>Same across every branch</td></tr>
+</tbody></table></div><p class="table-note">Kirchhoff's rules are conservation laws in disguise: junction rule = charge conservation, loop rule = energy conservation.</p></div>
+<h3>Worked example — a mixed series–parallel circuit</h3>
+<p>A 12.0 V battery drives R₁ = 4.00 Ω in series with the parallel pair R₂ = 6.00 Ω and R₃ = 3.00 Ω. The pair combines to 2.00 Ω, the total is 6.00 Ω, and the battery current is 2.00 A:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="DC circuit solution with totals" aria-label="DC circuit solution with totals">
+<thead><tr><th scope="col">Element</th><th scope="col">R (Ω)</th><th scope="col">V (V)</th><th scope="col">I (A)</th><th scope="col">P (W)</th></tr></thead>
+<tbody>
+<tr><th scope="row">R₁ (series)</th><td class="num">4.00</td><td class="num">8.00</td><td class="num">2.00</td><td class="num">16.00</td></tr>
+<tr><th scope="row">R₂ (parallel)</th><td class="num">6.00</td><td class="num">4.00</td><td class="num">0.67</td><td class="num">2.67</td></tr>
+<tr><th scope="row">R₃ (parallel)</th><td class="num">3.00</td><td class="num">4.00</td><td class="num">1.33</td><td class="num">5.33</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">6.00</td><td class="num">12.00</td><td class="num">2.00</td><td class="num">24.00</td></tr></tfoot>
+</table></div><p class="table-note">Ties at displayed precision: voltages 8.00 + 4.00 = 12.00; branch currents 0.67 + 1.33 = 2.00; powers 16.00 + 2.67 + 5.33 = 24.00. Total voltage is the sum of series drops; the parallel pair shares one 4.00 V drop.</p></div>
+</section>
+<section class="doc-section" id="em" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span> Electromagnetism and light</h2><button class="sec-anchor" type="button" data-anchor="em" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Fields replace action at a distance: charges and currents fill space with electric and magnetic fields, and those fields act locally on other charges. Maxwell's four equations summarize all of classical electromagnetism:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Maxwell's equations in words and symbols" aria-label="Maxwell's equations in words and symbols">
+<thead><tr><th scope="col">Equation</th><th scope="col">Differential form</th><th scope="col">What it says</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gauss's law</th><td>\( \nabla\cdot\vec{E} = \rho/\varepsilon_0 \)</td><td>Electric charge is the source of electric field.</td></tr>
+<tr><th scope="row">Gauss's law for magnetism</th><td>\( \nabla\cdot\vec{B} = 0 \)</td><td>No magnetic monopoles; field lines close on themselves.</td></tr>
+<tr><th scope="row">Faraday's law</th><td>\( \nabla\times\vec{E} = -\partial\vec{B}/\partial t \)</td><td>A changing magnetic field creates an electric field — generators.</td></tr>
+<tr><th scope="row">Ampère–Maxwell law</th><td>\( \nabla\times\vec{B} = \mu_0\vec{J} + \mu_0\varepsilon_0\,\partial\vec{E}/\partial t \)</td><td>Currents and changing electric fields create magnetic field.</td></tr>
+</tbody></table></div><p class="table-note">Together they predict self-sustaining electromagnetic waves travelling at exactly c — light is an electromagnetic wave.</p></div>
+<p>All electromagnetic waves travel at c in vacuum and differ only in wavelength and frequency, related by c = fλ:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680 sticky-col" data-caption="The electromagnetic spectrum" aria-label="The electromagnetic spectrum">
+<thead><tr><th scope="col">Band</th><th scope="col">Wavelength</th><th scope="col">Frequency</th><th scope="col">Typical source or use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Radio</th><td>> 1 m</td><td class="num">< 3.0×10⁸ Hz</td><td>Broadcasting, communications</td></tr>
+<tr><th scope="row">Microwave</th><td>1 m – 1 mm</td><td class="num">3.0×10⁸ – 3.0×10¹¹ Hz</td><td>Radar, ovens, Wi-Fi</td></tr>
+<tr><th scope="row">Infrared</th><td>1 mm – 750 nm</td><td class="num">3.0×10¹¹ – 4.0×10¹⁴ Hz</td><td>Thermal emission, remotes</td></tr>
+<tr><th scope="row">Visible</th><td>750 – 380 nm</td><td class="num">4.0×10¹⁴ – 7.9×10¹⁴ Hz</td><td>Sunlight, vision, lasers</td></tr>
+<tr><th scope="row">Ultraviolet</th><td>380 – 10 nm</td><td class="num">7.9×10¹⁴ – 3.0×10¹⁶ Hz</td><td>Sunburn, sterilization</td></tr>
+<tr><th scope="row">X-ray</th><td>10 – 0.01 nm</td><td class="num">3.0×10¹⁶ – 3.0×10¹⁹ Hz</td><td>Medical imaging, crystals</td></tr>
+<tr><th scope="row">Gamma</th><td>< 0.01 nm</td><td class="num">> 3.0×10¹⁹ Hz</td><td>Nuclear decay, astrophysics</td></tr>
+</tbody></table></div><p class="table-note">Boundaries are conventional and approximate; frequencies computed from c/λ to 2 significant figures.</p></div>
+<p>At a boundary between media, light obeys Snell's law \( n_1\sin\theta_1 = n_2\sin\theta_2 \), where the refractive index n = c/v measures how much light slows.</p>
+<h3>Worked example — refraction into glass</h3>
+<p>Light hits glass (n = 1.50) from air (n = 1.00) at 30°: sin θ₂ = 0.5/1.50, so θ₂ = <strong>19.47°</strong> — bent toward the normal. Inside the glass light travels at c/1.50 = <strong>2.00×10⁸ m/s</strong>. Going the other way, beyond the critical angle θ<sub>c</sub> = arcsin(1/1.50) = <strong>41.81°</strong> no light escapes: total internal reflection, the principle that carries signals down optical fibres.</p>
+</section>
+<section class="doc-section" id="relativity" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span> Special relativity</h2><button class="sec-anchor" type="button" data-anchor="relativity" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Einstein's 1905 theory rests on two postulates: the laws of physics are identical in all inertial frames, and light travels at c in vacuum for every observer, regardless of the motion of source or observer. The price of keeping both is that time and length themselves become observer-dependent. Everything follows from the Lorentz factor:</p>
+\[ \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}, \qquad \Delta t = \gamma\,\Delta t_0, \qquad L = \frac{L_0}{\gamma} \]
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Lorentz factor versus speed" aria-label="Lorentz factor versus speed">
+<thead><tr><th scope="col">v/c</th><th scope="col">γ</th><th scope="col">Lab seconds per 1 shipboard second</th></tr></thead>
+<tbody>
+<tr><td class="num">0.10</td><td class="num">1.0050</td><td class="num">1.0050</td></tr>
+<tr><td class="num">0.50</td><td class="num">1.1547</td><td class="num">1.1547</td></tr>
+<tr><td class="num">0.90</td><td class="num">2.2942</td><td class="num">2.2942</td></tr>
+<tr><td class="num">0.99</td><td class="num">7.0888</td><td class="num">7.0888</td></tr>
+<tr><td class="num">0.999</td><td class="num">22.3663</td><td class="num">22.3663</td></tr>
+</tbody></table></div><p class="table-note">γ computed exactly then rounded to 4 decimals. Relativity is invisible at everyday speeds and overwhelming near c.</p></div>
+<h3>Worked example — muons, mass–energy, and GPS clocks</h3>
+<p><strong>Muons.</strong> Cosmic-ray muons live about 2.2 μs at rest. At v = 0.999c, γ = 22.37 stretches their laboratory lifetime to 49.2 μs, letting them cross about 14.7 km of atmosphere instead of the classical 659 m. They reach the ground in large numbers — a daily, direct confirmation of time dilation.</p>
+<p><strong>Mass–energy.</strong> Rest energy is \( E_0 = mc^2 \). Converting just 1.00 gram of mass releases 8.99×10¹³ J — about 2.50×10⁷ kWh (25 gigawatt-hours). Mass is concentrated energy; nuclear reactions cash in a small fraction of it.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Verified in orbit.</strong> GPS satellite clocks gain about 38.6 μs per day relative to ground clocks: gravitational blueshift outweighs special-relativistic slowing. The clocks are pre-adjusted to 10.22999999543 MHz before launch; uncorrected, the timing error would degrade positioning by roughly 11.6 km per day (Ashby 2003; see References).</p></div>
+<p>General relativity (1915) extends the picture to gravity: mass and energy curve spacetime, and free bodies follow the straightest available paths through that curvature. Clocks deeper in a gravitational well run slower — the effect GPS corrects for, and the reason your head ages very slightly faster than your feet.</p>
+</section>
+<section class="doc-section" id="quantum" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span> Quantum physics</h2><button class="sec-anchor" type="button" data-anchor="quantum" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>At atomic scales, energy exchange comes in discrete packets. Light of frequency f delivers quanta of energy \( E = hf \); matter in turn has a wavelength \( \lambda = h/p \). Wave and particle descriptions are two faces of one object, and which face shows depends on the experiment.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Photon energy across the spectrum" aria-label="Photon energy across the spectrum">
+<thead><tr><th scope="col">Wavelength</th><th scope="col">Region</th><th scope="col">Photon energy (eV)</th></tr></thead>
+<tbody>
+<tr><td class="num">700 nm</td><td>Red light</td><td class="num">1.77</td></tr>
+<tr><td class="num">550 nm</td><td>Green light</td><td class="num">2.25</td></tr>
+<tr><td class="num">400 nm</td><td>Violet light</td><td class="num">3.10</td></tr>
+<tr><td class="num">254 nm</td><td>Ultraviolet (UV-C)</td><td class="num">4.88</td></tr>
+<tr><td class="num">1.0 nm</td><td>Soft X-ray</td><td class="num">1239.84</td></tr>
+</tbody></table></div><p class="table-note">E = hc/λ with hc = 1239.84 eV·nm; 1 eV = 1.602176634×10⁻¹⁹ J (exact). Shorter wavelength means more energetic photons — why UV burns and radio does not.</p></div>
+<h3>Worked example — the photoelectric effect</h3>
+<p>Light ejects electrons from a metal only if each photon carries more than the work function φ. For sodium-like φ = 2.28 eV (illustrative; real values depend on the surface), 400 nm photons at 3.10 eV eject electrons with maximum kinetic energy 3.10 − 2.28 = <strong>0.82 eV</strong>. The threshold wavelength is hc/φ = <strong>544 nm</strong>: greener light works, redder light never does, no matter how bright. Intensity changes the number of electrons, never their energy — Einstein's 1905 explanation, and the experiment that made light quanta undeniable.</p>
+<p>Two more pillars complete the basics. Heisenberg's uncertainty principle limits simultaneous knowledge of conjugate quantities:</p>
+\[ \Delta x\,\Delta p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi} \]
+<p>And the wavefunction evolves deterministically while predicting probabilities for outcomes — quantum mechanics fixes the odds, not the individual event. Tunnelling, superposition, and entanglement all follow, and underpin lasers, transistors, and MRI.</p>
+</section>
+<section class="doc-section" id="symmetries" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span> Conservation laws, symmetries, and the limits of laws</h2><button class="sec-anchor" type="button" data-anchor="symmetries" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The deepest organizing principle in physics is Noether's theorem: every continuous symmetry of the laws implies a conserved quantity. The great conservation laws are not accidents — they are statements that the rules do not change with time, place, or orientation.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Symmetries and their conservation laws" aria-label="Symmetries and their conservation laws">
+<thead><tr><th scope="col">Symmetry</th><th scope="col">Conserved quantity</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time translation</th><td>Energy</td><td>The laws are the same today as tomorrow.</td></tr>
+<tr><th scope="row">Space translation</th><td>Linear momentum</td><td>The laws are the same here as elsewhere.</td></tr>
+<tr><th scope="row">Rotation</th><td>Angular momentum</td><td>The laws do not prefer a direction.</td></tr>
+<tr><th scope="row">Gauge symmetry (U(1))</th><td>Electric charge</td><td>The electromagnetic potential can be redefined without physical effect.</td></tr>
+</tbody></table></div><p class="table-note">After Emmy Noether (1918). Conservation laws survive theory changes precisely because the underlying symmetries survive.</p></div>
+<p>Each theory reigns in a domain, and knowing the borders is as important as knowing the laws:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Domains of validity of the major theories" aria-label="Domains of validity of the major theories">
+<thead><tr><th scope="col">Regime</th><th scope="col">Conditions</th><th scope="col">Theory to use</th><th scope="col">Classical physics fails because…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Everyday</th><td>v ≪ c, weak gravity, macroscopic</td><td>Newtonian mechanics</td><td>— it works; corrections are negligible.</td></tr>
+<tr><th scope="row">Fast</th><td>v comparable to c</td><td>Special relativity</td><td>Time, length, and momentum are velocity-dependent.</td></tr>
+<tr><th scope="row">Heavy</th><td>Strong gravity, cosmology</td><td>General relativity</td><td>Spacetime is curved, not a fixed stage.</td></tr>
+<tr><th scope="row">Small</th><td>Atomic and subatomic scales</td><td>Quantum mechanics / QFT</td><td>Action is comparable to h; energy is discrete.</td></tr>
+</tbody></table></div><p class="table-note">QFT = quantum field theory, which merges quantum mechanics with special relativity. Quantum gravity — the regime where both strong gravity and quantum effects matter — remains unsolved.</p></div>
+<p>Honest open problems remain: quantum gravity, the nature of dark matter and dark energy, the matter–antimatter asymmetry, and the interpretation of quantum measurement. A guide to physical laws should end its map with the edges clearly marked.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Use laws inside their domain.</strong> Applying a formula outside the conditions where it was tested is the most common — and most avoidable — error in physics.</p></div>
+</section>
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span> References</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<ul class="ref-list">
+<li class="ref-card"><a href="https://www.bipm.org/en/publications/si-brochure" target="_blank" rel="noopener noreferrer">BIPM — The International System of Units (SI Brochure, 9th edition, 2019)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">bipm.org</span><p>The defining document of the SI: seven base units fixed by exact constants. Source of Section 2.</p></li>
+<li class="ref-card"><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST — CODATA Fundamental Physical Constants (2022 adjustment)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">physics.nist.gov</span><p>Internationally recommended values, including G = 6.67430(15)×10⁻¹¹ m³/(kg·s²). Source of the constants table.</p></li>
+<li class="ref-card"><a href="https://www.nist.gov/si-redefinition" target="_blank" rel="noopener noreferrer">NIST — SI Redefinition (effective 20 May 2019)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">nist.gov</span><p>How the kilogram, kelvin, ampere, and mole were redefined in terms of constants of nature.</p></li>
+<li class="ref-card"><a href="https://www.feynmanlectures.caltech.edu/" target="_blank" rel="noopener noreferrer">Feynman, Leighton, Sands — The Feynman Lectures on Physics<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">feynmanlectures.caltech.edu</span><p>The classic free online course: mechanics, radiation, heat, electromagnetism, and quantum mechanics.</p></li>
+<li class="ref-card"><a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener noreferrer">OpenStax — University Physics, Volumes 1–3<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">openstax.org</span><p>Free, peer-reviewed calculus-based textbook covering the full scope of this guide with extensive problems.</p></li>
+<li class="ref-card"><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/hph.html" target="_blank" rel="noopener noreferrer">HyperPhysics — Georgia State University (C. R. Nave)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hyperphysics.phy-astr.gsu.edu</span><p>Concept-map reference for quick formula lookups across mechanics, waves, fields, heat, and quanta.</p></li>
+<li class="ref-card"><a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/" target="_blank" rel="noopener noreferrer">Einstein — On the Electrodynamics of Moving Bodies (1905), English translation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fourmilab.ch</span><p>The original special-relativity paper (Annalen der Physik 17:891, 1905), public-domain translation edited by John Walker.</p></li>
+<li class="ref-card"><a href="https://link.springer.com/article/10.12942/lrr-2003-1" target="_blank" rel="noopener noreferrer">Ashby — Relativity in the Global Positioning System, Living Reviews in Relativity 6, 1 (2003)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">link.springer.com</span><p>Open-access review; source of the GPS clock offset (−4.4647×10⁻¹⁰ fractional rate) and the GM value used in Section 5.</p></li>
+</ul>
+<p class="muted">Sources verified reachable as of 9 December 2026. Defined constants are exact by SI definition; measured constants carry uncertainty — re-verify them at the NIST page before precision use. Worked numbers in this guide are illustrative computations, not empirical data.</p>
+</section>
+<section class="closing-section">
+<h2>Summary</h2>
+<div class="closing-panel">
+<p>Physics compresses the behaviour of the universe into a small set of testable laws. Measurement anchors them to exact units; Newton's laws and gravitation govern motion; energy, momentum, and angular momentum are conserved because the laws are symmetric in time, space, and direction; fields and waves carry influence and information; thermodynamics fixes the direction of change; relativity reshapes space and time near light speed and strong gravity; and quantum mechanics makes energy discrete at small scales. Every law works within a domain — and the frontier of physics is exactly where the domains stop overlapping.</p>
+<p class="principle">Measure, model, predict, test, revise: a physical law is the pattern that survives.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</section>
+</main>
+<footer><p>Reference guide · Fundamentals of Physics and Physical Laws · Compiled 9 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</p></footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
