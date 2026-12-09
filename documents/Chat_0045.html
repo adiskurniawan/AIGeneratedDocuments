@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Design & Data Management — Reference Guide</title>
+<meta name="description" content="A comprehensive English reference guide to database design and data management: modeling, normalization, SQL, indexes, transactions, NoSQL, quality, governance, security, privacy, recovery, analytics, and operations.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style id="pageScopedStyles">
+/* Page-scoped layer only. Shared assets are reused unmodified. */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+@media screen{
+/* A4 workaround: the shared stylesheet hides these controls under @media all;
+restore them for JS-capable browsing. The real no-JS rules live in <noscript> below. */
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.hero-actions{display:flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+}
+/* A8 workaround: right:-30px decor on a centered 920px column escapes the viewport
+below ~980px; the shared hide breakpoint is 900px, so hide across the whole interval. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* Containment: long tokens wrap; flex children may shrink. */
+.doc-section p,.doc-section li,.callout p,.ref-card,.ref-card a,.table-toolbar-label,.bubble,.figure figcaption{overflow-wrap:anywhere}
+.toc-toprow>*,.hero-actions,.hero-quicklinks{min-width:0}
+/* Code blocks (the shared stylesheet has no pre/code presentation). */
+.code-shell{margin:18px 0;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface);overflow:hidden;max-width:100%}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px solid var(--cell-line);background:var(--surface-2);font:600 10.5px/1.3 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+pre.code-block{margin:0;padding:13px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);tab-size:4}
+pre.code-block code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0}
+.doc-section :not(pre)>code{font-family:var(--font-mono);font-size:.86em;background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+/* Figures scroll inside their own boundary, like tables. */
+.figure{margin:18px 0;padding:14px 16px 12px;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figure svg{display:block;width:100%;min-width:560px;max-width:760px;height:auto;margin:0 auto}
+.figure figcaption{margin:10px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+/* Table totals rows. */
+.doc-table tfoot :is(td,th){background:var(--th-bg);font-weight:700;border-top:2px solid var(--line-2);padding:11px 14px;text-align:left}
+.doc-table tfoot .num{text-align:right}
+/* Closing summary sits outside the navigable .doc-section set (TOC parity holds). */
+.closing-section{margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.closing-section>h2{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:clamp(20px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+@media print{
+.code-shell,.figure{break-inside:avoid;border-color:#999}
+.code-head{background:#eee;color:#000;border-color:#999}
+pre.code-block{overflow:visible;white-space:pre-wrap;color:#000}
+.figure{overflow:visible}
+.figure svg{min-width:0}
+.doc-table tfoot :is(td,th){background:#eee!important;color:#000!important;border-color:#999!important}
+.closing-section{margin:22px 0}
+}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+<script>
+/* A12 (page-scoped, disclosed): single-dollar inline math is disabled so a literal
+currency symbol can never be parsed as TeX. The engine merges its defaults over this. */
+window.MathJax = {
+tex: {
+inlineMath: [['\\(', '\\)']],
+displayMath: [['\\[', '\\]'], ['$$', '$$']],
+processEscapes: true,
+packages: {'[+]': ['ams']}
+},
+options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+startup: { typeset: false }
+};
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l6 6L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L22 20H2z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="0.7" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="0.7" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="0.7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></symbol>
+<symbol id="i-model" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M6 8v4a4 4 0 0 0 4 4h5"/></symbol>
+<symbol id="i-normal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="6" y="10" width="12" height="4" rx="1"/><rect x="9" y="16" width="6" height="4" rx="1"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="4"/><path d="M11 13L21 3"/><path d="M17 7l3 3"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-tx" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M21 6H8a4 4 0 0 0-4 4v1"/><path d="M7 22l-4-4 4-4"/><path d="M3 18h13a4 4 0 0 0 4-4v-1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 21h18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M6 20v-6M12 20V4M18 20v-10"/><path d="M3 20h18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+</svg>
+
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top">
+<svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+<span class="toc-brand-text"><strong>Contents</strong><span>17 sections</span></span>
+</a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search this guide…" aria-label="Search this guide" autocomplete="off">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" aria-hidden="true">/</kbd>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+<svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+</button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Guide sections">
+<ul>
+<li style="--i:0"><a class="toc-link" href="#foundations"><span class="toc-num">1</span>Foundations</a></li>
+<li style="--i:1"><a class="toc-link" href="#relational"><span class="toc-num">2</span>Relational model</a></li>
+<li style="--i:2"><a class="toc-link" href="#modeling"><span class="toc-num">3</span>Data modeling</a></li>
+<li style="--i:3"><a class="toc-link" href="#normalization"><span class="toc-num">4</span>Normalization</a></li>
+<li style="--i:4"><a class="toc-link" href="#keys"><span class="toc-num">5</span>Keys & relationships</a></li>
+<li style="--i:5"><a class="toc-link" href="#sql"><span class="toc-num">6</span>SQL</a></li>
+<li style="--i:6"><a class="toc-link" href="#indexes"><span class="toc-num">7</span>Indexes & performance</a></li>
+<li style="--i:7"><a class="toc-link" href="#transactions"><span class="toc-num">8</span>Transactions</a></li>
+<li style="--i:8"><a class="toc-link" href="#nosql"><span class="toc-num">9</span>NoSQL & CAP</a></li>
+<li style="--i:9"><a class="toc-link" href="#quality"><span class="toc-num">10</span>Data quality</a></li>
+<li style="--i:10"><a class="toc-link" href="#governance"><span class="toc-num">11</span>Governance</a></li>
+<li style="--i:11"><a class="toc-link" href="#security"><span class="toc-num">12</span>Security</a></li>
+<li style="--i:12"><a class="toc-link" href="#privacy"><span class="toc-num">13</span>Privacy & law</a></li>
+<li style="--i:13"><a class="toc-link" href="#recovery"><span class="toc-num">14</span>Backup & recovery</a></li>
+<li style="--i:14"><a class="toc-link" href="#analytics"><span class="toc-num">15</span>Analytics</a></li>
+<li style="--i:15"><a class="toc-link" href="#operations"><span class="toc-num">16</span>Operations</a></li>
+<li style="--i:16"><a class="toc-link" href="#references"><span class="toc-num">17</span>References</a></li>
+</ul>
+</nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+
+<section class="hero">
+<div class="hero-watermark" aria-hidden="true">≡</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Database Design · Reference Guide</p>
+<h1>Database Design & Data Management</h1>
+<p class="lead">How to model, build, protect, and operate dependable data systems — from entities and normalization to transactions, security, governance, backup, and analytics.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 9 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: modeling, SQL, operations, governance</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>17 sections · 28 tables</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<section class="doc-section" id="foundations" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="01">
+<h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg></span>What is a database?</h2>
+<button class="sec-anchor" type="button" data-anchor="foundations" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p><strong>Data</strong> is recorded facts; <strong>information</strong> is data organized for a purpose. A <strong>database</strong> is an organized, self-describing collection of related data, and a <strong>database management system (DBMS)</strong> is the software that defines, stores, queries, protects, and recovers that data. The full <em>database system</em> includes the data, the DBMS, the applications, and the people who use and administer it.</p>
+<p>Storing data in ordinary files forces every application to re-implement concurrency, integrity, recovery, and access control. A DBMS provides these once, as guarantees, and exposes a declarative query language instead of custom file-handling code.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="File systems vs DBMS" aria-label="File systems vs DBMS">
+<thead><tr><th scope="col">Aspect</th><th scope="col">File-based storage</th><th scope="col">DBMS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Concurrency</th><td>Application-level locks, if any</td><td>Built-in isolation and locking</td></tr>
+<tr><th scope="row">Integrity</th><td>Enforced in application code</td><td>Constraints enforced by the engine</td></tr>
+<tr><th scope="row">Crash recovery</th><td>Manual copies, partial writes</td><td>Write-ahead logging, atomic commit</td></tr>
+<tr><th scope="row">Security</th><td>OS file permissions</td><td>Roles, row-level security, encryption</td></tr>
+<tr><th scope="row">Access</th><td>Custom parsing code per program</td><td>Declarative SQL, shared across programs</td></tr>
+<tr><th scope="row">Redundancy</th><td>Duplicated, drifting copies</td><td>Controlled sharing, one source of truth</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-620" data-caption="Core vocabulary" aria-label="Core vocabulary">
+<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Database</th><td>Organized, persistent, self-describing collection of related data.</td></tr>
+<tr><th scope="row">DBMS</th><td>Software that defines, stores, queries, and protects databases.</td></tr>
+<tr><th scope="row">Schema</th><td>The stable design: tables, columns, keys, constraints.</td></tr>
+<tr><th scope="row">Instance</th><td>The actual data stored at one moment in time.</td></tr>
+<tr><th scope="row">Query</th><td>A declarative request for data, usually in SQL.</td></tr>
+<tr><th scope="row">Transaction</th><td>An all-or-nothing unit of work over the data.</td></tr>
+<tr><th scope="row">Metadata</th><td>Data about data: definitions, types, lineage, statistics.</td></tr>
+<tr><th scope="row">Data model</th><td>The abstraction used to describe structure (relational, document, graph).</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Schema vs instance.</strong> Design reviews argue about schemas; incidents happen to instances. Keep the distinction sharp: a schema change is a migration, an instance change is a transaction.</p></div>
+</section>
+
+<section class="doc-section" id="relational" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="02">
+<h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span>The relational model</h2>
+<button class="sec-anchor" type="button" data-anchor="relational" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>E. F. Codd's 1970 relational model represents data as <strong>relations</strong> (tables) of <strong>tuples</strong> (rows) over <strong>attributes</strong> (columns), each drawn from a <strong>domain</strong> of allowed values. In theory rows are unordered and unique; SQL in practice treats tables as bags, so ordering requires <code>ORDER BY</code> and uniqueness requires keys.</p>
+<p><strong>NULL</strong> marks a missing or inapplicable value, not zero or an empty string. Comparisons with NULL yield UNKNOWN under three-valued logic: \( \text{NULL} = \text{NULL} \) is not true, so test with <code>IS NULL</code> and aggregate carefully with <code>COALESCE</code>.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Key types" aria-label="Key types in the relational model">
+<thead><tr><th scope="col">Key</th><th scope="col">Definition</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Superkey</th><td>Any column set that uniquely identifies a row.</td><td>(email), (email, name)</td></tr>
+<tr><th scope="row">Candidate key</th><td>A minimal superkey: no column can be removed.</td><td>(email), (customer_id)</td></tr>
+<tr><th scope="row">Primary key</th><td>The candidate key chosen as the row's identity.</td><td>customer_id</td></tr>
+<tr><th scope="row">Alternate key</th><td>A candidate key not chosen as primary; keep it UNIQUE.</td><td>email</td></tr>
+<tr><th scope="row">Foreign key</th><td>Columns referencing a key in a parent table.</td><td>invoices.customer_id</td></tr>
+<tr><th scope="row">Composite key</th><td>A key made of two or more columns.</td><td>(invoice_id, product_id)</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="Integrity rules" aria-label="Integrity rules">
+<thead><tr><th scope="col">Rule</th><th scope="col">Enforces</th><th scope="col">Violation example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Entity integrity</th><td>Primary key is unique and never NULL.</td><td>Two customers with the same id.</td></tr>
+<tr><th scope="row">Referential integrity</th><td>Every foreign key matches a parent key or is NULL.</td><td>An invoice for a deleted customer.</td></tr>
+<tr><th scope="row">Domain / user-defined</th><td>Types, CHECK constraints, business rules.</td><td>A negative quantity or a tax rate of 5.</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>NULL and uniqueness.</strong> Most engines allow multiple NULLs in a UNIQUE column because NULL is "unknown", not a value. If a business rule says "at most one row without an email", enforce it explicitly (partial unique index or a sentinel design), not by accident.</p></div>
+</section>
+
+<section class="doc-section" id="modeling" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="03">
+<h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-model"/></svg></span>Data modeling: conceptual to physical</h2>
+<button class="sec-anchor" type="button" data-anchor="modeling" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Design proceeds through three levels of abstraction, each answering a different question for a different audience. Skipping levels is how screens end up masquerading as schemas.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Modeling levels" aria-label="Modeling levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Question</th><th scope="col">Artifact</th><th scope="col">Audience</th></tr></thead>
+<tbody>
+<tr><th scope="row">Conceptual</th><td>What things exist and how do they relate?</td><td>Entity-relationship diagram</td><td>Business stakeholders</td></tr>
+<tr><th scope="row">Logical</th><td>How is the data structured, independent of any engine?</td><td>Tables, keys, functional dependencies</td><td>Analysts, architects</td></tr>
+<tr><th scope="row">Physical</th><td>How is it stored and accessed on a specific DBMS?</td><td>DDL, indexes, partitions, storage settings</td><td>DBAs, engineers</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>The ER building blocks: <strong>entities</strong> (things), <strong>attributes</strong> (properties — simple, composite, derived, or multivalued), and <strong>relationships</strong> with <strong>cardinality</strong> (how many) and <strong>participation</strong> (optional or mandatory). Crow's-foot notation draws the "many" side as a three-pronged foot and the "one" side as a single stroke.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Cardinality patterns" aria-label="Cardinality patterns">
+<thead><tr><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Relational implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-to-one</th><td>User and profile</td><td>Foreign key plus UNIQUE on the child side.</td></tr>
+<tr><th scope="row">One-to-many</th><td>Customer and invoices</td><td>Foreign key on the "many" side.</td></tr>
+<tr><th scope="row">Many-to-many</th><td>Students and courses</td><td>Junction table with a composite key.</td></tr>
+<tr><th scope="row">Recursive</th><td>Employee and manager</td><td>Self-referencing foreign key (manager_id).</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Model the rules, not the screens.</strong> Derived attributes (line total, age) are usually computed, not stored. Store a derived value only when you must freeze history — for example, the price at the moment of sale.</p></div>
+</section>
+
+<section class="doc-section" id="normalization" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="04">
+<h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-normal"/></svg></span>Normalization: designing out redundancy</h2>
+<button class="sec-anchor" type="button" data-anchor="normalization" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>functional dependency</strong> \( X \rightarrow Y \) means the value of X determines the value of Y. Normalization decomposes tables so that every non-key fact depends on the key, the whole key, and nothing but the key — eliminating <strong>insert anomalies</strong> (cannot record a fact without another fact), <strong>update anomalies</strong> (one fact stored in many places), and <strong>delete anomalies</strong> (deleting one fact destroys another).</p>
+<p><strong>Worked example.</strong> One invoice arrives as a single spreadsheet row with a repeating group of items:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Unnormalized invoice" aria-label="Unnormalized invoice">
+<thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">City</th><th scope="col">Items (repeating group)</th></tr></thead>
+<tbody>
+<tr><td class="idx">INV-1001</td><td>Northwind Traders</td><td>Seattle</td><td>Widget A ×2 @ 12.50; Gadget B ×1 @ 40.00; Cable C ×4 @ 2.25</td></tr>
+</tbody>
+</table>
+</div></div>
+<p><strong>First normal form (1NF)</strong> makes every cell atomic and removes the repeating group — one row per item. The customer and city now repeat on every line, which is exactly the redundancy the next forms remove.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Invoice in first normal form" aria-label="Invoice in first normal form">
+<thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">City</th><th scope="col">Product</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit price (USD)</th><th scope="col" class="num">Line total (USD)</th></tr></thead>
+<tbody>
+<tr><td class="idx">INV-1001</td><td>Northwind Traders</td><td>Seattle</td><td>Widget A</td><td class="num">2</td><td class="num">12.50</td><td class="num">25.00</td></tr>
+<tr><td class="idx">INV-1001</td><td>Northwind Traders</td><td>Seattle</td><td>Gadget B</td><td class="num">1</td><td class="num">40.00</td><td class="num">40.00</td></tr>
+<tr><td class="idx">INV-1001</td><td>Northwind Traders</td><td>Seattle</td><td>Cable C</td><td class="num">4</td><td class="num">2.25</td><td class="num">9.00</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative, exact values. Subtotal 25.00 + 40.00 + 9.00 = 74.00; tax at 10% = 7.40; invoice total 81.40 USD.</p></div>
+<p><strong>2NF</strong> removes partial dependencies on a composite key: the customer's city depends on the customer, not on the (invoice, product) pair. <strong>3NF</strong> removes transitive dependencies: the catalog price depends on the product, not on the invoice line. <strong>BCNF</strong> strengthens 3NF: every determinant must be a candidate key. The decomposed result:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Normalized invoice schema" aria-label="Normalized invoice schema">
+<thead><tr><th scope="col">Table</th><th scope="col">Columns</th><th scope="col">Key</th></tr></thead>
+<tbody>
+<tr><th scope="row">customers</th><td>customer_id, name, city, email</td><td>PK customer_id; UNIQUE email</td></tr>
+<tr><th scope="row">invoices</th><td>invoice_id, customer_id, invoice_date, tax_rate</td><td>PK invoice_id; FK customer_id</td></tr>
+<tr><th scope="row">products</th><td>product_id, name, unit_price</td><td>PK product_id</td></tr>
+<tr><th scope="row">invoice_items</th><td>invoice_id, product_id, qty, unit_price_at_sale</td><td>PK (invoice_id, product_id); two FKs</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">unit_price_at_sale is stored on the line to freeze history when catalog prices change; the line total stays derived (qty × price).</p></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="Normal forms at a glance" aria-label="Normal forms at a glance">
+<thead><tr><th scope="col">Form</th><th scope="col">Rule</th><th scope="col">Removes</th></tr></thead>
+<tbody>
+<tr><th scope="row">1NF</th><td>Atomic values; no repeating groups.</td><td>Multi-valued cells</td></tr>
+<tr><th scope="row">2NF</th><td>1NF plus no partial dependency on a composite key.</td><td>Facts about part of the key</td></tr>
+<tr><th scope="row">3NF</th><td>2NF plus no transitive dependency on the key.</td><td>Facts about non-key columns</td></tr>
+<tr><th scope="row">BCNF</th><td>Every determinant is a candidate key.</td><td>Overlapping-key anomalies</td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Denormalize deliberately.</strong> Read-heavy reporting and star schemas intentionally reintroduce redundancy for speed. Normalize by default for transactional data; denormalize only with a measured reason and a plan to keep copies consistent.</p></div>
+</section>
+
+<section class="doc-section" id="keys" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="05">
+<h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>Keys and relationships in practice</h2>
+<button class="sec-anchor" type="button" data-anchor="keys" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Every relationship becomes a key decision. <strong>Natural keys</strong> carry business meaning (an email, an ISO country code); <strong>surrogate keys</strong> are engine-generated identifiers with no meaning. Most high-volume entities use a surrogate primary key plus UNIQUE constraints on the natural candidates.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="Natural vs surrogate keys" aria-label="Natural versus surrogate keys">
+<thead><tr><th scope="col">Criterion</th><th scope="col">Natural key</th><th scope="col">Surrogate key</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stability</th><td>Can change when the business changes</td><td>Immutable by construction</td></tr>
+<tr><th scope="row">Size and joins</th><td>Often wide (text, composites)</td><td>Narrow integers, cheap joins</td></tr>
+<tr><th scope="row">Meaning</th><td>Self-describing in the data</td><td>Opaque; needs a lookup</td></tr>
+<tr><th scope="row">Coupling</th><td>Couples other systems to business rules</td><td>Decouples identity from meaning</td></tr>
+<tr><th scope="row">Typical use</th><td>Reference and lookup tables</td><td>High-volume transactional entities</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>A <strong>many-to-many</strong> relationship is implemented as a junction table: <code>enrollments(student_id, course_id, enrolled_on)</code> with primary key <code>(student_id, course_id)</code> — the composite key itself prevents duplicate enrollments. A <strong>one-to-one</strong> split isolates optional or sensitive columns (a profile, a secrets table). A <strong>recursive</strong> foreign key models hierarchies: <code>employees.manager_id</code> references <code>employees.employee_id</code>.</p>
+<figure class="figure">
+<svg viewBox="0 0 760 250" role="img" aria-label="Entity-relationship diagram of the invoice schema: customers has many invoices; invoices has many invoice items; products has many invoice items. Crow's foot marks the many side.">
+<text x="20" y="28" font-size="13" font-weight="700" fill="var(--ink)">Invoice schema — crow's-foot notation</text>
+<g stroke="var(--line-2)" fill="var(--surface-2)">
+<rect x="20" y="60" width="150" height="92" rx="8"/>
+<rect x="215" y="60" width="150" height="92" rx="8"/>
+<rect x="410" y="60" width="150" height="92" rx="8"/>
+<rect x="605" y="60" width="135" height="92" rx="8"/>
+</g>
+<g font-size="12" font-weight="700" fill="var(--acc-blue-2)">
+<text x="32" y="80">customers</text><text x="227" y="80">invoices</text><text x="422" y="80">invoice_items</text><text x="617" y="80">products</text>
+</g>
+<g font-size="10.5" font-family="monospace" fill="var(--muted)">
+<text x="32" y="98">customer_id PK</text><text x="32" y="112">name</text><text x="32" y="126">city</text><text x="32" y="140">email</text>
+<text x="227" y="98">invoice_id PK</text><text x="227" y="112">customer_id FK</text><text x="227" y="126">invoice_date</text><text x="227" y="140">tax_rate</text>
+<text x="422" y="98">invoice_id PK/FK</text><text x="422" y="112">product_id PK/FK</text><text x="422" y="126">qty</text><text x="422" y="140">unit_price_at_sale</text>
+<text x="617" y="98">product_id PK</text><text x="617" y="112">name</text><text x="617" y="126">unit_price</text>
+</g>
+<g stroke="var(--acc-blue-2)" stroke-width="1.5" fill="none">
+<path d="M170 106h45"/><path d="M215 106l-9-6M215 106l-9 6M215 106h-9"/>
+<path d="M365 106h45"/><path d="M410 106l-9-6M410 106l-9 6M410 106h-9"/>
+<path d="M560 106h45"/><path d="M560 106l9-6M560 106l9 6M560 106h9"/>
+</g>
+<g font-size="11" fill="var(--ink)">
+<text x="176" y="98">1</text><text x="371" y="98">1</text><text x="592" y="98">1</text>
+</g>
+<text x="20" y="232" font-size="11" fill="var(--muted)">1 = one side; crow's foot = many side; PK = primary key; FK = foreign key.</text>
+</svg>
+<figcaption>The normalized invoice design from Section 4 drawn as an ER diagram. Each "many" side carries the foreign key.</figcaption>
+</figure>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Choose delete behavior explicitly.</strong> <code>ON DELETE CASCADE</code> silently removes children; <code>RESTRICT</code> blocks the parent delete; <code>SET NULL</code> orphans the child. Pick per relationship, document it, and test it — cascades are a data-loss feature when chosen by default.</p></div>
+</section>
+
+<section class="doc-section" id="sql" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="06">
+<h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>SQL: defining and querying data</h2>
+<button class="sec-anchor" type="button" data-anchor="sql" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>SQL is declarative: you describe the result, the optimizer chooses the plan. Its statements group into four sublanguages:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-620" data-caption="SQL sublanguages" aria-label="SQL sublanguages">
+<thead><tr><th scope="col">Category</th><th scope="col">Purpose</th><th scope="col">Statements</th></tr></thead>
+<tbody>
+<tr><th scope="row">DDL</th><td>Define structure</td><td>CREATE, ALTER, DROP</td></tr>
+<tr><th scope="row">DML</th><td>Read and change data</td><td>SELECT, INSERT, UPDATE, DELETE</td></tr>
+<tr><th scope="row">DCL</th><td>Control permissions</td><td>GRANT, REVOKE</td></tr>
+<tr><th scope="row">TCL</th><td>Bound transactions</td><td>BEGIN, COMMIT, ROLLBACK</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>The invoice schema as DDL (the <code>products</code> table is defined the same way):</p>
+<div class="code-shell"><div class="code-head"><span>SQL · DDL</span><span>constraints are the contract</span></div>
+<pre class="code-block"><code>CREATE TABLE customers (
+  customer_id  INTEGER PRIMARY KEY,
+  name         VARCHAR(120) NOT NULL,
+  city         VARCHAR(80),
+  email        VARCHAR(254) UNIQUE
+);
+
+CREATE TABLE invoices (
+  invoice_id   INTEGER PRIMARY KEY,
+  customer_id  INTEGER NOT NULL REFERENCES customers (customer_id),
+  invoice_date DATE NOT NULL,
+  tax_rate     DECIMAL(5,4) NOT NULL
+               CHECK (tax_rate >= 0 AND tax_rate <= 1)
+);
+
+CREATE TABLE invoice_items (
+  invoice_id         INTEGER NOT NULL REFERENCES invoices (invoice_id),
+  product_id         INTEGER NOT NULL REFERENCES products (product_id),
+  qty                INTEGER NOT NULL CHECK (qty > 0),
+  unit_price_at_sale DECIMAL(10,2) NOT NULL CHECK (unit_price_at_sale >= 0),
+  PRIMARY KEY (invoice_id, product_id)
+);</code></pre></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-560" data-caption="Join types" aria-label="Join types">
+<thead><tr><th scope="col">Join</th><th scope="col">Returns</th></tr></thead>
+<tbody>
+<tr><th scope="row">INNER</th><td>Only rows matching on both sides.</td></tr>
+<tr><th scope="row">LEFT</th><td>All left rows; NULL-extended where no match.</td></tr>
+<tr><th scope="row">RIGHT</th><td>All right rows; NULL-extended where no match.</td></tr>
+<tr><th scope="row">FULL</th><td>All rows from both sides, matched where possible.</td></tr>
+<tr><th scope="row">CROSS</th><td>Cartesian product — every combination.</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>Revenue per customer, computed from the line items (pre-tax):</p>
+<div class="code-shell"><div class="code-head"><span>SQL · query</span><span>set-based, not row-by-row</span></div>
+<pre class="code-block"><code>SELECT c.name,
+       COUNT(DISTINCT i.invoice_id)          AS invoices,
+       SUM(it.qty * it.unit_price_at_sale)   AS revenue_usd
+FROM customers c
+JOIN invoices i       ON i.customer_id = c.customer_id
+JOIN invoice_items it ON it.invoice_id = i.invoice_id
+GROUP BY c.name
+ORDER BY revenue_usd DESC;</code></pre></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-560" data-caption="Revenue per customer" aria-label="Revenue per customer query result">
+<thead><tr><th scope="col">Customer</th><th scope="col" class="num">Invoices</th><th scope="col" class="num">Revenue (USD, pre-tax)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Contoso Ltd</th><td class="num">2</td><td class="num">150.00</td></tr>
+<tr><th scope="row">Northwind Traders</th><td class="num">1</td><td class="num">74.00</td></tr>
+<tr><th scope="row">Fabrikam Inc</th><td class="num">1</td><td class="num">42.75</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">4</td><td class="num">266.75</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative result. Northwind's 74.00 is the Section 4 subtotal; Contoso's two invoices are 90.00 and 60.00. Row totals tie: 150.00 + 74.00 + 42.75 = 266.75.</p></div>
+<p>Handle missing values explicitly: <code>COALESCE(city, 'unknown')</code> for display, <code>WHERE email IS NULL</code> for tests. Think in sets — one statement over many rows beats a loop of single-row statements (see the N+1 problem in Section 7).</p>
+</section>
+
+<section class="doc-section" id="indexes" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="07">
+<h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>Indexes and query performance</h2>
+<button class="sec-anchor" type="button" data-anchor="indexes" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>An index is a redundant, sorted access structure that trades write cost and storage for read speed. The default <strong>B-tree</strong> keeps keys sorted in a shallow, wide tree, so a lookup touches only a handful of pages:</p>
+\[ h \approx \lceil \log_f N \rceil = \lceil \log_{200} 10^{6} \rceil = 3 \]
+<p>With a fan-out of 200, three levels reach 8,000,000 entries — a million-row table is three page reads, not a million. <strong>Selectivity</strong> \( S = 1/N_{\text{distinct}} \) decides whether the optimizer will use an index at all: on 1,000,000 rows, a <code>status</code> column with 4 values matches about 250,000 rows per value (25%, usually a full scan), while a unique <code>email</code> matches exactly 1.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Index types" aria-label="Index types">
+<thead><tr><th scope="col">Type</th><th scope="col">Best for</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">B-tree</th><td>Equality and range predicates, sorting</td><td>The default in most engines.</td></tr>
+<tr><th scope="row">Hash</th><td>Equality only</td><td>No range support; engine-specific.</td></tr>
+<tr><th scope="row">Composite</th><td>Multi-column predicates</td><td>Column order matters; leftmost prefix rule.</td></tr>
+<tr><th scope="row">Covering</th><td>Index-only scans</td><td>INCLUDE columns avoid table lookups.</td></tr>
+<tr><th scope="row">Partial / filtered</th><td>A hot subset of rows</td><td>Smaller, cheaper to maintain.</td></tr>
+<tr><th scope="row">Full-text</th><td>Text search</td><td>Inverted index, ranking, stemming.</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>For composite indexes, put <strong>equality columns before range columns</strong>: a query filtering <code>customer_id = ?</code> and <code>invoice_date >= ?</code> wants <code>(customer_id, invoice_date)</code>, not the reverse.</p>
+<div class="code-shell"><div class="code-head"><span>SQL · index + plan</span><span>measure with EXPLAIN</span></div>
+<pre class="code-block"><code>CREATE INDEX idx_invoices_customer_date
+    ON invoices (customer_id, invoice_date);
+
+EXPLAIN
+SELECT invoice_id, invoice_date
+FROM   invoices
+WHERE  customer_id = 42
+  AND  invoice_date >= DATE '2026-01-01';</code></pre></div>
+<ul>
+<li><strong>Indexes are not free:</strong> every INSERT and UPDATE maintains them; unused indexes are pure cost — find and drop them.</li>
+<li><strong>N+1 queries:</strong> loading 20 orders and then each order's items one-by-one costs 1 + 20 = 21 statements; a join or a single <code>IN</code> fetch costs 2.</li>
+<li><strong>Pagination:</strong> deep <code>OFFSET</code> scans and discards rows; keyset pagination (<code>WHERE id > last_seen</code>) stays fast.</li>
+<li><strong>Statistics drive plans:</strong> stale statistics make the optimizer guess wrong; keep them fresh (Section 16).</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Index the predicates you actually run.</strong> Read the slow-query log, run EXPLAIN before and after, and add the smallest index that fixes the plan. Speculative indexing is write amplification with no reader.</p></div>
+</section>
+
+<section class="doc-section" id="transactions" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="08">
+<h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tx"/></svg></span>Transactions and concurrency</h2>
+<button class="sec-anchor" type="button" data-anchor="transactions" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>A <strong>transaction</strong> is an all-or-nothing unit of work. The ACID contract is what makes concurrent, crash-prone systems trustworthy:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="ACID properties" aria-label="ACID properties">
+<thead><tr><th scope="col">Property</th><th scope="col">Guarantee</th><th scope="col">Typical mechanism</th></tr></thead>
+<tbody>
+<tr><th scope="row">Atomicity</th><td>All steps happen, or none do.</td><td>Undo logging, rollback</td></tr>
+<tr><th scope="row">Consistency</th><td>Constraints hold before and after.</td><td>Keys, checks, triggers</td></tr>
+<tr><th scope="row">Isolation</th><td>Concurrent work behaves like some serial order.</td><td>Locks, MVCC</td></tr>
+<tr><th scope="row">Durability</th><td>Committed data survives a crash.</td><td>Write-ahead log, fsync</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>Perfect isolation costs concurrency, so the SQL standard defines levels that trade away protection against three anomalies: <strong>dirty reads</strong> (seeing uncommitted data), <strong>non-repeatable reads</strong> (a row changes between two reads), and <strong>phantoms</strong> (new rows appear in a repeated range query).</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="Isolation levels and anomalies" aria-label="Isolation levels and anomalies">
+<thead><tr><th scope="col">Level</th><th scope="col">Dirty read</th><th scope="col">Non-repeatable read</th><th scope="col">Phantom</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read uncommitted</th><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+<tr><th scope="row">Read committed</th><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+<tr><th scope="row">Repeatable read</th><td>Prevented</td><td>Prevented</td><td>Possible</td></tr>
+<tr><th scope="row">Serializable</th><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">SQL-standard baseline. Real engines differ: MVCC snapshot isolation is often stronger than the table implies (PostgreSQL's repeatable read also prevents phantoms), and defaults vary by engine.</p></div>
+<p><strong>MVCC</strong> (multi-version concurrency control) keeps row versions so readers never block writers and writers never block readers. <strong>Deadlocks</strong> happen when two transactions wait on each other; engines detect and abort one — write retry logic. <strong>Optimistic</strong> concurrency uses a version column and fails on conflict; <strong>pessimistic</strong> concurrency locks rows up front (<code>SELECT … FOR UPDATE</code>).</p>
+<div class="code-shell"><div class="code-head"><span>SQL · transaction</span><span>the invariant is the test</span></div>
+<pre class="code-block"><code>BEGIN;
+UPDATE accounts SET balance = balance - 100
+ WHERE account_id = 'A' AND balance >= 100;
+UPDATE accounts SET balance = balance + 100
+ WHERE account_id = 'B';
+-- verify both rows updated, then:
+COMMIT;   -- or ROLLBACK on any failure</code></pre></div>
+<p>Illustrative check (USD): before the transfer A = 500 and B = 300, sum 800; after, A = 400 and B = 400, sum still 800. The invariant — total money is conserved — holds at every commit point, which is exactly what atomicity and consistency buy you.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Keep transactions short.</strong> Never span user think-time or network calls inside a transaction. Long transactions hold locks, bloat MVCC version stores, and turn small conflicts into outages.</p></div>
+</section>
+
+<section class="doc-section" id="nosql" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="09">
+<h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Beyond relational: NoSQL and CAP</h2>
+<button class="sec-anchor" type="button" data-anchor="nosql" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>NoSQL systems relax the relational contract to fit specific access patterns. Choose by workload, not by fashion:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="NoSQL families" aria-label="NoSQL families">
+<thead><tr><th scope="col">Family</th><th scope="col">Model</th><th scope="col">Strengths</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Document</th><td>JSON-like aggregates</td><td>Flexible schema, whole-object reads</td><td>MongoDB</td></tr>
+<tr><th scope="row">Key-value</th><td>Opaque value by key</td><td>Extreme speed; caching, sessions</td><td>Redis</td></tr>
+<tr><th scope="row">Wide-column</th><td>Partitioned row stores</td><td>Massive write scale, time series</td><td>Cassandra</td></tr>
+<tr><th scope="row">Graph</th><td>Nodes and edges</td><td>Deep traversals, relationships as data</td><td>Neo4j</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>The <strong>CAP theorem</strong> says a distributed system under a network <strong>partition</strong> must choose between <strong>consistency</strong> (every read sees the latest write) and <strong>availability</strong> (every request gets an answer). Partitions are not optional in real networks, so the real choice is C-or-A during failure; PACELC adds that even without partitions you trade latency against consistency. Eventually consistent systems (BASE) accept temporary divergence and converge later — fine for a like counter, dangerous for a balance.</p>
+<p><strong>Polyglot persistence</strong> is normal: a relational core for transactions, a document store for flexible aggregates, a cache in front, a search index beside. The relational engine remains the default whenever integrity across entities matters; reach for NoSQL when a specific access pattern demonstrably outgrows it.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Model for the queries you will run.</strong> Document stores embed what is read together; wide-column stores partition by the access key; graphs make relationships first-class. If you cannot name the access pattern, you are not ready to pick the engine.</p></div>
+</section>
+
+<section class="doc-section" id="quality" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="10">
+<h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Data quality and master data</h2>
+<button class="sec-anchor" type="button" data-anchor="quality" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Quality is measured, not asserted. Six dimensions cover most audits, and each maps to a concrete test:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Data quality dimensions" aria-label="Data quality dimensions">
+<thead><tr><th scope="col">Dimension</th><th scope="col">Question</th><th scope="col">Test</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accuracy</th><td>Does the value match reality?</td><td>Verify against an authoritative source.</td></tr>
+<tr><th scope="row">Completeness</th><td>Are required facts present?</td><td>NOT NULL constraints plus null-rate audits.</td></tr>
+<tr><th scope="row">Consistency</th><td>Do copies agree across systems?</td><td>Cross-system reconciliation queries.</td></tr>
+<tr><th scope="row">Timeliness</th><td>Is the data fresh enough?</td><td>Freshness SLAs on load timestamps.</td></tr>
+<tr><th scope="row">Uniqueness</th><td>Is each real-world thing stored once?</td><td>Unique constraints and deduplication.</td></tr>
+<tr><th scope="row">Validity</th><td>Does the value fit its domain?</td><td>Types, CHECK constraints, format rules.</td></tr>
+</tbody>
+</table>
+</div></div>
+<p><strong>Worked deduplication.</strong> A customer base of 100,000 records profiles at 3% duplicates: 3,000 redundant rows. Matching rules (exact email, then fuzzy name + address) cluster them; survivorship rules pick the best field values; the merge leaves 97,000 golden records. That surviving, authoritative version of each entity is the point of <strong>master data management (MDM)</strong> — one golden record for customers, products, and locations, with reference data (countries, currencies, codes) governed centrally.</p>
+<p>Prevention beats cleanup: constraints are the first defense, <strong>data contracts</strong> between producer and consumer teams make schema and semantics explicit, and profiling on ingest catches drift before it spreads.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Fix quality at the source.</strong> A CHECK constraint that rejects one bad row is worth more than a nightly job that cleans a thousand. Cleansing jobs treat symptoms; contracts and constraints treat causes.</p></div>
+</section>
+
+<section class="doc-section" id="governance" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="11">
+<h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>Data governance and stewardship</h2>
+<button class="sec-anchor" type="button" data-anchor="governance" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Governance assigns accountability for data the way finance assigns accountability for money. Without named owners, every decision about definitions, access, and retention becomes an argument between strangers.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="Governance roles" aria-label="Governance roles">
+<thead><tr><th scope="col">Role</th><th scope="col">Accountability</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data owner</th><td>Accountable for a domain: definitions, access decisions, risk.</td></tr>
+<tr><th scope="row">Data steward</th><td>Day-to-day rules, quality thresholds, issue resolution.</td></tr>
+<tr><th scope="row">Custodian / DBA</th><td>Operates the platform safely: backups, performance, changes.</td></tr>
+<tr><th scope="row">Consumer</th><td>Uses data within policy; reports defects and lineage gaps.</td></tr>
+<tr><th scope="row">Governance council</th><td>Sets policy, arbitrates cross-domain disputes, funds standards.</td></tr>
+</tbody>
+</table>
+</div></div>
+<ul>
+<li><strong>Catalog:</strong> a searchable inventory of datasets, definitions, owners, and classifications.</li>
+<li><strong>Lineage:</strong> where each field comes from and what it feeds — indispensable for impact analysis and audits.</li>
+<li><strong>Classification:</strong> public, internal, confidential, restricted — drives encryption, masking, and access defaults.</li>
+<li><strong>Standards:</strong> naming conventions, change control, and retention schedules applied uniformly.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Governance enables; it does not block.</strong> The goal is safe self-service: a catalogued, classified, owned dataset can be reused confidently. Governance that only says "no" gets routed around.</p></div>
+</section>
+
+<section class="doc-section" id="security" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="12">
+<h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Security and access control</h2>
+<button class="sec-anchor" type="button" data-anchor="security" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Database security is defense in depth: network isolation, authentication (who you are), authorization (what you may do), encryption, and auditing. <strong>Least privilege</strong> is the organizing principle — application accounts get exactly the rights they need, never DBA.</p>
+<div class="code-shell"><div class="code-head"><span>SQL · least privilege</span><span>PostgreSQL-style roles</span></div>
+<pre class="code-block"><code>CREATE ROLE app_read NOLOGIN;
+GRANT USAGE ON SCHEMA public TO app_read;
+GRANT SELECT ON customers, invoices, invoice_items TO app_read;
+
+CREATE ROLE app_user LOGIN;   -- credential supplied via a secrets manager
+GRANT app_read TO app_user;   -- reporting path: read-only, nothing else</code></pre></div>
+<p><strong>SQL injection</strong> happens when untrusted input is concatenated into SQL syntax. Input such as <code>' OR '1'='1</code> then rewrites the query's logic. The primary defense is parameterized queries — the driver sends code and data separately — with allow-lists for structural choices (table names, sort direction) that cannot be parameters.</p>
+<div class="code-shell"><div class="code-head"><span>Python · injection</span><span>bind values, never concatenate</span></div>
+<pre class="code-block"><code># VULNERABLE: user input concatenated into SQL
+cursor.execute("SELECT * FROM users WHERE email = '" + email + "'")
+
+# SAFE: parameterized — the driver separates code from data
+cursor.execute("SELECT * FROM users WHERE email = %s", (email,))</code></pre></div>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Security controls" aria-label="Security controls">
+<thead><tr><th scope="col">Control</th><th scope="col">Protects against</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Least privilege</th><td>Blast radius of a compromised account</td><td>Role-based GRANT, no shared admin</td></tr>
+<tr><th scope="row">Parameterized queries</th><td>SQL injection</td><td>Prepared statements, ORM binding</td></tr>
+<tr><th scope="row">TLS in transit</th><td>Eavesdropping on the wire</td><td>Encrypted client and replication links</td></tr>
+<tr><th scope="row">Encryption at rest</th><td>Stolen disks and backup media</td><td>TDE, volume encryption, encrypted dumps</td></tr>
+<tr><th scope="row">Masking / tokenization</th><td>Exposure in non-production copies</td><td>Dynamic masking, tokenized PANs</td></tr>
+<tr><th scope="row">Auditing</th><td>Undetected misuse</td><td>Access logs, alerting on anomalies</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>Add <strong>row-level security</strong> for multi-tenant tables, keep credentials in a secrets manager (never in code or connection strings in repos), encrypt backups as carefully as production, and patch the engine on a schedule.</p>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Never build SQL by concatenating user input.</strong> Escaping by hand is error-prone and dialect-dependent; parameter binding is the control that actually holds. Validation complements binding — it never replaces it.</p></div>
+</section>
+
+<section class="doc-section" id="privacy" style="--sec-acc:#7C3AED">
+<div class="sec-head" data-ghost="13">
+<h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Privacy and regulatory regimes</h2>
+<button class="sec-anchor" type="button" data-anchor="privacy" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Personal data changes schema design: collect the minimum (<strong>minimization</strong>), keep it only as long as needed (<strong>storage limitation</strong>), and be able to find and erase every copy — including replicas, warehouses, and backups — when a lawful erasure request arrives. <strong>Pseudonymization</strong> (reversible tokenization) reduces risk but remains personal data; true <strong>anonymization</strong> removes identifiability and exits scope. Data <strong>residency</strong> rules constrain where replicas may live.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Privacy regimes" aria-label="Privacy and security regimes at a glance">
+<thead><tr><th scope="col">Regime</th><th scope="col">Scope</th><th scope="col">Key database obligations</th><th scope="col">Status (as of 9 Dec 2026)</th></tr></thead>
+<tbody>
+<tr><th scope="row">GDPR</th><td>EU personal data</td><td>Art. 5 principles; Art. 17 erasure; Art. 25 by design; Art. 32 security; Art. 33 breach notice within 72 hours</td><td>Regulation (EU) 2016/679; applies from 25 May 2018</td></tr>
+<tr><th scope="row">CCPA / CPRA</th><td>California residents</td><td>Know, delete, correct, opt-out of sale/sharing; limit sensitive personal information</td><td>CPRA amendments operative 1 Jan 2023; amended regulations effective 1 Jan 2026</td></tr>
+<tr><th scope="row">HIPAA Security Rule</th><td>US electronic protected health information</td><td>Administrative, physical, and technical safeguards (45 CFR Part 160; Part 164 Subparts A and C)</td><td>In force; a Jan 2025 proposed rule would strengthen cybersecurity requirements</td></tr>
+<tr><th scope="row">PCI DSS v4.0.1</th><td>Cardholder data</td><td>Req. 3: stored account data unreadable; Req. 4: encrypt transmission over open networks</td><td>v4.0 retired 31 Dec 2024; future-dated requirements effective 31 Mar 2025</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>GDPR's upper fine tier (Art. 83(5)) reaches <strong>EUR 20,000,000 or 4% of total worldwide annual turnover, whichever is higher</strong> — a schema decision (an unerasable copy, an over-broad collection) is a financial exposure, not just a technical one. Design responses: retention columns and scheduled purge jobs, erasure runbooks that reach every downstream copy, pseudonymized analytics extracts, and access controls aligned to purpose.</p>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><p><strong>Not legal advice.</strong> These are engineering summaries verified against the primary sources in Section 17 as of 9 December 2026. Regulations change — re-verify the current text and your jurisdiction's requirements before relying on them.</p></div>
+</section>
+
+<section class="doc-section" id="recovery" style="--sec-acc:#F59E0B">
+<div class="sec-head" data-ghost="14">
+<h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>Backup, recovery, and availability</h2>
+<button class="sec-anchor" type="button" data-anchor="recovery" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Two numbers define a recovery strategy: <strong>RPO</strong> (recovery point objective — how much data you may lose, in time) and <strong>RTO</strong> (recovery time objective — how long you may be down). Replication is not a backup: it faithfully copies corruption and accidental deletes too.</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Backup types" aria-label="Backup types">
+<thead><tr><th scope="col">Type</th><th scope="col">Captures</th><th scope="col">Restore needs</th><th scope="col">Storage cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full</th><td>Entire database</td><td>Just the full backup</td><td>Highest per run</td></tr>
+<tr><th scope="row">Differential</th><td>Changes since last full</td><td>Last full + latest differential</td><td>Medium, grows until next full</td></tr>
+<tr><th scope="row">Incremental</th><td>Changes since last backup</td><td>Full + every incremental in chain</td><td>Lowest per run</td></tr>
+<tr><th scope="row">WAL / log archiving</th><td>Continuous change stream</td><td>Base backup + log replay (PITR)</td><td>Continuous, enables point-in-time</td></tr>
+</tbody>
+</table>
+</div></div>
+<p><strong>Worked recovery.</strong> A full backup runs nightly at 02:00 and WAL segments archive every 5 minutes. A crash at 14:37 finds the last archive at 14:35: data loss is 2 minutes, inside the 5-minute RPO. Restoring the base takes 40 minutes and replaying logs 12: total 52 minutes, inside the 60-minute RTO. Follow the <strong>3-2-1 rule</strong> (3 copies, 2 media, 1 off-site), encrypt every copy, and <em>test restores on a schedule</em> — an untested backup is a hope, not a plan.</p>
+<p>High availability adds replicas and failover: synchronous replication protects every commit at a latency cost; asynchronous replication is faster but can lose the tail on failover; quorum and fencing prevent split-brain. Availability targets translate directly into downtime budgets, with \( A = \tfrac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \):</p>
+\[ D_{\text{year}} = (1 - A) \times 8760\ \text{hours} \]
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-620" data-caption="Availability targets" aria-label="Availability targets and downtime budgets">
+<thead><tr><th scope="col">Target</th><th scope="col" class="num">Downtime per year</th><th scope="col">In practice</th></tr></thead>
+<tbody>
+<tr><th scope="row">99.9%</th><td class="num">8.76 h</td><td>About 44 minutes per month</td></tr>
+<tr><th scope="row">99.95%</th><td class="num">4.38 h</td><td>About 22 minutes per month</td></tr>
+<tr><th scope="row">99.99%</th><td class="num">52.56 min</td><td>About 4.4 minutes per month</td></tr>
+<tr><th scope="row">99.999%</th><td class="num">5.256 min</td><td>About 26 seconds per month</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Exact values on an 8,760-hour year: 0.001 × 8760 = 8.76 h; 0.0005 × 8760 = 4.38 h; 0.0001 × 8760 = 0.876 h = 52.56 min; 0.00001 × 8760 = 0.0876 h = 5.256 min.</p></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Rehearse the failure.</strong> Run restore drills and failover games before the incident. The first time you restore from backup must not be the night you need it.</p></div>
+</section>
+
+<section class="doc-section" id="analytics" style="--sec-acc:#059669">
+<div class="sec-head" data-ghost="15">
+<h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Analytics: warehouses and star schemas</h2>
+<button class="sec-anchor" type="button" data-anchor="analytics" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Transactional and analytical workloads pull in opposite directions; separating them protects both:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-680" data-caption="OLTP vs OLAP" aria-label="OLTP versus OLAP">
+<thead><tr><th scope="col">Aspect</th><th scope="col">OLTP</th><th scope="col">OLAP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Workload</th><td>Many short transactions</td><td>Few large scans and aggregates</td></tr>
+<tr><th scope="row">Queries</th><td>Point reads and writes by key</td><td>Joins, grouping, window functions</td></tr>
+<tr><th scope="row">Schema</th><td>Normalized (3NF)</td><td>Dimensional (star / snowflake)</td></tr>
+<tr><th scope="row">Writes</th><td>Continuous, row-level</td><td>Batch or streamed loads</td></tr>
+<tr><th scope="row">Latency</th><td>Milliseconds</td><td>Seconds to minutes</td></tr>
+<tr><th scope="row">Users</th><td>Applications and customers</td><td>Analysts and reports</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>Data moves by <strong>ETL</strong> (transform before loading) or <strong>ELT</strong> (load raw, transform in the warehouse). The classic analytical design is the <strong>star schema</strong>: a central <strong>fact table</strong> of measurements at a declared <strong>grain</strong>, surrounded by <strong>dimension tables</strong> of descriptive context, joined by surrogate keys.</p>
+<figure class="figure">
+<svg viewBox="0 0 760 260" role="img" aria-label="Star schema diagram: fact sales at the center connects to dim date above, dim product at left, and dim region at right, with the many side at the fact table.">
+<g stroke="var(--line-2)" fill="var(--surface-2)">
+<rect x="300" y="15" width="160" height="55" rx="8"/>
+<rect x="40" y="105" width="170" height="60" rx="8"/>
+<rect x="550" y="105" width="170" height="60" rx="8"/>
+<rect x="300" y="95" width="160" height="80" rx="8"/>
+</g>
+<g font-size="12" font-weight="700" fill="var(--acc-blue-2)">
+<text x="312" y="35">dim_date</text><text x="52" y="125">dim_product</text><text x="562" y="125">dim_region</text><text x="312" y="115">fact_sales</text>
+</g>
+<g font-size="10.5" font-family="monospace" fill="var(--muted)">
+<text x="312" y="52">date_key PK · month</text><text x="312" y="64">quarter · year</text>
+<text x="52" y="142">product_key PK · name</text><text x="52" y="156">category</text>
+<text x="562" y="142">region_key PK · name</text><text x="562" y="156">country</text>
+<text x="312" y="132">date_key FK</text><text x="312" y="146">product_key FK</text><text x="312" y="160">region_key FK</text><text x="312" y="174">units · revenue</text>
+</g>
+<g stroke="var(--acc-blue-2)" stroke-width="1.5" fill="none">
+<path d="M380 70v25"/><path d="M380 95l-6-9M380 95l6-9M380 95v-9"/>
+<path d="M210 135h90"/><path d="M300 135l-9-6M300 135l-9 6M300 135h-9"/>
+<path d="M550 135h-90"/><path d="M460 135l9-6M460 135l9 6M460 135h9"/>
+</g>
+<g font-size="11" fill="var(--ink)">
+<text x="388" y="82">1</text><text x="216" y="127">1</text><text x="536" y="127">1</text>
+</g>
+<text x="20" y="245" font-size="11" fill="var(--muted)">Star schema: one fact table at a declared grain, surrounded by conformed dimensions.</text>
+</svg>
+<figcaption>The sales star: every row of fact_sales is one product, in one region, in one month.</figcaption>
+</figure>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-620" data-caption="Units sold matrix" aria-label="Units sold by product and month">
+<thead><tr><th scope="col">Product</th><th scope="col" class="num">Jan</th><th scope="col" class="num">Feb</th><th scope="col" class="num">Mar</th><th scope="col" class="num">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alpha</th><td class="num">120</td><td class="num">140</td><td class="num">160</td><td class="num">420</td></tr>
+<tr><th scope="row">Beta</th><td class="num">90</td><td class="num">95</td><td class="num">110</td><td class="num">295</td></tr>
+<tr><th scope="row">Gamma</th><td class="num">60</td><td class="num">70</td><td class="num">65</td><td class="num">195</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">270</td><td class="num">305</td><td class="num">335</td><td class="num">910</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative units. Rows tie (420 + 295 + 195 = 910) and columns tie (270 + 305 + 335 = 910) — the same reconciliation a fact table must pass against its source.</p></div>
+<p>Dimensions change slowly, and history must be handled deliberately:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-620" data-caption="Slowly changing dimensions" aria-label="Slowly changing dimension types">
+<thead><tr><th scope="col">Type</th><th scope="col">Mechanism</th><th scope="col">History kept</th></tr></thead>
+<tbody>
+<tr><th scope="row">Type 1</th><td>Overwrite the attribute</td><td>None</td></tr>
+<tr><th scope="row">Type 2</th><td>Add a new row with effective dates</td><td>Full history</td></tr>
+<tr><th scope="row">Type 3</th><td>Add a "previous value" column</td><td>One step only</td></tr>
+</tbody>
+</table>
+</div></div>
+<p>Modern <strong>lakehouse</strong> platforms blend warehouse governance with cheap object storage. Keep the lifecycle distinct: <strong>archiving</strong> moves cold data out of the hot store, <strong>backup</strong> protects against loss, and <strong>retention</strong> deletes on schedule — three different jobs that are often confused.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Separate the loads.</strong> Run heavy analytics on a replica or warehouse, not on the transactional primary. A quarterly report should never be able to time out a checkout.</p></div>
+</section>
+
+<section class="doc-section" id="operations" style="--sec-acc:#2563EB">
+<div class="sec-head" data-ghost="16">
+<h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>Operations and implementation roadmap</h2>
+<button class="sec-anchor" type="button" data-anchor="operations" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>Run the database like a product: with service levels, dashboards, and a change process. Illustrative targets:</p>
+<div class="table-shell"><div class="table-container">
+<table class="doc-table tw-760" data-caption="Operational KPIs" aria-label="Operational KPIs">
+<thead><tr><th scope="col">Metric</th><th scope="col">Example target</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">p95 query latency</th><td>Under 200 ms for core paths</td><td>Tail latency is what users feel.</td></tr>
+<tr><th scope="row">Replication lag</th><td>Under 5 s</td><td>Bounds stale reads and failover loss.</td></tr>
+<tr><th scope="row">Backup success / restore test</th><td>100% / quarterly drill</td><td>Recovery is a tested capability.</td></tr>
+<tr><th scope="row">Slow-query count</th><td>Trending down week over week</td><td>Early warning for plans and indexes.</td></tr>
+<tr><th scope="row">Storage growth</th><td>Forecast within 15%</td><td>Capacity surprises cause outages.</td></tr>
+<tr><th scope="row">Data-quality pass rate</th><td>99% or better on critical rules</td><td>Trust is measured, not assumed.</td></tr>
+</tbody>
+</table>
+</div></div>
+<p><strong>Capacity example.</strong> 10,000,000 rows at about 200 bytes each is 2.00 GB of data (decimal GB); indexes at 30% add 0.60 GB, total 2.60 GB. At 15% annual growth, plan for 2.60 × 1.15 = 2.99 GB next year — before replicas and backups multiply it.</p>
+<ul>
+<li><strong>Maintenance:</strong> refresh statistics, run VACUUM/ANALYZE (PostgreSQL) or equivalent, rebuild fragmented indexes, review unused indexes.</li>
+<li><strong>Migrations:</strong> expand–contract (add, backfill, switch, drop) for zero-downtime schema change; version every migration.</li>
+<li><strong>Types:</strong> money in DECIMAL/NUMERIC, never FLOAT; timestamps in UTC with explicit time zones; text in UTF-8.</li>
+</ul>
+<p><strong>Implementation roadmap:</strong></p>
+<ol>
+<li>Gather requirements and the questions the system must answer.</li>
+<li>Draw the conceptual ER model; agree definitions with owners.</li>
+<li>Normalize to 3NF/BCNF; choose keys and delete behavior.</li>
+<li>Write DDL with constraints; review as a team.</li>
+<li>Load representative data; write the real queries.</li>
+<li>Index from measured plans, not guesses.</li>
+<li>Set up backup, monitoring, security, and retention before launch.</li>
+<li>Rehearse recovery and migration; then iterate with metrics.</li>
+</ol>
+<p><strong>Common pitfalls:</strong> premature denormalization; entity-attribute-value tables as a schema substitute; <code>SELECT *</code> in application code; missing foreign keys "for speed"; naive local-time timestamps; floats for money; unbounded table growth; and treating the ORM as if it removed the need to understand SQL.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Measure, change one thing, measure again.</strong> Every tuning claim is a hypothesis until a plan, a benchmark, or a restore drill confirms it.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:#0891B2">
+<div class="sec-head" data-ghost="17">
+<h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References</h2>
+<button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer">PostgreSQL Global Development Group — PostgreSQL 19 Documentation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">postgresql.org</span><p>The current reference (19, released 19 November 2026): SQL, MVCC, indexes, write-ahead logging, backup, and replication.</p></li>
+<li class="ref-card"><a href="https://dev.mysql.com/doc/refman/8.4/en/" target="_blank" rel="noopener noreferrer">Oracle — MySQL 8.4 Reference Manual<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dev.mysql.com</span><p>InnoDB internals, optimization and EXPLAIN, access control, replication, and point-in-time recovery.</p></li>
+<li class="ref-card"><a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener noreferrer">SQLite — Documentation Index<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">sqlite.org</span><p>Embedded engine documentation: atomic commit, WAL mode, foreign keys, partial indexes, and appropriate uses.</p></li>
+<li class="ref-card plain"><span class="ref-title">E. F. Codd — A Relational Model of Data for Large Shared Data Banks</span><span class="ref-domain">CACM 13(6), 1970</span><p>The founding paper of the relational model. Communications of the ACM 13(6):377–387; DOI 10.1145/362384.362685 (publisher site blocks automated fetch; citation given as text).</p></li>
+<li class="ref-card"><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener noreferrer">Markus Winand — Use The Index, Luke: SQL Indexing and Tuning<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">use-the-index-luke.com</span><p>Vendor-agnostic indexing for developers: the WHERE clause, composite order, joins, and sorting.</p></li>
+<li class="ref-card"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/" target="_blank" rel="noopener noreferrer">Kimball Group — Dimensional Modeling Techniques<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">kimballgroup.com</span><p>The official technique list: grain, facts, dimensions, star schemas, conformed dimensions, and SCD Types 0–7.</p></li>
+<li class="ref-card"><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">EUR-Lex — Regulation (EU) 2016/679 (GDPR)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">eur-lex.europa.eu</span><p>Primary text: Art. 5 principles, Art. 17 erasure, Art. 32 security, Art. 83 fines; applies from 25 May 2018 (Art. 99).</p></li>
+<li class="ref-card"><a href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener noreferrer">California Attorney General — California Consumer Privacy Act (CCPA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">oag.ca.gov</span><p>Consumer rights and the CPRA amendments operative 1 January 2023, including correction and sensitive-data limits.</p></li>
+<li class="ref-card"><a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html" target="_blank" rel="noopener noreferrer">HHS — The HIPAA Security Rule<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hhs.gov</span><p>Administrative, physical, and technical safeguards for ePHI; 45 CFR Part 160 and Part 164 Subparts A and C.</p></li>
+<li class="ref-card"><a href="https://www.pcisecuritystandards.org/document_library/" target="_blank" rel="noopener noreferrer">PCI Security Standards Council — Document Library (PCI DSS v4.0.1)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pcisecuritystandards.org</span><p>The current standard (v4.0.1, June 2024) and its summary of changes; requirements for stored and transmitted account data.</p></li>
+<li class="ref-card"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP — SQL Injection Prevention Cheat Sheet<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">cheatsheetseries.owasp.org</span><p>Parameterized queries as the primary defense; allow-lists for identifiers; least privilege as hardening.</p></li>
+<li class="ref-card plain"><span class="ref-title">S. Gilbert & N. Lynch — Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services</span><span class="ref-domain">ACM SIGACT News 33(2), 2002</span><p>The formal proof of the CAP theorem. DOI 10.1145/564585.564601 (publisher site blocks automated fetch; citation given as text).</p></li>
+</ol>
+<p class="muted">Linked sources verified reachable as of 9 December 2026. Regulatory statements are engineering summaries, not legal advice; re-verify the current text before relying on it. Worked numbers are illustrative computations, not empirical data.</p>
+</section>
+
+<section class="closing-section" aria-labelledby="summaryTitle">
+<h2 id="summaryTitle">Summary</h2>
+<div class="closing-panel">
+<p>Good data systems are designed twice: once as a schema and once as an operation. Model the business truth, normalize out redundancy, and let constraints enforce the contract. Index from measured plans, keep transactions short, and choose engines by access pattern. Then treat the data as an asset with owners, quality rules, security, privacy obligations, and a rehearsed recovery — because the schema only matters if the operation survives contact with reality.</p>
+<p class="principle">Design for the questions you will ask, and for the day something fails.</p>
+</div>
+</section>
+
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>
+Reference guide · Database Design & Data Management · Compiled 9 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
+
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
