@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Fast Learners Think — Feynman, Forgetting Curves, Bloom &amp; Six Resilience Habits</title>
+<meta name="description" content="A comprehensive reference guide explaining the 'How Fast Learners Think' infographic: the Feynman Technique, the Ebbinghaus forgetting curve, Bloom's learning ladder, and six evidence-based habits that make skills stick.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped workarounds (shared assets untouched). See completion report. */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+p,li,.ref-card,.callout,.bubble,.table-toolbar-label,.closing-panel,.ref-title{overflow-wrap:anywhere}
+.toc-toprow,.toc-scroll-wrap,.tv-search-wrap,.table-toolbar-meta{min-width:0}
+/* Computed decorative-escape interval: watermark (right:-30px on an 872px content
+   column) exceeds the viewport below ~932px; benchmark hides only <=900px. Hide <=960px. */
+@media (max-width:960px){.hero-watermark{display:none}}
+/* A4 defense: if the shared stylesheet carries the noscript fallback rules under
+   @media all, restore the controls on screen. The <noscript> block below re-hides
+   them when JavaScript is actually off. Scoped to screen so print rules still win. */
+@media screen{
+.hero-actions{display:flex!important}
+#backToTop{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+}
+</style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+</svg>
+
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Fast Learning</strong><span>16 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search this guide…" aria-label="Search this guide" autocomplete="off">
+<span class="search-count" id="searchCount" hidden></span>
+<button id="searchClear" type="button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" aria-hidden="true">/</kbd>
+</div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon" id="modeIcon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Sections">
+<ul>
+<li style="--i:0"><a class="toc-link" href="#image"><span class="toc-num">1</span>What the image shows</a></li>
+<li style="--i:1"><a class="toc-link" href="#memory"><span class="toc-num">2</span>How memory works</a></li>
+<li style="--i:2"><a class="toc-link" href="#feynman"><span class="toc-num">3</span>The Feynman Technique</a></li>
+<li style="--i:3"><a class="toc-link" href="#curve"><span class="toc-num">4</span>The forgetting curve</a></li>
+<li style="--i:4"><a class="toc-link" href="#spacing"><span class="toc-num">5</span>Space it out</a></li>
+<li style="--i:5"><a class="toc-link" href="#ladder"><span class="toc-num">6</span>The learning ladder</a></li>
+<li style="--i:6"><a class="toc-link" href="#testing"><span class="toc-num">7</span>Test yourself</a></li>
+<li style="--i:7"><a class="toc-link" href="#mixing"><span class="toc-num">8</span>Mix it up</a></li>
+<li style="--i:8"><a class="toc-link" href="#apply"><span class="toc-num">9</span>Use it quickly</a></li>
+<li style="--i:9"><a class="toc-link" href="#doer"><span class="toc-num">10</span>Learn from a doer</a></li>
+<li style="--i:10"><a class="toc-link" href="#sleep"><span class="toc-num">11</span>Protect your sleep</a></li>
+<li style="--i:11"><a class="toc-link" href="#evidence"><span class="toc-num">12</span>Evidence scorecard</a></li>
+<li style="--i:12"><a class="toc-link" href="#plan"><span class="toc-num">13</span>One-week plan (matrix)</a></li>
+<li style="--i:13"><a class="toc-link" href="#workflow"><span class="toc-num">14</span>A repeatable workflow</a></li>
+<li style="--i:14"><a class="toc-link" href="#pitfalls"><span class="toc-num">15</span>Pitfalls &amp; edge cases</a></li>
+<li style="--i:15"><a class="toc-link" href="#references"><span class="toc-num">16</span>References</a></li>
+</ul>
+</nav>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+<section class="hero">
+<p class="eyebrow"><span class="eyebrow-dot"></span>Learning Science · Reference Guide</p>
+<h1>How Fast Learners Think</h1>
+<p class="lead">A comprehensive explainer of the attached infographic — the Feynman Technique, the forgetting curve, the learning ladder, and six habits that make new skills stick — grounded in the research behind each panel, with worked examples and a repeatable workflow.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 13 July 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Scope: infographic explainer · learning science</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+</div>
+<div class="hero-watermark" aria-hidden="true">∞</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<noscript><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<section class="doc-section" id="image" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span> What the image shows</h2><button class="sec-anchor" type="button" data-anchor="image" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The infographic, titled <strong>“How Fast Learners Think — Pick up any skill in less time”</strong> (credited to Josh Sanders), compresses a century of learning research into four panels and six habit cards. Its central claim is that speed of learning is not a talent but a <strong>method</strong>: explain simply, review before you forget, climb from remembering to creating, and protect the conditions that let memory form.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Infographic panel map" aria-label="Infographic panel map">
+<thead><tr><th scope="col">Panel</th><th scope="col">Core claim</th><th scope="col">Research behind it</th></tr></thead>
+<tbody>
+<tr><td>The Feynman Technique</td><td>Explain a topic as if to a 12-year-old; find and repair the gaps.</td><td>Generation, self-explanation, and the fluency illusion.</td></tr>
+<tr><td>The Forgetting Curve</td><td>Memory decays fast; little-and-often review keeps most of it.</td><td>Ebbinghaus (1885); replicated by Murre &amp; Dros (2015).</td></tr>
+<tr><td>The Learning Ladder</td><td>Climb from Remember up to Create.</td><td>Bloom's taxonomy, revised by Anderson &amp; Krathwohl (2001).</td></tr>
+<tr><td>6 Ways to Build Resilience</td><td>Test, space, apply, mix, learn from doers, sleep.</td><td>Retrieval practice, spacing, interleaving, transfer, modeling, consolidation.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Panel-by-panel map of the attached image. Sections 3–11 explain each element in depth.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Provenance.</strong> This document is an authored reference guide explaining the image — not a conversation transcript. The image's wording is preserved where quoted; the explanations, examples, and schedules are authored content verified against the sources in Section 16.</p></div>
+<p>Two visual details carry meaning. In the forgetting-curve chart, the <strong>solid line</strong> is a memory left alone: it plunges, then flattens near zero. The <strong>dashed line</strong> is the same memory with three small reviews (the arrows): each review lifts retention back up and — crucially — makes the <em>next</em> drop shallower. In the ladder, the rungs are ordered bottom-to-top: Remember, Understand, Apply, Analyse, Evaluate, Create. The six cards below are the daily habits that operate both pictures.</p>
+</section>
+
+<section class="doc-section" id="memory" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span> How memory works: encode, consolidate, retrieve</h2><button class="sec-anchor" type="button" data-anchor="memory" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Every technique in the image targets one of three stages. <strong>Encoding</strong> is getting information in (attention, explanation, examples). <strong>Consolidation</strong> is stabilizing the trace afterwards — a process that depends heavily on sleep, in which recently encoded representations are reactivated and gradually integrated into long-term stores (Rasch &amp; Born, 2013). <strong>Retrieval</strong> is getting information out — and the act of retrieving is itself one of the strongest ways to strengthen a memory (Roediger &amp; Karpicke, 2006).</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Core vocabulary" aria-label="Core vocabulary">
+<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Where the image uses it</th></tr></thead>
+<tbody>
+<tr><td>Encoding</td><td>Forming an initial memory trace through attention and processing.</td><td>Feynman steps 1–2; “Learn from a doer”.</td></tr>
+<tr><td>Consolidation</td><td>Offline stabilization and integration of memories, especially during sleep.</td><td>“Protect your sleep”.</td></tr>
+<tr><td>Retrieval</td><td>Recalling from memory; effortful recall strengthens the trace.</td><td>“Test yourself”.</td></tr>
+<tr><td>Fluency illusion</td><td>Mistaking ease of reading for durability of knowing.</td><td>The trap the Feynman gaps step exposes.</td></tr>
+<tr><td>Desirable difficulty</td><td>Practice that feels harder but produces more durable learning.</td><td>“Mix it up”; “Space it out”.</td></tr>
+<tr><td>Transfer</td><td>Applying what was learned in a new, real situation.</td><td>“Use it quickly”; top of the ladder.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Working vocabulary for the rest of the guide.</p>
+</div>
+<p>The uncomfortable implication: <strong>feeling like you are learning is not evidence that you are learning</strong>. Rereading feels fluent and raises confidence, yet produces weak delayed retention; testing feels effortful and produces strong delayed retention (Roediger &amp; Karpicke, 2006). Fast learners deliberately choose the methods that feel slower.</p>
+</section>
+
+<section class="doc-section" id="feynman" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span> The Feynman Technique</h2><button class="sec-anchor" type="button" data-anchor="feynman" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Named after physicist Richard Feynman — whose habit of keeping a “notebook of things I don't know” is recounted in James Gleick's biography <em>Genius</em> (1992) — the technique turns <strong>explanation into a diagnostic test</strong>. The image lists four steps:</p>
+<ol>
+<li><strong>Choose a topic.</strong> Write it at the top of a blank page.</li>
+<li><strong>Teach it simply.</strong> Explain it as if you're talking to a 12-year-old.</li>
+<li><strong>Find the gaps.</strong> Note where you got stuck or used jargon.</li>
+<li><strong>Go back and simplify.</strong> Relearn the gaps, then explain it again.</li>
+</ol>
+<p>Why it works: producing an explanation forces you to <em>generate</em> the structure of the idea rather than recognize it, and jargon is exposed as a placeholder for missing understanding. Farnam Street's popular version frames the same loop as: map your knowledge → teach a child → review and refine → test and archive. The blank page matters — writing makes gaps visible in a way that thinking alone does not.</p>
+<h3>Worked micro-example: compound interest, explained to a 12-year-old</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Feynman rewrite example" aria-label="Feynman rewrite example">
+<thead><tr><th scope="col">Jargon version (gap hidden)</th><th scope="col">Plain version (gap exposed and fixed)</th><th scope="col">What the rewrite forced</th></tr></thead>
+<tbody>
+<tr><td>“Interest capitalizes, so the principal accretes exponentially.”</td><td>“Your money earns money. Then the new money earns money too — like a snowball that picks up more snow as it rolls.”</td><td>Defining what actually grows, and why.</td></tr>
+<tr><td>“The yield compounds annually at rate r.”</td><td>“Once a year, the pile gets a little bigger by the same percentage — so next year's slice is bigger than this year's.”</td><td>Noticing that a fixed percentage of a growing pile grows.</td></tr>
+<tr><td>“Time in the market dominates timing the market.”</td><td>“The snowball needs a long hill. Starting early beats starting big.”</td><td>Connecting the mechanism to the practical advice.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative. Each plain-language rewrite is a mini-test: if you cannot produce it, you have found a gap to relearn.</p>
+</div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Caution.</strong> A confident explanation can still be wrong. Step 4 must return to a reliable source — the technique tests <em>your</em> understanding, not the truth of the material. Pair every Feynman pass with a source check.</p></div>
+</section>
+
+<section class="doc-section" id="curve" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span> The forgetting curve</h2><button class="sec-anchor" type="button" data-anchor="curve" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>In 1880–1885 Hermann Ebbinghaus ran the first rigorous experiments on forgetting, memorizing thousands of nonsense syllables and measuring <strong>savings</strong>: how much faster a list could be relearned after a delay. If \(T_1\) is the original learning time and \(T_2\) the relearning time, savings is</p>
+\[ Q \;=\; \frac{T_1 - T_2}{T_1} \]
+<p>expressed as a percentage. Higher savings means more was retained — even when conscious recall fails. The result was the famous curve: <strong>a steep early loss that flattens over time</strong>. Murre &amp; Dros (2015) replicated the experiment with a new subject and Dutch-language syllables and obtained a strikingly similar curve — the classic finding survives modern scrutiny.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-520" data-caption="Forgetting curve replication savings" aria-label="Forgetting curve replication savings">
+<thead><tr><th scope="col">Delay since learning</th><th scope="col">Savings (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">20 minutes</th><td class="num">42.1</td></tr>
+<tr><th scope="row">1 hour</th><td class="num">33.5</td></tr>
+<tr><th scope="row">9 hours</th><td class="num">27.1</td></tr>
+<tr><th scope="row">1 day</th><td class="num">31.5</td></tr>
+<tr><th scope="row">2 days</th><td class="num">23.9</td></tr>
+<tr><th scope="row">6 days</th><td class="num">18.4</td></tr>
+<tr><th scope="row">31 days</th><td class="num">9.0</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Measured data, not illustrative: mean savings from the Dros replication, Murre &amp; Dros (2015), Table 2. The 6-day value is recomputed from the published mean times (1883 s → 1536 s); all others as published. Note the rise at 1 day.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The 24-hour bump.</strong> Retention after one day (31.5%) is <em>higher</em> than after nine hours (27.1%). Murre &amp; Dros show this jump appears across replications and note that modern sleep research predicts exactly such an overnight boost — the first hint of Section 11's “protect your sleep”.</p></div>
+<p>Two practical readings follow. First, <strong>most forgetting happens soon after learning</strong>, so the first review should come within a day — the image's “review little and often”. Second, savings never quite reaches zero: relearning is always faster than learning, which is why spaced refreshers are cheap. The image's dashed line is this arithmetic made visible: each small review resets the curve at a shallower slope.</p>
+</section>
+
+<section class="doc-section" id="spacing" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span> Space it out: the spacing effect</h2><button class="sec-anchor" type="button" data-anchor="spacing" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“Short sessions across several days beat 1 long cram.”</em> This is the <strong>distributed-practice effect</strong>, one of the most replicated findings in psychology. Cepeda et al. (2006) synthesized <strong>839 assessments across 317 experiments in 184 articles</strong> and found that spacing reliably beats massing — and that the best gap between sessions <strong>grows with how long you need to remember</strong>. Studying for a test next week and studying for a skill you need next year call for different schedules.</p>
+<h3>Worked example (single unit): one skill, five reviews, 58 minutes</h3>
+<p>A learner spends 25 minutes learning a new skill on day 0, then makes five short retrieval-based reviews at widening gaps. The schedule below is illustrative; the arithmetic is exact.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Spaced review schedule" aria-label="Spaced review schedule">
+<thead><tr><th scope="col">Session</th><th scope="col">Day</th><th scope="col">Gap (days)</th><th scope="col">Minutes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Learn</th><td class="num">0</td><td class="num">—</td><td class="num">25</td></tr>
+<tr><th scope="row">Review 1</th><td class="num">1</td><td class="num">1</td><td class="num">10</td></tr>
+<tr><th scope="row">Review 2</th><td class="num">3</td><td class="num">2</td><td class="num">8</td></tr>
+<tr><th scope="row">Review 3</th><td class="num">7</td><td class="num">4</td><td class="num">6</td></tr>
+<tr><th scope="row">Review 4</th><td class="num">14</td><td class="num">7</td><td class="num">5</td></tr>
+<tr><th scope="row">Review 5</th><td class="num">30</td><td class="num">16</td><td class="num">4</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td></td><td></td><td class="num">58</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative schedule, exact arithmetic. Gaps are differences between consecutive session days (1, 2, 4, 7, 16). Minutes sum to 58. Reviews get shorter because each successful retrieval makes the next one easier.</p>
+</div>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Same budget, different outcome.</strong> A crammer spends the same 58 minutes in one evening. The spaced learner spends them across a month and — per the spacing literature — will retain substantially more at day 30. The minutes are identical; only their distribution differs.</p></div>
+<p>Rules of thumb consistent with Cepeda et al.: start with a gap of roughly a day, widen it after each successful review, and shorten it after a failed one. If you need the material in a year, the later gaps should stretch to weeks and months, not days.</p>
+</section>
+
+<section class="doc-section" id="ladder" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span> The learning ladder: Bloom's taxonomy</h2><button class="sec-anchor" type="button" data-anchor="ladder" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The image's ladder is the <strong>revised Bloom's taxonomy</strong> (Anderson &amp; Krathwohl, 2001, updating Bloom's 1956 framework): six levels of cognitive demand, from remembering facts to creating something new. The revision renamed the levels as verbs and swapped the top two rungs — <em>Create</em> now sits above <em>Evaluate</em>. The ladder's lesson: “knowing” a topic at the bottom rung is not the same skill as using it at the top, and fast learners climb deliberately.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Bloom ladder rungs" aria-label="Bloom ladder rungs">
+<thead><tr><th scope="col">Rung (bottom → top)</th><th scope="col">You can…</th><th scope="col">Example task: a spreadsheet skill</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Remember</th><td>Recall terms, steps, facts.</td><td>List what a pivot table does.</td></tr>
+<tr><th scope="row">2 · Understand</th><td>Explain ideas in your own words.</td><td>Explain why grouping rows changes the totals.</td></tr>
+<tr><th scope="row">3 · Apply</th><td>Use the idea in a familiar situation.</td><td>Build a pivot table from a given dataset.</td></tr>
+<tr><th scope="row">4 · Analyse</th><td>Break a whole into parts and relations.</td><td>Find why two reports disagree and trace the cause.</td></tr>
+<tr><th scope="row">5 · Evaluate</th><td>Judge against criteria.</td><td>Decide whether a pivot table or a formula is the better tool here, and defend it.</td></tr>
+<tr><th scope="row">6 · Create</th><td>Combine parts into something new.</td><td>Design a reusable reporting workbook for your team.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Levels after Anderson &amp; Krathwohl (2001); example tasks are illustrative. The image uses the British spelling “Analyse”.</p>
+</div>
+<p>Use the ladder twice. <strong>First, to set the target:</strong> “learn Excel” is ambiguous; “reach Apply on pivot tables by Friday, Evaluate by month-end” is a plan. <strong>Second, to audit your practice:</strong> if every session is flashcards (Remember) and reading (Understand), you are training the bottom two rungs and will be surprised when a real task demands Analyse. The Feynman Technique lives at Understand; “Use it quickly” forces Apply; the top rungs arrive through real projects.</p>
+</section>
+
+<section class="doc-section" id="testing" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span> Test yourself: retrieval practice</h2><button class="sec-anchor" type="button" data-anchor="testing" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“Recall it from memory instead of rereading your notes.”</em> In the classic demonstration (Roediger &amp; Karpicke, 2006), students studied prose passages and then either <strong>restudied</strong> them or took <strong>free-recall tests without feedback</strong>. The final test came 5 minutes, 2 days, or 1 week later. The pattern reversed with time:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Testing effect crossover" aria-label="Testing effect crossover">
+<thead><tr><th scope="col">Final test after</th><th scope="col">What the experiments found</th><th scope="col">Practical read</th></tr></thead>
+<tbody>
+<tr><th scope="row">5 minutes</th><td>Repeated studying produced better recall than repeated testing.</td><td>Cramming “works” — for minutes.</td></tr>
+<tr><th scope="row">2 days</th><td>Prior testing produced substantially greater retention than restudying.</td><td>The crossover has happened.</td></tr>
+<tr><th scope="row">1 week</th><td>The testing advantage persisted — while restudiers had been <em>more confident</em> they would remember.</td><td>Confidence tracked the wrong method.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Qualitative summary of Roediger &amp; Karpicke (2006), Experiments 1–2; no percentages are quoted because they are not stated in the verified abstract.</p>
+</div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The fluency trap.</strong> Restudying raised learners' confidence more than testing did, yet delivered less retention. Judging your learning by how comfortable it feels systematically selects the weaker method.</p></div>
+<p>Implementation is cheap: close the book and write everything you remember (a “brain dump”); answer questions before checking; use flashcards with the answer hidden; re-derive a formula from scratch. Effort and even failure are part of the mechanism — a difficult successful retrieval strengthens memory more than an easy one. Feedback matters: check your recall afterwards so errors are corrected, not encoded. In Dunlosky et al.'s (2013) review, <strong>practice testing earned the highest utility rating</strong> of ten techniques.</p>
+</section>
+
+<section class="doc-section" id="mixing" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span> Mix it up: interleaving</h2><button class="sec-anchor" type="button" data-anchor="mixing" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“Switch between related topics to build deeper understanding.”</em> <strong>Interleaving</strong> means shuffling problem types within a practice session instead of drilling one type in a block. Rohrer &amp; Taylor (2007) tested both ingredients of “shuffled” textbook practice: spacing practice across sessions (Experiment 1) and mixing problem types (Experiment 2). Tested one week later, performance was much greater after spaced practice and <strong>vastly superior after mixed practice</strong>.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-520" data-caption="Blocked vs interleaved practice" aria-label="Blocked vs interleaved practice">
+<thead><tr><th scope="col">Practice slot</th><th scope="col">Blocked plan</th><th scope="col">Interleaved plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>A</td><td>A</td></tr>
+<tr><th scope="row">2</th><td>A</td><td>B</td></tr>
+<tr><th scope="row">3</th><td>B</td><td>C</td></tr>
+<tr><th scope="row">4</th><td>B</td><td>B</td></tr>
+<tr><th scope="row">5</th><td>C</td><td>C</td></tr>
+<tr><th scope="row">6</th><td>C</td><td>A</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Illustrative. A, B, C are related problem types (e.g., three formula variants). Both plans give each type two repetitions; only the order differs.</p>
+</div>
+<p>Why order matters: blocked practice lets you apply the same method on autopilot — you never choose a strategy, because the block chooses it for you. Mixed practice forces the extra step of <strong>identifying which kind of problem this is</strong>, which is exactly what a real exam or work task demands. It also spaces each type naturally.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Desirable difficulty.</strong> Interleaved practice feels worse while you do it — more errors, slower progress — yet tests better later. Expect the discomfort; do not “fix” it by returning to blocks. Start with a short blocked introduction to each type, then mix.</p></div>
+</section>
+
+<section class="doc-section" id="apply" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span> Use it quickly: application and transfer</h2><button class="sec-anchor" type="button" data-anchor="apply" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“Apply new ideas to a real task while they're fresh.”</em> Two mechanisms combine. First, the forgetting curve: a trace that is days old is cheaper to reactivate than one that is weeks old, so an early application doubles as a well-timed review. Second, <strong>transfer</strong>: memory is tuned to the conditions of practice, and a real task supplies the messy cues — incomplete information, time pressure, choices between methods — that flashcards never do.</p>
+<p>Practical forms of “use it quickly”:</p>
+<ul>
+<li><strong>Within 48 hours of learning</strong>, do one small real thing with it: write the actual email, run the actual query, cook the actual dish.</li>
+<li><strong>Shrink the project, not the realism.</strong> A tiny end-to-end task beats a large artificial exercise.</li>
+<li><strong>Teach someone.</strong> Explaining to a colleague is simultaneously application, retrieval practice, and a Feynman pass — the highest-leverage single activity in the whole image.</li>
+<li><strong>Keep an artifact.</strong> The finished thing (a script, a summary, a model) becomes evidence of the Apply rung and a prompt for later reviews.</li>
+</ul>
+<p>This card is the bridge between the ladder's middle and top: Apply is where knowledge stops being about the material and starts being about the world. It is also where the “12-year-old explanation” meets its hardest test — a real audience with real questions.</p>
+</section>
+
+<section class="doc-section" id="doer" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span> Learn from a doer</h2><button class="sec-anchor" type="button" data-anchor="doer" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“Find someone who's done it, not just studied it.”</em> A practitioner carries knowledge that textbooks compress away: which steps matter, which can be skipped, what failure looks like before it happens, and what “good” feels like. Watching a competent performer solve a real problem gives you a <strong>worked example</strong> — and for novices, studying worked examples is a more efficient route to skill than unguided problem solving, because it spends limited working memory on the solution's structure rather than on search (the worked-example effect, Sweller &amp; Cooper, 1985).</p>
+<p>How to extract the most from a doer:</p>
+<ol>
+<li><strong>Watch a full run first</strong>, without interrupting — get the shape of the task.</li>
+<li><strong>Ask for the decisions, not just the steps:</strong> “Why did you check that before doing this?” “What would make you stop?”</li>
+<li><strong>Ask for the failure stories.</strong> Errors are the curriculum nobody writes down.</li>
+<li><strong>Then do it yourself with the doer watching</strong> — attempt first, get corrected second. Correction after an attempt is retrieval practice with feedback.</li>
+<li><strong>Fade the support:</strong> next time, do it alone and compare your result with theirs.</li>
+</ol>
+<p>The card's contrast — “done it, not just studied it” — is a filter for choosing teachers, not a claim that theory is useless. The best source combines both: a practitioner who can also explain <em>why</em>. Pair this card with the Feynman Technique: borrow the doer's structure, then rebuild it in your own words.</p>
+</section>
+
+<section class="doc-section" id="sleep" style="--sec-acc:var(--acc-blue)">
+<div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span> Protect your sleep</h2><button class="sec-anchor" type="button" data-anchor="sleep" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The card reads: <em>“It's when your brain locks in what you learnt.”</em> This is consolidation, and it is not a metaphor. Rasch &amp; Born's (2013) comprehensive review in <em>Physiological Reviews</em> concludes that sleep plays an <strong>active</strong> role in memory: during slow-wave sleep, recently encoded representations are repeatedly <strong>reactivated</strong> in the hippocampus and gradually redistributed into neocortical long-term stores; ensuing REM sleep may stabilize the transformed memories. The waking brain is optimized for encoding; the sleeping brain for consolidation.</p>
+<p>Three consequences for a learner:</p>
+<ul>
+<li><strong>Sleep before learning</strong> matters — a sleep-deprived hippocampus encodes poorly, so tomorrow's session is damaged by tonight's shortfall.</li>
+<li><strong>Sleep after learning</strong> matters — the first night after learning is especially important; the overnight “bump” visible in the forgetting-curve data (Section 4) is consistent with this literature.</li>
+<li><strong>Naps count.</strong> Sleep-dependent memory benefits have been shown for daytime sleep as well; a nap after a study block is a legitimate part of the schedule, not a lapse from it.</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The all-nighter trade.</strong> Staying up to cram buys hours of encoding at the price of the consolidation window that would have made them stick — and degrades next-day encoding too. It is the single habit most directly opposed to every other card in the image.</p></div>
+<p>Operationally: fix a sleep window before you fix a study window; put the hardest new material in the hours before a normal night's sleep; review briefly in the morning to catch what consolidated. Treat sleep as scheduled practice time in the plan below — because physiologically, it is.</p>
+</section>
+
+<section class="doc-section" id="evidence" style="--sec-acc:var(--acc-cyan)">
+<div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span> The evidence scorecard</h2><button class="sec-anchor" type="button" data-anchor="evidence" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Not all popular study advice is equal. Dunlosky et al. (2013) reviewed ten common techniques across learning conditions, learner characteristics, materials, and criterion tasks, and rated each for <strong>general utility</strong>. The image's six cards align remarkably well with the top of that ranking — and its implicit enemy (rereading) sits at the bottom.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Dunlosky utility scorecard" aria-label="Dunlosky utility scorecard">
+<thead><tr><th scope="col">Technique</th><th scope="col">Utility rating</th><th scope="col">Where it appears in the image</th></tr></thead>
+<tbody>
+<tr><td>Practice testing</td><td>High</td><td>“Test yourself”</td></tr>
+<tr><td>Distributed practice</td><td>High</td><td>“Space it out”; the dashed review line</td></tr>
+<tr><td>Interleaved practice</td><td>Moderate</td><td>“Mix it up”</td></tr>
+<tr><td>Elaborative interrogation (asking why)</td><td>Moderate</td><td>Feynman gap questions</td></tr>
+<tr><td>Self-explanation</td><td>Moderate</td><td>Feynman “teach it simply”</td></tr>
+<tr><td>Summarization</td><td>Low</td><td>—</td></tr>
+<tr><td>Highlighting / underlining</td><td>Low</td><td>— (despite the highlighter styling)</td></tr>
+<tr><td>Keyword mnemonic</td><td>Low</td><td>—</td></tr>
+<tr><td>Imagery use for text learning</td><td>Low</td><td>—</td></tr>
+<tr><td>Rereading</td><td>Low</td><td>The habit the cards replace</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Ratings as published in Dunlosky et al. (2013). “Moderate” reflects promising but then-limited evidence, not weakness; interleaving research has grown since.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>As of the 2013 review.</strong> These ratings are a snapshot of the evidence at publication; re-verify against newer reviews before treating them as current consensus. The two high-utility techniques — testing and spacing — have only accumulated support since.</p></div>
+<p>Two honest caveats about the image as a whole. First, the forgetting curve's exact percentages depend on material and method — the shape is robust, the numbers are not universal. Second, “learn from a doer” and “use it quickly” are well-motivated by research on worked examples and transfer but are not themselves rated techniques in this review; they are the delivery mechanisms for the ones that are.</p>
+</section>
+
+<section class="doc-section" id="plan" style="--sec-acc:var(--acc-plum)">
+<div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span> Worked matrix: a one-week learning plan</h2><button class="sec-anchor" type="button" data-anchor="plan" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>This matrix turns the six cards into a concrete week for one skill. Columns are the four trainable activities (sleep is the fixed background, not a column); rows are days. Every session is short — the spacing effect, not duration, does the heavy lifting. The plan is illustrative; the arithmetic is exact.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="One-week learning plan matrix" aria-label="One-week learning plan matrix">
+<thead><tr><th scope="col">Day</th><th scope="col">Retrieval (min)</th><th scope="col">Feynman (min)</th><th scope="col">Mixed practice (min)</th><th scope="col">Application (min)</th><th scope="col">Total (min)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Monday</th><td class="num">15</td><td class="num">10</td><td class="num">20</td><td class="num">15</td><td class="num">60</td></tr>
+<tr><th scope="row">Tuesday</th><td class="num">15</td><td class="num">0</td><td class="num">20</td><td class="num">25</td><td class="num">60</td></tr>
+<tr><th scope="row">Wednesday</th><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">15</td><td class="num">60</td></tr>
+<tr><th scope="row">Thursday</th><td class="num">15</td><td class="num">0</td><td class="num">20</td><td class="num">25</td><td class="num">60</td></tr>
+<tr><th scope="row">Friday</th><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">15</td><td class="num">60</td></tr>
+<tr><th scope="row">Saturday</th><td class="num">20</td><td class="num">20</td><td class="num">30</td><td class="num">20</td><td class="num">90</td></tr>
+<tr><th scope="row">Sunday</th><td class="num">10</td><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">30</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num">95</td><td class="num">70</td><td class="num">130</td><td class="num">125</td><td class="num">420</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative plan; whole minutes, no rounding needed. Row totals: 60×5 + 90 + 30 = 420. Column totals: 95 + 70 + 130 + 125 = 420. Grand total 420 min = 7 h across the week. Sunday is deliberately light: retrieval and a Feynman pass only, protecting rest and sleep.</p>
+</div>
+<p>Design notes. <strong>Retrieval appears every day</strong> — it is the cheapest, highest-utility activity. <strong>Feynman passes land on alternate days</strong>, each one targeting the gaps the previous day's retrieval exposed. <strong>Mixed practice</strong> runs in short daily blocks rather than one long weekly block (spacing + interleaving together). <strong>Application spikes on Tuesday and Thursday</strong> — real tasks while the week's ideas are fresh — and Saturday's longer block builds the small end-to-end artifact. Adjust the numbers to your life; keep the structure: daily retrieval, alternating explanation, mixed practice, early application, protected sleep.</p>
+</section>
+
+<section class="doc-section" id="workflow" style="--sec-acc:var(--acc-amber)">
+<div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span> A repeatable workflow</h2><button class="sec-anchor" type="button" data-anchor="workflow" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Compressing the whole image into one pipeline for any new skill:</p>
+<ol>
+<li><strong>Define the target rung.</strong> Write the skill as a can-do statement at a Bloom level (“Apply pivot tables to my own data”), with a date.</li>
+<li><strong>Find a doer and a worked example.</strong> Watch one full real run; collect their decision rules and failure stories.</li>
+<li><strong>Make a first Feynman pass.</strong> Blank page, 12-year-old language; circle every gap and jargon patch.</li>
+<li><strong>Repair the gaps from sources</strong>, then explain again until the page reads cleanly.</li>
+<li><strong>Schedule spaced retrieval.</strong> Day 1, 3, 7, 14, 30 as a starting skeleton; widen gaps after successes, shrink after failures.</li>
+<li><strong>Interleave after the basics.</strong> Once each sub-skill survives a blocked introduction, shuffle related types in every session.</li>
+<li><strong>Apply within the week.</strong> One small real task per idea while it is fresh; keep the artifact.</li>
+<li><strong>Protect sleep before and after learning.</strong> Fixed sleep window; no all-nighters; naps allowed.</li>
+<li><strong>Test at a delay and calibrate.</strong> A week later, recall without notes; compare what you predicted you'd know with what you actually knew, and adjust the schedule.</li>
+</ol>
+<p>Track four numbers as your KPIs: <strong>delayed recall</strong> (percent correct on a 7-day no-notes test), <strong>calibration</strong> (predicted minus actual recall — aim for zero), <strong>review adherence</strong> (reviews done on time ÷ reviews planned), and <strong>transfer</strong> (real tasks completed with the skill). Hours logged is not on the list: it measures effort, not learning.</p>
+</section>
+
+<section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-red)">
+<div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span> Pitfalls &amp; edge cases</h2><button class="sec-anchor" type="button" data-anchor="pitfalls" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<ul>
+<li><strong>Rereading and highlighting as the main method.</strong> Fluent, comfortable, low-utility (Dunlosky et al., 2013). Use them to orient, never to “learn”.</li>
+<li><strong>Cramming and trusting the 5-minute feeling.</strong> Massed practice wins the immediate test and loses the delayed one — exactly when real life tests you.</li>
+<li><strong>Interleaving too early.</strong> Absolute novices need a short blocked introduction to each type before mixing; shuffle after the pattern exists, not before.</li>
+<li><strong>Feynman without a source check.</strong> A smooth, confident, wrong explanation is worse than an honest gap. Step 4 must consult the material.</li>
+<li><strong>Flashcards forever.</strong> Living on the Remember rung while the goal is Apply or Create. Retire cards that no longer serve the target rung.</li>
+<li><strong>Reviews that are really rereads.</strong> A “review” where you look at the answer first is not retrieval. Attempt, then check.</li>
+<li><strong>Sleep debt as a study strategy.</strong> Every hour stolen from sleep taxes both tonight's consolidation and tomorrow's encoding.</li>
+<li><strong>Copying the curve's numbers.</strong> Forgetting rates depend on material, depth of learning, and the learner; the schedule skeleton is a starting point, not a law.</li>
+<li><strong>Confusing a doer with a celebrity.</strong> The card asks for someone who has <em>done the specific thing</em>, not someone who talks about it well.</li>
+<li><strong>Measuring hours instead of recall.</strong> Time-on-task is the easiest metric and the least informative; test at a delay instead.</li>
+</ul>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The meta-pitfall:</strong> adopting all six cards as identity (“I'm a fast learner now”) instead of as experiments. Run the workflow, measure delayed recall, and keep what works for you — the system gets a vote.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-emerald)">
+<div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span> References</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/" target="_blank" rel="noopener noreferrer">Murre &amp; Dros — Replication and Analysis of Ebbinghaus' Forgetting Curve (PLOS ONE, 2015)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pmc.ncbi.nlm.nih.gov</span><p>Successful modern replication; source of the savings table in Section 4 and the 24-hour jump analysis.</p></li>
+<li class="ref-card"><a href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke — Test-Enhanced Learning (Psychological Science, 2006)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span><p>Testing vs restudying at 5 minutes, 2 days, and 1 week; the confidence/retention dissociation behind Section 7.</p></li>
+<li class="ref-card"><a href="https://pubmed.ncbi.nlm.nih.gov/26173288/" target="_blank" rel="noopener noreferrer">Dunlosky et al. — Improving Students' Learning With Effective Learning Techniques (PSPI, 2013)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span><p>Utility ratings for ten techniques; source of the Section 12 scorecard.</p></li>
+<li class="ref-card"><a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener noreferrer">Cepeda et al. — Distributed Practice in Verbal Recall Tasks (Psychological Bulletin, 2006)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span><p>Meta-analysis of 839 assessments in 317 experiments; optimal gap grows with retention interval (Section 5).</p></li>
+<li class="ref-card"><a href="https://pubmed.ncbi.nlm.nih.gov/23589831/" target="_blank" rel="noopener noreferrer">Rasch &amp; Born — About Sleep's Role in Memory (Physiological Reviews, 2013)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pubmed.ncbi.nlm.nih.gov</span><p>Active system consolidation during slow-wave sleep; the mechanism behind Section 11.</p></li>
+<li class="ref-card"><a href="https://link.springer.com/article/10.1007/s11251-007-9015-8" target="_blank" rel="noopener noreferrer">Rohrer &amp; Taylor — The Shuffling of Mathematics Problems Improves Learning (Instructional Science, 2007)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">link.springer.com</span><p>Spaced and mixed practice each beat the standard format at one week (Section 8).</p></li>
+<li class="ref-card"><a href="https://fs.blog/feynman-technique/" target="_blank" rel="noopener noreferrer">Farnam Street — The Feynman Technique: How to Learn Faster<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fs.blog</span><p>The four-step popularization compared with the image's wording in Section 3.</p></li>
+<li class="ref-card plain"><span class="ref-title">Hermann Ebbinghaus — Über das Gedächtnis (Leipzig: Duncker, 1885)</span><p>The original monograph introducing the savings method and the forgetting curve; its data are reproduced and analyzed in Murre &amp; Dros (2015) above.</p></li>
+<li class="ref-card plain"><span class="ref-title">Anderson &amp; Krathwohl — A Taxonomy for Learning, Teaching, and Assessing (Longman, 2001)</span><p>The revision of Bloom's 1956 taxonomy behind the image's ladder: Remember, Understand, Apply, Analyze, Evaluate, Create.</p></li>
+<li class="ref-card plain"><span class="ref-title">James Gleick — Genius: The Life and Science of Richard Feynman (Pantheon, 1992)</span><p>Biographical source of the Feynman learning anecdotes, including the notebook of things he did not know.</p></li>
+<li class="ref-card plain"><span class="ref-title">Sweller &amp; Cooper — The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra (Cognition and Instruction, 1985)</span><p>Origin of the worked-example effect cited in Section 10.</p></li>
+<li class="ref-card plain"><span class="ref-title">“How Fast Learners Think — Pick up any skill in less time” (infographic, credited to Josh Sanders)</span><p>The attached image this guide explains; no stable public URL is asserted for it.</p></li>
+</ol>
+<p class="muted">Linked sources verified reachable as of 13 July 2026. Plain cards name controlling books and documents without a stable URL. Worked schedules and plans are illustrative computations, not empirical data; the Section 4 table is measured data from the cited replication.</p>
+</section>
+
+<div class="closing-panel" id="summary">
+<h2>Summary</h2>
+<p>The infographic's promise — pick up any skill in less time — rests on a small set of robust mechanisms. Memory decays fastest right after learning, so review early and often; retrieval strengthens memory more than rereading, so test yourself; spacing and mixing feel harder but last longer; explaining simply exposes the gaps that fluency hides; real application and real practitioners supply what exercises cannot; and sleep is the physiological step that locks the whole process in. Climb the ladder deliberately from Remember toward Create, and measure delayed recall rather than hours spent.</p>
+<p class="principle">Structure your practice, not just your hours: retrieve, space, mix, apply, explain — and sleep.</p>
+</div>
+
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>
+Reference guide · How Fast Learners Think · Compiled 13 July 2026 · Tables Viewer v2.1 · Authored explainer of the attached infographic (credit: Josh Sanders) — not a conversation transcript.
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
