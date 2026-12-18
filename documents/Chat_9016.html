@@ -31,9 +31,24 @@ body{overflow-x:clip;max-width:100%}
 .theme-btn{display:inline-flex!important}
 #backToTop.show{display:inline-flex!important}
 @media (max-width:1000px){.hero-watermark{display:none!important}}
+/* Table fidelity: restore the benchmark's width floors, header rule, striping and sticky-column fills. */
 .table-shell{max-width:100%;min-width:0}
 .table-container{width:100%;max-width:100%;min-width:0}
-.doc-table{max-width:100%}
+.doc-table.tw-520{min-width:520px}
+.doc-table.tw-560{min-width:560px}
+.doc-table.tw-620{min-width:620px}
+.doc-table.tw-680{min-width:680px}
+.doc-table.tw-760{min-width:760px}
+.doc-table.tw-900{min-width:900px}
+.doc-table thead th{border-bottom:2px solid var(--line-2)}
+.doc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-table .idx{color:var(--muted);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.doc-table tbody tr:nth-child(odd) :is(td,th){background:var(--row-odd)}
+.doc-table tbody tr:nth-child(even) :is(td,th){background:var(--row-even)}
+.doc-table tbody tr:hover :is(td,th){background:var(--row-hover)}
+.doc-table.sticky-col tbody tr:nth-child(odd) :is(td,th):first-child{background:var(--row-odd)}
+.doc-table.sticky-col tbody tr:nth-child(even) :is(td,th):first-child{background:var(--row-even)}
+.doc-table.sticky-col tbody tr:hover :is(td,th):first-child{background:var(--row-hover)}
 code{font-family:var(--font-mono);font-size:.9em;background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:5px;padding:1px 5px}
 .template-card{border:1px solid var(--line);border-left:4px solid var(--acc-cyan);background:var(--surface);border-radius:12px;padding:15px 18px;margin:14px 0;max-width:var(--measure)}
 .template-card p{margin:7px 0}
