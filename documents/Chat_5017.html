@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do Hard Things — A Chapter-by-Chapter Guide to Real Toughness</title>
+  <meta name="description" content="A comprehensive chapter-by-chapter reference guide to Steve Magness&#39;s Do Hard Things: the central argument, psychological and management concepts, frameworks, research, examples, implications, and applications of all eleven chapters, in order.">
+  <link rel="stylesheet" href="assets/style_chat.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <style>
+/* diagram-component-css */
+.diagram{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diagram svg{display:block;width:100%;min-width:560px;max-width:720px;height:auto;margin:0 auto}
+.diagram-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.dg-text{fill:var(--ink);font:600 13px var(--font-sans)}
+.dg-small{fill:var(--muted);font:500 11px var(--font-sans)}
+.dg-node{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.5}
+.dg-edge{stroke:var(--muted);stroke-width:1.8;fill:none}
+.dg-arrow{fill:var(--muted)}
+.dg-pos{fill:var(--acc-emerald);font:700 14px var(--font-sans)}
+.dg-neg{fill:var(--acc-red);font:700 14px var(--font-sans)}
+.dg-delay{stroke:var(--acc-amber);stroke-width:2.4}
+.dg-badgeR{fill:var(--acc-blue-2)}
+.dg-badgeB{fill:var(--acc-amber)}
+.dg-badge-text{fill:#fff;font:700 13px var(--font-sans)}
+.dg-target{stroke:var(--acc-emerald);stroke-dasharray:5 4;stroke-width:1.6}
+.dg-lineA{stroke:var(--acc-blue-2);stroke-width:2.2;fill:none}
+.dg-lineB{stroke:var(--acc-amber);stroke-width:2.2;fill:none}
+.dg-axis{stroke:var(--line-2);stroke-width:1.2}
+@media print{.diagram{break-inside:avoid;border-color:#999;overflow:visible}.diagram svg{min-width:0}.dg-text,.dg-small{fill:#000}.dg-node{fill:#fff;stroke:#999}.dg-edge{stroke:#444}.dg-arrow{fill:#444}}
+
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.toc-toprow>*,.hero-actions>*,.hero-quicklinks>*{min-width:0}
+.hero-quicklinks{flex-wrap:wrap}
+.doc-section p,.doc-section li,.callout p,.ref-card,.bubble,.table-toolbar-label{overflow-wrap:anywhere}
+.doc-table th,.doc-table td{overflow-wrap:anywhere}
+/* Decorative escape interval solved: watermark right:-30px on a 920px column escapes
+   below ~980px; hide across the whole interval, not just the 900px breakpoint. */
+@media (max-width:1000px){.hero-watermark{display:none!important}}
+/* Page-scoped workaround for the shared stylesheet's @media-all no-JS hide rule (A4). */
+.hero-actions{display:flex!important;flex-wrap:wrap}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+.doc-table{max-width:100%}
+/* Wide tables keep their own scroll boundary even at the >=900px sticky breakpoint.
+   Screen-only: in print these must not clip (see @media print below). */
+@media screen{
+  .table-container.keep-scroll{overflow-x:auto!important}
+  .table-container.keep-scroll .doc-table thead th{position:static!important}
+}
+.doc-table th.num,.doc-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.closing-panel h2{margin:0 0 10px;font-size:20px;font-weight:700}
+.tip-line{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.tip-line strong{color:var(--sec-acc,var(--acc-blue))}
+@media print{
+  .tip-line{color:#000}
+  .doc-table thead{display:table-header-group}
+  .doc-table tr{break-inside:avoid}
+  .closing-panel{break-inside:avoid}
+  /* Print: no clipped tables, no sticky artifacts, widths fit the page. */
+  .table-container,.table-container.keep-scroll{overflow:visible!important}
+  .doc-table{width:auto!important;min-width:0!important;max-width:100%!important}
+  .doc-table th,.doc-table td{white-space:normal!important;overflow-wrap:anywhere}
+  .doc-table thead th,.doc-table tbody th,.sticky-col th,.sticky-col td{position:static!important}
+}
+  </style>
+  <noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+  <script>
+/* Mode-safe MathJax config, set BEFORE the engine loads. The engine merges its defaults
+   under window.MathJax.tex (Object.assign(defaults, existing)), so these win.
+   Deviation (disclosed): single-dollar inline math is disabled page-side so literal
+   currency "$" in prose is never typeset as TeX (A12). \( \) and \[ \] / $$ $$ remain. */
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,packages:{'[+]':['ams']}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+  startup:{typeset:false}
+};
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"/><path d="m2 14 10 6 10-6"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 7h10"/><path d="m10 4 3 3-3 3"/><path d="M21 17H11"/><path d="m14 14-3 3 3 3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    </defs>
+  </svg>
+  <span class="anchor-point" id="top"></span>
+  <span class="anchor-point" id="daftar-isi"></span>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header id="stickyMainHeader">
+    <div class="toc-header-inner">
+      <div class="toc-toprow">
+        <a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>15 sections</span></span></a>
+        <div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><kbd class="search-kbd" aria-hidden="true">/</kbd></div>
+        <button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+      </div>
+      <div class="toc-scroll-wrap">
+        <nav id="tocBar" aria-label="Table of contents">
+          <ul>
+            <li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>The book and its central argument</a></li>
+            <li style="--i:1"><a class="toc-link" href="#ch1"><span class="toc-num">2</span>Chapter 1 · From Tough Coaches, Tough Parents, and Tough Guys to Finding Real Inner Strength</a></li>
+            <li style="--i:2"><a class="toc-link" href="#ch2"><span class="toc-num">3</span>Chapter 2 · Sink or Swim: How We Took the Wrong Lesson from the Military</a></li>
+            <li style="--i:3"><a class="toc-link" href="#ch3"><span class="toc-num">4</span>Chapter 3 · Accept What You Are Capable Of</a></li>
+            <li style="--i:4"><a class="toc-link" href="#ch4"><span class="toc-num">5</span>Chapter 4 · True Confidence Is Quiet; Insecurity Is Loud</a></li>
+            <li style="--i:5"><a class="toc-link" href="#ch5"><span class="toc-num">6</span>Chapter 5 · Know When to Hold &#39;Em and When to Fold &#39;Em</a></li>
+            <li style="--i:6"><a class="toc-link" href="#ch6"><span class="toc-num">7</span>Chapter 6 · Your Emotions Are Messengers, Not Dictators</a></li>
+            <li style="--i:7"><a class="toc-link" href="#ch7"><span class="toc-num">8</span>Chapter 7 · Own the Voice in Your Head</a></li>
+            <li style="--i:8"><a class="toc-link" href="#ch8"><span class="toc-num">9</span>Chapter 8 · Keep Your Mind Steady</a></li>
+            <li style="--i:9"><a class="toc-link" href="#ch9"><span class="toc-num">10</span>Chapter 9 · Turn the Dial So You Don&#39;t Spiral</a></li>
+            <li style="--i:10"><a class="toc-link" href="#ch10"><span class="toc-num">11</span>Chapter 10 · Build the Foundation to Do Hard Things</a></li>
+            <li style="--i:11"><a class="toc-link" href="#ch11"><span class="toc-num">12</span>Chapter 11 · Find Meaning in Discomfort</a></li>
+            <li style="--i:12"><a class="toc-link" href="#synthesis"><span class="toc-num">13</span>How the chapters connect: the overarching message</a></li>
+            <li style="--i:13"><a class="toc-link" href="#playbook"><span class="toc-num">14</span>Practical applications for managers, employees, teams, and organizations</a></li>
+            <li style="--i:14"><a class="toc-link" href="#references"><span class="toc-num">15</span>References and sources</a></li>
+          </ul>
+        </nav>
+        <div class="toc-fade left" aria-hidden="true"></div>
+        <div class="toc-fade right" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="toc-progress"><span id="tocProgressFill"></span></div>
+  </header>
+  <main id="mainContent">
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">▲</div>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Do Hard Things · Reference Guide</p>
+      <h1>Do Hard Things: Real Toughness, Chapter by Chapter</h1>
+      <p class="lead">A comprehensive guide to Steve Magness's Do Hard Things — the central argument, psychological and management concepts, frameworks, research, and practical lessons of all eleven chapters, in their original order, and how they connect into one message about real inner strength.</p>
+      <ul class="meta-badges">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 20 December 2026</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: chapter-by-chapter guide to the full collection</li>
+      </ul>
+      <div class="hero-actions">
+        <button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+        <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+      </div>
+      <div class="hero-quicklinks">
+        <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+        <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+      </div>
+      <div class="tenun-band" aria-hidden="true"></div>
+    </section>
+    <noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+    <section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="01">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> The book and its central argument</h2>
+        <button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Do Hard Things: Why We Get Resilience Wrong and the Surprising Science of Real Toughness</strong> (Steve Magness, HarperCollins, 2022) argues that the popular model of toughness — fear, false bravado, stoicism, and powering through pain — is not only wrong but counterproductive. Magness, a performance scientist who coaches Olympic athletes, rebuilds toughness on neuroscience and psychology: real toughness is <em>experiencing discomfort, leaning in, paying attention, and creating space to take thoughtful action</em>. It is navigating discomfort to make the best decision you can, not bulldozing through it.</p>
+      <p>The collection supplied for this guide is the book's eleven chapters, delivered in five parts in their original order (Part 1 = Chapters 1–3; Part 2 = 4–5; Part 3 = 6–7; Part 4 = 8–9; Part 5 = 10–11). The files begin at Chapter 1. The book organizes these chapters under four pillars, which supply the through-line of the whole argument.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Old model vs real toughness" aria-label="Old model vs real toughness">
+            <thead>
+              <tr><th scope="col">Dimension</th><th scope="col">Old-school toughness</th><th scope="col">Real toughness</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Source of drive</th><td>Fear, punishment, external pressure</td><td>Inner drive, mastery, meaning</td></tr>
+              <tr><th scope="row">Response to discomfort</th><td>Ignore, suppress, bulldoze</td><td>Notice, accept, reappraise, navigate</td></tr>
+              <tr><th scope="row">Confidence</th><td>Outer bravado and appearance</td><td>Quiet, evidence-based inner security</td></tr>
+              <tr><th scope="row">Emotions and doubt</th><td>Signs of weakness to hide</td><td>Information to read and use</td></tr>
+              <tr><th scope="row">Role of the leader</th><td>Control, dictate, sort the weak</td><td>Support, teach skills, give choice</td></tr>
+              <tr><th scope="row">Goal</th><td>Persist at all costs</td><td>Make the best decision — persist or quit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="The four pillars of real toughness" aria-label="The four pillars of real toughness">
+            <thead>
+              <tr><th scope="col">Pillar</th><th scope="col">Meaning</th><th scope="col">Chapters</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1 · Ditch the façade, embrace reality</th><td>See yourself and the task accurately</td><td>3, 4, 5</td></tr>
+              <tr><th scope="row">2 · Listen to your body</th><td>Read feelings and the inner voice as data</td><td>6, 7</td></tr>
+              <tr><th scope="row">3 · Respond instead of react</th><td>Create space between stimulus and response</td><td>8, 9</td></tr>
+              <tr><th scope="row">4 · Transcend discomfort</th><td>Meet basic needs and find meaning</td><td>10, 11</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">Chapters 1–2 diagnose why the old model fails; the pillar grouping is confirmed by the book's pillar dividers (the third-pillar divider precedes Chapter 8).</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>How to read this guide.</strong> Each chapter section gives the central argument and reasoning, the concepts and frameworks, the research and examples as Magness reports them, the implications for managers, employees, teams, and organizations, and the practical lessons — then connects the chapter to the whole. Sections 13–14 synthesize the connections and consolidate applications.</p></div>
+    </section>
+    <section class="doc-section" id="ch1" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="02">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">2.</span> Chapter 1 · From Tough Coaches, Tough Parents, and Tough Guys to Finding Real Inner Strength</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch1" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Our default picture of toughness — the hard-nosed, stoic, play-through-pain brute — is a cultural inheritance, not a scientific fact. Magness contrasts coach Bobby Knight (winning, but abusive, fear-driven) with Pete Carroll, John Wooden, Tony Dungy and other humanistic coaches who win by building trust, autonomy, and skills. The chapter's claim: we have confused <em>being callous</em> with <em>being strong</em>, and the appearance of strength with possessing it.</p>
+      <p><strong>Reasoning and concepts.</strong> Developmental psychologist Diana Baumrind's 1960s work classifies parenting by two axes — <em>demandingness</em> and <em>responsiveness</em>. Authoritarian parenting (high demand, low warmth) produces the appearance of discipline but lower independence, more aggression, and fear-based motivation; the 'just right' fit is high expectations <em>with</em> high support. The same logic applies to coaching and managing. Magness ties toughness to machismo and 'callousness' and shows its costs: the 2018 death of footballer Jordan McNair and a rise in rhabdomyolysis from punishment workouts.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Baumrind&#39;s parenting styles (applies to leading)" aria-label="Baumrind&#39;s parenting styles (applies to leading)">
+            <thead>
+              <tr><th scope="col">Style</th><th scope="col">Demandingness</th><th scope="col">Responsiveness</th><th scope="col">Typical outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Authoritarian</th><td>High</td><td>Low</td><td>Obedience from fear; fragile, dependent</td></tr>
+              <tr><th scope="row">Permissive</th><td>Low</td><td>High</td><td>Few limits; poor self-regulation</td></tr>
+              <tr><th scope="row">Authoritative ('just right')</th><td>High</td><td>High</td><td>Discipline with warmth; resilient</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>Research and examples.</strong> A 2008 Eastern Washington study of ~200 basketball players concluded the keys to mental toughness lie not in autocratic, oppressive coaching but in an environment of trust, inclusion, humility, and service. Magness's own collapse during a mile race — later diagnosed as paradoxical vocal cord dysfunction (VCD), triggered by stress — became the personal origin of his search for a better model.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Real toughness is experiencing discomfort or distress, leaning in, paying attention, and creating space to take thoughtful action — navigating discomfort to make the best decision you can.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers and coaches: pair high standards with genuine support; replace fear and public humiliation with teaching. For employees and parents: notice when 'toughen up' is really callousness. The chapter introduces the four pillars and reframes toughness as a teachable skill set, not a fixed trait. <em>Connection:</em> it sets up Chapter 2's question — where did the wrong model come from?</p>
+    </section>
+    <section class="doc-section" id="ch2" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="03">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">3.</span> Chapter 2 · Sink or Swim: How We Took the Wrong Lesson from the Military</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch2" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The 'sink or swim' model — throw people into brutal conditions and the tough survive — is a misreading of both sports history and the military. Bear Bryant's 1954 Junction Boys camp, where ~70 of ~100 players quit, is celebrated as toughness-building, but the survivors went 1–9 that season; the later undefeated team was built largely on new recruits who never attended. Hardship <em>sorted</em> people; it did not <em>teach</em> them.</p>
+      <p><strong>Reasoning and concepts.</strong> The military actually leads in building real toughness through <em>stress inoculation</em>: teach the skills first (goal setting, self-talk, attention and arousal control), then expose people to realistic stress — like a vaccine, not an overdose. SERE training, the 1989 West Point Center for Enhanced Performance, a 2014 RAND review, and Comprehensive Soldier Fitness all emphasize skills before exposure. As of 2018 the US Army was the largest employer of sports psychologists.</p>
+      <figure class="diagram" role="group" aria-label="The toughness chain: feel, inner debate, urge, decision">
+<svg viewBox="0 0 720 200" role="img" aria-label="The toughness chain: a feeling leads to an inner debate, which creates an urge, which leads to a decision to freak out or find a way through. Space can be created at every step.">
+<defs><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs>
+<rect class="dg-node" x="20" y="50" width="150" height="46" rx="10"/><text class="dg-text" x="95" y="77" text-anchor="middle">Feel</text>
+<rect class="dg-node" x="200" y="50" width="150" height="46" rx="10"/><text class="dg-text" x="275" y="77" text-anchor="middle">Inner debate</text>
+<rect class="dg-node" x="380" y="50" width="150" height="46" rx="10"/><text class="dg-text" x="455" y="77" text-anchor="middle">Urge</text>
+<rect class="dg-node" x="550" y="50" width="150" height="46" rx="10"/><text class="dg-text" x="625" y="77" text-anchor="middle">Decision</text>
+<path class="dg-edge" d="M170,73H200" marker-end="url(#arc)"/><path class="dg-edge" d="M350,73H380" marker-end="url(#arc)"/><path class="dg-edge" d="M530,73H550" marker-end="url(#arc)"/>
+<text class="dg-small" x="95" y="120" text-anchor="middle">sensation</text><text class="dg-small" x="275" y="120" text-anchor="middle">thoughts</text>
+<text class="dg-small" x="455" y="120" text-anchor="middle">pull to act</text><text class="dg-small" x="625" y="120" text-anchor="middle">freak out / find a way</text>
+<text class="dg-small" x="360" y="165" text-anchor="middle">Real toughness creates space at each step instead of jumping straight from feeling to freak-out.</text>
+</svg>
+<figcaption class="diagram-note">The sequence of toughness (Chapter 2). Each link influences the next; the skill is to slow the jump from feeling to decision.</figcaption>
+</figure>
+      <p><strong>The toughness chain.</strong> Magness defines the sequence the whole book works on: <strong>Feel → Inner debate → Urge → Decision</strong> (freak out or find a way through). The brain is an uncertainty-reducing machine that seeks closure; toughness is creating space so you reach the <em>correct</em> decision, not the quickest. Research on soldiers who kept clear heads under extreme stress found they appraised stress as a challenge, coped flexibly, processed internal signals without reacting, and changed their physiological state.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implications &amp; applications.</strong> For organizations: development is teaching skills, not just exposing people to hardship. Onboarding, training, and stretch assignments should build capability <em>before</em> high-stakes exposure. Wanting to quit is normal even for the best — it is the mind trying to protect you, not a character flaw. <em>Connection:</em> the chain is the map; Chapters 3–11 supply the skills at each link.</p></div>
+    </section>
+    <section class="doc-section" id="ch3" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="04">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">4.</span> Chapter 3 · Accept What You Are Capable Of</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch3" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Toughness begins before the arena, with accurate expectations. Pacing research gives a simple relation — <strong>Performance = Actual demands ÷ Expected demands</strong>. When actual and expected demands align, we perform to capacity; a large mismatch (overconfidence or catastrophizing) triggers a freak-out. A touch of realistic doubt keeps us on track; false confidence sets us up to collapse.</p>
+      <p><strong>Reasoning and concepts.</strong> The body mounts a <em>challenge</em> response (adrenaline/testosterone, play to win) or a <em>threat</em> response (cortisol, play not to lose) depending on whether we appraise our resources as meeting the demands. Free-solo climber Alex Honnold's amygdala barely fired at disturbing images (neuroscientist Jane Joseph's fMRI), yet he bailed from a climb when fear was real — his alarm is tuned to genuine danger, not switched off. Drevan Anderson-Kaapa's survival-school observations and military studies confirm: accurate appraisal of demands plus honest appraisal of ability beats bravado.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Challenge vs threat appraisal" aria-label="Challenge vs threat appraisal">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Challenge response</th><th scope="col">Threat response</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Appraisal</th><td>Resources meet demands</td><td>Demands exceed resources</td></tr>
+              <tr><th scope="row">Hormonal tilt</th><td>Adrenaline, testosterone</td><td>Cortisol</td></tr>
+              <tr><th scope="row">Orientation</th><td>Play to win; take risks</td><td>Play not to lose; protect</td></tr>
+              <tr><th scope="row">Performance</th><td>Access full capacity</td><td>Constricted, defensive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>Five ways to set your mind on reality.</strong> (1) Set appropriate goals — just beyond current ability. (2) Set authentic goals — reflecting your true self (Dutch studies link authenticity to achievement). (3) Define judgments and expectations around process, not only outcomes. (4) Course-correct for stress — fatigue and pain distort judgment (Nantes sleep-deprivation and hill-steepness studies). (5) Prime your mind with strengths before performing (Sharot's 2018 UCL work shows stress biases us toward bad news).</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Embrace reality: accurate appraisal of demands + accurate appraisal of our abilities.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers: set stretch-but-reachable goals and judge on process; brief teams honestly about difficulty. For individuals: calibrate expectations and prime with strengths, not weaknesses, right before a high-stakes moment. <em>Connection:</em> accurate self-appraisal is the foundation of the quiet confidence in Chapter 4.</p>
+    </section>
+    <section class="doc-section" id="ch4" style="--sec-acc:var(--acc-emerald)">
+      <header class="sec-head" data-ghost="05">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">5.</span> Chapter 4 · True Confidence Is Quiet; Insecurity Is Loud</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch4" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Confidence is a filter on how we see challenges, but the confidence we try to build is usually the wrong kind. Outer confidence — bravado, 'fake it until you make it,' loudest-in-the-room — is fragile and derived from insecurity. Inner confidence is quiet, founded in reality and experience. Marathoner Buddy Edelen, a world-record holder, still couldn't rest before a race: his obsessive training masked insecurity, not confidence.</p>
+      <p><strong>Reasoning and concepts.</strong> Hays and Bawden's 2009 study of 14 elite athletes found low confidence produced faulty cognition, negative affect, and ineffective behavior even in champions. The 1986 California self-esteem task force (Vasconcellos; the 1990 report <em>Toward a State of Esteem</em>) promoted self-esteem as a 'social vaccine' despite sociologist Neil Smelser's finding that the associations were 'mixed, insignificant, or absent.' Self-esteem is healthiest as a <em>by-product</em> of real work and connection (sociometer theory), not a target. Chasing it creates <em>contingent self-worth</em>; Magness's own coaching data linked 'external regulation' motivation to the least improvement. Overconfidence triggers an <em>action crisis</em> (Chiu's 34-country reading study; a 12,000-person study found inner confidence far outperformed outer).</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Building inner confidence: four steps" aria-label="Building inner confidence: four steps">
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Practice</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1 · Lower the bar, raise the floor</th><td>Aim to improve your best average, not your all-time best (Barraza; Zuleger)</td></tr>
+              <tr><th scope="row">2 · Shed perfection, embrace who you are</th><td>Acknowledge strengths and weaknesses; keep a secure but flexible identity</td></tr>
+              <tr><th scope="row">3 · Trust your training, trust yourself</th><td>Do the work from growth, not fear (LeBron's wrong-foot drill; Jordan)</td></tr>
+              <tr><th scope="row">4 · Develop a quiet ego</th><td>Turn down defensiveness; stay open to others (Wayment)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Confidence is a filter, tinting how we see the challenges before us and our ability to handle them.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers: praise real effort and mastery, not empty affirmation; avoid reward systems that make worth contingent. For employees: build a repeatable 'floor,' integrate failure nuance (Meggs's evaluative integration vs compartmentalization), and quiet the ego. The aim is 'tragic optimism' — realism short-term, hope long-term. <em>Connection:</em> reality-based confidence feeds the choice and control of Chapter 5.</p>
+    </section>
+    <section class="doc-section" id="ch5" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="06">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">6.</span> Chapter 5 · Know When to Hold &#39;Em and When to Fold &#39;Em</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch5" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> A sense of control is the switch that lets us cope and persist. Without it we slide toward apathy and 'give-up-itis'; with it the brain's controller comes online. Toughness is not blind persistence — sometimes the tough decision is to quit or re-engage with a new goal. Choice is what trains toughness.</p>
+      <p><strong>Reasoning and concepts.</strong> Magness traces Jamestown's apathy (historian Karen Kupperman), Korean-War 'give-up-itis' (John Leach's 2018 five-stage model), and learned helplessness. Steven Maier's 2011 neuroscience reversed the story: helplessness is the <em>default</em> (the dorsal raphe nucleus); what is learned is <em>hopefulness</em> — the prefrontal cortex learning to shut the alarm off when we have control. Peter Bourne's Vietnam cortisol study showed soldiers with trained control had calmer stress responses than officers or radiomen. Self-determination theory (Deci &amp; Ryan) and Bandura's self-efficacy make autonomy central; Leotti, Iyengar &amp; Ochsner conclude we are 'born to choose.'</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Training control — leading yourself" aria-label="Training control — leading yourself">
+            <thead>
+              <tr><th scope="col">Exercise</th><th scope="col">Idea</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">From small to large</th><td>Control the smallest related item first, then expand</td></tr>
+              <tr><th scope="row">Give yourself a choice</th><td>Allow a 'mulligan' (Milkman); consider quitting to regain agency</td></tr>
+              <tr><th scope="row">Flip the script</th><td>Give the feared thing a schedule/place to remove its power (Sorensen)</td></tr>
+              <tr><th scope="row">Adopt a ritual</th><td>Compensatory control: order the controllable (Garciaparra, Nadal)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Training control — leading others" aria-label="Training control — leading others">
+            <thead>
+              <tr><th scope="col">Exercise</th><th scope="col">Idea</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Learn to let go</th><td>Trust but verify; lengthen the reins over time</td></tr>
+              <tr><th scope="row">Set constraints, then let go</th><td>Fix the boundaries, free the choices within them</td></tr>
+              <tr><th scope="row">Allow fail, reflect, improve</th><td>Safe-to-fail projects + after-action reviews, not blame</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> When we don't have control, we lose the capacity to cope. It's when we have a choice that toughness is trained.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers: micromanaging and scripted work train helplessness and fear; give bounded autonomy and safe-to-fail space. For employees: rebuild agency with small controllable actions when overwhelmed. For teams: normalize re-engagement — shifting from an unreachable A-goal to a reachable B-goal is strength, not failure (the Everest climber who turns back). <em>Connection:</em> control quiets the alarm that Chapters 6–9 teach us to read and regulate.</p>
+    </section>
+    <section class="doc-section" id="ch6" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="07">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">7.</span> Chapter 6 · Your Emotions Are Messengers, Not Dictators</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch6" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Feelings and emotions are information, not obstacles to suppress. They are the readout of <em>interoception</em> — the body's sense of its internal state — and they nudge us toward action. The old model's 'ignore it' destroys the dashboard. Toughness requires reading the signals accurately so we can decide whether to heed them or let them pass.</p>
+      <p><strong>Reasoning and concepts.</strong> Feelings are predictive, not merely reactive (the brain anticipates demand). They depend on context and can be misattributed — Aron &amp; Dutton's 1974 Capilano suspension-bridge study showed men misread fear-arousal as attraction. Antonio Damasio's work (vmPFC damage; <em>Descartes' Error</em>) shows emotion is necessary for good decisions. Swansea's Hayley Young linked self-harm to feeling much but interpreting poorly; UCSD and UK stock-trader studies link interoceptive clarity to resilience and performance. Two components of nuance: <em>awareness</em> of sensations and <em>interpretation/contextualization</em>.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Developing nuance — the &#39;Name It&#39; steps" aria-label="Developing nuance — the &#39;Name It&#39; steps">
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Practice</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Develop a vocabulary</th><td>Expand beyond 'good/bad' to granular feeling words</td></tr>
+              <tr><th scope="row">Describe the feeling</th><td>Burning, dull, transient? Breadth then depth</td></tr>
+              <tr><th scope="row">Separate feeling from physiology</th><td>Sweaty palms ≠ the anxiety you add to them</td></tr>
+              <tr><th scope="row">Name it</th><td>Label it ('performance adrenaline') to gain control</td></tr>
+              <tr><th scope="row">Reappraise it</th><td>Reframe the signal as helpful information</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">UCLA labeling studies show naming an emotion dampens the amygdala and engages the prefrontal cortex.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Poor interoception → poor predictions → lower toughness and worse decision-making. Feelings are messengers conveying information, not dictators.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers and teams: treat emotions as data; build emotional vocabulary and clarity rather than suppressing. For employees: distinguish soreness from injury, nerves from anxiety, before reacting. Clarity lets anxiety become excitement. <em>Connection:</em> reading the signal (Ch 6) precedes managing the inner voice about it (Ch 7).</p>
+    </section>
+    <section class="doc-section" id="ch7" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="08">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">8.</span> Chapter 7 · Own the Voice in Your Head</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch7" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The mind is not a single commander but a set of competing 'subselves'; the inner voice is where they debate. Both the 'angel' and the 'devil' carry information. Toughness is not silencing the negative voice but managing the debate so the right self is in charge when it matters.</p>
+      <p><strong>Reasoning and concepts.</strong> Steven Callahan, adrift 76 days, split into a rational 'captain' and an emotional 'crewman' — an extreme version of everyone's inner debate. The modular mind (seven subselves; the <em>Inside Out</em> analogy) generates thoughts that reach awareness when backed by strong feeling. Puchalska-Wasyl identified five common inner voices (Faithful Friend, Ambivalent Parent, Proud Rival, Calm Optimist, Helpless Child). Vygotsky showed inner speech develops from childhood out-loud self-talk. Research nuance: Highlen &amp; Bennett found non-qualifying divers used <em>more</em> positive self-talk; Waterloo showed positive self-talk backfires with low self-esteem; Van Raalte found winners used less negative talk and believed in its usefulness.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Three tactics to win the inner debate" aria-label="Three tactics to win the inner debate">
+            <thead>
+              <tr><th scope="col">Tactic</th><th scope="col">How</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Change your voice: inside vs outside</th><td>Speak coping statements aloud; simpler, accountable (Hayes)</td></tr>
+              <tr><th scope="row">Know which voice to listen to</th><td>Positive or negative as the moment needs; believe it, don't fake it</td></tr>
+              <tr><th scope="row">Decrease the bond: from 'I' to 'you/name'</th><td>Self-distancing lowers reactivity (White's Batman study; Kross)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">White et al. (2016): children persisted ~35% using 'I', ~45% using their name, ~60% using a hero like Batman.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implications &amp; applications.</strong> For individuals: talk to yourself by name or in second person under pressure; choose the voice the situation needs. For managers/coaches: model fair, accurate inner dialogue — 'a decent judge,' not a cheerleader or an abuser. <em>Connection:</em> a fair inner voice is the raw material for the calm conversation of Chapter 8.</p></div>
+    </section>
+    <section class="doc-section" id="ch8" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="09">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">9.</span> Chapter 8 · Keep Your Mind Steady</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch8" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Real toughness is creating space between stimulus and response so you respond rather than react. Expert meditators feel the same pain as novices but suffer less because they don't amplify it. The skill is malleable and trainable — not a trait reserved for monks.</p>
+      <p><strong>Reasoning and concepts.</strong> Antoine Lutz's Wisconsin studies (meditators with 10,000+ hours) showed lower amygdala alarm and insula engagement; the amygdala is the alarm, the prefrontal cortex (PFC) the stabilizer. Burnout (reported in up to 76% of US workers) weakens the amygdala–PFC link, training hyper-reactivity. Richard Davidson's <em>affective inertia</em> shows we suffer a 'triple dose' — before, during, and after — while meditators respond only to the actual stimulus. Magness names the skill a <strong>calm conversation</strong>, built in two steps: create space (spend time alone in your head) and keep the mind steady (respond, don't react).</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-620" data-caption="Four ways to meet discomfort" aria-label="Four ways to meet discomfort">
+            <thead>
+              <tr><th scope="col">Response</th><th scope="col">Effect</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Avoid / ignore</th><td>Backfires — signals importance, amplifies</td></tr>
+              <tr><th scope="row">Fight (bulldoze)</th><td>Old-school; exhausts reserves, unsustainable</td></tr>
+              <tr><th scope="row">Accept</th><td>Creates space; drains the sensation's control</td></tr>
+              <tr><th scope="row">Reappraise</th><td>Reframes the signal as information</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>Research and examples.</strong> Timothy Wilson's study: 67% of men and 25% of women chose electric shocks over 15 minutes alone with their thoughts. Hap Davis's post-2004 Olympic swimmers rewired their response to failure videos (smaller amygdala, higher motor-cortex response). Exercises progress from general discomfort to specific: practice boredom, turn the attention dial, use imagery, then 'mistake watching.' The aim is equanimity (upekkha) — steady mind, not suppressed feeling.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Respond to reality. Tough individuals match perception with reality so they marshal the appropriate response instead of an exaggerated one.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers: protect recovery; grinding to burnout trains reactivity. For teams and classrooms: use 'resets' and bounded choices (Magness's wife's first-grade class) instead of shame. For individuals: practice being alone with sensations, then apply it to your specific pressure. <em>Connection:</em> the calm conversation is the engine; Chapter 9 adds the flexibility to choose the right coping tool.</p>
+    </section>
+    <section class="doc-section" id="ch9" style="--sec-acc:var(--acc-emerald)">
+      <header class="sec-head" data-ghost="10">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg></span><span class="h-num">10.</span> Chapter 9 · Turn the Dial So You Don&#39;t Spiral</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch9" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> There is no single 'good' coping strategy. Every strategy — distraction, suppression, reappraisal, zooming in or out — works in some situations and fails in others. Toughness is <em>flexibility</em> (many strategies) plus <em>capacity</em> (the ability to use them under load). Top performers flexibly zoom between broad and narrow.</p>
+      <p><strong>Reasoning and concepts.</strong> Herz, Bar &amp; Baror's 2020 'state of minds' theory links top-down (narrow, predictive) and bottom-up (broad, sensory) processing to attention, thought, mood, and action; stress narrows us, and lingering there breeds rumination. Fredrickson's broaden-and-build theory says positive emotions expand options. Sheppes &amp; Gross's 2011 'Emotion-Regulation Choice' overturned the adaptive/maladaptive labels; a bereavement study found successful grievers had 'expressive flexibility.' Silva &amp; Appelbaum's 1988 marathoners used an adaptive flexible strategy. Swann's work distinguishes <em>flow</em> (effortless, 'letting it happen') from <em>clutch</em> (deliberate, effortful, 'making it happen') — both produce peak performance.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Six ways to zoom (change the processing ratio)" aria-label="Six ways to zoom (change the processing ratio)">
+            <thead>
+              <tr><th scope="col">Zoom</th><th scope="col">Move</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Visual</th><td>Portrait (stare, narrow) vs panorama (soft gaze, broad)</td></tr>
+              <tr><th scope="row">Cognitive</th><td>Common answers (narrow) vs unusual answers (broad)</td></tr>
+              <tr><th scope="row">Physical</th><td>Lean in (narrow) vs recline (broad); mood follows action</td></tr>
+              <tr><th scope="row">Temporal</th><td>Imagine how this feels in a year or ten</td></tr>
+              <tr><th scope="row">Linguistic</th><td>Switch 'I' to 'you/name' to distance</td></tr>
+              <tr><th scope="row">Environmental</th><td>Quiet desk (narrow) vs nature/awe (broad)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Flow vs clutch" aria-label="Flow vs clutch">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Flow</th><th scope="col">Clutch</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Attention</th><td>Effortless, absorbed</td><td>Deliberate, complete focus</td></tr>
+              <tr><th scope="row">Arousal</th><td>Optimal, calm</td><td>Heightened</td></tr>
+              <tr><th scope="row">Effort</th><td>Automatic, easy</td><td>Intense, chosen</td></tr>
+              <tr><th scope="row">Entry</th><td>Experienced ('letting it happen')</td><td>Decided ('making it happen')</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> The best performers have a flexible, adaptive coping ability — they bounce between strategies depending on the demands of the situation.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For individuals: build an arsenal and practice each under load; when stuck narrow, deliberately go broad. For managers: don't prescribe one coping style; help people match strategy to moment. Equanimity is the default, but keep the capacity to 'flip the switch' into clutch. <em>Connection:</em> flexibility (Ch 9) completes 'respond instead of react'; Chapters 10–11 supply the foundation and fuel beneath it.</p>
+    </section>
+    <section class="doc-section" id="ch10" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="11">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">11.</span> Chapter 10 · Build the Foundation to Do Hard Things</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch10" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Toughness grows from meeting three basic psychological needs — autonomy, competence, relatedness (self-determination theory). Control-based, cult-like leadership thwarts these needs and harms both performance and the person. Care and support, not fear, build durable toughness.</p>
+      <p><strong>Reasoning and concepts.</strong> Intrinsic motivation beats external: a meta-analysis across 120 years found under 2% overlap between pay and job satisfaction; Gallup's 1.4M-employee data found no pay–engagement link; inner-driven people are ~3× more engaged. Inner drive also enables <em>re-engagement</em> (Everest: ~10% of deaths occur ascending, ~73% descending — the tough choice is often to turn back). Carleton &amp; Beauchamp's study of 57 NBA coaches ('Scarred for the Rest of My Career?') found abusive leadership lowered player performance and raised aggression for entire careers. Google's two-year team study ranked psychological safety first.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="The three basic needs leaders must meet" aria-label="The three basic needs leaders must meet">
+            <thead>
+              <tr><th scope="col">Need</th><th scope="col">What it means</th><th scope="col">Leader behavior</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Autonomy</th><td>Voice, input, choice</td><td>Support, don't thwart; give bounded control</td></tr>
+              <tr><th scope="row">Competence</th><td>Visible progress and growth</td><td>Clear paths; safe-to-fail risk-taking</td></tr>
+              <tr><th scope="row">Relatedness</th><td>Belonging and trust</td><td>Create space for genuine connection</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>Research and examples.</strong> Steve Kerr handed coaching to his players (Feb 2018; the Warriors beat Phoenix 129–83). Kraus, Huang &amp; Keltner's 2010 NBA study linked early-season touch (high-fives) to later cooperation and performance — the signal of belonging, not the gesture itself. Gregg Popovich's team dinners and a 2003 study of Iraq soldiers show bonds form in the 'in-between' time. Coyle's <em>Culture Code</em> 'vulnerability loop': vulnerability precedes trust. Maslow's final peak was self-transcendence, not the famous pyramid.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> Satisfying our basic needs is the fuel that lets us put to work all the tools we've developed to be tough.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers and organizations: design for autonomy, visible growth, psychological safety, and real connection; avoid forced bonding and micromanagement. For teams: protect informal interaction. For employees: seek environments that meet these needs. <em>Connection:</em> needs satisfaction is the stable platform; Chapter 11 adds the meaning that carries us through.</p>
+    </section>
+    <section class="doc-section" id="ch11" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="12">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">12.</span> Chapter 11 · Find Meaning in Discomfort</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch11" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Purpose is the fuel of toughness. Updating the pacing formula, <strong>Performance = (Actual effort ÷ Expected effort) × Drive</strong>: drive determines how close to our true limits we can go. Meaning lets us endure, choose well, and even grow from suffering. The book closes by redefining toughness for society: inner strength, not the façade.</p>
+      <p><strong>Reasoning and concepts.</strong> Viktor Frankl, surviving the camps, held that meaning can be found three ways — by creating/doing, by experiencing (love, nature, art), and by the stance we take toward unavoidable suffering. His imagined lecture became <em>Man's Search for Meaning</em>. Survivor studies (Prot-Klinger; Greene) and Antonovsky's 'sense of coherence' (comprehensibility, manageability, meaningfulness) confirm meaning aids survival. Post-traumatic growth (Feder; Kashdan) shows growth comes from <em>exploring</em> rather than avoiding distress, via deliberate rather than intrusive rumination.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-620" data-caption="Frankl&#39;s three paths to meaning" aria-label="Frankl&#39;s three paths to meaning">
+            <thead>
+              <tr><th scope="col">Path</th><th scope="col">Source of meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Creating / doing</th><td>Work, craft, a labor of love</td></tr>
+              <tr><th scope="row">Experiencing</th><td>Love, nature, art, awe</td></tr>
+              <tr><th scope="row">Suffering</th><td>The stance we choose toward unavoidable pain</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>Research and examples.</strong> Magness's own OCD illustrates 'thought–action fusion' — the tight bond between an intrusive thought and a compulsion — and how creating space between thought and action loosens it. The same mechanism underlies the whole book's pattern. He argues society rewards the loud and brash while the quietly strong (often labeled weak) are toughest: 'Be who you are. That's real toughness.'</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Toughness maxim.</strong> When we explore instead of avoid, we integrate the experience into our story. Meaning is the glue that holds the mind together, allowing us to respond and recover.</p></div>
+      <p><strong>Implications &amp; applications.</strong> For managers: connect work to a purpose people own; allow meaning-making after setbacks. For individuals: anchor effort to a 'why' beyond yourself (team, family, mission) and practice deliberate reflection. <em>Connection:</em> meaning is the fourth pillar and the capstone — it supplies the drive that all the earlier skills serve.</p>
+    </section>
+    <section class="doc-section" id="synthesis" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="13">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">13.</span> How the chapters connect: the overarching message</h2>
+        <button class="sec-anchor" type="button" data-anchor="synthesis" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p>The book is one argument, not eleven topics. Chapters 1–2 diagnose the old model (callousness, sorting, fear) and replace it with a definition: toughness is navigating discomfort to make the best decision. The remaining chapters build skills along the single chain <strong>Feel → Inner debate → Urge → Decision</strong>, grouped under four pillars.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Chapter-to-pillar map and contribution" aria-label="Chapter-to-pillar map and contribution">
+            <thead>
+              <tr><th scope="col">Chapters</th><th scope="col">Pillar</th><th scope="col">Contribution to the whole</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="num">1–2</th><td>Diagnosis</td><td>Expose the old model; define real toughness and the chain</td></tr>
+              <tr><th scope="row" class="num">3–5</th><td>Ditch the façade, embrace reality</td><td>Accurate appraisal, quiet confidence, control and choice</td></tr>
+              <tr><th scope="row" class="num">6–7</th><td>Listen to your body</td><td>Read emotions and the inner voice as information</td></tr>
+              <tr><th scope="row" class="num">8–9</th><td>Respond instead of react</td><td>Create space; flexibly choose a coping strategy</td></tr>
+              <tr><th scope="row" class="num">10–11</th><td>Transcend discomfort</td><td>Meet basic needs; find meaning and purpose</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><strong>The through-line.</strong> Each pillar removes a way the old model fails: reality replaces delusion (3–5); information replaces suppression (6–7); space and flexibility replace bulldozing (8–9); needs and meaning replace fear (10–11). The recurring move is the same — <em>create space between stimulus and response</em> — applied to expectations, confidence, control, feelings, self-talk, pain, coping, leadership, and purpose. The overarching message: work <em>with</em> your biology and psychology, not against them; the building blocks of a healthy, happy human are the same ones that make us tough.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>One sentence.</strong> Ditch the façade, listen to your body, respond instead of react, and transcend discomfort — real toughness is inner strength built on reality, support, and meaning, not fear and bravado.</p></div>
+    </section>
+    <section class="doc-section" id="playbook" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="14">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">14.</span> Practical applications for managers, employees, teams, and organizations</h2>
+        <button class="sec-anchor" type="button" data-anchor="playbook" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p>The book's science translates into concrete practice for each audience. The unifying rule: replace control-and-fear with skills, choice, support, and meaning.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Implications by audience" aria-label="Implications by audience">
+            <thead>
+              <tr><th scope="col">Audience</th><th scope="col">Key implications</th><th scope="col">Practical actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Managers / leaders</th><td>Support needs; teach before exposing; avoid abusive control</td><td>Give bounded autonomy; set stretch-but-reachable goals; run blameless after-action reviews; protect recovery</td></tr>
+              <tr><th scope="row">Employees / individuals</th><td>Read signals; build quiet confidence and control</td><td>Raise your floor; name emotions; self-distance under pressure; practice boredom; anchor to a why</td></tr>
+              <tr><th scope="row">Teams</th><td>Belonging and psychological safety drive performance</td><td>Create genuine in-between connection; normalize re-engagement; share one honest signal</td></tr>
+              <tr><th scope="row">Organizations</th><td>Culture is a needs-satisfaction system</td><td>Design for autonomy, growth paths, safe-to-fail risk; reward mastery, not grind</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Leadership: do / don&#39;t" aria-label="Leadership: do / don&#39;t">
+            <thead>
+              <tr><th scope="col">Do</th><th scope="col">Don&#39;t</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">High standards with high support</th><td>High demand with low warmth (authoritarian)</td></tr>
+              <tr><th scope="row">Teach skills, then expose to stress</th><td>Sink-or-swim sorting</td></tr>
+              <tr><th scope="row">Praise real effort and mastery</th><td>Empty praise and contingent rewards</td></tr>
+              <tr><th scope="row">Give bounded choice and safe-to-fail space</th><td>Micromanage and script every step</td></tr>
+              <tr><th scope="row">Treat emotions and doubt as information</th><td>Demand stoicism and hide weakness</td></tr>
+              <tr><th scope="row">Normalize quitting/re-engaging when wise</th><td>Equate toughness with persisting at all costs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>A caution the book stresses.</strong> None of this means lowering standards or avoiding difficulty. It means building the capacity to meet difficulty well — high expectations delivered with support, choice, and meaning.</p></div>
+    </section>
+    <section class="doc-section" id="references" style="--sec-acc:var(--acc-emerald)">
+      <header class="sec-head" data-ghost="15">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span class="h-num">15.</span> References and sources</h2>
+        <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p>Primary source for this guide is the supplied collection — the eleven chapters of <em>Do Hard Things</em> in five parts. Chapter titles for Chapters 5 and 9 were confirmed against the published table of contents; all chapter bodies were taken from the supplied files. Research studies below are reported <em>as cited by Magness</em> and were not independently re-verified against the original papers.</p>
+      <ol>
+        <li><strong>Steve Magness — Do Hard Things: Why We Get Resilience Wrong and the Surprising Science of Real Toughness</strong> (HarperCollins / HarperOne, 2022). The book this guide explains.</li>
+        <li><strong>Supplied source files (the collection, in order):</strong> Part 1 (Ch 1–3), Part 2 (Ch 4–5), Part 3 (Ch 6–7), Part 4 (Ch 8–9), Part 5 (Ch 10–11), provided as source material.</li>
+      </ol>
+      <h3>Public book references</h3>
+      <ol class="ref-list">
+        <li class="ref-card"><a href="https://books.google.com/books/about/Do_Hard_Things.html?id=cTREEAAAQBAJ" target="_blank" rel="noopener noreferrer">Do Hard Things — Google Books<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">books.google.com</span><p>Book description, author biography, publisher information, publication details, and bibliographic record.</p></li>
+        <li class="ref-card"><a href="https://www.harpercollins.com/products/do-hard-things-steve-magness" target="_blank" rel="noopener noreferrer">Do Hard Things — HarperCollins Publishers<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">harpercollins.com</span><p>Publisher reference for the book and its official publication information.</p></li>
+        <li class="ref-card"><a href="https://www.richlandlibrary.com/catalog/detail/1954341" target="_blank" rel="noopener noreferrer">Do Hard Things — Richland Library Catalog<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">richlandlibrary.com</span><p>Library catalog record, bibliographic information, ISBN, and the complete chapter titles.</p></li>
+        <li class="ref-card"><a href="https://share.libbyapp.com/title/7003326" target="_blank" rel="noopener noreferrer">Do Hard Things — Libby<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">libbyapp.com</span><p>Library digital-book catalog record, author, publisher, publication date, and book description.</p></li>
+        <li class="ref-card"><a href="https://www.perlego.com/book/2958408/do-hard-things-why-we-get-resilience-wrong-and-the-surprising-science-of-real-toughness-pdf" target="_blank" rel="noopener noreferrer">Do Hard Things — Perlego<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">perlego.com</span><p>Book preview, table of contents, index entries, and references to topics discussed throughout the chapters.</p></li>
+      </ol>
+      <h3>Key works and researchers cited in the book</h3>
+      <p>Viktor Frankl (Man's Search for Meaning); Deci &amp; Ryan (self-determination theory); Albert Bandura (self-efficacy); Diana Baumrind (parenting styles); Antonio Damasio (Descartes' Error; The Strange Order of Things); Richard Davidson (Altered Traits); Mihaly Csikszentmihalyi (flow); Barbara Fredrickson (broaden-and-build); James Gross &amp; Gal Sheppes (emotion-regulation choice); Ethan Kross (distanced self-talk); Steven Maier (learned helplessness/hopefulness); Antoine Lutz (meditation and pain); Kate Hays &amp; Mark Bawden (confidence in elite athletes); Dan Coyle (The Culture Code); Scott Barry Kaufman (Transcend). These are named as reported in the source.</p>
+      <div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Verification note.</strong> Chapter content is faithful to the supplied files. Quantitative figures (percentages, study sizes, dates) are reproduced as the book reports them; they are not independently confirmed against the primary studies. Bibliographic details for the book were confirmed via the publisher and author pages.</p></div>
+    </section>
+    <div class="closing-panel">
+      <h2>Summary</h2>
+      <p>Do Hard Things replaces a toughness of fear, bravado, and bulldozing with a toughness of reality, awareness, and choice. Across eleven chapters Magness builds one argument: embrace what you are capable of, read your feelings and inner voice as information, create space to respond instead of react, and meet your basic needs and find meaning. The skills differ, but the move is always the same — create space between stimulus and response so you can make the best decision, whether that is to persist or to quit.</p>
+      <p class="principle">Be who you are. That's real toughness.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+  </main>
+  <footer>Reference guide · Do Hard Things (Steve Magness) · Compiled 20 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+  <button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="assets/script_chat.js"></script>
+</body>
+</html>
