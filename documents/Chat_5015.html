@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How We Decide — Chapter-by-Chapter Reference Guide</title>
+  <meta name="description" content="A comprehensive English reference guide to Jonah Lehrer’s How We Decide: each chapter’s central argument, the psychological and management concepts, frameworks, research findings, examples, implications, and practical lessons, in the original order of the five-part collection.">
+  <link rel="stylesheet" href="assets/style_chat.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <style>
+/* diagram-component-css */
+.diagram{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diagram svg{display:block;width:100%;min-width:560px;max-width:720px;height:auto;margin:0 auto}
+.diagram-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.dg-text{fill:var(--ink);font:600 13px var(--font-sans)}
+.dg-small{fill:var(--muted);font:500 11px var(--font-sans)}
+.dg-node{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.5}
+.dg-edge{stroke:var(--muted);stroke-width:1.8;fill:none}
+.dg-arrow{fill:var(--muted)}
+.dg-pos{fill:var(--acc-emerald);font:700 14px var(--font-sans)}
+.dg-neg{fill:var(--acc-red);font:700 14px var(--font-sans)}
+.dg-delay{stroke:var(--acc-amber);stroke-width:2.4}
+.dg-badgeR{fill:var(--acc-blue-2)}
+.dg-badgeB{fill:var(--acc-amber)}
+.dg-badge-text{fill:#fff;font:700 13px var(--font-sans)}
+.dg-target{stroke:var(--acc-emerald);stroke-dasharray:5 4;stroke-width:1.6}
+.dg-lineA{stroke:var(--acc-blue-2);stroke-width:2.2;fill:none}
+.dg-lineB{stroke:var(--acc-amber);stroke-width:2.2;fill:none}
+.dg-axis{stroke:var(--line-2);stroke-width:1.2}
+@media print{.diagram{break-inside:avoid;border-color:#999;overflow:visible}.diagram svg{min-width:0}.dg-text,.dg-small{fill:#000}.dg-node{fill:#fff;stroke:#999}.dg-edge{stroke:#444}.dg-arrow{fill:#444}}
+
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.toc-toprow>*,.hero-actions>*,.hero-quicklinks>*{min-width:0}
+.hero-quicklinks{flex-wrap:wrap}
+.doc-section p,.doc-section li,.callout p,.ref-card,.bubble,.table-toolbar-label{overflow-wrap:anywhere}
+.doc-table th,.doc-table td{overflow-wrap:anywhere}
+/* Decorative escape interval solved: watermark right:-30px on a 920px column escapes
+   below ~980px; hide across the whole interval, not just the 900px breakpoint. */
+@media (max-width:1000px){.hero-watermark{display:none!important}}
+/* Page-scoped workaround for the shared stylesheet's @media-all no-JS hide rule (A4). */
+.hero-actions{display:flex!important;flex-wrap:wrap}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+.doc-table{max-width:100%}
+/* Wide tables keep their own scroll boundary even at the >=900px sticky breakpoint.
+   Screen-only: in print these must not clip (see @media print below). */
+@media screen{
+  .table-container.keep-scroll{overflow-x:auto!important}
+  .table-container.keep-scroll .doc-table thead th{position:static!important}
+}
+.doc-table th.num,.doc-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.closing-panel h2{margin:0 0 10px;font-size:20px;font-weight:700}
+.tip-line{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.tip-line strong{color:var(--sec-acc,var(--acc-blue))}
+@media print{
+  .tip-line{color:#000}
+  .doc-table thead{display:table-header-group}
+  .doc-table tr{break-inside:avoid}
+  .closing-panel{break-inside:avoid}
+  /* Print: no clipped tables, no sticky artifacts, widths fit the page. */
+  .table-container,.table-container.keep-scroll{overflow:visible!important}
+  .doc-table{width:auto!important;min-width:0!important;max-width:100%!important}
+  .doc-table th,.doc-table td{white-space:normal!important;overflow-wrap:anywhere}
+  .doc-table thead th,.doc-table tbody th,.sticky-col th,.sticky-col td{position:static!important}
+}
+  </style>
+  <noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+  <script>
+/* Mode-safe MathJax config, set BEFORE the engine loads. The engine merges its defaults
+   under window.MathJax.tex (Object.assign(defaults, existing)), so these win.
+   Deviation (disclosed): single-dollar inline math is disabled page-side so literal
+   currency "$" in prose is never typeset as TeX (A12). \( \) and \[ \] / $$ $$ remain. */
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,packages:{'[+]':['ams']}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+  startup:{typeset:false}
+};
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"/><path d="m2 14 10 6 10-6"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 7h10"/><path d="m10 4 3 3-3 3"/><path d="M21 17H11"/><path d="m14 14-3 3 3 3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    </defs>
+  </svg>
+  <span class="anchor-point" id="top"></span>
+  <span class="anchor-point" id="daftar-isi"></span>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header id="stickyMainHeader">
+    <div class="toc-header-inner">
+      <div class="toc-toprow">
+        <a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>14 sections</span></span></a>
+        <div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><kbd class="search-kbd" aria-hidden="true">/</kbd></div>
+        <button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+      </div>
+      <div class="toc-scroll-wrap">
+        <nav id="tocBar" aria-label="Table of contents">
+          <ul>
+            <li style="--i:0"><a class="toc-link" href="#thesis"><span class="toc-num">1</span>The book &amp; thesis</a></li>
+            <li style="--i:1"><a class="toc-link" href="#ch1"><span class="toc-num">2</span>Ch 1 · Quarterback</a></li>
+            <li style="--i:2"><a class="toc-link" href="#ch2"><span class="toc-num">3</span>Ch 2 · Dopamine</a></li>
+            <li style="--i:3"><a class="toc-link" href="#ch3"><span class="toc-num">4</span>Ch 3 · Fooled by feeling</a></li>
+            <li style="--i:4"><a class="toc-link" href="#ch4"><span class="toc-num">5</span>Ch 4 · Uses of reason</a></li>
+            <li style="--i:5"><a class="toc-link" href="#ch5"><span class="toc-num">6</span>Ch 5 · Choking</a></li>
+            <li style="--i:6"><a class="toc-link" href="#ch6"><span class="toc-num">7</span>Ch 6 · Moral mind</a></li>
+            <li style="--i:7"><a class="toc-link" href="#ch7"><span class="toc-num">8</span>Ch 7 · Brain argument</a></li>
+            <li style="--i:8"><a class="toc-link" href="#ch8"><span class="toc-num">9</span>Ch 8 · Poker hand</a></li>
+            <li style="--i:9"><a class="toc-link" href="#coda"><span class="toc-num">10</span>Coda · Cockpit</a></li>
+            <li style="--i:10"><a class="toc-link" href="#connections"><span class="toc-num">11</span>Connections</a></li>
+            <li style="--i:11"><a class="toc-link" href="#applications"><span class="toc-num">12</span>Applications</a></li>
+            <li style="--i:12"><a class="toc-link" href="#pitfalls"><span class="toc-num">13</span>Pitfalls</a></li>
+            <li style="--i:13"><a class="toc-link" href="#references"><span class="toc-num">14</span>References</a></li>
+          </ul>
+        </nav>
+        <div class="toc-fade left" aria-hidden="true"></div>
+        <div class="toc-fade right" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="toc-progress"><span id="tocProgressFill"></span></div>
+  </header>
+  <main id="mainContent">
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">?</div>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>How We Decide · Reference Guide</p>
+      <h1>How We Decide: The Deciding Brain</h1>
+      <p class="lead">A chapter-by-chapter guide to Jonah Lehrer’s <em>How We Decide</em> — how emotion and reason each make and ruin decisions, the psychology and management concepts behind them, and how to match the right kind of thinking to each decision.</p>
+      <ul class="meta-badges">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 20 December 2026</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: the complete five-part collection, in order</li>
+      </ul>
+      <div class="hero-actions">
+        <button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+        <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+      </div>
+      <div class="hero-quicklinks">
+        <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+        <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+      </div>
+      <div class="tenun-band" aria-hidden="true"></div>
+    </section>
+    <noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+    <section class="doc-section" id="thesis" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="01">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> The book and its central thesis</h2>
+        <button class="sec-anchor" type="button" data-anchor="thesis" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><em>How We Decide</em> (Jonah Lehrer, 2009) is a tour of the deciding brain. Its five-part collection moves from the surprising intelligence of emotion, through the places where emotion fails, to the power and the limits of reason, and finally to a practical synthesis: the best decisions come from knowing <strong>which kind of thinking a situation requires</strong> and letting the two systems correct each other.</p>
+      <p>The target of the book is the oldest theory of the mind: Plato’s image of a rational charioteer whipping two emotional horses, later echoed by Ovid, Descartes, Freud, and the mind-as-computer metaphor of cognitive psychology. Every version privileges reason and treats feeling as the enemy of good judgment. Lehrer argues this is empirically false. The neurology of decision-making shows that the horses and the charioteer depend on each other: without emotion, reason cannot choose at all; without reason, emotion repeats predictable errors.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The overarching message.</strong> Emotions are condensed experience — an unconscious supercomputer that turns millions of data points into a usable feeling. Reason is a small, flexible, easily overloaded workspace that can invent new solutions and audit feelings. Neither is “the boss.” Good deciding is a managed argument between them.</p></div>
+      <p>The collection is covered here in its original order. Chapters 1–2 build the case for emotional intelligence; chapter 3 catalogues its systematic failures; chapter 4 shows what reason is uniquely good at; chapter 5 shows reason’s own failure mode (overthinking); chapter 6 extends the argument to morality; chapter 7 reframes the mind as an internal argument; chapter 8 (“The Poker Hand”) and the Coda turn the science into a working method.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="The collection at a glance" aria-label="The collection at a glance">
+            <thead>
+              <tr><th scope="col">Part</th><th scope="col">Chapter(s)</th><th scope="col">Core question</th><th scope="col">System in focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="num">1</th><td class="num">1–2</td><td>Why are feelings so smart?</td><td>Dopamine / emotional brain</td></tr>
+              <tr><th scope="row" class="num">2</th><td class="num">3</td><td>When do feelings mislead?</td><td>Reward circuitry vs. randomness</td></tr>
+              <tr><th scope="row" class="num">3</th><td class="num">4</td><td>What is reason for?</td><td>Prefrontal cortex / working memory</td></tr>
+              <tr><th scope="row" class="num">4</th><td class="num">5–6</td><td>When does reason fail; what about morality?</td><td>Overthinking; moral emotion</td></tr>
+              <tr><th scope="row" class="num">5</th><td>7–8 + Coda</td><td>How do we actually decide well?</td><td>The brain as an argument</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">Order follows the five source files. “The Poker Hand” is numbered 8 in the collection and serves as the synthesis; the Coda applies the method to aviation.</p>
+    </section>
+    <section class="doc-section" id="ch1" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="02">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">2.</span> Chapter 1 · The Quarterback in the Pocket</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch1" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Expert decisions are made faster than conscious thought allows, so they cannot be rational calculations. They are emotional readings of a situation, distilled from experience. The chapter opens with Tom Brady’s final drive in the 2002 Super Bowl: with the game tied and no time-outs, Brady reads the Rams’ zone, checks off five receivers, and finds the open man in fractions of a second — “I don’t know how I know where to pass… you just feel like you’re going to the right place.”</p>
+      <p><strong>The reasoning.</strong> If quarterbacking were algebra, the NFL’s Wonderlic IQ test should predict success. It does not: Dan Marino (14), Terry Bradshaw and Randall Cunningham (15) reached the Hall of Fame, while high scorers such as Alex Smith and Matt Leinart (35+) struggled. Finding the open man is a different cognitive skill from solving math problems. The pocket collapses too fast for deliberation; the quarterback must evaluate each option without knowing how he is evaluating it.</p>
+      <h3>The patient who could not decide</h3>
+      <p>Lehrer then overturns the Platonic script with Antonio Damasio’s patient “Elliot,” whose orbitofrontal cortex (OFC) was damaged during tumor surgery. Elliot’s IQ stayed in the 97th percentile, yet he could not make the simplest choice — blue or black pen, where to park, where to eat — because he felt nothing. Shown disturbing images, his palms never sweated. A brain that cannot feel cannot make up its mind. The OFC, far from protecting reason from emotion, is what integrates visceral emotion into choice; it is markedly larger in humans than in other primates.</p>
+      <div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Concepts introduced.</strong> Plato’s chariot; the reason-over-emotion tradition (Ovid, Descartes, Freud’s ego/id, the computer metaphor); the orbitofrontal cortex as the bridge between feeling and conscious thought; emotion as a “summary of data” (Joseph LeDoux). The soap-opera director Herb Stein shows the same expertise: decades of practice let him cast an actor or choose a camera in three to five seconds, by feel.</p></div>
+      <p><strong>Implications.</strong> For managers and professionals, trained intuition is a legitimate, often superior, decision tool in fast, familiar domains — and stripping emotion out of a decision (the “purely rational” ideal) does not improve it, it paralyses it. Hire and trust for calibrated experience, not raw analytical horsepower alone.</p>
+    </section>
+    <section class="doc-section" id="ch2" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="03">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">3.</span> Chapter 2 · The Predictions of Dopamine</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch2" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The wisdom of emotion has a concrete mechanism: dopamine neurons are prediction machines that learn from error, and their corrections are what we experience as feelings. The framing story is Lieutenant Commander Michael Riley, who in the 1991 Gulf War ordered a Sea Dart launch at an ambiguous radar blip and destroyed a Silkworm missile heading for the USS Missouri. He could not say why the blip felt wrong. Gary Klein later found the cue: the missile appeared three radar sweeps off the coast, about eight seconds later than a returning A-6, because it flew lower. Riley’s dopamine system had learned the A-6 pattern and flagged the violation as fear.</p>
+      <h3>How the mechanism works</h3>
+      <ul>
+        <li><strong>Olds &amp; Milner (1954):</strong> electrodes near the nucleus accumbens produced bliss so total the rats starved — dopamine is the brain’s reward currency.</li>
+        <li><strong>Wolfram Schultz:</strong> dopamine cells fire at the <em>predictor</em> of reward (a tone before juice), not the reward itself; when the prediction fails they go quiet. This <strong>prediction-error signal</strong> is the engine of learning.</li>
+        <li><strong>Anterior cingulate cortex (ACC):</strong> the error-detection circuit (error-related negativity) that alerts attention, primes the body, and stores the lesson so expectations update. <strong>Spindle (von Economo) neurons</strong>, about 40× more abundant in humans, broadcast the feeling across the cortex.</li>
+        <li><strong>Read Montague:</strong> we are “99.9 percent unaware” of dopamine release yet “99.9 percent driven” by it.</li>
+      </ul>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-620" data-caption="Dopamine prediction-error states" aria-label="Dopamine prediction-error states">
+            <thead>
+              <tr><th scope="col">Situation</th><th scope="col">Neural response</th><th scope="col">Felt as</th><th scope="col">Function</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Reward as predicted</th><td>Brief dopamine burst</td><td>Pleasure of being right</td><td>Reinforces the model</td></tr>
+              <tr><th scope="row">Reward omitted</th><td>Firing drops (negative error)</td><td>Disappointment</td><td>Revises expectations</td></tr>
+              <tr><th scope="row">Unexpected reward</th><td>Large dopamine surge</td><td>Surprise / delight</td><td>Forces attention, new learning</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <h3>Learning from mistakes is the whole game</h3>
+      <p>Gerald Tesauro’s <strong>TD-Gammon</strong> began with zero knowledge and became a world-class backgammon player purely by playing itself and minimizing prediction errors — unlike Deep Blue, which was pre-programmed and could not learn. The brain works the same way. In Damasio and Bechara’s <strong>Iowa Gambling Task</strong>, skin conductance showed the hand “nervous” about the bad decks after only ten cards, long before subjects could explain which decks were good (about 80 cards); patients without emotion went bankrupt. Tilmann Betsch showed people cannot recall which stocks performed best but can report which <em>feel</em> best — and the feelings track reality.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Deliberate practice.</strong> Bill Robertie (world-class at chess, poker, and backgammon) improves by dissecting his errors, not by playing more. Carol Dweck’s study of 400+ fifth-graders: praise for <em>effort</em> led 90% to choose harder puzzles and raised scores about 30%; praise for <em>intelligence</em> led children to avoid challenge and dropped scores about 20%. Niels Bohr: an expert is someone who has made all the mistakes possible in a narrow field. For teams: build error-review into the work, and praise process, not innate talent.</p></div>
+    </section>
+    <section class="doc-section" id="ch3" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="04">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">4.</span> Chapter 3 · Fooled by a Feeling</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch3" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The emotional brain is powerful but has predictable failure modes. When a situation reliably short-circuits it — randomness, losses, or immediate temptation — trusting feelings produces systematic, expensive errors. The best decision-makers know which situations these are.</p>
+      <h3>Randomness and the pattern-hungry brain</h3>
+      <p>Ann Klinestiver, a teacher with Parkinson’s, took the dopamine agonist Requip and developed a slot-machine addiction that cost her more than USD 250,000; stopping the drug ended the compulsion. Slot machines use random number generators, so there is no pattern to learn — but dopamine neurons, excited three to four times more by <em>unpredictable</em> rewards (Schultz), keep trying and keep getting surprised. Tversky and Gilovich’s <strong>“hot hand” study</strong> of the 1983 76ers found shooting streaks are illusory: Andrew Toney actually shot <em>worse</em> after three makes. A rat that simply chose the side rewarded 60% of the time beat Yale students who insisted on finding a pattern (52%). Read Montague’s market experiments showed <strong>fictive-error learning</strong> (regret over missed gains) drives investors to pile into bubbles and flee crashes. The remedy for random domains: a low-cost index fund and patience, not stock-picking.</p>
+      <h3>Loss aversion</h3>
+      <p>Kahneman and Tversky showed <strong>losses loom larger than gains</strong> — people demand about USD 40 to risk losing USD 20. The same choice framed as a gain or a loss reverses decisions: physicians chose the safe program 72% of the time when framed as lives saved, but the risky program 78% of the time when framed as deaths. On <em>Deal or No Deal</em>, contestant “Frank” rejected fair offers after a big loss because the offer felt like a loss against his earlier reference point. Loss aversion explains the equity-premium puzzle (Thaler &amp; Benartzi), why Harry Markowitz split his own portfolio 50/50 instead of using his Nobel-winning formula, and why investors sell winners and hold losers (Odean: sold stocks outperformed held stocks by 3.4%). In Damasio &amp; Loewenstein’s investment game, emotionless patients invested 83.7% of rounds and earned more than normals (60%).</p>
+      <h3>Immediate temptation</h3>
+      <p>Credit-card counselor Herman Palmer cuts up clients’ cards because plastic anesthetizes the insula’s “pain of paying” (Loewenstein): in Prelec &amp; Simester’s Celtics-ticket auction, card bids were twice cash bids. Jonathan Cohen’s fMRI gift-certificate study pitted the limbic “now” system against the prefrontal “later” system; impatience won when emotion dominated. Subprime 2/28 loans and teaser rates exploit the same bias. The fix is structural: Thaler &amp; Benartzi’s <strong>Save More Tomorrow</strong> commits people to save <em>future</em> raises, sidestepping present loss — savings rates rose from 3.5% to 13.6%.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Where the emotional brain reliably fails" aria-label="Where the emotional brain reliably fails">
+            <thead>
+              <tr><th scope="col">Trap</th><th scope="col">Mechanism</th><th scope="col">Everyday cost</th><th scope="col">Countermeasure</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Randomness / hot hand</th><td>Dopamine imposes patterns on noise</td><td>Gambling, stock-picking</td><td>Index funds; ignore streaks</td></tr>
+              <tr><th scope="row">Loss aversion</th><td>Losses feel about 2× gains; reference points</td><td>Holding losers, rejecting fair deals</td><td>Reframe; compute expected value</td></tr>
+              <tr><th scope="row">Present bias</th><td>Limbic “now” beats prefrontal “later”</td><td>Card debt, subprime, undersaving</td><td>Remove temptation; pre-commit (SMarT)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Implication.</strong> These are not character flaws but built-in biases. The defense is awareness plus environment design: cut up the cards, automate saving, judge gambles by arithmetic rather than by how they feel.</p></div>
+    </section>
+    <section class="doc-section" id="ch4" style="--sec-acc:var(--acc-emerald)">
+      <header class="sec-head" data-ghost="05">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">5.</span> Chapter 4 · The Uses of Reason</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch4" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> When experience offers no pattern — a genuinely novel problem — the prefrontal cortex (PFC) is the only tool that can invent a solution. Reason’s gift is flexible, creative, top-down thought; its job is also to <em>regulate</em> emotion, not to silence it.</p>
+      <p>The anchor is the 1949 <strong>Mann Gulch fire</strong>. Foreman Wag Dodge, realizing his smokejumpers could not outrun the blaze up a 76% grade, stopped, lit an <strong>escape fire</strong>, and lay in the burned patch — a solution no one had ever tried. Thirteen men who kept running died. Panic causes <strong>perceptual narrowing</strong> (a pressure-chamber study showed subjects missed peripheral stimuli twice as often); Dodge survived because he used his PFC to override the instinct to flee and imagine a new option.</p>
+      <h3>What the prefrontal cortex does</h3>
+      <ul>
+        <li><strong>Working memory &amp; creativity:</strong> the PFC holds and recombines information to generate insights. The candle problem and Mark Jung-Beeman’s remote-associates puzzles show insight preceded by executive focus, then a right-hemisphere association, then PFC recognition of the answer.</li>
+        <li><strong>Emotion regulation / metacognition:</strong> in de Martino’s framing fMRI study everyone’s amygdala reacted to the loss frame, but subjects with more PFC activity saw through it. “People who are more rational don’t perceive emotion less, they just regulate it better.” This is Aristotle’s view: feel anger at the right time, in the right degree.</li>
+        <li><strong>Self-control:</strong> Walter Mischel’s marshmallow test — four-year-olds who delayed gratification later scored about 210 SAT points higher; the patient kids redirected attention rather than wanting the treat less. The PFC matures last, explaining adolescent risk-taking and ADHD (frontal lobes about 3.5 years behind in development).</li>
+        <li><strong>Executive control:</strong> Earl Miller (Science, 2007) showed PFC cells directly modulate other regions — the conductor of the orchestra. The Stroop task is its signature effort: overriding the automatic to choose the correct.</li>
+      </ul>
+      <p>The television focus group is the chapter’s model of the healthy mind: the audience’s dials are raw emotion (they rejected <em>Seinfeld</em> because it was unfamiliar); the smart executive is the PFC, interpreting which feelings to trust. And <strong>United Flight 232</strong> (1989) shows reason under fire: with all hydraulics gone, Captain Al Haynes improvised differential thrust and counterintuitive phugoid control, reaching Sioux City so 184 of 296 aboard survived. Steven Predmore’s analysis credits “deliberate calm” and ruthless prioritizing — thinking about what to think about.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implication.</strong> Reserve deliberate analysis for novel, unprecedented problems and for auditing feelings. Train composure and prioritization; protect working memory from overload. Reason cannot delete emotion, but it can decide which emotion to follow.</p></div>
+    </section>
+    <section class="doc-section" id="ch5" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="06">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">6.</span> Chapter 5 · Choking on Thought</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch5" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Reason has its own failure mode: <strong>thinking too much</strong>. When the PFC hijacks decisions that should run on trained autopilot or on emotional preference, performance collapses. More analysis is not always better.</p>
+      <h3>Choking: explicit monitoring of automatic skill</h3>
+      <p>Soprano Renée Fleming began consciously monitoring her breathing and tongue on a signature aria and nearly lost her voice; golfer Jean Van de Velde, three strokes ahead on the 18th at the 1999 British Open, reverted to beginner mechanics and lost. Sian Beilock showed novices putt better when they focus on mechanics, but experts putt <em>worse</em> when forced to — the skill is automated and conscious attention disrupts it. Claude Steele’s <strong>stereotype threat</strong> work shows the same over-carefulness: framing a test as measuring intelligence widened a racial score gap that vanished when the test was framed as a drill.</p>
+      <h3>Overthinking preferences and prices</h3>
+      <p>Timothy Wilson’s <strong>strawberry-jam study</strong>: students’ rankings matched Consumer Reports experts (correlation .55) — until they were asked to explain their preferences, when the correlation fell to .11 and they preferred the worst jam. His poster study: non-thinkers chose Monet/van Gogh and stayed satisfied; thinkers chose funny-cat posters and 75% regretted it. Ap Dijksterhuis’s <strong>weighting mistake</strong>: deliberating over a house inflates the salience of quantifiable extras (a third bathroom) and discounts the daily commute. Placebo research (Tor Wager) and price-placebo studies (Baba Shiv’s energy drinks; Rangel’s wine fMRI, where the same wine tasted better at USD 90 than USD 5) show the PFC’s expectations can override real experience.</p>
+      <h3>The bounded rational brain</h3>
+      <p>George Miller’s “magical number seven, plus or minus two”: working memory holds only about seven items. A seven-digit memory load made people choose cake over fruit (59% vs 37%); Baumeister showed low glucose weakens self-control. <strong>Mental accounting</strong> (Thaler): a lost USD 10 ticket stops people re-buying (46%) but a lost USD 10 bill does not (88%); a bigger scoop raised M&amp;M taking 66%; a bottomless bowl raised soup intake about 70% (Wansink). Dan Ariely’s <strong>anchoring</strong> auction: arbitrary Social-Security digits shifted bids up to 300%.</p>
+      <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Implication.</strong> For well-practiced skills, trust the trained body and stop narrating it. For preference-heavy choices (jam, posters, couches), don’t over-analyze. For simple numeric choices, do the math. Beware loads, fatigue, anchors, and framing — they quietly corrupt the “rational” workspace.</p></div>
+    </section>
+    <section class="doc-section" id="ch6" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="07">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">7.</span> Chapter 6 · The Moral Mind</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch6" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Moral judgment is emotional first, rational second. We feel that something is wrong within milliseconds; the PFC then acts as an inner lawyer, inventing justifications after the verdict. Kant’s dream of a purely rational morality gets the causality backward.</p>
+      <p>Jonathan Haidt’s <strong>moral dumbfounding</strong> (the Julie-and-Mark vignette) shows people keep condemning an act even after every stated reason is refuted — the feeling persists without a rationale. Psychopaths, with a broken amygdala, lack the aversive emotion that makes harming others feel wrong; pure reason without moral feeling is dangerous (Chesterton: the madman has lost everything except his reason).</p>
+      <h3>The trolley problems and the personal/impersonal split</h3>
+      <p>Joshua Greene’s fMRI trolley studies: about 95% approve flipping a switch to kill one instead of five (an <em>impersonal</em>, arithmetic decision engaging rational circuitry), but almost no one approves pushing a large man off a footbridge to save five (a <em>personal</em>, “me hurts you” violation engaging emotion and theory-of-mind regions: superior temporal sulcus, posterior cingulate, medial frontal gyrus). The same outcome feels morally opposite because the brain evolved to forbid direct, personal harm.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="Two moral dilemmas, one arithmetic" aria-label="Two moral dilemmas, one arithmetic">
+            <thead>
+              <tr><th scope="col">Scenario</th><th scope="col">Action</th><th scope="col">Typical verdict</th><th scope="col">Brain mode</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Switch</th><td>Flip trolley: 1 dies, 5 live</td><td>About 95% permissible</td><td>Impersonal / rational</td></tr>
+              <tr><th scope="row">Footbridge</th><td>Push man: 1 dies, 5 live</td><td>Almost none permissible</td><td>Personal / emotional</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <h3>Sympathy, fairness, and how it develops</h3>
+      <p>Morality rests on simulating other minds. In the <strong>ultimatum game</strong>, proposers offer about half and responders reject unfair splits across cultures — Adam Smith’s “fellow-feeling” in action. Altruism activates reward centers (it feels good to give). <strong>Mirror neurons</strong> (Rizzolatti) and the fusiform face area let us read others; autism (“mind-blindness,” Baron-Cohen) dampens these circuits, producing ultra-rational, unfair ultimatum offers. The <strong>dictator game</strong> shows sympathy is fragile: hide the responder and generosity collapses; Keltner finds power mimics emotional-brain damage. Slovic: one identifiable child (Rokia) draws more giving than statistics about millions.</p>
+      <p>The circuit needs the right early experience. Harry Harlow’s isolated monkeys and cloth-vs-wire mothers showed attachment matters more than food; the Romanian orphanages and Main &amp; George’s abused toddlers showed neglect warps the sympathetic brain. Yet the baseline is prosocial: rhesus monkeys refused food that shocked a stranger.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implication.</strong> For leaders and teams: moral culture is built on empathy and proximity, not just rules. Distance, power, and abstraction switch off sympathy — so design contact, voice, and identifiable consequences into decisions that affect people.</p></div>
+    </section>
+    <section class="doc-section" id="ch7" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="08">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">8.</span> Chapter 7 · The Brain Is an Argument</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch7" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The mind is not a single rational agent but a committee of competing regions — an editorial board arguing with itself. Decisions feel unanimous only after internal disagreement is resolved. The danger is <strong>certainty</strong>: forcing a premature consensus and silencing the regions that dissent.</p>
+      <p>The Concord Monitor’s 2008 endorsement meeting (a narrow split that produced a clean editorial for Clinton) is the metaphor. Knutson &amp; Loewenstein’s shopping fMRI shows the argument in miniature: the nucleus accumbens registers desire, the insula registers the pain of price, the PFC computes the deal — and the relative activation predicts the purchase before the shopper “decides.” Retailers stoke the NAcc (luxury displays, samples) and soothe the insula (“Bargain Buy!” stickers); credit cards mute the insula so desire always wins.</p>
+      <h3>The certainty trap</h3>
+      <p>Drew Westen’s partisan-brain study: committed voters used their PFC not to evaluate contradictions but to rationalize them away, then rewarded themselves with a pleasurable rush — self-delusion feels good. Larry Bartels: high-information partisans were no better informed (55% of Republicans thought Clinton raised the deficit). Brock &amp; Balloun: believers preferred static that obscured an anti-religion message. Philip Tetlock’s 284 pundits and 82,361 forecasts: experts were worse than chance, and the most famous were the most overconfident — “prisoners of their preconceptions.”</p>
+      <p>The 1973 <strong>Yom Kippur</strong> intelligence failure is the case study: Eli Zeira clung to “the Concept” (no Arab attack before 1975) and ignored tanks, evacuations, and a trusted midnight cable; a junior officer’s correct warning was suppressed. Split-brain patients show the same drive: the left hemisphere confabulates a tidy story (“the shovel is for the chicken shed”) to cover an inner contradiction.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The remedy: institutionalized dissent.</strong> After 1973 Israel added an independent analysis branch to guarantee a third opinion. Lincoln’s “team of rivals” (Goodwin) and Alfred P. Sloan’s adjournment to “develop disagreement” model the healthy mind: keep the argument going. For organizations, build red teams, devil’s advocates, and psychological safety so dissonant data is heard, not filtered.</p></div>
+    </section>
+    <section class="doc-section" id="ch8" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="09">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">9.</span> Chapter 8 · The Poker Hand (the synthesis)</h2>
+        <button class="sec-anchor" type="button" data-anchor="ch8" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> Different decisions need different systems, and the master skill is matching the tool to the task. The exemplar is Michael Binger, a Stanford particle physicist turned professional poker player, who learned that poker is partly math and partly read — and that knowing when the numbers are not enough is what separates winners.</p>
+      <p>Andrew Lo wired ten traders and found the best decisions came with <em>moderate</em> emotion: too little feeling or too much both produced mistakes. Binger uses his PFC to interrogate his feelings — catching “tilt” after a bad beat, forcing himself to consider that an opponent might not be bluffing — while still trusting trained instinct for the complex read. Dijksterhuis’s IKEA and unconscious-thought studies invert common sense: for complex, preference-heavy choices, gather information consciously, then let the emotional brain integrate it; for simple, quantifiable choices, use reason.</p>
+      <h3>A taxonomy of decision-making</h3>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Which system for which decision" aria-label="Which system for which decision">
+            <thead>
+              <tr><th scope="col">Decision type</th><th scope="col">Best tool</th><th scope="col">Why</th><th scope="col">Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Simple / quantifiable</th><td>Reason (PFC)</td><td>Few variables; feelings mis-handle odds &amp; prices</td><td>Vegetable peeler; obvious poker odds</td></tr>
+              <tr><th scope="row">Complex / preference-heavy</th><td>Emotion, after gathering info</td><td>Parallel processing of many variables</td><td>Couch, car, apartment; poker read</td></tr>
+              <tr><th scope="row">Novel / unprecedented</th><td>Reason + working memory</td><td>No learned pattern exists</td><td>Flight 232 differential thrust</td></tr>
+              <tr><th scope="row">Expert, time-pressured</th><td>Trained emotion</td><td>Dopamine has internalized the domain</td><td>Brady’s pass; Riley’s blip</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>Tetlock’s hedgehogs (one big idea, certain, dismissive of dissonance) lose to foxes (many small ideas, self-critical, comfortable with ambiguity). The fox’s edge is <strong>thinking about thinking</strong> — Isaiah Berlin’s metaphor applied to judgment. The chapter’s closing guidelines: simple problems require reason; novel problems require reason; embrace uncertainty (entertain competing hypotheses; track what you don’t know — Colin Powell’s know / don’t-know / think separation); you know more than you know (trust trained feelings); and above all, think about thinking.</p>
+      <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implication.</strong> There is no single “best” decision style. Classify the decision first, then choose the system, then audit it. The decisive advantage is metacognition — monitoring your own process and learning from error.</p></div>
+    </section>
+    <section class="doc-section" id="coda" style="--sec-acc:var(--acc-emerald)">
+      <header class="sec-head" data-ghost="10">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">10.</span> Coda · The cockpit as a model</h2>
+        <button class="sec-anchor" type="button" data-anchor="coda" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p><strong>Central argument.</strong> The book closes with proof that decision-making can be engineered to improve. From 1940 to 1990, pilot error caused about 65% of crashes; after two innovations it fell below 30% — a 71% reduction in decision-caused accidents — making flying the safest travel mode (0.04 fatalities per 100 million passenger miles vs 0.86 for driving).</p>
+      <ul>
+        <li><strong>Realistic flight simulators (mid-1980s):</strong> pilots practice decisions and, crucially, debrief every error — training the dopamine system the way Robertie trains backgammon. “We want pilots to make mistakes in the simulator” so the real emergency is already familiar.</li>
+        <li><strong>Cockpit Resource Management (CRM):</strong> born from the 1978 United 173 Portland crash (a captain fixated on a landing-gear light ran the plane out of fuel). CRM replaces the captain-as-dictator with shared voice and mandatory dissent — the institutional version of keeping the brain’s argument open. Flight 232’s Haynes credits CRM (103 years of combined experience) for reaching the runway. Hospitals adopted it: at the Nebraska Medical Center, staff freedom to question authority rose from 29% to 86%, and “uneventful” cardiac cases from 21% to 62%.</li>
+      </ul>
+      <p>The glass cockpit is the book’s final metaphor: the redundant autopilot computers are the emotional brain (fast, parallel, self-checking), and the pilots are the prefrontal cortex (monitoring, intervening, setting goals). Neither flies the plane alone; safety emerges from each system correcting the other. A 2000 Heathrow autoland failure, caught by the crew four seconds from touchdown, shows why the human monitor must stay engaged.</p>
+      <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Implication for organizations.</strong> Treat decision-making as a trainable, designable process: simulate and debrief, distribute authority, reward dissent, and keep a rational monitor on top of fast automated/emotional systems. Mistakes are not inevitable; they are inputs to improvement.</p></div>
+    </section>
+    <section class="doc-section" id="connections" style="--sec-acc:var(--acc-blue)">
+      <header class="sec-head" data-ghost="11">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">11.</span> How the chapters connect</h2>
+        <button class="sec-anchor" type="button" data-anchor="connections" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p>The collection is a single argument developed in a deliberate arc, not a set of disconnected topics. Chapters 1–2 establish that emotion is intelligent (Brady, Riley, dopamine learning). Chapter 3 is the necessary counterweight: that same intelligence fails on randomness, losses, and temptation. Chapter 4 introduces reason as the tool for novelty and for regulating emotion (Dodge, Flight 232). Chapter 5 is reason’s counterweight: overthinking ruins skilled performance and preference choices. Chapter 6 shows the pattern holds for morality (emotion first, reason as lawyer). Chapter 7 unifies everything: the mind is an argument among these systems, and certainty is the common enemy. Chapter 8 and the Coda convert the diagnosis into a method.</p>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-760" data-caption="Chapter-by-chapter through-line" aria-label="Chapter-by-chapter through-line">
+            <thead>
+              <tr><th scope="col">Chapter</th><th scope="col">Claim</th><th scope="col">Failure it guards against</th><th scope="col">Management lesson</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="num">1–2</th><td>Emotion is condensed expertise</td><td>Distrusting trained intuition</td><td>Train by error; trust calibrated gut</td></tr>
+              <tr><th scope="row" class="num">3</th><td>Emotion has built-in biases</td><td>Randomness, loss aversion, temptation</td><td>Design environment; compute EV</td></tr>
+              <tr><th scope="row" class="num">4</th><td>Reason solves novelty &amp; regulates feeling</td><td>Panic; obeying a bad first impulse</td><td>Deliberate calm; prioritize</td></tr>
+              <tr><th scope="row" class="num">5</th><td>Reason can overthink</td><td>Choking; mis-weighting preferences</td><td>Match effort to task; avoid overload</td></tr>
+              <tr><th scope="row" class="num">6</th><td>Morality is emotional</td><td>Cold rationalization; empathy gaps</td><td>Build proximity, voice, fairness</td></tr>
+              <tr><th scope="row" class="num">7</th><td>The mind is an argument</td><td>Certainty; filtering dissonance</td><td>Institutionalize dissent</td></tr>
+              <tr><th scope="row">8 + Coda</th><td>Match system to task; monitor</td><td>Using the wrong tool</td><td>Classify, audit, debrief, share voice</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>Two threads run through every chapter. The first is <strong>learning from error</strong>: dopamine prediction-error (ch2), Robertie and Dweck (ch2), simulators and CRM debriefs (Coda), and Tetlock’s self-critical foxes (ch7–8). The second is <strong>the danger of premature certainty</strong>: the hot hand (ch3), choking (ch5), partisan rationalization and the Concept (ch7). The book’s answer to both is the same — keep the internal argument open and treat mistakes as data.</p>
+    </section>
+    <section class="doc-section" id="applications" style="--sec-acc:var(--acc-cyan)">
+      <header class="sec-head" data-ghost="12">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">12.</span> Practical applications</h2>
+        <button class="sec-anchor" type="button" data-anchor="applications" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <p>Translating the science into practice for each audience the commission names:</p>
+      <h3>For managers and leaders</h3>
+      <ul>
+        <li>Classify the decision before making it: simple/quantifiable → analyze; complex/preference-heavy → gather then let intuition integrate; novel → deliberate creative problem-solving.</li>
+        <li>Protect working memory: limit simultaneous variables, reduce cognitive load and fatigue before high-stakes calls (ch5).</li>
+        <li>Institutionalize dissent: red teams, a standing devil’s advocate, and a “third opinion” independent of the dominant view (ch7, Israel post-1973).</li>
+        <li>Run blameless debriefs that hunt for errors, and praise effort/process over innate brilliance (ch2, Dweck; Coda, simulators).</li>
+      </ul>
+      <h3>For employees and individual contributors</h3>
+      <ul>
+        <li>Build expertise through deliberate practice and error review, not mere repetition (Robertie).</li>
+        <li>Trust trained instinct in your domain under time pressure; stop narrating automated skills (ch5, choking).</li>
+        <li>Audit feelings for known traps: reframe losses, compute expected value, pre-commit against temptation (ch3).</li>
+        <li>Practice metacognition — ask what you might be missing and what you do not know (ch8, Powell).</li>
+      </ul>
+      <h3>For teams</h3>
+      <ul>
+        <li>Adopt CRM-style norms: everyone is responsible for catching errors and obligated to voice dissent; “see it, say it, fix it” (Coda).</li>
+        <li>Keep diverse viewpoints in the room; avoid false consensus (Lincoln, Sloan).</li>
+        <li>Use simulators, rehearsals, and post-mortems to train collective intuition safely.</li>
+      </ul>
+      <h3>For organizations</h3>
+      <ul>
+        <li>Design choice architecture that compensates for bias: automatic savings (Save More Tomorrow), friction against impulsive spending, blind evaluation to defeat price/placebo anchors (ch3, ch5).</li>
+        <li>Treat decision quality as an engineerable process with feedback loops, the way aviation did (Coda).</li>
+        <li>Guard against the certainty trap at the top: power dampens empathy (ch6, Keltner), so build contact with affected people and independent challenge into governance.</li>
+      </ul>
+      <div class="table-shell">
+        <div class="table-container">
+          <table class="doc-table tw-680" data-caption="A one-page decision checklist" aria-label="A one-page decision checklist">
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Question</th><th scope="col">Source</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1. Classify</th><td>Simple, complex, novel, or expert-fast?</td><td>Ch 8</td></tr>
+              <tr><th scope="row">2. Choose tool</th><td>Reason, trained emotion, or both?</td><td>Ch 4, 5, 8</td></tr>
+              <tr><th scope="row">3. Check traps</th><td>Random? Loss-framed? Tempting? Anchored?</td><td>Ch 3, 5</td></tr>
+              <tr><th scope="row">4. Open the argument</th><td>What am I missing? Who disagrees?</td><td>Ch 7</td></tr>
+              <tr><th scope="row">5. Decide &amp; debrief</th><td>What did I learn from the error?</td><td>Ch 2, Coda</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-plum)">
+      <header class="sec-head" data-ghost="13">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">13.</span> Pitfalls and misreadings</h2>
+        <button class="sec-anchor" type="button" data-anchor="pitfalls" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <ul>
+        <li><strong>“Always trust your gut.”</strong> The book is not a blanket endorsement of intuition. Feelings fail on randomness, losses, and temptation (ch3); they must be audited.</li>
+        <li><strong>“Always deliberate more.”</strong> Overthinking causes choking and mis-weighted preferences (ch5). More analysis is not uniformly better.</li>
+        <li><strong>“Emotion vs reason is a battle reason should win.”</strong> The whole point is interdependence; the Elliot case shows reason without emotion cannot decide (ch1).</li>
+        <li><strong>“Confidence signals competence.”</strong> Tetlock’s most confident pundits were the least accurate; certainty is a warning sign, not a credential (ch7).</li>
+        <li><strong>“Morality is purely rational rule-following.”</strong> Moral judgment is emotional first; rules codify evolved sympathy (ch6).</li>
+        <li><strong>Treating the brain systems as literal separate people.</strong> They are a useful metaphor for competing processes, not homunculi; the science is young and the models will be revised (ch8).</li>
+        <li><strong>Generalizing lab vignettes too far.</strong> Trolley problems and jam studies illustrate mechanisms; real decisions mix all the modes at once.</li>
+      </ul>
+      <div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p>A note on the source: this guide summarizes the arguments and cited studies as presented in the five-part collection. The studies are reported as the book reports them; they are not re-verified against the original papers here, and some (e.g., hot-hand, marshmallow, and stereotype-threat findings) have been debated or revised in later literature.</p></div>
+    </section>
+    <section class="doc-section" id="references" style="--sec-acc:var(--acc-amber)">
+      <header class="sec-head" data-ghost="14">
+        <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">14.</span> References</h2>
+        <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      </header>
+      <ol class="ref-list">
+        <li class="ref-card"><a href="https://www.dropbox.com/scl/fi/xkjqkee5pomacb9jx5l9h?rlkey=m2y21s6ii5xc06xlnsmyx818b&amp;raw=1" target="_blank" rel="noopener noreferrer">Part 1 — Chapters 1–2 (The Quarterback in the Pocket; The Predictions of Dopamine)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dropbox.com</span><p>Source text for sections 2–3 of this guide.</p></li>
+        <li class="ref-card"><a href="https://www.dropbox.com/scl/fi/x91yekpwhgg57vk3v0e6g?rlkey=a6qqxa26xlx508qy6yo3xm1vk&amp;raw=1" target="_blank" rel="noopener noreferrer">Part 2 — Chapter 3 (Fooled by a Feeling)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dropbox.com</span><p>Source text for section 4 of this guide.</p></li>
+        <li class="ref-card"><a href="https://www.dropbox.com/scl/fi/klzolvxhu7nfgf29538jv?rlkey=4br4px63a8xwwmokdc7ukrzr4&amp;raw=1" target="_blank" rel="noopener noreferrer">Part 3 — Chapter 4 (The Uses of Reason)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dropbox.com</span><p>Source text for section 5 of this guide.</p></li>
+        <li class="ref-card"><a href="https://www.dropbox.com/scl/fi/2rh3cvvv1mxemfw6zdkxu?rlkey=xiix98ns0ufsbudvai1czs8re&amp;raw=1" target="_blank" rel="noopener noreferrer">Part 4 — Chapters 5–6 (Choking on Thought; The Moral Mind)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dropbox.com</span><p>Source text for sections 6–7 of this guide.</p></li>
+        <li class="ref-card"><a href="https://www.dropbox.com/scl/fi/zcztifo8vqljmuzmhwu4z?rlkey=r59csj4x359c9ayrn0eb6jydq&amp;raw=1" target="_blank" rel="noopener noreferrer">Part 5 — Chapters 7–8 and Coda (The Brain Is an Argument; The Poker Hand; Coda)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dropbox.com</span><p>Source text for sections 8–10 of this guide.</p></li>
+        <li class="ref-card plain"><span class="ref-title">Jonah Lehrer — How We Decide (Houghton Mifflin Harcourt, 2009)</span><p>The published book from which the five-part collection is drawn. Chapter titles and order follow the source files.</p></li>
+      </ol>
+      <p class="table-note">Source files verified reachable as of 20 December 2026. This guide is authored explanatory prose about the collection; study results are reported as the book presents them and are not independently re-verified.</p>
+    </section>
+    <div class="closing-panel">
+      <h2>Summary</h2>
+      <p><em>How We Decide</em> replaces the war between reason and emotion with a partnership. Feelings are the distilled output of a prediction-learning brain and are indispensable for expert and complex choices; reason is a small, creative workspace that solves novel problems and audits feelings for known traps. The mind is an argument among these systems, and the recurring enemies are premature certainty and using the wrong tool for the task. The practical method: classify the decision, choose the system, check the biases, keep the internal argument open, and treat every error as data.</p>
+      <p class="principle">Think about thinking: match the system to the decision, and let reason and emotion correct each other.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+  </main>
+  <footer>Reference guide · How We Decide (Jonah Lehrer) · Compiled 20 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+  <button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="assets/script_chat.js"></script>
+</body>
+</html>
