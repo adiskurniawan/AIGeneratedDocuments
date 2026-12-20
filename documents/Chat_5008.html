@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Tools Cheatsheet — A Comprehensive Guide</title>
+<meta name="description" content="A comprehensive, category-by-category explanation of the LLM Tools Cheatsheet: providers, agents, frameworks, prompt tools, vector databases, and no-code builders — concepts, research, worked examples, and management implications.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>(function(){document.documentElement.classList.add('js');try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<style>
+/* Page-scoped guards only — shared assets are not modified. */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.doc-section p,.doc-section li,.callout p,.ref-card,.ref-card p,.table-toolbar-label,.closing-panel p,.meta-badges li{overflow-wrap:anywhere}
+.toc-toprow,.toc-scroll-wrap,.tv-search-wrap{min-width:0}
+.hero-actions,.hero-quicklinks,.meta-badges{flex-wrap:wrap}
+.hero-quicklinks{row-gap:8px}
+/* Computed watermark escape interval: right:-30px on the 920px column escapes for all vw < 932px (plus rotation margin) — hide across the whole interval, not only <=900px. */
+@media (max-width:1000px){.hero-watermark{display:none}}
+/* A4 guard: if the shared stylesheet carries noscript rules under @media all, re-enable controls when JS is on. Harmless no-op otherwise. */
+.js .hero-actions{display:flex!important}
+.js .tv-search-wrap{display:flex!important}
+.js .theme-btn{display:inline-flex!important}
+.js #backToTop{display:block!important}
+.js .sec-anchor{display:inline-flex!important}
+/* tfoot + diagram styling from the same design tokens */
+.doc-table tfoot :is(td,th){padding:11px 14px;text-align:left;border-top:2px solid var(--line-2);border-right:1px solid var(--cell-line);background:var(--th-bg);color:var(--th-ink);font-weight:700}
+.doc-table tfoot :is(td,th):last-child{border-right:0}
+.doc-table tfoot .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.diagram-wrap{margin:18px 0}
+.diagram-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface);padding:10px}
+.diagram-scroll svg{display:block;width:100%;min-width:640px;height:auto}
+.doc-closing{margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.doc-closing h2{font-size:clamp(20px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;margin:0 0 14px}
+html.engine-fallback .search-kbd{display:none}
+@media print{
+.doc-table tfoot :is(td,th){background:#eee!important;color:#000!important;border-color:#999!important}
+.diagram-scroll{overflow:visible!important;border-color:#999!important}
+.diagram-scroll svg{min-width:0!important}
+.doc-closing{margin:22px 0}
+}
+</style>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="12" cy="3" r="1"/><path d="M9 13v2M15 13v2"/><path d="M8 18h8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><line x1="3" y1="21" x2="14" y2="10"/><path d="M14 4l1.5 3L19 8.5l-3.5 1.5L14 13l-1.5-3L9 8.5l3.5-1.5z"/><path d="M19 15l.75 1.5L21 17.25l-1.25.75L19 19.5l-.75-1.5L17 17.25l1.25-.75z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+</defs></svg>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#top" aria-label="LLM Tools Guide — back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>LLM Tools Guide</strong><span>Tables Viewer v2.1 · <span id="brandSections">14</span> sections</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search this guide… (press /)" aria-label="Search this guide" autocomplete="off" spellcheck="false">
+        <span id="searchCount" class="search-count" hidden aria-live="polite"></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button id="modeBtn" type="button" class="theme-btn" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Sections">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#stack"><span class="toc-num">1</span>The stack</a></li>
+          <li style="--i:1"><a class="toc-link" href="#providers"><span class="toc-num">2</span>LLM providers</a></li>
+          <li style="--i:2"><a class="toc-link" href="#agents"><span class="toc-num">3</span>Agents</a></li>
+          <li style="--i:3"><a class="toc-link" href="#frameworks"><span class="toc-num">4</span>Frameworks</a></li>
+          <li style="--i:4"><a class="toc-link" href="#prompts"><span class="toc-num">5</span>Prompt tools</a></li>
+          <li style="--i:5"><a class="toc-link" href="#vectors"><span class="toc-num">6</span>Vector DBs</a></li>
+          <li style="--i:6"><a class="toc-link" href="#nocode"><span class="toc-num">7</span>No-code builders</a></li>
+          <li style="--i:7"><a class="toc-link" href="#architecture"><span class="toc-num">8</span>Architecture</a></li>
+          <li style="--i:8"><a class="toc-link" href="#rag-cost"><span class="toc-num">9</span>RAG cost (worked)</a></li>
+          <li style="--i:9"><a class="toc-link" href="#shared-platform"><span class="toc-num">10</span>Shared platform (worked)</a></li>
+          <li style="--i:10"><a class="toc-link" href="#implications"><span class="toc-num">11</span>Implications</a></li>
+          <li style="--i:11"><a class="toc-link" href="#risks"><span class="toc-num">12</span>Risks &amp; controls</a></li>
+          <li style="--i:12"><a class="toc-link" href="#roadmap"><span class="toc-num">13</span>Roadmap &amp; KPIs</a></li>
+          <li style="--i:13"><a class="toc-link" href="#references"><span class="toc-num">14</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-watermark" aria-hidden="true">AI</div>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>LLM Tools · Reference Guide</p>
+    <h1>The LLM Tools Cheatsheet, Explained</h1>
+    <p class="lead">A comprehensive, category-by-category explanation of the attached <strong>LLM Tools Cheatsheet</strong> — what each layer of the modern LLM stack does, every tool the map names, the concepts and research behind them, and how managers, employees, teams, and organizations can put the map to work.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: <span id="badgeCats">6</span>&nbsp;categories · <span id="badgeTools">47</span>&nbsp;tools</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" type="button" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+    </div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </section>
+
+  <noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, column sorting, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+  <section class="doc-section" id="stack" style="--sec-acc:#2563EB" aria-labelledby="h-stack">
+    <div class="sec-head" data-ghost="01"><h2 id="h-stack"><span class="h-num">1.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Reading the map: the LLM stack</h2><button class="sec-anchor" type="button" data-anchor="stack" aria-label="Copy link to section: Reading the map" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The cheatsheet draws a head with a neural network inside, the letters <strong>LLM</strong> at its center, and six arrows radiating out to six panels. That picture is the map's central argument: <strong>a large language model alone is not a product</strong>. Around the model sits a division of labor — companies that train the models, systems that make them act, frameworks that wire them into applications, tools that steer and measure them, databases that give them memory, and builders that let non-specialists assemble all of it. Value is created by the whole stack, not by the engine alone.</p>
+    <p>The six panels, in the map's own reading order — top-left, top-right, then the bottom row left to right — are: <strong>general-purpose LLM providers</strong>, <strong>AI agent &amp; multi-agent systems</strong>, <strong>LLM application frameworks</strong>, <strong>prompt engineering tools</strong>, <strong>vector databases</strong>, and <strong>no-code / low-code AI builders</strong>. This guide covers the complete collection in that order: every one of the 47 named tools appears in its own category's table, followed by the connections between layers, two fully worked examples, and the management implications.</p>
+    <h3>The vocabulary the map assumes</h3>
+    <ul>
+      <li><strong>LLM</strong> — a large language model: a neural network trained on vast text (and often image/audio) corpora to predict and generate language.</li>
+      <li><strong>Token</strong> — the unit models read and write (roughly a word-piece); pricing and context limits are counted in tokens.</li>
+      <li><strong>Context window</strong> — how much text a model can consider at once; the working-memory ceiling of every application.</li>
+      <li><strong>Embedding</strong> — a numeric vector that captures meaning, so that similar texts sit close together in vector space.</li>
+      <li><strong>RAG</strong> — retrieval-augmented generation: fetch relevant documents first, then let the model answer grounded in them.</li>
+      <li><strong>Agent</strong> — a model in a loop: it plans, calls tools, observes results, and continues until a goal is met.</li>
+      <li><strong>Prompt</strong> — the instruction (plus examples and context) that steers a model; in production it is a managed asset, not an improvisation.</li>
+      <li><strong>Inference vs. training</strong> — using a model vs. building one; almost every organization on this map consumes inference, not pretraining.</li>
+    </ul>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-680" id="tbl-stack" data-caption="The six layers of the LLM stack" aria-label="The six layers of the LLM stack">
+        <thead><tr><th scope="col">Layer (map order)</th><th scope="col">Role in the stack</th><th scope="col">Question it answers</th><th scope="col">Examples</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · LLM providers</th><td>The engine: raw capability</td><td>Which model thinks for us?</td><td>Claude, GPT, Gemini, Llama</td></tr>
+          <tr><th scope="row">2 · Agent systems</th><td>The drivers: autonomy and coordination</td><td>Who plans and executes multi-step work?</td><td>AutoGen, crewAI, LangGraph</td></tr>
+          <tr><th scope="row">3 · App frameworks</th><td>The chassis: plumbing and structure</td><td>How do parts connect into an application?</td><td>LangChain, LlamaIndex, DSPy</td></tr>
+          <tr><th scope="row">4 · Prompt tools</th><td>The tuning bench: instructions and evals</td><td>How do we steer and measure behavior?</td><td>PromptLayer, Langfuse, ChainForge</td></tr>
+          <tr><th scope="row">5 · Vector databases</th><td>The memory: retrieval over our data</td><td>What does the model get to know?</td><td>FAISS, Chroma, Pinecone, Milvus</td></tr>
+          <tr><th scope="row">6 · No-code builders</th><td>The assembly line: speed of creation</td><td>Who can build, and how fast?</td><td>Flowise, Langflow, n8n, v0</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Layer numbers follow the cheatsheet's reading order, not a technical dependency order. The dependency order is explored in Section 8.</p></div>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The map is a snapshot.</strong> This ecosystem churns fast: since the cheatsheet was drawn, MGX rebranded to Atoms, Superagent pivoted to security, Flowise's open-source repo was archived, and PromptPerfect announced retirement. Each is flagged in place below — verify current status before committing budget.</p></div>
+  </section>
+
+  <section class="doc-section" id="providers" style="--sec-acc:#7C3AED" aria-labelledby="h-providers">
+    <div class="sec-head" data-ghost="02"><h2 id="h-providers"><span class="h-num">2.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>General-purpose LLM providers</h2><button class="sec-anchor" type="button" data-anchor="providers" aria-label="Copy link to section: LLM providers" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument of this panel:</strong> the foundation-model layer is where raw intelligence comes from, and it is consolidating into a handful of well-capitalized labs. The panel's caption — "used for training, fine-tuning, &amp; deploying LLMs" — describes what these companies do; what <em>your</em> organization does with them is almost always one of three things: call an API, download open weights and host them, or fine-tune an existing model on narrow data. Training a frontier model from scratch is a nine-to-ten-figure project; it is not on the menu for ordinary teams.</p>
+    <p><strong>The underlying reasoning:</strong> capability at this layer is improving quickly and diffusing just as quickly — each release cycle, yesterday's frontier becomes today's cheap default. That commoditization is exactly why the other five panels exist: when everyone can rent similar intelligence, differentiation moves to data, retrieval, orchestration, evaluation, and distribution. The strategic question for a buyer is therefore not "which model is smartest" but "which mix of capability, cost, latency, license, and data control fits our workload."</p>
+    <h3>Concepts this panel introduces</h3>
+    <ul>
+      <li><strong>Open weights vs. closed weights</strong> — downloadable parameters you can self-host and adapt (Llama, Mistral, DeepSeek, Jamba) vs. API-only access (Claude, GPT, Gemini, Grok). Open weights buy control and data residency; APIs buy frontier capability with zero ops.</li>
+      <li><strong>Pretraining, fine-tuning, RLHF</strong> — the three stages that shape a model: broad language learning, narrow adaptation, and alignment via human feedback (Anthropic's variant is "Constitutional AI," alignment against written principles).</li>
+      <li><strong>Multimodality and reasoning models</strong> — native image/audio understanding (Gemini, GPT, Llama 4) and deliberate "think-before-answering" series (OpenAI's o-series, DeepSeek R-series) that trade latency for accuracy.</li>
+      <li><strong>MoE and hybrid architectures</strong> — mixture-of-experts (Mixtral, Llama 4) activates only part of the network per token; AI21's Jamba interleaves Transformer layers with Mamba state-space layers for long-context efficiency.</li>
+    </ul>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-providers" data-caption="General-purpose LLM providers" aria-label="General-purpose LLM providers">
+        <thead><tr><th scope="col">Provider</th><th scope="col">Flagship models</th><th scope="col">Access model</th><th scope="col">Known for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Claude</a> (Anthropic)</th><td>Claude family — Opus / Sonnet / Haiku tiers</td><td>Closed weights; API + apps</td><td>Long-context reasoning, coding, agentic work; Constitutional AI safety</td></tr>
+          <tr><th scope="row"><a href="https://openai.com" target="_blank" rel="noopener noreferrer">OpenAI</a></th><td>GPT family + o-series reasoning models</td><td>Closed weights; API + ChatGPT</td><td>Broadest ecosystem; multimodal flagship models</td></tr>
+          <tr><th scope="row"><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini</a> (Google)</th><td>Gemini family — Pro / Flash tiers</td><td>Closed weights; API + apps</td><td>Native multimodality, very long context, Google integration</td></tr>
+          <tr><th scope="row"><a href="https://www.llama.com" target="_blank" rel="noopener noreferrer">LLaMA</a> (Meta)</th><td>Llama family, incl. the Llama 4 herd</td><td>Open weights (community license)</td><td>The reference open-weight family; huge fine-tuning ecosystem</td></tr>
+          <tr><th scope="row"><a href="https://mistral.ai" target="_blank" rel="noopener noreferrer">Mistral AI</a></th><td>Mistral / Mixtral (MoE) + enterprise platform</td><td>Open weights + commercial API</td><td>European lab; efficient models; "sovereign AI" positioning</td></tr>
+          <tr><th scope="row"><a href="https://grok.com" target="_blank" rel="noopener noreferrer">Grok</a> (xAI)</th><td>Grok family</td><td>Closed weights; API + X integration</td><td>Real-time answers grounded in X and the web</td></tr>
+          <tr><th scope="row"><a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">DeepSeek</a></th><td>DeepSeek V-series and R-series (reasoning)</td><td>Open weights + low-cost API</td><td>Frontier-class open reasoning at strikingly low cost</td></tr>
+          <tr><th scope="row"><a href="https://cohere.com" target="_blank" rel="noopener noreferrer">Cohere</a></th><td>Command family + Embed / Rerank</td><td>Closed weights; enterprise + private deploy</td><td>Enterprise RAG stack: generation, embeddings, reranking</td></tr>
+          <tr><th scope="row"><a href="https://www.ai21.com" target="_blank" rel="noopener noreferrer">AI21 Labs</a></th><td>Jamba (hybrid Transformer–Mamba)</td><td>Open weights + enterprise platform</td><td>Long-context efficiency; task-specific enterprise systems</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Model line-ups evolve monthly — treat family names as anchors, not version pins. Access models checked against official sites as of December 2026.</p></div>
+    <div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Open weights ≠ open source.</strong> "Open" models ship under community licenses with conditions (usage thresholds, acceptable-use rules). Read the license before building a product on weights; "downloadable" is not the same as "unrestricted."</p></div>
+    <p><strong>Implications and lessons.</strong> For managers: treat providers as interchangeable suppliers behind an abstraction layer, negotiate on unit economics (price per million tokens in <em>and</em> out), and keep a tested fallback — vendor outages and price changes are routine. For engineers: benchmark two or three candidates on <em>your</em> task with a small eval set rather than trusting public leaderboards; route cheap routine steps to small models and hard steps to frontier ones. For the organization: decide deliberately where data may travel — API region, retention terms, and self-hosting are governance decisions, not implementation details.</p>
+  </section>
+
+  <section class="doc-section" id="agents" style="--sec-acc:#0891B2" aria-labelledby="h-agents">
+    <div class="sec-head" data-ghost="03"><h2 id="h-agents"><span class="h-num">3.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg></span>AI agent &amp; multi-agent systems</h2><button class="sec-anchor" type="button" data-anchor="agents" aria-label="Copy link to section: Agents" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument:</strong> this panel marks the shift from <em>answering</em> to <em>acting</em>. An agent wraps a model in a loop — plan, call a tool, observe the result, revise — and multi-agent systems add a division of labor: a researcher, a writer, a reviewer, a coder, each with its own role and instructions, coordinated by conversation, hierarchy, or an explicit graph. The caption's four words — tasks, agents, memory, planning — are precisely the four components every framework here implements.</p>
+    <p><strong>Why it works, and why it fails:</strong> a single model call is limited by what fits in context and by one shot at reasoning. Loops let the system gather evidence and correct itself; roles let each step use a focused prompt. But errors compound multiplicatively: if each step of a five-step chain succeeds 90% of the time, the whole chain succeeds only \(0.9^{5} = 0.59049\) — about 59% — of the time. That arithmetic is the management story of agents: autonomy must be bought with budgets, checkpoints, and human approval gates, not assumed.</p>
+    <h3>What the research established</h3>
+    <ul>
+      <li><strong>ReAct</strong> (Yao et al., 2022; ICLR 2023) — interleaving reasoning traces with tool actions reduces hallucination versus pure chain-of-thought and beat imitation/RL baselines by 34% (ALFWorld) and 10% (WebShop) absolute success. The plan–act–observe loop is now the industry default.</li>
+      <li><strong>Reflexion</strong> (Shinn et al., 2023) — agents that verbally reflect on failures and keep the reflections in episodic memory improve without weight updates: 91% pass@1 on HumanEval coding vs. 80% for baseline GPT-4.</li>
+      <li><strong>Generative Agents</strong> (Park et al., 2023) — 25 memory-and-reflection-equipped agents in a sandbox town produced emergent social coordination (a Valentine's party organized itself), demonstrating observation + planning + reflection as an architecture.</li>
+      <li><strong>CAMEL</strong> (Li et al., NeurIPS 2023) and <strong>AutoGen</strong> (Wu et al., 2023) — role-playing with "inception prompting" and multi-agent conversation as a programming model made agent cooperation a reproducible, studyable technique — and a scalable source of synthetic training data.</li>
+    </ul>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-agents" data-caption="AI agent and multi-agent systems" aria-label="AI agent and multi-agent systems">
+        <thead><tr><th scope="col">System</th><th scope="col">What it is</th><th scope="col">Orchestration idea</th><th scope="col">Best fit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener noreferrer">AutoGen</a> (Microsoft)</th><td>Open-source multi-agent conversation framework</td><td>Agents converse to solve tasks; group chats mix LLMs, tools, and humans</td><td>Research-backed prototypes; code-execution flows</td></tr>
+          <tr><th scope="row"><a href="https://www.crewai.com" target="_blank" rel="noopener noreferrer">crewAI</a></th><td>Role-based "crew" framework</td><td>Agents with roles, goals, backstories; sequential or hierarchical processes</td><td>Business workflows: research → write → review</td></tr>
+          <tr><th scope="row"><a href="https://www.superagent.sh" target="_blank" rel="noopener noreferrer">Superagent</a></th><td>Assistant framework, now an AI-security toolkit</td><td>Began as a build-your-own-assistant SDK; today: prompt-injection defense and red-teaming</td><td>Historical agent builds; today, agent safety</td></tr>
+          <tr><th scope="row"><a href="https://www.camel-ai.org" target="_blank" rel="noopener noreferrer">CAMEL-AI</a></th><td>Research community and framework for agent societies</td><td>Role-playing + inception prompting; workforces, world simulation, data generation</td><td>Multi-agent research; synthetic data at scale</td></tr>
+          <tr><th scope="row"><a href="https://atoms.dev" target="_blank" rel="noopener noreferrer">MGX</a> (MetaGPT X)</th><td>Commercial AI dev team — rebranded <strong>Atoms</strong> (Jan 2026)</td><td>SOP-driven team: team lead, PM, architect, engineer agents</td><td>Natural-language software projects, end to end</td></tr>
+          <tr><th scope="row"><a href="https://manus.im" target="_blank" rel="noopener noreferrer">Manus</a></th><td>General autonomous agent product</td><td>Plans and executes multi-step tasks in a sandbox: browse, code, files</td><td>Delegated outcomes: research, decks, sites, automations</td></tr>
+          <tr><th scope="row"><a href="https://github.com/OpenBMB/AgentVerse" target="_blank" rel="noopener noreferrer">AgentVerse</a></th><td>Open-source multi-agent framework (ICLR 2024 paper)</td><td>Task-solving groups with expert recruitment + social simulation</td><td>Studying collaboration and emergent behavior</td></tr>
+          <tr><th scope="row"><a href="https://www.langchain.com/langgraph" target="_blank" rel="noopener noreferrer">LangGraph</a></th><td>Graph-based agent runtime (LangChain family)</td><td>Explicit state machines: nodes, edges, checkpoints, human-in-the-loop</td><td>Production agents needing control and durability</td></tr>
+          <tr><th scope="row"><a href="https://agpt.co" target="_blank" rel="noopener noreferrer">AutoGPT</a></th><td>The 2023 autonomy pioneer; now an "AI experts" platform</td><td>Goal → plan → act → observe; today an Otto-coordinated expert team, visual builder, self-hosting</td><td>Experiments; low-code autonomous workflows</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Status notes verified December 2026: MGX → Atoms rebrand (official announcement); Superagent's pivot to security (official site); AutoGPT's platform evolution (official site).</p></div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Autonomy is a budget decision.</strong> Every loop multiplies tokens, latency, and failure probability. Cap steps and spend per task, log every tool call, and require human approval before irreversible actions (sending, paying, deleting). Delegate outcomes; supervise the boundaries.</p></div>
+    <p><strong>Implications and lessons.</strong> Managers should treat agents like junior staff: clear briefs, bounded authority, review of output. Teams should standardize on one orchestration model (conversation, crew, or graph) and make every run traceable. Employees gain leverage by learning to <em>specify and verify</em> work rather than execute it — and remain accountable for what the agent ships. Start with a single-agent loop on a narrow task; add agents only when a measured bottleneck justifies the coordination cost.</p>
+  </section>
+
+  <section class="doc-section" id="frameworks" style="--sec-acc:#D97706" aria-labelledby="h-frameworks">
+    <div class="sec-head" data-ghost="04"><h2 id="h-frameworks"><span class="h-num">4.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>LLM application frameworks</h2><button class="sec-anchor" type="button" data-anchor="frameworks" aria-label="Copy link to section: Frameworks" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument:</strong> between a raw model API and a reliable product lies a large amount of unglamorous plumbing — loading documents, chunking and embedding them, retrieving, assembling prompts, parsing outputs, retrying, validating, logging. This panel is the chassis layer: frameworks that standardize that plumbing so teams spend their time on their domain instead of re-writing glue. The caption's "memory, chains, and tools" names the three primitives: state that persists, steps that compose, and functions the model may call.</p>
+    <p><strong>The reasoning underneath:</strong> LLM outputs are probabilistic and interfaces are brittle, so structure is what converts a demo into a system. Two philosophies coexist here. <em>Imperative orchestration</em> (LangChain, LlamaIndex, Haystack) gives you components and pipelines you wire explicitly. <em>Declarative optimization</em> (DSPy) asks you to specify the task's inputs, outputs, and a quality metric, then <em>compiles</em> the prompts and demonstrations automatically — the DSPy paper's case studies beat standard few-shot prompting generally by over 25% (GPT-3.5) and 65% (Llama2-13B), and the approach now runs in production at companies like Shopify and Dropbox. Guardrails adds the third leg: never let unvalidated model output reach downstream code.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-frameworks" data-caption="LLM application frameworks" aria-label="LLM application frameworks">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Role</th><th scope="col">Signature idea</th><th scope="col">Use it when</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.langchain.com" target="_blank" rel="noopener noreferrer">LangChain</a></th><td>General orchestration</td><td>Components + chains (LCEL), agents, huge integration catalog; LangSmith/LangGraph siblings</td><td>You need many connectors and a standard toolbox</td></tr>
+          <tr><th scope="row"><a href="https://www.llamaindex.ai" target="_blank" rel="noopener noreferrer">LlamaIndex</a></th><td>Data / RAG framework</td><td>Connectors, indexes, query engines over your documents; LlamaParse document parsing</td><td>Retrieval quality is the core problem</td></tr>
+          <tr><th scope="row"><a href="https://haystack.deepset.ai" target="_blank" rel="noopener noreferrer">Haystack</a> (deepset)</th><td>Production pipelines</td><td>Composable retriever–reader pipelines and agents; enterprise-search roots</td><td>You run search / QA services in production</td></tr>
+          <tr><th scope="row"><a href="https://github.com/bentoml/OpenLLM" target="_blank" rel="noopener noreferrer">OpenLLM</a> (BentoML)</th><td>Model serving</td><td>Any open LLM as an OpenAI-compatible endpoint, one command</td><td>You self-host models behind a standard API</td></tr>
+          <tr><th scope="row"><a href="https://www.kernel.sh" target="_blank" rel="noopener noreferrer">Kernel</a></th><td>Agent execution infrastructure</td><td>Sandboxed cloud browsers as a service for web agents and automations</td><td>Agents must operate real websites, not APIs</td></tr>
+          <tr><th scope="row"><a href="https://dspy.ai" target="_blank" rel="noopener noreferrer">DSPy</a></th><td>Programming, not prompting</td><td>Signatures + modules; optimizers (e.g., GEPA) compile prompts against a metric</td><td>You want systematic optimization, not hand-tuned strings</td></tr>
+          <tr><th scope="row"><a href="https://github.com/guardrails-ai/guardrails" target="_blank" rel="noopener noreferrer">Guardrails AI</a></th><td>Input/output validation</td><td>Guards from Hub validators enforce structure, types, and policies; structured data generation</td><td>Downstream code consumes model output</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Classification note: Kernel is execution infrastructure rather than a general app framework — the cheatsheet groups it here; treat it as the "hands" an orchestrator rents. Guardrails' validators moved to standard PyPI packages in 2026 (official repo notice); its main website was unreachable at verification time, so the repo is linked.</p></div>
+    <h3>The canonical pipeline this layer standardizes</h3>
+    <ol>
+      <li><strong>Ingest</strong> — load documents (PDFs, wikis, tickets), clean and split them into chunks.</li>
+      <li><strong>Embed and index</strong> — turn chunks into vectors and store them (Section 6).</li>
+      <li><strong>Retrieve</strong> — embed the question, fetch the top-k chunks, optionally rerank.</li>
+      <li><strong>Augment</strong> — assemble the prompt: system rules + retrieved context + user question.</li>
+      <li><strong>Generate</strong> — call the model (Section 2), streaming if interactive.</li>
+      <li><strong>Validate and log</strong> — guard the output, record the trace for evaluation (Section 5).</li>
+    </ol>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Abstraction has a price.</strong> Frameworks accelerate the first month and can tax the sixth: hidden prompt templates, version churn, and leaky abstractions. Adopt one framework per concern, keep prompts and retrieval logic inspectable, and prefer thin wrappers you could replace.</p></div>
+    <p><strong>Implications and lessons.</strong> For teams: pick the framework that matches your bottleneck — data quality (LlamaIndex), integration breadth (LangChain), production search (Haystack), self-hosting (OpenLLM), optimization (DSPy), safety of outputs (Guardrails). For managers: framework choice is a hiring and maintenance decision as much as a technical one; standardize, then invest in the eval harness that makes any framework replaceable.</p>
+  </section>
+
+  <section class="doc-section" id="prompts" style="--sec-acc:#059669" aria-labelledby="h-prompts">
+    <div class="sec-head" data-ghost="05"><h2 id="h-prompts"><span class="h-num">5.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg></span>Prompt engineering tools</h2><button class="sec-anchor" type="button" data-anchor="prompts" aria-label="Copy link to section: Prompt tools" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument:</strong> in production, a prompt is not a clever sentence — it is a <em>deployed artifact</em> that determines product behavior. Change one line and you can silently regress a thousand answers. This panel exists because prompts therefore need what code already has: version control, review, regression tests, staging, observability, and rollback. The caption — craft, store, evaluate, manage — is exactly that lifecycle.</p>
+    <p><strong>The research behind the craft:</strong> chain-of-thought prompting (Wei et al., 2022) showed that simply including intermediate reasoning steps in a few exemplars unlocks arithmetic, commonsense, and symbolic reasoning in large models — eight exemplars let a 540B model set state-of-the-art on GSM8K math word problems. That finding made prompt design an empirical discipline: small, testable variations produce large, measurable effects. The tooling consequence is that <em>evaluation</em>, not wording folklore, is the core skill — and the reason every tool here ships datasets, graders, or side-by-side comparison.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-680" id="tbl-prompts" data-caption="Prompt engineering tools" aria-label="Prompt engineering tools">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it manages</th><th scope="col">Standout capability</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.promptlayer.com" target="_blank" rel="noopener noreferrer">PromptLayer</a></th><td>Prompt CMS + logs + evals</td><td>Version and deploy prompts visually; domain experts edit without touching code</td></tr>
+          <tr><th scope="row">Promptable</th><td>Prompt lifecycle (as listed in the cheatsheet)</td><td>Version, test, deploy prompts as managed assets. <strong>Historical entry:</strong> the original promptable.ai domain is now parked for sale; the tool appears discontinued</td></tr>
+          <tr><th scope="row"><a href="https://langfuse.com" target="_blank" rel="noopener noreferrer">Langfuse</a></th><td>Observability + evals + prompt management</td><td>Open-source (MIT) tracing, datasets, LLM-as-judge, cost/latency dashboards; self-hostable</td></tr>
+          <tr><th scope="row"><a href="https://www.chainforge.ai" target="_blank" rel="noopener noreferrer">ChainForge</a></th><td>Visual experimentation</td><td>Compare prompts × models × inputs side by side; CHI 2024 research toolkit</td></tr>
+          <tr><th scope="row"><a href="https://promptperfect.jina.ai" target="_blank" rel="noopener noreferrer">PromptPerfect</a> (Jina AI)</th><td>Automatic prompt optimization</td><td>Rewrites prompts for target models. <strong>Sunset notice:</strong> retired after Sep 1, 2026 following Jina's acquisition by Elastic</td></tr>
+          <tr><th scope="row"><a href="https://github.com/hegelai/prompttools" target="_blank" rel="noopener noreferrer">PromptTools</a> (Hegel AI)</th><td>Open-source testing</td><td>Notebook-based experiments and evals across LLMs and vector databases</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Lifecycle status verified December 2026 against official sources: Promptable's domain is parked (no live product found); PromptPerfect's retirement is announced in its own FAQ. Both are covered as the cheatsheet lists them, with current status flagged.</p></div>
+    <h3>The working loop these tools enforce</h3>
+    <ol>
+      <li><strong>Draft</strong> — write the instruction with role, constraints, output format, and a few exemplars.</li>
+      <li><strong>Test</strong> — run it against a dataset of real inputs, including edge cases; compare variants and models.</li>
+      <li><strong>Ship</strong> — deploy the prompt as a versioned artifact, decoupled from code releases.</li>
+      <li><strong>Monitor</strong> — trace production calls; watch cost, latency, refusal rates, and human feedback.</li>
+      <li><strong>Regress-test on change</strong> — every model upgrade or prompt edit re-runs the eval suite before rollout.</li>
+    </ol>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Treat prompts like code.</strong> Review changes, keep a golden dataset, gate releases on eval scores, and roll back on regressions. Teams that do this upgrade models in an afternoon; teams that don't discover breakage from customers.</p></div>
+    <p><strong>Implications and lessons.</strong> This layer democratizes contribution: support leads, lawyers, and teachers become the best prompt authors because they know the domain — PromptLayer's case studies (Gorgias, Speak, NoRedInk) are exactly that pattern. Managers should fund the eval dataset before the feature; engineers should wire tracing on day one; everyone should assume that <em>unmeasured prompt changes are outages in waiting</em>.</p>
+  </section>
+
+  <section class="doc-section" id="vectors" style="--sec-acc:#DC2626" aria-labelledby="h-vectors">
+    <div class="sec-head" data-ghost="06"><h2 id="h-vectors"><span class="h-num">6.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg></span>Vector databases</h2><button class="sec-anchor" type="button" data-anchor="vectors" aria-label="Copy link to section: Vector databases" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument:</strong> models know the internet's past; they do not know your contracts, tickets, or policies. This panel is the memory layer that closes that gap: store your content as embeddings, retrieve by meaning rather than keywords, and hand the model the right evidence at question time. This is the retrieval half of RAG (Lewis et al., NeurIPS 2020), the technique that made grounded, updatable, citable LLM answers practical.</p>
+    <p><strong>How it works:</strong> an embedding model maps text to a vector (say, 1,536 numbers). Similar meanings land near each other; relevance becomes geometry, usually cosine similarity:</p>
+    \[ \operatorname{sim}(\mathbf{q},\mathbf{d}) \;=\; \cos\theta \;=\; \frac{\mathbf{q}\cdot\mathbf{d}}{\lVert\mathbf{q}\rVert\,\lVert\mathbf{d}\rVert} \]
+    <p>Exact nearest-neighbor search over millions of vectors is too slow, so these systems use <strong>approximate nearest neighbor (ANN)</strong> indexes. The dominant structure, <strong>HNSW</strong> (Malkov &amp; Yashunin, 2016), is a multi-layer navigable small-world graph whose search cost scales roughly logarithmically — \(O(\log N)\) — with corpus size; FAISS (Johnson et al., 2017) showed how to push billion-scale search onto GPUs with IVF and product quantization. Every product in this table is a different engineering trade among recall, latency, filtering, scale, and operational burden.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-vectors" data-caption="Vector databases and search engines" aria-label="Vector databases and search engines">
+        <thead><tr><th scope="col">System</th><th scope="col">Kind</th><th scope="col">Index / search</th><th scope="col">Sweet spot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://github.com/facebookresearch/faiss" target="_blank" rel="noopener noreferrer">FAISS</a></th><td>Library (Meta research)</td><td>IVF, PQ, HNSW; GPU-accelerated</td><td>Billion-scale similarity search inside your own service</td></tr>
+          <tr><th scope="row"><a href="https://www.trychroma.com" target="_blank" rel="noopener noreferrer">ChromaDB</a></th><td>Open-source embedding DB (Apache 2.0)</td><td>HNSW + BM25/SPLADE sparse + full-text + metadata; object-storage cloud</td><td>Local prototypes → serverless production; announced joining Replit</td></tr>
+          <tr><th scope="row"><a href="https://www.pinecone.io" target="_blank" rel="noopener noreferrer">Pinecone</a></th><td>Managed serverless service</td><td>Proprietary ANN + hybrid; namespaces</td><td>Zero-ops production retrieval at scale</td></tr>
+          <tr><th scope="row"><a href="https://weaviate.io" target="_blank" rel="noopener noreferrer">Weaviate</a></th><td>Open-source vector DB</td><td>HNSW + BM25 hybrid; vectorizer modules</td><td>Hybrid keyword + semantic search with filters</td></tr>
+          <tr><th scope="row"><a href="https://redis.io" target="_blank" rel="noopener noreferrer">Redis</a></th><td>In-memory data platform</td><td>Vector search in the Redis Query Engine (HNSW / FLAT)</td><td>Low-latency retrieval next to your cache</td></tr>
+          <tr><th scope="row"><a href="https://qdrant.tech" target="_blank" rel="noopener noreferrer">Qdrant</a></th><td>Open-source vector DB (Rust)</td><td>HNSW + payload filtering, quantization</td><td>Filter-heavy production search with tight latency</td></tr>
+          <tr><th scope="row"><a href="https://milvus.io" target="_blank" rel="noopener noreferrer">Milvus</a></th><td>Distributed vector DB (LF AI &amp; Data)</td><td>IVF / HNSW / disk-based and GPU indexes</td><td>Very large corpora; horizontal scale</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">FAISS is a library, not a server: no built-in persistence, CRUD, or access control — a common and costly misconception. Chroma's Replit announcement is on its official site (December 2026).</p></div>
+    <h3>Findings that shape retrieval design</h3>
+    <ul>
+      <li><strong>Chunking is a design decision.</strong> Split documents into coherent passages (the worked example in Section 9 uses four chunks of 500 tokens); too small loses context, too large dilutes similarity.</li>
+      <li><strong>Lost in the Middle</strong> (Liu et al., TACL 2023) — models use evidence at the beginning and end of long contexts far better than evidence buried in the middle. Consequence: retrieve few, rerank hard, and place the best evidence at the edges of the prompt.</li>
+      <li><strong>Hybrid beats pure.</strong> Combining BM25 keyword scores with vector similarity handles names, codes, and rare terms that embeddings blur — hence hybrid support in Weaviate, Chroma, Pinecone, and Qdrant.</li>
+      <li><strong>Filtering is security.</strong> Metadata filters (tenant, team, ACL) must run <em>inside</em> retrieval, or the model will happily quote documents the user may not see.</li>
+    </ul>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Memory is not knowledge management.</strong> A vector store retrieves whatever you feed it — stale, duplicated, or wrong content included. Freshness pipelines, deduplication, permissions, and source-of-truth ownership remain human jobs.</p></div>
+    <p><strong>Implications and lessons.</strong> Start with an embedded or managed option (Chroma, Pinecone) and graduate to distributed systems (Milvus, Qdrant clusters) only when measured scale demands it. Budget for reranking and eval of retrieval quality separately from answer quality — most "hallucination" complaints in RAG products are retrieval failures upstream.</p>
+  </section>
+
+  <section class="doc-section" id="nocode" style="--sec-acc:#2563EB" aria-labelledby="h-nocode">
+    <div class="sec-head" data-ghost="07"><h2 id="h-nocode"><span class="h-num">7.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>No-code / low-code AI builders</h2><button class="sec-anchor" type="button" data-anchor="nocode" aria-label="Copy link to section: No-code builders" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p><strong>Central argument:</strong> the last panel widens the builder population from engineers to everyone. Read closely, it actually contains <em>two families</em>. The first — Flowise, Langflow, n8n, Chatbase, Relevance AI — are <strong>visual orchestration canvases</strong>: you wire LLM components, data sources, and business apps into flows and agents without writing the glue yourself. The second — Replit, Cursor, Lovable, v0 — are <strong>AI software builders</strong>: you describe an app in natural language and an AI writes, runs, and deploys real code. The first family hides the code; the second family writes it for you. Both compress the distance from idea to working artifact from weeks to hours.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-nocode" data-caption="No-code and low-code AI builders" aria-label="No-code and low-code AI builders">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Family</th><th scope="col">What you build</th><th scope="col">Code required</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://flowiseai.com" target="_blank" rel="noopener noreferrer">Flowise</a></th><td>Visual flow builder</td><td>Drag-and-drop LLM / agent pipelines (LangChain, LlamaIndex under the hood). <strong>Open-source repo archived in 2026</strong> — see the project's "Future of Flowise" notice</td><td>None to start; JS to extend</td></tr>
+          <tr><th scope="row"><a href="https://www.langflow.org" target="_blank" rel="noopener noreferrer">Langflow</a></th><td>Visual flow builder</td><td>Agentic + RAG flows and MCP servers; now part of IBM's watsonx portfolio (via DataStax)</td><td>None to start; Python components</td></tr>
+          <tr><th scope="row"><a href="https://n8n.io" target="_blank" rel="noopener noreferrer">n8n</a></th><td>Workflow automation</td><td>AI steps inside hundreds of app integrations; self-hostable</td><td>Low; expressions optional</td></tr>
+          <tr><th scope="row"><a href="https://replit.com" target="_blank" rel="noopener noreferrer">Replit</a></th><td>AI app builder</td><td>Full apps built, run, and deployed by an AI agent in the browser</td><td>Natural language; code optional</td></tr>
+          <tr><th scope="row"><a href="https://cursor.com" target="_blank" rel="noopener noreferrer">Cursor</a></th><td>AI code editor</td><td>Real codebases edited by agents (VS Code-based); chat, tab completion, agent mode</td><td>You direct; it writes code</td></tr>
+          <tr><th scope="row"><a href="https://lovable.dev" target="_blank" rel="noopener noreferrer">Lovable</a></th><td>Prompt-to-app</td><td>Full-stack web apps from prompts; GitHub sync</td><td>Natural language first</td></tr>
+          <tr><th scope="row"><a href="https://www.chatbase.co" target="_blank" rel="noopener noreferrer">Chatbase</a></th><td>Support-agent builder</td><td>Customer-facing chat agent trained on your content; embeddable widget</td><td>None</td></tr>
+          <tr><th scope="row"><a href="https://relevanceai.com" target="_blank" rel="noopener noreferrer">Relevance AI</a></th><td>AI workforce platform</td><td>No-code multi-agent teams for business operations (GTM / revenue focus)</td><td>None to low</td></tr>
+          <tr><th scope="row"><a href="https://v0.app" target="_blank" rel="noopener noreferrer">v0</a> (Vercel)</th><td>Prompt-to-app / UI</td><td>Production React / Next.js UI and full-stack apps from chat; exports code</td><td>Natural language; code exportable</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Flowise's archive status is confirmed on the official GitHub repository; Langflow's IBM placement is confirmed on ibm.com. Verify hosted-product status before adoption.</p></div>
+    <p><strong>The reasoning — and the trap.</strong> Speed of iteration is the scarcest resource in AI product work, and these tools buy it cheaply: a support lead can stand up a grounded FAQ agent in an afternoon; a PM can prototype a workflow before writing a spec. The trap is mistaking a prototype for a production system. Generated apps and canvases routinely lack authentication, rate limits, error handling, data contracts, and cost ceilings — the very things Sections 12 and 13 exist to install. There is also a governance dimension: no-code tools make <em>shadow IT</em> effortless, so organizations need a paved road (approved tools, shared platform, review) rather than a prohibition.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Prototype ≠ production.</strong> Use builders to learn fast, then graduate validated flows onto the shared platform with guardrails, observability, and an owner. The graduation path — not the demo — is where the value is.</p></div>
+    <p><strong>Implications and lessons.</strong> Employees: these tools convert domain expertise into working software — learn one canvas and one app builder. Teams: run prototypes as time-boxed experiments with explicit success criteria. Managers: measure time-to-validated-learning, not number of demos; and fund the cleanup, because every successful prototype becomes someone's maintenance burden.</p>
+  </section>
+
+  <section class="doc-section" id="architecture" style="--sec-acc:#7C3AED" aria-labelledby="h-architecture">
+    <div class="sec-head" data-ghost="08"><h2 id="h-architecture"><span class="h-num">8.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>How the layers connect: a reference architecture</h2><button class="sec-anchor" type="button" data-anchor="architecture" aria-label="Copy link to section: Architecture" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The cheatsheet's arrows all radiate from the model, but a running system composes the panels into a loop. The diagram below is the minimal production architecture that uses all six layers; the two worked examples that follow put numbers on it.</p>
+    <figure class="diagram-wrap">
+      <div class="diagram-scroll">
+        <svg viewBox="0 0 860 320" role="img" aria-labelledby="diagTitle diagDesc">
+          <title id="diagTitle">Reference architecture connecting the six cheatsheet layers</title>
+          <desc id="diagDesc">Top row: user and app UI flows to orchestrator flows to LLM provider. Bottom row: prompt registry and evals, vector database, and guardrails with observability feed the top row. Traces loop back from guardrails to the prompt registry.</desc>
+          <defs><marker id="tvArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+          <g font-family="Inter,system-ui,sans-serif">
+            <rect x="30" y="40" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="30" y="40" width="6" height="78" rx="3" fill="#2563EB"/>
+            <text x="52" y="72" font-size="15" font-weight="700" fill="var(--ink)">User &amp; app UI</text>
+            <text x="52" y="96" font-size="12" fill="var(--muted)">Layer 6 · no-code or custom front end</text>
+            <rect x="310" y="40" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="310" y="40" width="6" height="78" rx="3" fill="#0891B2"/>
+            <text x="332" y="72" font-size="15" font-weight="700" fill="var(--ink)">Orchestrator</text>
+            <text x="332" y="96" font-size="12" fill="var(--muted)">Layers 3–4 · framework / agent graph</text>
+            <rect x="590" y="40" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="590" y="40" width="6" height="78" rx="3" fill="#7C3AED"/>
+            <text x="612" y="72" font-size="15" font-weight="700" fill="var(--ink)">LLM provider</text>
+            <text x="612" y="96" font-size="12" fill="var(--muted)">Layer 2 · API or self-hosted weights</text>
+            <line x1="270" y1="79" x2="304" y2="79" stroke="var(--muted)" stroke-width="2" marker-end="url(#tvArrow)"/>
+            <line x1="550" y1="79" x2="584" y2="79" stroke="var(--muted)" stroke-width="2" marker-end="url(#tvArrow)"/>
+            <rect x="30" y="200" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="30" y="200" width="6" height="78" rx="3" fill="#059669"/>
+            <text x="52" y="232" font-size="15" font-weight="700" fill="var(--ink)">Prompt registry + evals</text>
+            <text x="52" y="256" font-size="12" fill="var(--muted)">Layer 5 · versions, datasets, graders</text>
+            <rect x="310" y="200" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="310" y="200" width="6" height="78" rx="3" fill="#DC2626"/>
+            <text x="332" y="232" font-size="15" font-weight="700" fill="var(--ink)">Vector database</text>
+            <text x="332" y="256" font-size="12" fill="var(--muted)">Layer 6 of stack · embeddings, retrieval</text>
+            <rect x="590" y="200" width="240" height="78" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+            <rect x="590" y="200" width="6" height="78" rx="3" fill="#D97706"/>
+            <text x="612" y="232" font-size="15" font-weight="700" fill="var(--ink)">Guardrails + observability</text>
+            <text x="612" y="256" font-size="12" fill="var(--muted)">Layers 4–5 · validate, trace, alert</text>
+            <line x1="150" y1="200" x2="380" y2="124" stroke="var(--muted)" stroke-width="2" marker-end="url(#tvArrow)"/>
+            <line x1="430" y1="200" x2="430" y2="124" stroke="var(--muted)" stroke-width="2" marker-end="url(#tvArrow)"/>
+            <line x1="710" y1="118" x2="710" y2="194" stroke="var(--muted)" stroke-width="2" marker-end="url(#tvArrow)"/>
+            <path d="M590 250 L282 250" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tvArrow)"/>
+            <text x="330" y="243" font-size="11" fill="var(--muted)">traces feed evals (feedback loop)</text>
+            <text x="278" y="66" font-size="11" fill="var(--muted)">request</text>
+            <text x="556" y="66" font-size="11" fill="var(--muted)">prompt</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="table-note">One request traverses all six layers: the UI hands the question to the orchestrator, which pulls a versioned prompt and retrieved evidence, calls the model, then validates and logs the answer before returning it. Traces flow back into evaluation — the loop that makes the system improve.</figcaption>
+    </figure>
+    <p><strong>Connections between the panels, explicitly:</strong> providers (2) supply the intelligence every other layer consumes; agent systems (3) are orchestrators with autonomy, usually built <em>on</em> frameworks (4); frameworks standardize the retrieval calls that vector databases (6) serve; prompt tools (5) version what frameworks send and evaluate what providers return; no-code builders (7) are graphical shells over frameworks and agent runtimes. Cut any layer and a specific failure appears: no retrieval → confident staleness; no evals → silent regressions; no guardrails → malformed or unsafe output; no orchestration → a chatbot instead of a product.</p>
+    <p><strong>Three build paths use the same six layers.</strong> A <em>no-code prototype</em> rents every layer from one canvas; a <em>framework + managed services</em> path owns the orchestration and rents storage and models; a <em>full custom</em> path self-hosts models and indexes for maximum control. Section 11 scores these paths against weighted criteria; the worked examples next price the middle path.</p>
+  </section>
+
+  <section class="doc-section" id="rag-cost" style="--sec-acc:#0891B2" aria-labelledby="h-rag-cost">
+    <div class="sec-head" data-ghost="09"><h2 id="h-rag-cost"><span class="h-num">9.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Worked example: anatomy of one RAG answer</h2><button class="sec-anchor" type="button" data-anchor="rag-cost" aria-label="Copy link to section: RAG cost worked example" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>This single-unit example prices <strong>one grounded answer</strong> end to end, then scales it to 1,000 answers so the arithmetic stays readable. All prices and latencies are <strong>illustrative round numbers</strong>, not vendor quotes; the point is the <em>shape</em> of the cost stack. Assumptions: the question is embedded (100 tokens including a rewritten search query); retrieval returns four chunks of 500 tokens; the prompt is \(2{,}500 = 300 + 2{,}000 + 100 + 100\) tokens (system rules + context + question + formatting); the answer is 500 tokens; 5% of answers get a two-minute human review at USD 0.50 per minute.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-ragcost" data-caption="Cost and latency of one RAG answer" aria-label="Cost and latency of one RAG answer">
+        <thead><tr><th scope="col">Component</th><th scope="col">Per answer</th><th scope="col">Per 1,000 answers</th><th scope="col">Illustrative price</th><th scope="col" class="num">Cost / 1,000 (USD)</th><th scope="col" class="num">Latency / answer (ms)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Query embedding</th><td class="num">100 tokens</td><td class="num">100,000 tokens</td><td>USD 0.10 / 1M tokens</td><td class="num">0.01</td><td class="num">30</td></tr>
+          <tr><th scope="row">Vector retrieval</th><td class="num">1 query</td><td class="num">1,000 queries</td><td>USD 0.10 / 1,000 queries</td><td class="num">0.10</td><td class="num">40</td></tr>
+          <tr><th scope="row">LLM input (prompt + context)</th><td class="num">2,500 tokens</td><td class="num">2,500,000 tokens</td><td>USD 2.00 / 1M tokens</td><td class="num">5.00</td><td>included in generation</td></tr>
+          <tr><th scope="row">LLM output</th><td class="num">500 tokens</td><td class="num">500,000 tokens</td><td>USD 8.00 / 1M tokens</td><td class="num">4.00</td><td class="num">2,200 (prefill + decode)</td></tr>
+          <tr><th scope="row">Orchestration + logging</th><td class="num">1 request</td><td class="num">1,000 requests</td><td>USD 0.40 / 1,000 requests</td><td class="num">0.40</td><td class="num">30</td></tr>
+          <tr><th scope="row">Machine subtotal</th><td>—</td><td>—</td><td>—</td><td class="num">9.51</td><td class="num">2,300</td></tr>
+          <tr><th scope="row">Human QA (5% sample)</th><td>0.05 reviews × 2 min</td><td>50 reviews × 2 min</td><td>USD 0.50 / minute</td><td class="num">50.00</td><td>asynchronous</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Fully-loaded total</th><td>—</td><td>—</td><td>—</td><td class="num">59.51</td><td>—</td></tr></tfoot>
+      </table>
+    </div><p class="table-note">Illustrative, exact arithmetic (no rounding applied). Checks: 0.01 + 0.10 + 5.00 + 4.00 + 0.40 = 9.51; QA = 50 × 2 × 0.50 = 50.00; total 59.51. Latency: 30 + 40 + 2,200 + 30 = 2,300 ms = 2.3 s. Per answer: \(59.51 / 1000 = 0.05951\) USD.</p></div>
+    <p><strong>What the numbers teach.</strong> Three lessons jump out. First, <strong>tokens dominate machine cost</strong> — input plus output is USD 9.00 of the USD 9.51 subtotal (94.6%), so chunk count and answer length are the biggest engineering levers. Second, <strong>human review dominates total cost</strong> — USD 50.00 of USD 59.51 (84.0%) — which means the fastest way to cut fully-loaded cost is to raise measured quality until the review sample can shrink, not to haggle over token prices. Third, <strong>latency is almost entirely generation</strong> (2,200 of 2,300 ms), so streaming and shorter answers beat micro-optimizing retrieval. Percentages here are rounded to one decimal; the USD figures are exact.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Use the shape, replace the numbers.</strong> Rebuild this table with your vendor's prices, your chunking, and your review policy before any budget decision. The structure — embed, retrieve, generate, validate, review — is stable even when prices change monthly.</p></div>
+  </section>
+
+  <section class="doc-section" id="shared-platform" style="--sec-acc:#D97706" aria-labelledby="h-shared-platform">
+    <div class="sec-head" data-ghost="10"><h2 id="h-shared-platform"><span class="h-num">10.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Worked example: sharing one knowledge platform</h2><button class="sec-anchor" type="button" data-anchor="shared-platform" aria-label="Copy link to section: Shared platform worked example" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The matrix example: three product teams (A, B, C) share one RAG platform — one vector cluster, one embedding pipeline, one gateway with observability, one platform team. Sharing buys economies of scale and a single governance point, but it creates the classic cost-accounting problem of <strong>secondary distribution</strong>: pooled costs must be allocated to consumers by a defensible driver, or every team disputes its bill. The policy below charges each pool by what actually causes it — storage by stored chunks, embeddings by embedded tokens, gateway by requests — and splits the platform team equally as an explicit policy choice.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760 sticky-col" id="tbl-allocation" data-caption="Shared platform cost allocation" aria-label="Shared platform cost allocation">
+        <thead><tr><th scope="col">Cost pool (monthly)</th><th scope="col" class="num">Pool cost (USD)</th><th scope="col">Allocation driver (illustrative usage)</th><th scope="col" class="num">Team A (USD)</th><th scope="col" class="num">Team B (USD)</th><th scope="col" class="num">Team C (USD)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vector database cluster</th><td class="num">900</td><td>Stored chunks: A 2M · B 5M · C 3M of 10M → 20% / 50% / 30%</td><td class="num">180</td><td class="num">450</td><td class="num">270</td></tr>
+          <tr><th scope="row">Embedding service</th><td class="num">300</td><td>Embedded tokens: A 40M · B 40M · C 20M of 100M → 40% / 40% / 20%</td><td class="num">120</td><td class="num">120</td><td class="num">60</td></tr>
+          <tr><th scope="row">Gateway + observability</th><td class="num">600</td><td>API requests: A 100k · B 300k · C 100k of 500k → 20% / 60% / 20%</td><td class="num">120</td><td class="num">360</td><td class="num">120</td></tr>
+          <tr><th scope="row">Platform team (shared)</th><td class="num">1,200</td><td>Policy: equal thirds across three squads</td><td class="num">400</td><td class="num">400</td><td class="num">400</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td class="num">3,000</td><td>—</td><td class="num">820</td><td class="num">1,330</td><td class="num">850</td></tr></tfoot>
+      </table>
+    </div><p class="table-note">Illustrative, exact integers. Row ties: 180+450+270 = 900; 120+120+60 = 300; 120+360+120 = 600; 400+400+400 = 1,200. Column ties: A 820, B 1,330, C 850; grand total 820+1,330+850 = 3,000 = sum of pools. Both directions tie exactly.</p></div>
+    <p><strong>Reading the matrix.</strong> Team B carries the largest bill (USD 1,330) because it stores half the corpus and drives 60% of requests — yet its <em>unit</em> overhead is the lowest: 1,330 / 300,000 ≈ USD 0.0044 per request, versus Team A's 820 / 100,000 = USD 0.0082 (B rounded to four decimals; A exact). Scale is rewarded, which is the point of a shared platform. Two management notes: first, <strong>drivers are incentives</strong> — charge storage by chunks and teams will prune stale documents; charge by headcount and they won't. Second, decide explicitly between <strong>showback</strong> (report the numbers, build awareness) and <strong>chargeback</strong> (move the money); start with showback for a quarter so usage data stabilizes before budgets do. The equal-thirds split for the platform team is a policy, not a measurement — alternatives (request share, squad count) are legitimate if declared.</p>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>One platform, one governance point.</strong> The shared gateway is where access control, PII redaction, budgets, and audit logs live once — instead of three times, inconsistently. That consolidation, not the server savings, is usually the largest win.</p></div>
+  </section>
+
+  <section class="doc-section" id="implications" style="--sec-acc:#059669" aria-labelledby="h-implications">
+    <div class="sec-head" data-ghost="11"><h2 id="h-implications"><span class="h-num">11.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Implications for managers, employees, teams &amp; organizations</h2><button class="sec-anchor" type="button" data-anchor="implications" aria-label="Copy link to section: Implications" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <h3>Managers: buy outcomes, govern boundaries</h3>
+    <p>The stack turns AI from a purchase into an operating model. Decide build-vs-rent layer by layer (Section 8's three paths), fund evaluation before features, and treat agent authority like delegated budget: explicit limits, approval gates for irreversible actions, and audit trails. The principal–agent problem now applies literally — your agent pursues the letter of its brief, so the brief, the metric, and the review are the management work.</p>
+    <h3>Employees: specification and verification become the job</h3>
+    <p>As execution cheapens, the premium shifts to problem framing, decomposition, and quality judgment. The cheatsheet's no-code panel is an invitation: domain experts can now build. The corresponding duty is calibration — knowing when the fluent answer is wrong.</p>
+    <h3>The human factors (the psychology the map implies)</h3>
+    <ul>
+      <li><strong>Automation bias</strong> — people over-accept machine output, especially fluent, confident text. Counter it with sampled human review (priced in Section 9) and interfaces that show sources.</li>
+      <li><strong>Trust calibration</strong> — both over-trust and under-trust destroy value; publish eval scores so trust tracks measured reliability, not vibes.</li>
+      <li><strong>Cognitive offloading and skill drift</strong> — heavy delegation can erode the very expertise needed to verify output; rotate review duty and keep humans doing the task occasionally.</li>
+      <li><strong>Goodhart's law</strong> — once a KPI (deflection rate, acceptance rate) becomes a target, it gets gamed; pair every speed metric with a quality metric.</li>
+    </ul>
+    <h3>Teams and organizations: shared platform, eval culture</h3>
+    <p>Teams should converge on one orchestration framework, one prompt registry, one retrieval platform (Section 10), and blameless reviews of failures that end in a fixed eval case, not a culprit. Organizations should treat data governance, vendor concentration, and cost allocation as board-visible risks, and adoption as a phased roadmap (Section 13) rather than a big-bang rollout.</p>
+    <h3>Choosing a build path: a decision scorecard</h3>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-680" id="tbl-scorecard" data-caption="Build-path decision scorecard" aria-label="Build-path decision scorecard">
+        <thead><tr><th scope="col">Criterion</th><th scope="col" class="num">Weight</th><th scope="col" class="num">No-code prototype</th><th scope="col" class="num">Framework + managed</th><th scope="col" class="num">Full custom</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Time to first demo</th><td class="num">25%</td><td class="num">5</td><td class="num">3</td><td class="num">1</td></tr>
+          <tr><th scope="row">Unit-cost control at scale</th><td class="num">20%</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
+          <tr><th scope="row">Customization depth</th><td class="num">25%</td><td class="num">2</td><td class="num">4</td><td class="num">5</td></tr>
+          <tr><th scope="row">Governance &amp; auditability</th><td class="num">20%</td><td class="num">2</td><td class="num">4</td><td class="num">5</td></tr>
+          <tr><th scope="row">Fit to current team skills</th><td class="num">10%</td><td class="num">5</td><td class="num">3</td><td class="num">2</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Weighted score (1–5)</th><td class="num">100%</td><td class="num">3.25</td><td class="num">3.65</td><td class="num">3.30</td></tr></tfoot>
+      </table>
+    </div><p class="table-note">Illustrative scores; method: score = Σ(weight × score). Weights sum to 100%. Checks — no-code: 1.25+0.60+0.50+0.40+0.50 = 3.25; framework: 0.75+0.80+1.00+0.80+0.30 = 3.65; custom: 0.25+0.60+1.25+1.00+0.20 = 3.30. Re-score with your own weights; the winner is sensitive to them.</p></div>
+    <p>The middle path wins under these weights — and the sensitivity is the lesson: raise "time to demo" and no-code wins; raise "governance" and custom closes the gap. A scorecard's value is that it makes the disagreement explicit and cheap to re-run.</p>
+  </section>
+
+  <section class="doc-section" id="risks" style="--sec-acc:#DC2626" aria-labelledby="h-risks">
+    <div class="sec-head" data-ghost="12"><h2 id="h-risks"><span class="h-num">12.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Risks, failure modes &amp; controls</h2><button class="sec-anchor" type="button" data-anchor="risks" aria-label="Copy link to section: Risks and controls" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>Every layer of the map adds capability and a matching failure mode. The register below is the minimum control set for a production deployment; it pairs each risk with its mechanism and the control that actually addresses it. The unifying principle: <strong>treat the model as an untrusted, extremely capable component</strong> — ground its knowledge, validate its output, bound its authority, and measure everything.</p>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-760" id="tbl-risks" data-caption="Risk and control register" aria-label="Risk and control register">
+        <thead><tr><th scope="col">Risk</th><th scope="col">Mechanism</th><th scope="col">Control</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hallucinated answers</th><td>Fluent generation without grounding</td><td>RAG with citations; an explicit "abstain when unsure" policy; groundedness evals</td></tr>
+          <tr><th scope="row">Prompt injection</th><td>Untrusted text (web pages, emails, documents) acts as instructions</td><td>Separate instructions from data; tool allowlists; sanitize retrieved content; human approval for actions</td></tr>
+          <tr><th scope="row">Data leakage</th><td>Sensitive data flows into prompts, traces, or third-party logs</td><td>PII redaction; regional hosting and retention limits; access-scoped retrieval</td></tr>
+          <tr><th scope="row">Cost runaway</th><td>Agent loops, retries, and oversized contexts multiply tokens</td><td>Step and spend budgets per task; caching; small models for routine steps</td></tr>
+          <tr><th scope="row">Vendor concentration</th><td>One provider's outage, price change, or deprecation stalls the product</td><td>Abstraction layer; tested fallback models; periodic exit drills</td></tr>
+          <tr><th scope="row">Automation bias &amp; skill drift</th><td>Humans over-trust output and stop practicing the underlying skill</td><td>Sampled human review; visible sources and confidence; rotation and training</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Prompt injection is the SQL injection of this era: the fix is architectural (never let data become instructions), not a cleverer system prompt.</p></div>
+    <div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Write access changes everything.</strong> An agent that can send email, move money, or delete records needs least-privilege credentials, per-action approval thresholds, and a kill switch. Grant autonomy in proportion to reversibility.</p></div>
+    <p><strong>Lesson:</strong> controls are cheapest when installed at the shared platform (Section 10) — one gateway enforcing redaction, budgets, and logging beats every team improvising its own. Ecosystem churn is itself a risk: this guide verified three discontinued or pivoted products in the cheatsheet; schedule a quarterly re-verification of every vendor on your critical path.</p>
+  </section>
+
+  <section class="doc-section" id="roadmap" style="--sec-acc:#2563EB" aria-labelledby="h-roadmap">
+    <div class="sec-head" data-ghost="13"><h2 id="h-roadmap"><span class="h-num">13.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Adoption roadmap &amp; KPIs</h2><button class="sec-anchor" type="button" data-anchor="roadmap" aria-label="Copy link to section: Roadmap and KPIs" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>A phased path that uses the map in dependency order rather than hype order:</p>
+    <ol>
+      <li><strong>Days 0–30 · Literacy and one pilot.</strong> Teach the vocabulary (Section 1); pick one narrow, reversible use case; prototype it on a no-code builder or a managed assistant; write the first 30-case eval set before demoing to anyone.</li>
+      <li><strong>Days 30–90 · Shared retrieval and tracing.</strong> Stand up the knowledge platform (ingestion, chunking, one vector store, access-scoped retrieval); move the pilot onto a framework; wire observability and a prompt registry; publish groundedness and latency baselines.</li>
+      <li><strong>Days 90–180 · Guarded automation.</strong> Add guardrails and approval gates; introduce a single-agent loop, then multi-agent only where measured bottlenecks justify it; start showback cost allocation (Section 10); run a vendor-fallback drill.</li>
+      <li><strong>Ongoing · Eval culture.</strong> Every incident becomes a regression case; every model or prompt change re-runs the suite; quarterly vendor re-verification and license review; chargeback once usage is stable.</li>
+    </ol>
+    <div class="table-shell"><div class="table-container">
+      <table class="doc-table tw-680" id="tbl-kpis" data-caption="Adoption KPIs" aria-label="Adoption KPIs">
+        <thead><tr><th scope="col">KPI</th><th scope="col">What it measures</th><th scope="col">Illustrative target</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Groundedness rate</th><td>Share of answers whose claims trace to retrieved sources</td><td>≥ 90% on the eval set</td></tr>
+          <tr><th scope="row">Answer latency (p95)</th><td>End-to-end 95th-percentile response time</td><td>≤ 3.0 s for interactive use</td></tr>
+          <tr><th scope="row">Fully-loaded cost per resolved task</th><td>Tokens + platform + human review (Section 9 method)</td><td>Trend down quarter over quarter</td></tr>
+          <tr><th scope="row">Escalation rate</th><td>Share of tasks handed to humans</td><td>5–15% early; falling as evals improve</td></tr>
+          <tr><th scope="row">Eval regressions shipped</th><td>Failing eval cases that reached production</td><td>0 blocking regressions</td></tr>
+          <tr><th scope="row">Weekly active adoption</th><td>Active users ÷ eligible users</td><td>≥ 60% by the second quarter</td></tr>
+        </tbody>
+      </table>
+    </div><p class="table-note">Targets are illustrative starting points, not benchmarks — set them from your own baselines, and pair every speed or cost metric with a quality metric (Goodhart's law, Section 11).</p></div>
+    <p><strong>The overarching message of the map, restated as a plan:</strong> rent the intelligence, own the data and the evaluation, share the platform, bound the autonomy, and measure the loop. Organizations that adopt in this order compound capability; organizations that start with autonomous agents and no evals compound risk.</p>
+  </section>
+
+  <section class="doc-section" id="references" style="--sec-acc:#7C3AED" aria-labelledby="h-references">
+    <div class="sec-head" data-ghost="14"><h2 id="h-references"><span class="h-num">14.</span> <span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section: References" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>Primary sources for the research findings and the load-bearing product claims. Every tool named in the category tables links to its official site or repository from the table itself. Sources verified reachable as of December 2026 unless noted.</p>
+    <ol class="ref-list">
+      <li class="ref-card plain"><span class="ref-title">LLM Tools Cheatsheet (attached infographic)</span><p>The commissioned source: six categories, 47 tools, central LLM hub. Provided as an image; no stable public URL. All category descriptions and tool lists in this guide follow it in original order.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>The RAG paper: parametric model + non-parametric vector memory; grounding, provenance, updatable knowledge.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Interleaved reasoning + tool actions; the plan–act–observe loop behind every agent framework in Section 3.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei et al. — Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Eight reasoning exemplars unlock math/commonsense/symbolic reasoning; the empirical basis of prompt engineering.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener noreferrer">Shinn et al. — Reflexion: Language Agents with Verbal Reinforcement Learning (2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Self-reflection in episodic memory improves agents without weight updates; 91% vs 80% on HumanEval.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer">Park et al. — Generative Agents: Interactive Simulacra of Human Behavior (2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Memory, reflection, planning; 25 agents with emergent social coordination.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2303.17760" target="_blank" rel="noopener noreferrer">Li et al. — CAMEL: Communicative Agents for "Mind" Exploration of LLM Society (NeurIPS 2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Role-playing and inception prompting; the research root of CAMEL-AI and synthetic-data generation.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener noreferrer">Wu et al. — AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Conversation as the programming model for multi-agent systems.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener noreferrer">Khattab et al. — DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines (2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>Signatures, modules, and compilers instead of hand-written prompt strings.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Malkov &amp; Yashunin — Efficient and Robust ANN Search Using Hierarchical Navigable Small World Graphs (2016)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>HNSW: the layered proximity graph with logarithmic scaling behind most vector indexes in Section 6.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/1702.08734" target="_blank" rel="noopener noreferrer">Johnson, Douze &amp; Jégou — Billion-scale Similarity Search with GPUs (2017)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>The FAISS paper: GPU k-selection, IVF, and product quantization at billion scale.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (TACL 2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">arxiv.org</span><p>U-shaped position effect; the empirical case for reranking and edge placement of evidence.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://dl.acm.org/doi/10.1145/3613904.3642016" target="_blank" rel="noopener noreferrer">Arawjo et al. — ChainForge: A Visual Toolkit for Prompt Engineering and LLM Hypothesis Testing (CHI 2024)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dl.acm.org</span><p>The peer-reviewed description of the ChainForge toolkit in Section 5.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://github.com/microsoft/autogen" target="_blank" rel="noopener noreferrer">AutoGen — official repository (Microsoft)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">github.com</span><p>Framework docs, samples, and current status of the multi-agent conversation framework.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://www.camel-ai.org" target="_blank" rel="noopener noreferrer">CAMEL-AI — official community site<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">camel-ai.org</span><p>Scaling-laws-of-agents mission, OWL/OASIS research, workforce and data-generation tooling.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://atoms.dev" target="_blank" rel="noopener noreferrer">Atoms (formerly MGX / MetaGPT X) — official site<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">atoms.dev</span><p>Confirms the January 2026 rebrand from MGX; the MetaGPT team's commercial agent platform.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://github.com/FlowiseAI/Flowise" target="_blank" rel="noopener noreferrer">Flowise — official repository (archived)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">github.com</span><p>Primary evidence of the 2026 archive and the "Future of Flowise" transition notice.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://www.superagent.sh" target="_blank" rel="noopener noreferrer">Superagent — official site (security pivot)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">superagent.sh</span><p>Primary evidence of the pivot from assistant framework to AI-agent security.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://promptperfect.jina.ai" target="_blank" rel="noopener noreferrer">PromptPerfect — official site (sunset notice)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jina.ai</span><p>FAQ announces retirement after Sep 1, 2026 following Jina AI's acquisition by Elastic.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://github.com/guardrails-ai/guardrails" target="_blank" rel="noopener noreferrer">Guardrails AI — official repository<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">github.com</span><p>Guards, validators, structured data; 2026 migration notice. Linked because guardrailsai.com was unreachable at verification time.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://langfuse.com" target="_blank" rel="noopener noreferrer">Langfuse — official site<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">langfuse.com</span><p>MIT-licensed observability, evals, prompt management; self-hosting and scale claims.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://dspy.ai" target="_blank" rel="noopener noreferrer">DSPy — official site (Stanford NLP)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dspy.ai</span><p>"Program, don't prompt": signatures, modules, optimizers; production case studies.</p></li>
+      <li class="ref-card"><a class="ref-title" href="https://www.trychroma.com" target="_blank" rel="noopener noreferrer">Chroma — official site<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">trychroma.com</span><p>Apache-2.0 search infrastructure; sparse/hybrid search; "joining Replit" announcement.</p></li>
+    </ol>
+    <p class="muted">Concepts summarized here are standard in the cited literature. Worked numbers in Sections 9–11 are illustrative computations, not empirical data or vendor quotes. Product status notes reflect official sources checked in December 2026; re-verify before procurement.</p>
+  </section>
+
+  <section class="doc-closing" aria-labelledby="summary-h">
+    <h2 id="summary-h">Summary</h2>
+    <div class="closing-panel">
+      <p>The cheatsheet's six panels are one system. Providers supply commoditizing intelligence; agents convert answers into actions; frameworks standardize the plumbing; prompt tools make behavior versioned and measurable; vector databases ground the model in your data; no-code builders widen who can assemble all of it. The worked examples show where the money and the risk actually sit — tokens and human review in the unit economics, drivers and governance in the shared platform. Adopt in dependency order: literacy, retrieval, evaluation, guarded autonomy. Rent the intelligence; own the data, the evals, and the boundaries.</p>
+      <p class="principle">The model is the engine; the stack is the vehicle — value comes from the layers around the model.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+  </section>
+</main>
+
+<footer>
+  <p>Reference guide · LLM Tools Cheatsheet · Compiled December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</p>
+  <p>All product names and logos belong to their owners. Tool facts verified against official sources as of December 2026; worked numbers are illustrative.</p>
+</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="assets/xlsx.full.min.js" defer></script>
+<script src="assets/script_chat.js" defer></script>
+<script>
+(function(){
+'use strict';
+var d=document;
+function derive(){
+  var sections=d.querySelectorAll('.doc-section').length;
+  var toc=d.querySelectorAll('#tocBar a[href^="#"]').length;
+  var ids=['tbl-providers','tbl-agents','tbl-frameworks','tbl-prompts','tbl-vectors','tbl-nocode'];
+  var tools=0;
+  ids.forEach(function(id){var t=d.getElementById(id);if(t&&t.tBodies[0])tools+=t.tBodies[0].rows.length;});
+  function set(id,v){var el=d.getElementById(id);if(el)el.textContent=String(v);}
+  set('brandSections',sections);set('badgeCats',ids.length);set('badgeTools',tools);
+  if(toc!==sections&&window.console)console.warn('TOC/section mismatch:',toc,'vs',sections);
+}
+function fallback(){
+  if(typeof window.setTvSearchConfig==='function'||typeof window.searchTable==='function')return;
+  d.documentElement.classList.add('engine-fallback');
+  var root=d.documentElement,header=d.getElementById('stickyMainHeader'),fill=d.getElementById('tocProgressFill'),
+      top=d.getElementById('backToTop'),mode=d.getElementById('modeBtn'),icon=d.getElementById('modeIcon'),
+      toastRoot=d.getElementById('toastRoot'),sb=d.getElementById('searchBox');
+  function toast(msg,type){
+    if(!toastRoot)return;
+    var el=d.createElement('div');el.className='toast '+(type||'info');
+    el.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+(type==='warn'?'i-alert':type==='success'?'i-check':'i-info')+'"></use></svg>';
+    var s=d.createElement('span');s.textContent=msg;el.appendChild(s);toastRoot.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('on');});
+    setTimeout(function(){el.classList.remove('on');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},250);},4600);
+    el.addEventListener('click',function(){if(el.parentNode)el.parentNode.removeChild(el);});
+  }
+  function dark(){var a=root.getAttribute('data-theme');if(a==='dark')return true;if(a==='light')return false;
+    try{return window.matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}
+  function syncTheme(){var dk=dark();
+    if(mode){mode.setAttribute('aria-pressed',dk?'true':'false');mode.title=dk?'Switch to light theme':'Switch to dark theme';}
+    if(icon)icon.setAttribute('href',dk?'#i-sun':'#i-moon');}
+  if(mode)mode.addEventListener('click',function(){
+    var v=dark()?'light':'dark';root.setAttribute('data-theme',v);
+    try{localStorage.setItem('uiMode',v);}catch(e){}
+    syncTheme();toast(v==='dark'?'Dark theme enabled':'Light theme enabled','info');});
+  syncTheme();
+  var pb=d.getElementById('printBtn');
+  if(pb)pb.addEventListener('click',function(){try{window.print();}catch(e){toast('Print unavailable','warn');}});
+  var cb=d.getElementById('copyTextBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var m=d.getElementById('mainContent'),text=m?m.innerText:'';
+    function ok(){toast('Document text copied','success');}
+    function bad(){toast('Copy failed — select the text manually','warn');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,bad);}else{bad();}});
+  function onScroll(){
+    var y=window.pageYOffset||root.scrollTop||0;
+    if(header)header.classList.toggle('scrolled',y>4);
+    if(top)top.classList.toggle('show',y>200);
+    var max=root.scrollHeight-window.innerHeight;
+    if(fill)fill.style.width=(max>0?Math.min(100,y/max*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  d.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+    var id=a.getAttribute('href').slice(1);if(!id)return;e.preventDefault();
+    if(id==='top'||id==='daftar-isi'){window.scrollTo({top:0,behavior:'smooth'});return;}
+    var t=d.getElementById(id);
+    if(t){var h=header?header.offsetHeight:96;
+      window.scrollTo({top:t.getBoundingClientRect().top+(window.pageYOffset||0)-h-5,behavior:'smooth'});}});
+  if(sb){sb.disabled=true;sb.placeholder='Search unavailable — viewer engine not loaded';}
+  toast('Viewer engine unavailable — basic controls active; search, sorting and Excel export are disabled.','warn');
+}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',derive);else derive();
+window.addEventListener('load',function(){setTimeout(fallback,200);});
+})();
+</script>
+</body>
+</html>
