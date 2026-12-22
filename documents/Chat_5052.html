@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Bulletproof Problem Solving — The Seven-Step Method, Chapter by Chapter</title>
+<meta content="A comprehensive reference guide to Charles Conn and Robert McLean's Bulletproof Problem Solving: the seven-step process, logic trees, heuristics, big-gun analytics, teamwork, uncertainty, and wicked problems, explained chapter by chapter in original order." name="description"/>
+<link href="assets/style_chat.css" rel="stylesheet"/>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true, packages: {'[+]': ['ams']} },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false }
+};
+</script>
+<style>
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+.toc-toprow>*,.hero-actions>*,.hero-quicklinks>*{min-width:0}
+.hero-quicklinks{flex-wrap:wrap}
+.doc-section p,.doc-section li,.callout p,.ref-card,.bubble,.table-toolbar-label{overflow-wrap:anywhere}
+@media (max-width:1000px){.hero-watermark{display:none!important}}
+.hero-actions{display:flex!important}
+.tv-search-wrap{display:flex!important}
+.theme-btn{display:inline-flex!important}
+.sec-anchor{display:inline-flex!important}
+#backToTop{display:inline-flex!important}
+.closing-panel h2{margin:0 0 10px;font-size:20px;font-weight:700}
+</style>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+</head>
+<body>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div aria-hidden="true" class="bg-mesh"></div>
+<div aria-hidden="true" class="bg-grain"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"></path></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"></path><path d="m2 14 10 6 10-6"></path></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 7h10"></path><path d="m10 4 3 3-3 3"></path><path d="M21 17H11"></path><path d="m14 14-3 3 3 3"></path></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="3" y="14"></rect><rect height="7" width="7" x="14" y="14"></rect></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></symbol>
+</defs></svg>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg aria-hidden="true" class="icon"><use href="#i-book"></use></svg><span class="toc-brand-text"><strong>Contents</strong><span>14 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap"><svg aria-hidden="true" class="icon"><use href="#i-search"></use></svg><input aria-label="Search the document" autocomplete="off" id="searchBox" placeholder="Search the document…" type="search"/><span class="search-count" hidden="" id="searchCount"></span><button aria-label="Clear search" hidden="" id="searchClear" type="button"><svg aria-hidden="true" class="icon"><use href="#i-x"></use></svg></button><kbd aria-hidden="true" class="search-kbd">/</kbd></div>
+<button aria-pressed="false" class="theme-btn" id="modeBtn" title="Switch to dark theme" type="button"><svg aria-hidden="true" class="icon"><use href="#i-moon" id="modeIcon"></use></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav aria-label="Table of contents" id="tocBar"><ul>
+<li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>The seven steps</a></li>
+<li style="--i:1"><a class="toc-link" href="#ch1"><span class="toc-num">2</span>Ch 1 · The approach</a></li>
+<li style="--i:2"><a class="toc-link" href="#ch2"><span class="toc-num">3</span>Ch 2 · Define</a></li>
+<li style="--i:3"><a class="toc-link" href="#ch3"><span class="toc-num">4</span>Ch 3 · Disaggregate</a></li>
+<li style="--i:4"><a class="toc-link" href="#ch4"><span class="toc-num">5</span>Ch 4 · Workplan</a></li>
+<li style="--i:5"><a class="toc-link" href="#ch5"><span class="toc-num">6</span>Ch 5 · Analyses</a></li>
+<li style="--i:6"><a class="toc-link" href="#ch6"><span class="toc-num">7</span>Ch 6 · Big guns</a></li>
+<li style="--i:7"><a class="toc-link" href="#ch7"><span class="toc-num">8</span>Ch 7 · Synthesize</a></li>
+<li style="--i:8"><a class="toc-link" href="#ch8"><span class="toc-num">9</span>Ch 8 · Uncertainty</a></li>
+<li style="--i:9"><a class="toc-link" href="#ch9"><span class="toc-num">10</span>Ch 9 · Wicked problems</a></li>
+<li style="--i:10"><a class="toc-link" href="#ch10"><span class="toc-num">11</span>Ch 10 · Mastery</a></li>
+<li style="--i:11"><a class="toc-link" href="#connections"><span class="toc-num">12</span>Connections</a></li>
+<li style="--i:12"><a class="toc-link" href="#applications"><span class="toc-num">13</span>Applications</a></li>
+<li style="--i:13"><a class="toc-link" href="#references"><span class="toc-num">14</span>References</a></li>
+</ul></nav>
+<div aria-hidden="true" class="toc-fade left"></div><div aria-hidden="true" class="toc-fade right"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero">
+<div aria-hidden="true" class="hero-watermark">7</div>
+<p class="eyebrow"><span aria-hidden="true" class="eyebrow-dot"></span>Bulletproof Problem Solving · Reference Guide</p>
+<h1>Bulletproof Problem Solving: The Seven-Step Method</h1>
+<p class="lead">A chapter-by-chapter guide to Charles Conn and Robert McLean's problem-solving process — how to define problems, build logic trees, prioritize, plan teamwork, run analyses from heuristics to machine learning, synthesize a story, and act under uncertainty and wicked complexity.</p>
+<ul class="meta-badges">
+<li><svg aria-hidden="true" class="icon"><use href="#i-cal"></use></svg>Reference date: 19 December 2026</li>
+<li><svg aria-hidden="true" class="icon"><use href="#i-globe"></use></svg>Language: English</li>
+<li><svg aria-hidden="true" class="icon"><use href="#i-scope"></use></svg>Scope: complete collection, Chapters 1–10, in order</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg aria-hidden="true" class="icon"><use href="#i-print"></use></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg aria-hidden="true" class="icon"><use href="#i-copy"></use></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg aria-hidden="true" class="icon"><use href="#i-list"></use></svg>Contents</a>
+<a href="#references"><svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg>References</a>
+</div>
+<div aria-hidden="true" class="tenun-band"></div>
+</section>
+<noscript><div class="callout warn"><svg aria-hidden="true" class="icon"><use href="#i-alert"></use></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="01"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-book"></use></svg></span><span class="h-num">1.</span> The Book and the Seven-Steps Process</h2><button aria-label="Copy link to section 1" class="sec-anchor" data-anchor="overview" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<p><strong>Bulletproof Problem Solving: The One Skill That Changes Everything</strong> by Charles Conn and Robert McLean (Wiley) argues that creative problem solving is no longer the preserve of a few professions — science, engineering, management consulting — but an expectation of individuals and teams across business, non-profit, and government. The authors call ours "the problem solving century," and their central claim is that <strong>good problem solvers are made, not born</strong>: the capability can be learned through a disciplined, repeatable process rather than innate genius or advanced mathematics.</p>
+<p>The book's overarching message is that the <em>same</em> systematic process can solve nearly every type of problem, from simple linear choices to wicked, interdependent societal challenges. That process is a seven-step cycle, developed from the authors' McKinsey practice and refined through roughly thirty real cases spanning personal, business, and policy decisions. It is deliberately <strong>iterative, not linear</strong>: at each stage you improve your understanding and use the new insight to refine earlier answers. The authors liken it to an accordion that compresses or expands depending on the problem, and they insist that problem solving is not finished at the "Eureka" moment of analysis — it is finished only when findings are synthesized into a story that moves someone to act.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="The seven steps of bulletproof problem solving" class="doc-table tw-760" data-caption="The seven steps of bulletproof problem solving"><thead><tr><th scope="col">Step</th><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Primary tool</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Define the problem</td><td>Agree a crystal-clear, outcomes-focused problem statement with the decision maker, including boundaries, accuracy, and time frame.</td><td>Problem statement worksheet</td></tr>
+<tr><th scope="row">2</th><td>Disaggregate the issues</td><td>Break the problem into manageable component parts and turn them into testable hypotheses.</td><td>Logic / issue trees (MECE)</td></tr>
+<tr><th scope="row">3</th><td>Prioritize the issues</td><td>Prune the tree to focus on the big levers you can actually move; stay on the critical path.</td><td>Impact × influence 2×2 matrix</td></tr>
+<tr><th scope="row">4</th><td>Build a workplan and team processes</td><td>Assign analyses to people and dates; establish norms that fight bias and foster creativity.</td><td>Chunky workplan, lean Gantt, one-day answers</td></tr>
+<tr><th scope="row">5</th><td>Conduct analyses</td><td>Test hypotheses, starting with heuristics and rules of thumb before complex tools.</td><td>Heuristics, root-cause questions</td></tr>
+<tr><th scope="row">6</th><td>Synthesize findings</td><td>Assemble the analyses into a logical structure and pressure-test validity.</td><td>Tree of graphics, pyramid structure</td></tr>
+<tr><th scope="row">7</th><td>Tell a compelling story</td><td>Prepare a powerful communication with a governing thought that galvanizes action.</td><td>Pyramid / decision-tree storyline</td></tr>
+</tbody></table></div></div>
+<p class="muted">Steps 6 and 7 are treated together in Chapter 7 of the book; the cycle is introduced in Chapter 1 and each step is deepened in later chapters.</p>
+<div class="callout info"><svg aria-hidden="true" class="icon"><use href="#i-info"></use></svg><p><strong>How to read this guide.</strong> Sections 2–11 follow the collection in its original order — Part 1 (Chapters 1–3), Part 2 (Chapters 4–5), Part 3 (Chapters 6–8), Part 4 (Chapters 9–10). Each chapter section explains its central argument, the concepts and frameworks it introduces, the research and examples behind it, and the practical lessons and connections. Sections 12–14 draw out the cross-chapter message, role-by-role applications, and references. This is an authored reference guide, not a transcript of the book.</p></div>
+</section>
+
+<section class="doc-section" id="ch1" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="02"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-flow"></use></svg></span><span class="h-num">2.</span> Chapter 1 · Learn the Bulletproof Approach</h2><button aria-label="Copy link to section 2" class="sec-anchor" data-anchor="ch1" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>Chapter 1 establishes that good problem solving is a <strong>process, not a quick mental calculation</strong>, and that its most powerful move is to disaggregate a problem logically so the important analyses become visible. The opening story makes the case: as a business-school intern at Canon in Japan, Charles Conn was asked to build a factory-siting model despite knowing nothing about factory location and speaking no Japanese. By interviewing the team, finding patterns, and building a one-page logic tree capturing each variable's sign and weight, he turned a specialist puzzle into a clear, discussable tool the department adopted. The lesson is the decision-making power of relatively simple logical structures.</p>
+<h3>Concepts and frameworks</h3>
+<p>The chapter introduces the <strong>bulletproof problem solving cycle</strong> (the seven steps above), the <strong>logic tree</strong> as the prime work tool, and the discipline of the <strong>"one-day answer"</strong> — a coherent summary of your best current understanding and solution path at any point, not just the end. The one-day answer beats the dreaded "elevator test" and keeps hypotheses active. Three tree types appear in the cases: mathematically complete <em>deductive</em> trees for business problems, <em>weighted-factor</em> trees for choices, and <em>decision</em> trees for walking through complex options.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Chapter 1 case studies at a glance" class="doc-table tw-760" data-caption="Chapter 1 case studies at a glance"><thead><tr><th scope="col">Case</th><th scope="col">Problem type</th><th scope="col">Logic tree used</th><th scope="col">Key insight</th></tr></thead><tbody>
+<tr><th scope="row">Sydney Airport capacity</th><td>Public infrastructure</td><td>Supply − demand; runway utilization</td><td>Utilization (hours, planes/hour, people/plane) is the manageable lever; curfews bind hours.</td></tr>
+<tr><th scope="row">Rob's solar panels</th><td>Personal investment</td><td>Hypothesis tree with knock-out payback</td><td>~4-year payback (≈25% return) beats waiting for cheaper panels; carbon cut is a bonus.</td></tr>
+<tr><th scope="row">Where to live</th><td>Family choice</td><td>Weighted-factor tree (~20 variables)</td><td>Normalize to 1–100, weight by agreed values; Ketchum won but scores were close — visit to test.</td></tr>
+<tr><th scope="row">Truckgear pricing</th><td>Start-up strategy</td><td>Profit-lever (ROIC) tree</td><td>A 7% price rise adds $385,000 cash; only ~650 lost units neutralize it; survey showed low sensitivity.</td></tr>
+<tr><th scope="row">School levy</th><td>Civic / policy</td><td>Decision tree on drivers of outcomes</td><td>Outcomes track teachers/schools, not funding or IQ; the bond funded low-impact items, so vote no.</td></tr>
+</tbody></table></div></div>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>For everyone:</strong> start with the right question and break it into chunks; prioritizing analyses keeps you on the critical path and avoids wasted effort.</li>
+<li><strong>For managers and teams:</strong> a well-defined workplan allocates analysis to people and time; even simple problems benefit from naming the knock-out analysis first.</li>
+<li><strong>For analysts:</strong> always begin with simple estimates and heuristics; problem solving isn't over until you synthesize and tell a story that convinces someone to act.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> the cases seed every later chapter — the ROIC tree returns in Chapter 3, the solar knock-out in Chapter 4, the school-levy question-based approach in Chapter 5, and the where-to-live preference map in Chapter 9.</p>
+</section>
+
+<section class="doc-section" id="ch2" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="03"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-scope"></use></svg></span><span class="h-num">3.</span> Chapter 2 · Define the Problem</h2><button aria-label="Copy link to section 3" class="sec-anchor" data-anchor="ch2" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>A surprising number of problem-solving failures originate in poor problem definition. Teams surge into data gathering without clarity on boundaries, success criteria, time frame, or required accuracy, producing far more effort than necessary and answers that miss the decision maker's values. Getting definition right — including boundaries — is itself a competitive advantage.</p>
+<p>The cautionary tale is the newspaper industry in the 1990s. Executives framed the Internet threat as "do entrants have better editorial content?" and concluded they were safe. Conn, then running Citysearch, warned the 1997 Newspaper Association of America that the attack would come <em>from behind</em> — erosion of classified advertising in autos, real estate, employment, and personals. The room fell silent; the prediction played out as vertical online players cannibalized the revenue base. The mindset that defined the problem made incumbents blind to the real threat — a recurring pattern in disruptive innovation.</p>
+<h3>Concepts and frameworks</h3>
+<p>Good problem statements are <strong>outcomes-focused, specific and measurable, time-bound, aligned to decision-maker values and boundaries, scoped to allow creativity, and solved at the highest level</strong> (for the whole organization, not a part). The mnemonic <strong>SMART</strong> (specific, measurable, action-oriented, relevant, timely) covers most but not all of these — add an outcomes focus and whole-system scope. Because one sentence rarely captures everything, the authors use a <strong>problem statement worksheet</strong>.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Problem statement worksheet — what to capture" class="doc-table tw-620" data-caption="Problem statement worksheet — what to capture"><thead><tr><th scope="col">Element</th><th scope="col">Question it answers</th></tr></thead><tbody>
+<tr><th scope="row">Problem statement</th><td>What outcome must change, expressed as an outcome rather than an activity?</td></tr>
+<tr><th scope="row">Decision maker &amp; values</th><td>Who decides, and what do they care about (e.g., measurability, importance, difference-making, portfolio effect)?</td></tr>
+<tr><th scope="row">Boundaries</th><td>What is in scope and explicitly off limits?</td></tr>
+<tr><th scope="row">Accuracy needed</th><td>How precise must the answer be to support the decision?</td></tr>
+<tr><th scope="row">Time frame</th><td>Over what horizon must results appear, and by when is the answer needed?</td></tr>
+<tr><th scope="row">Success criteria</th><td>What threshold counts as success, agreed in advance?</td></tr>
+<tr><th scope="row">Constraints</th><td>What approaches are ruled out, and what does that exclude from the solution set?</td></tr>
+</tbody></table></div></div>
+<h3>Research and examples</h3>
+<p>The extended case is the Gordon &amp; Betty Moore Foundation's effort to preserve wild Pacific salmon. The foundation's four filters — measurable outcomes, importance, ability to make a difference, and portfolio effect — shaped the worksheet. The team had up to 15 years and substantial resources but had to show traction quickly, yield measurable ecosystem outcomes, build portfolio effects, and prove the focused grant-making model. Grassroots advocacy and large-scale direct policy were off limits. "You can count fish, right?" proved naive: five species across the Pacific Rim, numbers swinging with ocean conditions (the <strong>Pacific Decadal Oscillation</strong>), meant measurement had to span long periods and account for uncontrollable factors. As understanding grew, the statement evolved to emphasize <strong>stock diversity</strong> and full ecosystem functioning — illustrating that problem definition is refined iteratively, not fixed once.</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Managers:</strong> agree boundaries and success criteria with the decision maker before commissioning analysis; test whether relaxing a constraint opens materially better solutions.</li>
+<li><strong>Teams:</strong> use the worksheet to surface values and off-limits approaches early, avoiding rework.</li>
+<li><strong>Organizations:</strong> beware defining competitive threats through an incumbent mindset; the real attack often comes from a different angle.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> the salmon problem feeds the component-to-hypothesis tree in Chapter 3 and the long-horizon portfolio in Chapter 8; the worksheet's success criteria return as the governing thought in Chapter 7.</p>
+</section>
+
+<section class="doc-section" id="ch3" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="04"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-layers"></use></svg></span><span class="h-num">4.</span> Chapter 3 · Disaggregate and Prioritize</h2><button aria-label="Copy link to section 4" class="sec-anchor" data-anchor="ch3" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>Disaggregation is the heart of the method: it gives manageable chunks and reveals the structure of the problem. Creativity often comes from <em>how you cleave</em> a problem, so the authors try two or three alternative disaggregations. Equally, good problem solving is about what you <em>don't</em> do — prioritization prunes low-impact or immovable branches so effort lands on the big levers you can pull.</p>
+<h3>Concepts and frameworks</h3>
+<p>The governing principle is <strong>MECE</strong> — mutually exclusive (no overlapping branches), collectively exhaustive (no missing parts). Trees progress from simple <em>component/factor</em> trees (early, when little is known) toward <em>hypothesis</em>, <em>deductive</em>, and <em>decision</em> trees as understanding grows; vague labels don't drive analysis. <strong>Deductive</strong> reasoning moves from general rules to specific conclusions (all watchmakers need glasses; Sally is a watchmaker; therefore Sally needs glasses); <strong>inductive</strong> reasoning moves from observations to general principles (and is probabilistic — white swans don't prove all swans are white). For business, a <strong>return on invested capital (ROIC)</strong> tree is almost always the right start: ROIC = profit margin × capital turnover.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Types of logic trees and when to use them" class="doc-table tw-760" data-caption="Types of logic trees and when to use them"><thead><tr><th scope="col">Tree type</th><th scope="col">Logic</th><th scope="col">Best used when</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Component / factor</th><td>Parts of a whole</td><td>Early, little known; map the levers</td><td>Brick wall as components or process; first salmon tree</td></tr>
+<tr><th scope="row">Hypothesis</th><td>Testable claims</td><td>Enough understanding to pose questions</td><td>Refined salmon tree focused on regions/interventions</td></tr>
+<tr><th scope="row">Deductive</th><td>General → specific; math-complete</td><td>Structure known, cleave is mathematical</td><td>ROIC tree; Bay Area nursing drivers</td></tr>
+<tr><th scope="row">Inductive</th><td>Specific → general; probabilistic</td><td>Cases known, principles not yet</td><td>Contested historical legacies → judgment principles</td></tr>
+<tr><th scope="row">Decision</th><td>Branching yes/no choices</td><td>Walking through complex options</td><td>Monument remedies; Rob's knee (Ch 5)</td></tr>
+</tbody></table></div></div>
+<p>Expert solvers use <strong>cleaving frames</strong> — theoretical lenses that quickly expose insight. Different frames yield different insights, so test several; but beware false pattern recognition ("I've seen this before, it's an X problem").</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Cleaving frames by problem level" class="doc-table tw-680" data-caption="Cleaving frames by problem level"><thead><tr><th scope="col">Level</th><th scope="col">Frame</th><th scope="col">Question it opens</th></tr></thead><tbody>
+<tr><th scope="row">Business</th><td>Price / Volume</td><td>Commodity or differentiated? Competitive or oligopoly? Elasticities?</td></tr>
+<tr><th scope="row">Business</th><td>Principal / Agent</td><td>How to align incentives when the principal can't fully observe the agent?</td></tr>
+<tr><th scope="row">Business</th><td>Assets / Options</td><td>What future strategic options does this asset create (the "natural owner")?</td></tr>
+<tr><th scope="row">Business</th><td>Collaborate / Compete</td><td>Where to compete hard vs. accommodate rivals (game theory)?</td></tr>
+<tr><th scope="row">Societal</th><td>Regulate / Incent</td><td>Legal regulation vs. taxes, subsidies, nudges?</td></tr>
+<tr><th scope="row">Societal</th><td>Equality / Liberty</td><td>More equality vs. more individual freedom?</td></tr>
+<tr><th scope="row">Societal</th><td>Mitigate / Adapt</td><td>Reduce the harm vs. adapt to it?</td></tr>
+<tr><th scope="row">Societal</th><td>Supply / Demand</td><td>Get more vs. use less (cost curve)?</td></tr>
+<tr><th scope="row">Personal</th><td>Work / Play · Near / Long term · Financial / Non-financial</td><td>Trade-offs in retirement, skills, moving, job change.</td></tr>
+</tbody></table></div></div>
+<h3>Research and examples</h3>
+<ul>
+<li><strong>Hechinger vs. Home Depot:</strong> an ROIC tree showed similar returns but radically different drivers — Home Depot's prices were 15–18% lower, offset by 5–7% lower logistics costs, ~5% cheaper sourcing, 20-foot racks (vs. 8), cross-docking, and far higher asset productivity. Hechinger failed to change its model and was out of business by 1997.</li>
+<li><strong>Bay Area nursing:</strong> a deductive tree on nurse numbers and skills focused strategies (new schools, evidence-based practice, frontline leadership, patient transitions); after 12 years, 4,500+ RNs added and an estimated 1,000 lives/year saved from sepsis.</li>
+<li><strong>Climate cost curve:</strong> cleaving CO₂ abatement by supply/demand reveals many negative-cost actions, then land-use actions, then long-term technology — a counterpoint to the mitigate/adapt lens.</li>
+<li><strong>Western Sydney asthma:</strong> an incidence/severity cleave showed incidence 10% higher but hospitalization 65% and death rate 54% higher than Northern Sydney, with tree cover 15–20% vs. 30–40% — pointing to green space.</li>
+</ul>
+<h3>Prioritization and lessons</h3>
+<p>Prune with a 2×2 of <strong>potential impact × ability to influence</strong>. The salmon team lopped off ocean climate (high impact, no influence), deprioritized hatcheries (politically hard) and southern restoration (costly, climate-vulnerable). Use Post-it brainstorming and distributed voting (10 sticky-note votes each, senior person last) to avoid authority bias. <strong>Lesson:</strong> start with profit/ROIC trees for business, make trees MECE, try multiple cleaves, and focus early effort on big movable levers.</p>
+<p class="muted"><strong>Connections:</strong> the ROIC tree and hardware case recur in Chapter 7's synthesis; the assets/options "natural owner" frame pays off in Chapter 8; cleaving frames return in Chapter 9's wicked problems.</p>
+</section>
+
+<section class="doc-section" id="ch4" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="05"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-list"></use></svg></span><span class="h-num">5.</span> Chapter 4 · Workplan and Team Processes</h2><button aria-label="Copy link to section 5" class="sec-anchor" data-anchor="ch4" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>Workplanning keeps you on the <strong>critical path</strong> — always working on the parts most likely to yield insight. The chapter's twist on conventional project management: <strong>no analysis without a hypothesis</strong>, visualize the output first ("dummy the chart"), order knock-out analyses first, and be painfully explicit about who does what by when. Long, encyclopedic workplans are quickly outmoded; instead use <strong>chunky workplans</strong> (short, specific, 2–3 weeks) coupled with <strong>lean project plans</strong> (Gantt milestones).</p>
+<h3>Concepts and frameworks</h3>
+<p><strong>One-day answers</strong> structure current understanding as <em>situation → observation/complication → resolution</em>, providing a strawman to attack and an elevator-ready summary. <strong>Knock-out analysis</strong> estimates a variable's importance and your influence to kill unpromising lines early (e.g., a 50% outsourcing gain that contributes only 5% of the target gets no effort — the 80/20 logic).</p>
+<p>The psychological core is Kahneman's <strong>Type 1 (fast, intuitive) vs. Type 2 (slow, deliberate)</strong> thinking. Pattern recognition helps (chess grandmasters store 50,000–100,000 patterns, per Tetlock) but misapplied frames cause availability and substitution bias. Rather than cataloguing 100+ biases, the authors (with Dan Lovallo) focus on five masters and design team processes to counter them.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="The five master biases and team countermeasures" class="doc-table tw-680" data-caption="The five master biases and team countermeasures"><thead><tr><th scope="col">Bias</th><th scope="col">What it is</th><th scope="col">Countermeasure</th></tr></thead><tbody>
+<tr><th scope="row">Confirmation</th><td>Falling in love with your one-day answer; ignoring dissent.</td><td>Obligation to dissent; dialectic (thesis–antithesis–synthesis); question marks on hypotheses.</td></tr>
+<tr><th scope="row">Anchoring</th><td>Attachment to an initial data range or pattern.</td><td>Multiple trees/cleaves; outside views; pre-mortems.</td></tr>
+<tr><th scope="row">Loss aversion</th><td>Sunk-cost fallacy, endowment effect, asymmetric loss/gain weighting.</td><td>Good analytics: NPV, marginal analysis, cash flows not book values.</td></tr>
+<tr><th scope="row">Availability</th><td>Using the mental map at hand instead of a fitting model.</td><td>Try several cleaving frames; role-play; diverse teams.</td></tr>
+<tr><th scope="row">Overoptimism</th><td>Overconfidence, illusion of control, ignoring disaster outcomes.</td><td>Explicit downside scenarios; pre-mortem analysis (Taleb's long tails).</td></tr>
+</tbody></table></div></div>
+<h3>Team norms and research</h3>
+<p>Best teams are flat in ideation with a conductor-like lead; temporary teams outside normal hierarchy foster creativity. Norms: hypothesis-driven and end-product oriented; "porpoise" frequently between hypothesis and data (the Avahan HIV project pivoted to female sex workers and communities); seek breakthrough not incremental gains (a mining team learned tire changes from Formula 1 pits). Practices: obligation to dissent, role-playing, perspective taking, constructive confrontation via <strong>"what would you have to believe?"</strong> (a dot-com price implied 40% compound growth for five years then double GDP forever — unrealizable), distributed voting, and outside views (careful with experts who reinforce the mainstream). Tetlock's forecasting shows teams beat individuals, and superforecasting teams beat crowds and prediction markets. Agile/scrum structures align with this approach.</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Managers:</strong> short-circuit hierarchy; make dissent an obligation; model openness as the leader.</li>
+<li><strong>Teams:</strong> dummy outputs before analyzing; do knock-outs first; keep one-day answers current.</li>
+<li><strong>Organizations:</strong> build agile characteristics — short workplans, clear accountability, root-cause focus — and use pre-mortems for high-stakes decisions.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> one-day answers become the governing thought in Chapter 7; heuristics and good analytics arrive in Chapter 5; the bias countermeasures underpin the big-gun discipline in Chapter 6.</p>
+</section>
+
+<section class="doc-section" id="ch5" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="06"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-tool"></use></svg></span><span class="h-num">6.</span> Chapter 5 · Conduct Analyses</h2><button aria-label="Copy link to section 6" class="sec-anchor" data-anchor="ch5" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>How you gather facts and test hypotheses often separates good from bad problem solving even when earlier steps were done well. Start with <strong>heuristics and rules of thumb</strong> to size levers and focus attention; don't build giant models until you know whether and where complex tools are needed. Structured analysis plus good team process avoids "torturing the facts until they confess."</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Core heuristics and rules of thumb" class="doc-table tw-760" data-caption="Core heuristics and rules of thumb"><thead><tr><th scope="col">Heuristic</th><th scope="col">What it does</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><th scope="row">Occam's razor</th><td>Favor the simplest explanation with fewest assumptions.</td><td>Don't cling to simplicity when evidence points to nuance.</td></tr>
+<tr><th scope="row">Order of magnitude</th><td>Size levers (e.g., value of a 10% price/cost/volume change); give min/likely/max.</td><td>Don't use only the maximum.</td></tr>
+<tr><th scope="row">80:20 (Pareto)</th><td>Focus on the 20% of causes giving 80% of outcomes.</td><td>Ratio varies; verify it holds.</td></tr>
+<tr><th scope="row">Rule of 72</th><td>Doubling time ≈ 72 ÷ growth rate (%).</td><td>Breaks when growth rate changes over time.</td></tr>
+<tr><th scope="row">S-curve</th><td>Model adoption of an innovation over time.</td><td>Shape depends on reference class; don't apply blindly.</td></tr>
+<tr><th scope="row">Expected value</th><td>Value × probability; sum across outcomes; or solve break-even probability.</td><td>Single-point EV misleads for skewed/long-tailed distributions.</td></tr>
+<tr><th scope="row">Bayesian thinking</th><td>Reason with conditional (prior) probabilities.</td><td>Priors hard to estimate precisely.</td></tr>
+<tr><th scope="row">Reasoning by analogy</th><td>Transfer a known structure/solution via a reference class.</td><td>Wrong reference class (beer/wine; halo executives) misleads.</td></tr>
+<tr><th scope="row">Break-even point</th><td>Fixed costs ÷ (price − unit variable cost).</td><td>Step-fixed costs change with scale.</td></tr>
+<tr><th scope="row">Marginal analysis</th><td>Compare cost/benefit of the next unit, not the average.</td><td>Indifference points depend on existing behavior.</td></tr>
+<tr><th scope="row">Distribution of outcomes</th><td>Weigh tails, not just the base case (megaproject overruns).</td><td>10% contingency understates ~30% expected overrun.</td></tr>
+</tbody></table></div></div>
+<h3>Worked illustrations (recomputed)</h3>
+<p>The figures below recompute the book's own examples to show the heuristics at work; they are illustrative arithmetic, not new empirical claims.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Worked illustrations recomputed from the book's figures" class="doc-table tw-680" data-caption="Worked illustrations recomputed from the book's figures"><thead><tr><th scope="col">Illustration</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Rule of 72 at 5%</th><td>72 ÷ 5</td><td class="num">14.4 years</td></tr>
+<tr><th scope="row">Rule of 72 at 15%</th><td>72 ÷ 15</td><td class="num">4.8 years</td></tr>
+<tr><th scope="row">Occam: four 80% assumptions</th><td>0.8 × 0.8 × 0.8 × 0.8</td><td class="num">0.4096 (≈41%)</td></tr>
+<tr><th scope="row">Occam: two 80% assumptions</th><td>0.8 × 0.8</td><td class="num">0.64 (64%)</td></tr>
+<tr><th scope="row">Unicorn expected value</th><td>$1,000,000,000 × 1.28%</td><td class="num">$12.8 million</td></tr>
+<tr><th scope="row">CSIRO break-even probability</th><td>$10m ÷ $100m</td><td class="num">10%</td></tr>
+<tr><th scope="row">Solar payback</th><td>$6,000 ÷ $1,500 per year</td><td class="num">4.0 years</td></tr>
+<tr><th scope="row">Truckgear price-rise cash gain</th><td>$550 × 7% × 10,000 units</td><td class="num">$385,000</td></tr>
+</tbody></table></div></div>
+<h3>Question-based problem solving</h3>
+<p>A "Sherlock Holmes" approach (who, what, where, when, how, why) often reaches rough-cut solutions in three questions. Hospitals triage heart-attack risk with three questions (systolic BP &gt; 91, age &gt; 62.5, sinus tachycardia). Rob's bad knee became a three-question rule: a Finnish sham-controlled NEJM trial found arthroscopic partial meniscectomy no better than physiotherapy for degenerative, low-discomfort tears, and new technologies (stem cells, hydrogel menisci) were &gt;5 years away — so wait and rehabilitate. <strong>Root-cause analysis</strong> uses Toyota's <strong>5 Whys</strong> and fishbone (Ishikawa) diagrams, applicable beyond operations to market-share loss and homelessness (where shelters treat symptoms; domestic violence, mental health, and addiction are deeper causes).</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Analysts:</strong> scope with summary statistics and heuristics before big data; know each heuristic's limits to avoid reinforcing availability/confirmation bias.</li>
+<li><strong>Managers:</strong> marginal thinking explains pricing (hotels charge no-shows because of high fixed/low variable costs and fewer substitutes; rental cars don't) and perks (subsidize gyms only if fewer than ~60% already pay).</li>
+<li><strong>Teams:</strong> question-based shortcuts and 5 Whys push past proximate drivers to fundamental causes.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> heuristics precede the big guns of Chapter 6; expected value and break-even power the CSIRO game-theory case; the knee decision tree exemplifies Chapter 3's decision trees.</p>
+</section>
+
+<section class="doc-section" id="ch6" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="07"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-grid"></use></svg></span><span class="h-num">7.</span> Chapter 6 · Big Guns of Analysis</h2><button aria-label="Copy link to section 7" class="sec-anchor" data-anchor="ch6" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>When a problem genuinely requires robust quantification, call in the big guns — but only after framing the hypothesis and knowing your data. Computing power and cheap storage have made regression (Excel's Analysis ToolPak), Monte Carlo (R), and machine learning (Python/R) accessible, yet premature high-powered modeling is common and wasteful. Oxford's Stephen Roberts insists on a clear model structure and testable hypotheses before machine learning — the scientific method. Correlation without explanation proves nothing; explaining slightly more variance rarely reveals root causes.</p>
+<h3>The selection framework</h3>
+<p>The decisive question: are you trying to <strong>understand drivers of causation</strong> (to intervene) or <strong>predict a state of the world</strong> (to decide)? Causation leads to statistics and experiments; prediction leads to forecasting, machine learning, and game theory. Simulations sit on both branches.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Choosing the big gun: causation versus prediction" class="doc-table tw-680" data-caption="Choosing the big gun: causation versus prediction"><thead><tr><th scope="col">Goal</th><th scope="col">Data situation</th><th scope="col">Tool</th></tr></thead><tbody>
+<tr><th scope="row">Understand drivers</th><td>Good observational data</td><td>Correlation / multiple regression</td></tr>
+<tr><th scope="row">Understand drivers</th><td>No data, can intervene</td><td>Constructed experiment (RCT / A|B)</td></tr>
+<tr><th scope="row">Understand drivers</th><td>Can't experiment, world offers a cutoff</td><td>Natural / quasi-experiment</td></tr>
+<tr><th scope="row">Understand drivers</th><td>Partial data, no experiment</td><td>Bayesian (conditional) statistics</td></tr>
+<tr><th scope="row">Predict outcomes</th><td>Competitors react to your moves</td><td>Game theory</td></tr>
+<tr><th scope="row">Predict outcomes</th><td>Optimize / classify with lots of data</td><td>Machine learning / neural networks</td></tr>
+<tr><th scope="row">Predict outcomes</th><td>Forecast uncertain futures</td><td>Simulation / forecasting models</td></tr>
+</tbody></table></div></div>
+<div class="table-shell"><div class="table-container"><table aria-label="Big-gun case studies" class="doc-table tw-760" data-caption="Big-gun case studies"><thead><tr><th scope="col">Tool</th><th scope="col">Case</th><th scope="col">Finding</th></tr></thead><tbody>
+<tr><th scope="row">Visualization</th><td>London air quality</td><td>PM2.5/asthma hotspot map warrants deeper work; correlation ≠ causation.</td></tr>
+<tr><th scope="row">Regression</th><td>Obesity, 68 US cities</td><td>Income, education, comfort, walkability + interaction explain ~82% of variance; walkability matters only after controlling for weather.</td></tr>
+<tr><th scope="row">Bayesian</th><td>Challenger O-rings</td><td>Using all flights, posterior failure probability at 31°F ≈ 99.8%; below 65°F all 4 flights had incidents.</td></tr>
+<tr><th scope="row">A|B test</th><td>EA SimCity 5</td><td>No promotional banner yielded 43.4% more purchases.</td></tr>
+<tr><th scope="row">Natural experiment</th><td>Illinois delegate ballots</td><td>Minority-name delegates got ~10% fewer votes across 800+ comparisons.</td></tr>
+<tr><th scope="row">Simulation</th><td>Climate economics (Hsiang et al.)</td><td>44 climate models; poor counties bear disproportionate damage.</td></tr>
+<tr><th scope="row">Machine learning</th><td>Sleep apnea / bus routing / sharks</td><td>~20% better than clinicians; Boston buses saved $5m; shark detection MAP 90.4%.</td></tr>
+<tr><th scope="row">Crowdsourcing</th><td>Kaggle / Good Judgment</td><td>Prizes attract thousands of teams; superforecasters beat crowds.</td></tr>
+<tr><th scope="row">Game theory</th><td>CSIRO WiFi / tennis serve</td><td>CSIRO won ~$400m by suing a weak rival first; serves should mix unpredictably (~40/60).</td></tr>
+</tbody></table></div></div>
+<h3>Research details and cautions</h3>
+<p>The obesity regression (Bogdan Knezevic) shows income alone explains 71% of variance; $80k vs. $60k household income associates with a ~7-point (over 30%) obesity reduction. Pitfalls: correlation vs. causation (walkable cities may be richer or attract healthier people), omitted variables (city-level models blind to individual behavior), and overfitting (use the simplest sufficient model). The Challenger case is a problem-solving failure: engineers looked only at flights with damage; including all flights makes the temperature relationship stark. Constructed experiments (RCTs, A|B) make your own data and control confounds; natural experiments (Soltas &amp; Broockman's Illinois delegates) exploit arbitrary cutoffs but require comparability checks. Machine learning predicts well with lots of representative data but offers little transparency and needs population-matched datasets. Crowdsourcing (Kaggle, Hyperloop) works when goals are achievable and resources plentiful. Game theory handles adversaries via attack/defense simulations and minmax/maxmin thinking.</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Analysts:</strong> visualize and summarize first; choose the tool by causation-vs-prediction and data availability.</li>
+<li><strong>Managers:</strong> experiments are underused; if you can't build one, find a natural experiment; outsource deep learning via crowdsourcing.</li>
+<li><strong>Teams:</strong> where rivals react, use game-theory logic trees; understand structure before deep learning to avoid opaque, data-driven mistakes.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> the obesity regression feeds Chapter 9; CSIRO's break-even and options thinking feed Chapter 8; the shark-spotting Ripper Company reappears as a staircase strategy in Chapter 8.</p>
+</section>
+
+<section class="doc-section" id="ch7" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="08"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-share"></use></svg></span><span class="h-num">8.</span> Chapter 7 · Synthesize and Tell a Great Story</h2><button aria-label="Copy link to section 8" class="sec-anchor" data-anchor="ch7" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>The final steps — synthesis and storytelling — turn analysis into action. Projects often fizzle after analysis: unfinished models, reams of data without a point of view, conflicting surveys, teams at odds. McKinsey called this the <strong>"anxious parade of knowledge" (APK)</strong>. Following the seven steps avoids APK because hypotheses, team process, and one-day answers have already pressure-tested the thinking. As Ray Dalio puts it, the quality of your synthesis determines the quality of your decision making.</p>
+<h3>Concepts and frameworks</h3>
+<p><strong>Synthesis</strong> draws the branch-level findings into one picture, ideally as graphics on the revised tree — often revealing cross-branch insights (the BHP mining synthesis revealed the option value of nearby deposits unlocked by infrastructure). The reasoning mode shifts from <em>reasoning toward implications</em> (early one-day answers) to <em>marshaling reasons to drive action</em>. The communication structure is a <strong>pyramid</strong> — a logic tree turned on its side, popularized by Barbara Minto: a governing thought at top (usually your latest situation–observation–resolution), supported by arguments and data. Two supporting structures mirror Chapter 3's logic: <strong>deductive</strong> (general → specific) and <strong>inductive</strong> (grouping observations → conclusion); both can appear in one tree. The bias is to lead with "What should I do?" then support it.</p>
+<h3>Examples and craft</h3>
+<p>The Hechinger storyline fits on one page: governing thought and call to action at top, three major arguments beneath, supporting data below. Storyboard the deck in nine boxes with storyline leads across the top — Knaflic's <strong>"horizontal logic"</strong>: read the leads across to check coherence; humans are storytelling creatures, not logical robots. Graphics primers: Zelazny's <em>Say It with Charts</em> and Knaflic's <em>Storytelling with Data</em>. For <strong>difficult audiences</strong> (the Oilco refinery case where local management resisted an unwelcome cost-cut conclusion), use a <strong>revealed decision-tree</strong> structure: present evidence branch by branch, leading the audience to the conclusion rather than leading with it.</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Everyone:</strong> put as much effort into synthesis and story as into analysis; the problem isn't solved at the Eureka moment.</li>
+<li><strong>Managers:</strong> revisit the problem worksheet's success criteria and boundaries; reflect them explicitly in the story.</li>
+<li><strong>Teams:</strong> hold synthesis sessions where each member presents; use action-oriented leads, not boring titles; choose pyramid vs. revealed structure by audience.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> one-day answers (Ch 4) become the governing thought; deductive/inductive logic (Ch 3) underpins the pyramid; the BHP insight links to Chapter 8's options.</p>
+</section>
+
+<section class="doc-section" id="ch8" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="09"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-clock"></use></svg></span><span class="h-num">9.</span> Chapter 8 · Long Time Frames and High Uncertainty</h2><button aria-label="Copy link to section 9" class="sec-anchor" data-anchor="ch8" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>Uncertainty is a feature of most difficult problems. The first step is to understand the <em>type and level</em> of uncertainty and your own <strong>risk tolerance</strong>, then build a matching suite of actions into strategy. The chapter frames uncertainty on a <strong>five-level schema</strong> running from a near-predictable future (Level 1) to radical uncertainty and "unknown unknowns" (Level 5); the higher the level, the less you can rely on point forecasts and the more you manage options and flexibility.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Uncertainty toolkit by level" class="doc-table tw-680" data-caption="Uncertainty toolkit by level"><thead><tr><th scope="col">Level</th><th scope="col">Character of uncertainty</th><th scope="col">Actions that fit</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>A clear, near-predictable future</td><td>Standard analysis and planning; commit to the best estimate.</td></tr>
+<tr><th scope="row">2</th><td>Alternate futures with known probabilities</td><td>Expected value, decision trees, hedges, insurance.</td></tr>
+<tr><th scope="row">3</th><td>A range of plausible futures, no firm probabilities</td><td>Scenario planning, low-cost options, buying information.</td></tr>
+<tr><th scope="row">4</th><td>True ambiguity; outcomes hard to enumerate</td><td>No-regrets moves, capability building, staircase commitments.</td></tr>
+<tr><th scope="row">5</th><td>Unknown unknowns; radical uncertainty</td><td>Resilience, flexibility, big bets only with affordable loss.</td></tr>
+</tbody></table></div></div>
+<p class="muted">Level 1 and Level 5 anchors and the action toolkit are drawn from the chapter's stated schema and takeaways; intermediate levels describe increasing uncertainty rather than quoting fixed labels.</p>
+<h3>The toolkit and frameworks</h3>
+<p>The escalating actions are: <strong>buy information</strong> to reduce uncertainty; acquire <strong>low-cost options</strong> that preserve future choices; pay for <strong>insurance</strong> and hedges against downside; take <strong>no-regrets moves</strong> that build capabilities and knowledge whatever happens; and reserve <strong>big bets</strong> for where you can afford the loss. The value of long-term options gained or blocked by a move can dominate the calculation. A <strong>staircase approach</strong> lets a company step into uncertain markets — managing stretch, keeping flexibility, and building momentum as capabilities and assets accumulate (the Ripper Company's shark-spotting venture, introduced in Chapter 6, illustrates stepping out). The <strong>BHP "natural owner"</strong> case (from the assets/options frame) shows how infrastructure for one deposit unlocks option value across many nearby deposits.</p>
+<h3>Long-horizon strategy: theory of change and portfolio</h3>
+<p>For really long-term, uncertain strategies, build an overall <strong>theory of change map</strong> and a <strong>portfolio of strategies matrix</strong>. The Pacific salmon program visualized investments by stage — <strong>seed</strong> (create early conditions: science, habitat protection, mobilizing support), <strong>cultivate</strong> (multi-stakeholder negotiations to change harvest regimes), and <strong>harvest</strong> (cement gains and institutional support) — balanced against <strong>incremental vs. transformational</strong> aspiration. This made the risk/return profile visible to trustees. Regionally, the Skeena watershed case shows that when many things are broken and stakeholders disagree, a shared <strong>vision for change</strong> can bridge parties to an independent science review and collaborative governance; detailed strategy maps (and game-theory trees) manage competing and mutually supportive strategies.</p>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Managers:</strong> match actions to the uncertainty level and your risk tolerance; don't over-commit where you should be buying options.</li>
+<li><strong>Teams:</strong> lay out a five-year staircase for growth; value the options a move creates or forecloses.</li>
+<li><strong>Organizations:</strong> for societal-scale problems, use a theory of change plus a seed/cultivate/harvest portfolio to balance risk and communicate strategy.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> options and break-even from Chapters 5–6 (CSIRO's abandonment option) mature here; the salmon problem (Ch 2–3) becomes a long-horizon portfolio; theory-of-change feedback mapping returns in Chapter 9.</p>
+</section>
+
+<section class="doc-section" id="ch9" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="10"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-loop"></use></svg></span><span class="h-num">10.</span> Chapter 9 · Wicked Problems</h2><button aria-label="Copy link to section 10" class="sec-anchor" data-anchor="ch9" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>"Wicked problems" — terrorism, environmental degradation, poverty, obesity, homelessness — seem to defy definition because they are embedded in complex systems with multiple causes, values disagreements, unintended consequences, and required behavior change. The authors refuse the "too-hard basket": the <em>same seven-step framework</em> sheds light even here. Leverage comes from systems rather than partial solutions, from making externalities endogenous, and from novel cleaving.</p>
+<h3>Case 1 — Obesity</h3>
+<p>The McKinsey Global Institute estimated obesity's social burden at ~$2 trillion, comparable to smoking, armed violence, and terrorism. The MGI study modeled the UK government as decision maker, cleaved by supply/demand into a <strong>cost curve</strong>, assessed 74 interventions in 18 groups by cost per disability-adjusted life year (DALY), and selected 44 cost-effective, evidence-rated interventions to bring 20% of overweight/obese adults to normal weight within five years (~$40bn to implement). The authors brainstorm five further behavioral levers: treat income and education as policy variables (the 68-city regression explained 82% of variance); share insurer savings as incentives; exploit social-network spread (a spouse's obesity risk +37%, siblings +40%, friends +57%); target pregnancy and early childhood (rapid infant weight gain raises later obesity risk ~4×); and walkability/active transport (a 10% walkability rise cuts obesity ~0.3%, with property-tax upside from walkable-place premiums).</p>
+<h3>Case 2 — Overfishing and the commons</h3>
+<p>Hardin's 1968 "Tragedy of the Commons" argued common-pool resources need government or private ownership; Nobel laureate <strong>Elinor Ostrom</strong> showed community arrangements with norms and harvest rights can work. The US West Coast groundfish fishery fell from $110m (1987) to $35m (2003). The Nature Conservancy (Chuck Cook) applied a land-easement analogy: bought &gt;50% of trawl permits for $7m (2006), leased them back with conservation conditions, and forged voluntary gear/area/catch agreements; a 2011 catch-share/individual-transferable-quota system completed the reform. Morro Bay's community quota fund held rights as community assets; catch value recovered from $2m (2003) to $8.3m (2014), with species diversity returning. A Seychelles debt-for-nature swap (2016) created a 98.9-million-acre marine protected area.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Wicked-problem case outcomes" class="doc-table tw-680" data-caption="Wicked-problem case outcomes"><thead><tr><th scope="col">Case</th><th scope="col">Intervention</th><th scope="col">Outcome</th></tr></thead><tbody>
+<tr><th scope="row">Obesity (MGI)</th><td>44 cost-effective interventions on a supply/demand cost curve</td><td>Path to 20% normalization in 5 years; ~$40bn implementation; behavioral levers added.</td></tr>
+<tr><th scope="row">Groundfish (Morro Bay)</th><td>Permit purchase + conservation lease + catch shares + community quota fund</td><td>Catch value $2m (2003) → $8.3m (2014); diversity and jobs recovered.</td></tr>
+<tr><th scope="row">Seychelles</th><td>Debt-for-nature swap (TNC/NatureVest)</td><td>98.9-million-acre marine protected area.</td></tr>
+</tbody></table></div></div>
+<h3>Edge cases and lessons</h3>
+<p>The approach still applies where the problem changes shape under intervention (welfare dependency — map feedback loops), where no single right answer exists (nuclear energy — trade-offs, minmax), where values dominate (gun control — find common ground on accidental deaths and background checks), and where the real problem is nested (homelessness — shelter plus root causes). <strong>Lesson:</strong> set ambitious targets, cleave differently, internalize externalities, and use multiple intervention paths; citizens need these tools to evaluate policy.</p>
+<p class="muted"><strong>Connections:</strong> the obesity regression (Ch 6) and cost-curve cleave (Ch 3) reappear; theory-of-change feedback mapping comes from Chapter 8; root-cause questioning from Chapter 5 addresses nested problems.</p>
+</section>
+
+<section class="doc-section" id="ch10" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="11"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-target"></use></svg></span><span class="h-num">11.</span> Chapter 10 · Becoming a Great Problem Solver</h2><button aria-label="Copy link to section 11" class="sec-anchor" data-anchor="ch10" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<h3>Central argument</h3>
+<p>The closing chapter reaffirms that good problem solvers are made, not born, and that the seven-step process needs no degree in higher mathematics. It distills the method into <strong>ten watchwords</strong> — the habits the authors emphasize with their teams — and ends with encouragement: with practice, almost any personal, business, or societal problem, even wicked ones, becomes tractable. That is why bulletproof problem solving "feels like a superpower."</p>
+<h3>The ten watchwords</h3>
+<ol>
+<li><strong>Take time up front to understand the problem</strong> — probe with decision makers; know boundaries, accuracy, time frame; revise the statement iteratively.</li>
+<li><strong>Start with nothing more than a problem statement</strong> — a whiteboard and pencil; sketch a logic tree before data.</li>
+<li><strong>Try several cuts at the tree</strong> — sticky notes, multiple cleaving frames, mathematical or exhaustive relationships.</li>
+<li><strong>Use a team wherever you can</strong> — diversity reduces bias; voting, red/blue teams, mock trials; make a team of friends/family if solo.</li>
+<li><strong>Make the right investment in a good workplan</strong> — prune savagely; precise outputs, owners, dates; chunky plans + lean Gantt.</li>
+<li><strong>Start analysis with summary statistics and heuristics</strong> — explore data quality and magnitudes; decide causation vs. prediction.</li>
+<li><strong>Don't fear the big guns when required</strong> — accessible software and crowdsourcing; game theory, risk actions, staircases, theories of change for adversarial/long-horizon problems.</li>
+<li><strong>Put as much effort into synthesis and story as analysis</strong> — most problem solving means persuading someone to act differently.</li>
+<li><strong>Treat the process like an accordion</strong> — compress or expand steps; one-day answers set the needed depth.</li>
+<li><strong>Don't be intimidated by any problem</strong> — systematic effort yields insight into almost any problem of consequence.</li>
+</ol>
+<h3>Implications and lessons</h3>
+<ul>
+<li><strong>Individuals:</strong> the capability is learnable; practice cleaving, separating root causes from symptoms, and staying on the critical path.</li>
+<li><strong>Organizations:</strong> hire, evaluate, and promote for demonstrated analytic thinking and the ability to mobilize agile teams.</li>
+<li><strong>Citizens:</strong> institutions have under-invested in creative problem solving; the tools are available to contribute solutions to the century's challenges.</li>
+</ul>
+<p class="muted"><strong>Connections:</strong> the watchwords compress every prior chapter into a portable practice — definition (2), trees (3), prioritization (3), workplan (4), heuristics (5), big guns (6), synthesis (7), uncertainty (8), and wicked problems (9).</p>
+</section>
+
+<section class="doc-section" id="connections" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="12"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></span><span class="h-num">12.</span> Connections and the Overarching Message</h2><button aria-label="Copy link to section 12" class="sec-anchor" data-anchor="connections" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<p>Read as a whole, the collection advances one thesis: <strong>a single disciplined, iterative process scales from a family decision to a planetary problem</strong>. The chapters are not isolated tips; they are one cycle seen at increasing resolution and difficulty.</p>
+<h3>How the chapters build on each other</h3>
+<ul>
+<li><strong>Definition → structure → focus:</strong> Chapter 2's worksheet sets the target; Chapter 3's MECE trees and cleaving frames expose levers; the impact×influence matrix prunes to the critical path that Chapter 4's workplan then executes.</li>
+<li><strong>Hypotheses run through everything:</strong> the one-day answer (Ch 1, 4) is the thread connecting workplanning, analysis, and the governing thought of the final story (Ch 7).</li>
+<li><strong>Analysis escalates by need:</strong> heuristics (Ch 5) come before big guns (Ch 6); the causation-vs-prediction question and data availability decide the tool; both feed synthesis.</li>
+<li><strong>Logic recurs:</strong> deductive/inductive reasoning (Ch 3) reappears as the pyramid's argument structures (Ch 7); decision trees serve both analysis (knee, Ch 5) and difficult-audience storytelling (Ch 7).</li>
+<li><strong>Time and complexity extend the core:</strong> options and break-even (Ch 5–6) mature into the uncertainty toolkit and staircase (Ch 8); theory-of-change and portfolio thinking (Ch 8) plus novel cleaving and internalizing externalities unlock wicked problems (Ch 9).</li>
+<li><strong>People are the multiplier:</strong> team diversity, dissent, and bias countermeasures (Ch 4) make every analytical step more creative and less error-prone; Chapter 10 turns it all into learnable habits.</li>
+</ul>
+<h3>The psychological and management spine</h3>
+<p>Psychologically, the book is applied behavioral science: Kahneman's dual-process thinking explains why structured process and team norms are needed to counter confirmation, anchoring, loss aversion, availability, and overoptimism; Tetlock's superforecasting shows teams and active openness beat lone intuition; Taleb's long tails demand pre-mortems and downside modeling. Managerially, it translates McKinsey practice — MECE, hypothesis-driven workplanning, the obligation to dissent, the pyramid principle, and agile teams — into a portable discipline. The overarching message is pragmatic optimism: <strong>structure drives better decisions, and the structure can be learned</strong>. Problems are not solved by harder pushing or bigger models alone, but by asking the right question, cleaving it well, focusing effort, testing honestly, and persuading others to act.</p>
+</section>
+
+<section class="doc-section" id="applications" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="13"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-list"></use></svg></span><span class="h-num">13.</span> Practical Applications by Role</h2><button aria-label="Copy link to section 13" class="sec-anchor" data-anchor="applications" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<p>The method's value is that it changes daily behavior, not just big projects. The table translates the book's lessons into concrete practice for each role; the surrounding notes add a starter workflow.</p>
+<div class="table-shell"><div class="table-container"><table aria-label="Implications by role" class="doc-table tw-680" data-caption="Implications by role"><thead><tr><th scope="col">Role</th><th scope="col">What changes</th><th scope="col">Concrete practice</th></tr></thead><tbody>
+<tr><th scope="row">Managers</th><td>From directing answers to framing problems and enabling teams.</td><td>Agree the worksheet and success criteria; commission knock-out analyses first; make dissent an obligation; model openness; use pre-mortems on big bets.</td></tr>
+<tr><th scope="row">Employees</th><td>From activity to outcomes and evidence.</td><td>Keep a one-day answer; dummy the chart before analyzing; start with heuristics; ask "what would you have to believe?"; synthesize into a governing thought.</td></tr>
+<tr><th scope="row">Teams</th><td>From hierarchy and groupthink to structured creativity.</td><td>Flat ideation with a conductor-lead; multiple cleaves; distributed voting (senior last); role-play and perspective taking; porpoise between hypothesis and data.</td></tr>
+<tr><th scope="row">Organizations</th><td>From siloed optimization to whole-system, agile problem solving.</td><td>Temporary cross-hierarchy teams; chunky workplans + lean milestones; match uncertainty level to options/insurance/no-regrets; build a learning library of cases.</td></tr>
+</tbody></table></div></div>
+<h3>A starter workflow for any problem</h3>
+<ol>
+<li>Write a one-sentence outcomes-focused problem statement; note the decision maker, boundaries, accuracy, and deadline.</li>
+<li>Sketch a MECE logic tree; try two cleaving frames; turn branches into hypotheses with question marks.</li>
+<li>Plot branches on impact×influence; prune; identify the knock-out analysis.</li>
+<li>Dummy the desired outputs; assign owners and dates in a 2–3 week chunky plan.</li>
+<li>Run heuristics first; escalate to the right big gun only if needed; update the one-day answer.</li>
+<li>Synthesize graphics on the tree; build a pyramid (or revealed decision tree for hostile audiences); storyboard the leads.</li>
+<li>State the governing thought and call to action; check it against the original success criteria.</li>
+</ol>
+<div class="callout success"><svg aria-hidden="true" class="icon"><use href="#i-check"></use></svg><p><strong>Start small.</strong> The authors stress that the process works on personal decisions (a job change, a purchase, where to live) exactly as on corporate or societal ones. Practicing on low-stakes problems builds the habit before the high-stakes ones arrive.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="14"><h2><span class="h-glyph"><svg aria-hidden="true" class="icon"><use href="#i-book"></use></svg></span><span class="h-num">14.</span> References</h2><button aria-label="Copy link to section 14" class="sec-anchor" data-anchor="references" title="Copy section link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-link"></use></svg></button></header>
+<p>The guide is based on the four-part transcription of the book supplied for this commission (Part 1: Chapters 1–3; Part 2: Chapters 4–5; Part 3: Chapters 6–8; Part 4: Chapters 9–10). Links below were verified via web search as of 19 December 2026; they were not browser-tested in this environment. Works without a stable verified link are named as plain cards.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.porchlightbooks.com/products/bulletproof-problem-solving-charles-conn-9781119553021" rel="noopener noreferrer" target="_blank">Charles Conn &amp; Robert McLean — Bulletproof Problem Solving: The One Skill That Changes Everything (Wiley)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">porchlightbooks.com</span><p>The source book; the seven-step process and ~30 cases explained in this guide.</p></li>
+<li class="ref-card"><a href="https://www.mckinsey.com/~/media/mckinsey/business%20functions/economic%20studies%20temp/our%20insights/how%20the%20world%20could%20better%20fight%20obesity/mgi_overcoming_obesity_full_report.pdf" rel="noopener noreferrer" target="_blank">McKinsey Global Institute — Overcoming Obesity: An Initial Economic Analysis (2014)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">mckinsey.com</span><p>Source of the obesity cost curve, 74 interventions, and $2 trillion burden (Chapters 6 and 9).</p></li>
+<li class="ref-card"><a href="https://www.science.org/doi/10.1126/science.162.3859.1243" rel="noopener noreferrer" target="_blank">Garrett Hardin — The Tragedy of the Commons (Science, 1968)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">science.org</span><p>The commons argument contrasted with Ostrom's community solutions (Chapter 9).</p></li>
+<li class="ref-card"><a href="https://us.macmillan.com/books/9780374533557/thinkingfastandslow/" rel="noopener noreferrer" target="_blank">Daniel Kahneman — Thinking, Fast and Slow (Farrar, Straus and Giroux, 2011)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">us.macmillan.com</span><p>Type 1 / Type 2 thinking and the bias foundation (Chapter 4).</p></li>
+<li class="ref-card"><a href="https://wwnorton.com/books/9780393310351" rel="noopener noreferrer" target="_blank">Avinash Dixit &amp; Barry Nalebuff — Thinking Strategically (W. W. Norton, 1991)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">wwnorton.com</span><p>Game-theory thinking and the tennis-serve mix (Chapter 6).</p></li>
+<li class="ref-card"><a href="https://www.barbaraminto.com/" rel="noopener noreferrer" target="_blank">Barbara Minto — The Pyramid Principle<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">barbaraminto.com</span><p>The pyramid structure for synthesis and storytelling (Chapter 7).</p></li>
+<li class="ref-card"><a href="https://www.storytellingwithdata.com/" rel="noopener noreferrer" target="_blank">Cole Nussbaumer Knaflic — Storytelling with Data (Wiley, 2015)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">storytellingwithdata.com</span><p>Chart synthesis and horizontal logic of the narrative (Chapter 7).</p></li>
+<li class="ref-card"><a href="https://www.amazon.com/Superforecasting-Science-Prediction-Philip-Tetlock/dp/0804136718" rel="noopener noreferrer" target="_blank">Philip Tetlock &amp; Dan Gardner — Superforecasting (Crown, 2015)<svg aria-hidden="true" class="icon"><use href="#i-ext"></use></svg></a><span class="ref-domain">amazon.com</span><p>Forecasting teams, superforecasters, and the Good Judgment Project (Chapters 4 and 6).</p></li>
+<li class="ref-card plain"><span class="ref-title">Nassim Nicholas Taleb — The Black Swan</span><p>Long-tailed distributions and the case for pre-mortems and downside modeling (Chapter 4). Named without a verified stable link.</p></li>
+<li class="ref-card plain"><span class="ref-title">Elinor Ostrom — Governing the Commons</span><p>Community management of common-pool resources, contrasted with Hardin (Chapter 9). Named without a verified stable link.</p></li>
+<li class="ref-card plain"><span class="ref-title">Source collection — four-part transcription</span><p>The commissioned Dropbox files (Chapters 1–10) from which this guide's chapter explanations are drawn. Chapter 8's opening was only partially present in the transcription; its explanation is grounded in the chapter's takeaways, closing sections, and cross-references.</p></li>
+</ol>
+</section>
+
+<div class="closing-panel"><h2>Summary</h2><p>Bulletproof Problem Solving replaces improvisation with a learnable cycle: define the right problem, cleave it into MECE logic trees, prioritize the big movable levers, plan hypothesis-driven work with bias-fighting team norms, analyze from heuristics up to the right big guns, synthesize into a pyramid, and tell a story that moves people to act. The same process scales from a solar-panel decision to obesity and overfishing, and it extends to long horizons through options, staircases, and theories of change. Its psychological spine is dual-process thinking and debiasing; its management spine is McKinsey discipline made portable. The overarching message is pragmatic optimism — structure drives better decisions, and good problem solvers are made, not born.</p><p class="principle">Ask the right question, cleave it well, focus the effort, test honestly, and persuade others to act.</p></div>
+<a class="back-top-link" href="#top"><svg aria-hidden="true" class="icon"><use href="#i-up"></use></svg>Back to top</a>
+</main>
+<footer>Reference guide · Bulletproof Problem Solving · Compiled 19 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+<button aria-label="Back to top" id="backToTop" type="button"><svg aria-hidden="true" class="icon"><use href="#i-up"></use></svg></button>
+<div aria-live="polite" class="toast-root" id="toastRoot"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

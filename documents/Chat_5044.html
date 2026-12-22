@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaving a Toxic Workplace — Relief, Anger, and Recovery</title>
+<meta name="description" content="A comprehensive reference guide to the quote about leaving a toxic workplace: what toxicity is, why a few people ruin good jobs, the mixed feelings after leaving, costs, decisions, exit workflow, recovery, and prevention.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>
+/* Page-scoped configuration (before the shared engine loads).
+   1) Mark JS availability for the screen-only visibility guard below.
+   2) Pre-configure MathJax with unambiguous delimiters: single-dollar
+      inline math is DISABLED page-side so literal currency symbols
+      (e.g., the Gallup article title) can never be parsed as TeX.
+      The shared engine merges its defaults with this object; these win. */
+document.documentElement.classList.add('js');
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    packages: { '[+]': ['ams'] }
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<style>
+/* ---- Page-scoped containment (computed, see report) ---- */
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: clip; }
+.doc-section p, .doc-section li, .callout p, .ref-card, .bubble,
+.closing-panel, .table-note, .pillar-quote { overflow-wrap: anywhere; }
+.hero-quicklinks { flex-wrap: wrap; }
+/* Decorative watermark escape interval: right:-30px on the 872px content
+   column escapes the viewport below ~932px; the shared sheet hides it only
+   at <=900px. Hide across the whole interval. */
+@media (max-width: 940px) { .hero-watermark { display: none; } }
+
+/* ---- Page-scoped components (design tokens from the shared sheet) ---- */
+.pillar-quote {
+  margin: 18px 0; padding: 20px 22px; max-width: var(--measure);
+  border: 1px solid var(--line); border-left: 6px solid var(--sec-acc, var(--acc-blue));
+  border-radius: 14px; background: var(--surface);
+}
+.pillar-quote p {
+  margin: 0 !important; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .01em; line-height: 1.5; font-size: clamp(16px, 2.4vw, 21px);
+}
+.pillar-quote footer {
+  margin-top: 12px; padding: 0; border-top: 0; text-align: left;
+  font: 600 12px/1.4 var(--font-mono); color: var(--muted); background: transparent;
+}
+.closing-panel h2 { margin: 0 0 10px; font-size: 20px; }
+.doc-table tfoot :is(td, th) {
+  padding: 11px 14px; border-top: 2px solid var(--line-2);
+  background: var(--th-bg); color: var(--th-ink); font-weight: 700; text-align: left;
+}
+.doc-table tfoot .num { text-align: right; }
+
+/* ---- Insurance for the A4 defect class (noscript rules misplaced under
+   @media all in a corrupted copy of the shared sheet). Screen-only so the
+   shared print rules still hide chrome. Harmless if the asset is clean. ---- */
+@media screen {
+  html.js .tv-search-wrap { display: flex !important; }
+  html.js .theme-btn { display: inline-flex !important; }
+  html.js .hero-actions { display: flex !important; }
+  html.js .sec-anchor { display: inline-flex !important; }
+  html.js #backToTop { display: block !important; }
+}
+@media print {
+  .pillar-quote { background: #fff !important; border-color: #999 !important; break-inside: avoid; }
+  .pillar-quote p, .pillar-quote footer { color: #000 !important; }
+  .doc-table tfoot :is(td, th) { background: #eee !important; color: #000 !important; border-color: #999 !important; }
+}
+</style>
+<noscript><style>
+.hero-actions, #backToTop, .sec-anchor, .tv-search-wrap, .theme-btn { display: none !important; }
+</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+</svg>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#top">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>15 sections</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search this guide…" aria-label="Search document" autocomplete="off" spellcheck="false">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <nav id="tocBar" aria-label="Table of contents">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#image"><span class="toc-num">1</span>The image</a></li>
+          <li style="--i:1"><a class="toc-link" href="#definition"><span class="toc-num">2</span>What toxic means</a></li>
+          <li style="--i:2"><a class="toc-link" href="#taxonomy"><span class="toc-num">3</span>Taxonomy</a></li>
+          <li style="--i:3"><a class="toc-link" href="#badapples"><span class="toc-num">4</span>Bad apples</a></li>
+          <li style="--i:4"><a class="toc-link" href="#feelings"><span class="toc-num">5</span>The weird feeling</a></li>
+          <li style="--i:5"><a class="toc-link" href="#grief"><span class="toc-num">6</span>Grief and anger</a></li>
+          <li style="--i:6"><a class="toc-link" href="#costs"><span class="toc-num">7</span>What it costs</a></li>
+          <li style="--i:7"><a class="toc-link" href="#decision"><span class="toc-num">8</span>Stay or leave</a></li>
+          <li style="--i:8"><a class="toc-link" href="#exit"><span class="toc-num">9</span>Leaving well</a></li>
+          <li style="--i:9"><a class="toc-link" href="#protect"><span class="toc-num">10</span>Protect yourself</a></li>
+          <li style="--i:10"><a class="toc-link" href="#recovery"><span class="toc-num">11</span>Recovery</a></li>
+          <li style="--i:11"><a class="toc-link" href="#screening"><span class="toc-num">12</span>Screening</a></li>
+          <li style="--i:12"><a class="toc-link" href="#managers"><span class="toc-num">13</span>For managers</a></li>
+          <li style="--i:13"><a class="toc-link" href="#myths"><span class="toc-num">14</span>Myths</a></li>
+          <li style="--i:14"><a class="toc-link" href="#references"><span class="toc-num">15</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+
+  <section class="hero" aria-label="Introduction">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Workplace Culture · Reference Guide</p>
+    <h1>Leaving a Toxic Workplace</h1>
+    <p class="lead">Why walking away from a ruined good job feels like relief and grief at once — and how to decide, exit cleanly, recover, and avoid the next one.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 18 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Scope: culture, decisions, exit, recovery</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+    </div>
+    <div class="hero-watermark" aria-hidden="true">&amp;</div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </section>
+
+  <section class="doc-section" id="image" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="01">
+      <h2><span class="h-num">1.</span> What the image says</h2>
+      <button class="sec-anchor" type="button" data-anchor="image" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>The attached photograph shows a cylindrical white advertising column with metal trim, standing on a paved plaza in front of a modern glass office building while pedestrians pass by. The column carries a quote in bold black capitals, credited at the bottom to <strong>UNKNOWN</strong>. The location, date, and authorship of the installation cannot be verified from the image itself, and no reliable attribution was found; this guide treats the text as an anonymous prompt, not as evidence.</p>
+    <blockquote class="pillar-quote">
+      <p>LEAVING A TOXIC WORKPLACE IS A WEIRD FEELING. LIKE YOU’RE RELIEVED YOU’VE FINALLY LEFT BUT ALSO ANNOYED THAT A PERFECTLY GOOD JOB HAS BEEN UNNECESSARILY RUINED BY A FEW PEOPLE CREATING A HORRIBLE WORK CULTURE.</p>
+      <footer>— UNKNOWN · as credited on the column in the image</footer>
+    </blockquote>
+    <p>The quote compresses four claims worth unpacking: that a workplace can be <em>toxic</em>; that leaving produces <em>relief</em>; that the same leaving produces <em>annoyance</em>; and that the damage was <em>unnecessary</em> — the job itself was fine, but a few people made the culture horrible. The sections that follow examine each claim against research and practice, then turn to the practical questions: whether to stay or go, how to leave well, how to recover, and how to keep it from happening again.</p>
+  </section>
+
+  <section class="doc-section" id="definition" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="02">
+      <h2><span class="h-num">2.</span> What “toxic” actually means</h2>
+      <button class="sec-anchor" type="button" data-anchor="definition" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>A <strong>toxic workplace</strong> is a work environment where harmful behavior is persistent and tolerated: disrespect, humiliation, bullying, fear, exclusion, or exploitation are woven into daily norms rather than treated as incidents to fix. The World Health Organization lists the enabling conditions among psychosocial risks — among them an organizational culture that enables negative behaviors, authoritarian supervision, violence, harassment and bullying, and discrimination and exclusion.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Demanding is not toxic.</strong> High standards, hard deadlines, and direct feedback can coexist with respect and support. The dividing line is how people are treated while the work is hard: a demanding job builds capability; a toxic one erodes safety, health, and dignity.</p>
+    </div>
+    <h3>Working vocabulary</h3>
+    <ul>
+      <li><strong>Psychological safety</strong> — the shared belief that speaking up with questions, concerns, mistakes, or dissent will not be punished or humiliated; the concept was developed by Amy Edmondson (1999) and popularized in <em>The Fearless Organization</em>.</li>
+      <li><strong>Incivility</strong> — low-grade disrespect (sarcasm, eye-rolling, condescension) that spirals when unaddressed.</li>
+      <li><strong>Bullying and mobbing</strong> — repeated, targeted mistreatment of one person by one or several colleagues.</li>
+      <li><strong>Gaslighting</strong> — denying or distorting events so the target doubts their own perception and memory.</li>
+      <li><strong>Burnout</strong> — per the WHO’s ICD-11, an <a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener noreferrer">occupational phenomenon</a>, not a medical condition: a syndrome of chronic, unmanaged workplace stress marked by exhaustion, mental distance or cynicism about the job, and reduced professional efficacy.</li>
+    </ul>
+    <p>Notice what the definition centers: <em>patterns and norms</em>, not isolated bad days. That is why the quote can call the job “perfectly good” and the culture “horrible” without contradiction — the tasks and the social environment are different layers of the same workplace.</p>
+  </section>
+
+  <section class="doc-section" id="taxonomy" style="--sec-acc:var(--acc-plum)">
+    <header class="sec-head" data-ghost="03">
+      <h2><span class="h-num">3.</span> A taxonomy of toxic patterns</h2>
+      <button class="sec-anchor" type="button" data-anchor="taxonomy" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>“Toxic” is an umbrella. Naming the specific pattern matters, because each pattern has a different mechanism, a different footprint of harm, and a different remedy. Most real workplaces combine several.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Taxonomy of toxic workplace patterns" aria-label="Taxonomy of toxic workplace patterns">
+          <thead>
+            <tr><th scope="col">Pattern</th><th scope="col">Hallmark behaviors</th><th scope="col">Typical harm</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Abusive supervision</th><td>Public humiliation, threats, blame-shifting by a manager</td><td>Fear, learned silence, stress symptoms</td></tr>
+            <tr><th scope="row">Bullying and mobbing</th><td>Repeated targeting of one person; rumor campaigns, sabotage</td><td>Isolation, health damage, forced exits</td></tr>
+            <tr><th scope="row">Gaslighting</th><td>Denying events, rewriting agreements, “that never happened”</td><td>Self-doubt, inability to trust records or memory</td></tr>
+            <tr><th scope="row">Systemic incivility</th><td>Normalized sarcasm, interruptions, contempt in meetings</td><td>Eroded trust and cooperation; silence spreads</td></tr>
+            <tr><th scope="row">Exploitation norms</th><td>Guilt-based overtime, “we’re a family,” unpaid availability</td><td>Burnout, work–life conflict, resentment</td></tr>
+            <tr><th scope="row">Exclusion and cliques</th><td>Information hoarding, in-group favoritism, credit theft</td><td>Blocked growth, inequity, disengagement</td></tr>
+            <tr><th scope="row">Chaos and unpredictability</th><td>Shifting goals, arbitrary punishment, no stable rules</td><td>Chronic vigilance; effort feels pointless</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Patterns overlap; most toxic workplaces combine several. Classification is a lens for action, not a diagnosis.</p>
+    <div class="callout danger">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Red lines.</strong> Harassment, discrimination, threats, violence, and retaliation are not “culture problems” to cope with. They call for immediate formal action — internal reporting channels, your labor authority or union, and qualified legal advice — and for safety first. The rest of this guide assumes you are physically safe.</p>
+    </div>
+  </section>
+
+  <section class="doc-section" id="badapples" style="--sec-acc:var(--acc-amber)">
+    <header class="sec-head" data-ghost="04">
+      <h2><span class="h-num">4.</span> How a few people ruin a good job</h2>
+      <button class="sec-anchor" type="button" data-anchor="badapples" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>The quote’s most precise claim is that <em>a few people</em> can ruin an otherwise good job. Organizational research supports it. In their review <em>How, When, and Why Bad Apples Spoil the Barrel</em> (2006), Felps, Mitchell, and Byington show how one persistently negative member degrades a whole team: the behavior triggers psychological states in teammates — perceived unfairness, negative feelings, reduced trust — which provoke defensive reactions such as outbursts, withdrawal, and mood protection, which in turn damage cooperation and creativity. The effect is asymmetric: a single sour note outweighs several positive ones, and it is strongest in small, interdependent teams — exactly the unit most people experience as “the job.”</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Bad-apple behaviors and how they spread" aria-label="Bad-apple behaviors and how they spread">
+          <thead>
+            <tr><th scope="col">Behavior type</th><th scope="col">What it looks like</th><th scope="col">How it spreads</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">The jerk (norm violator)</th><td>Insults, contempt, public put-downs</td><td>Targets withdraw or retaliate; bystanders copy the tone or go silent</td></tr>
+            <tr><th scope="row">The slacker (effort withholder)</th><td>Coasting, missed commitments, “someone else will do it”</td><td>Teammates feel exploited and cut their own effort to restore fairness</td></tr>
+            <tr><th scope="row">The depressive pessimist</th><td>Chronic negativity, hopelessness, complaints without action</td><td>Mood is contagious; the group’s energy and initiative drain away</td></tr>
+            <tr><th scope="row">The power-holder (amplifier)</th><td>Any of the above, exercised by a manager</td><td>Rank makes the behavior a norm: what leadership tolerates, the culture becomes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">First three rows after Felps, Mitchell, and Byington (2006); the power-holder row is this guide’s synthesis — rank multiplies every mechanism above.</p>
+    <p>Two implications follow. First, the damage is <em>structural</em>: it travels through trust, fairness, and mood, not through the task content — which is why the work itself can remain genuinely good. Second, the damage is <em>contingent</em>: the review stresses that unchecked behavior spoils the barrel, while confrontation, clear norms, and consequences can contain a bad apple. “Unnecessarily ruined,” in other words, is usually accurate: someone with authority could have acted and did not.</p>
+  </section>
+
+  <section class="doc-section" id="feelings" style="--sec-acc:var(--acc-emerald)">
+    <header class="sec-head" data-ghost="05">
+      <h2><span class="h-num">5.</span> The weird feeling, explained</h2>
+      <button class="sec-anchor" type="button" data-anchor="feelings" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>Relief and annoyance feel contradictory, but they are two accurate appraisals of the same event. <strong>Relief</strong> appraises the removal of a threat: the daily source of stress is gone, and the body knows it before the mind catches up. <strong>Annoyance</strong> appraises an injustice: a valued thing — a good job, a career track, relationships — was destroyed, and it did not have to be. One emotion faces the present; the other faces the counterfactual, the parallel world where the culture was healthy and you stayed.</p>
+    <p>Three mechanisms sharpen the mix. <strong>Cognitive dissonance</strong>: “I am a capable person” sits against “I tolerated this for years,” and the mind works to reconcile them — sometimes by blaming yourself, sometimes by minimizing the harm. <strong>Counterfactual thinking</strong>: because the cause was a few people’s behavior rather than the work itself, the loss feels preventable, and preventable losses generate anger rather than acceptance. <strong>The psychological contract</strong>: beyond the written contract, you had unwritten expectations — fairness, respect, a reasonable shot at growth. Toxicity breaks that contract, and its breach is experienced much like a betrayal, even when no clause was violated.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Mixed emotions after leaving: signals and responses" aria-label="Mixed emotions after leaving: signals and responses">
+          <thead>
+            <tr><th scope="col">Feeling</th><th scope="col">What it signals</th><th scope="col">What helps</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Relief</th><td>A real threat is gone; the nervous system is standing down</td><td>Let it count as evidence the decision was right</td></tr>
+            <tr><th scope="row">Annoyance, anger</th><td>A preventable injustice; violated fairness</td><td>Channel it into standards for your next role, not rumination</td></tr>
+            <tr><th scope="row">Grief</th><td>Loss of the job you hoped for, identities, routines, people</td><td>Name the specific losses; allow mourning without self-blame</td></tr>
+            <tr><th scope="row">Guilt, self-doubt</th><td>Dissonance: “should I have left sooner / tried harder?”</td><td>Reconstruct the timeline with facts; you decided with the information you had</td></tr>
+            <tr><th scope="row">Numbness, flatness</th><td>Depletion after prolonged stress; recovery has not started yet</td><td>Rest, sleep, movement; expect feelings to return in waves</td></tr>
+            <tr><th scope="row">Cynicism, hypervigilance</th><td>Learned threat detection still running in a safe place</td><td>Calibrate trust gradually in the new team; watch for over-reading</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Illustrative mapping. Feelings are signals, not verdicts; persistent distress deserves professional support.</p>
+    <p>The practical stance is <em>both/and</em>: you are allowed to be glad you left <em>and</em> angry that leaving was necessary. Neither emotion cancels the other, and neither is a symptom of ingratitude or weakness. They are the normal signature of exiting a preventably bad situation.</p>
+  </section>
+
+  <section class="doc-section" id="grief" style="--sec-acc:var(--acc-red)">
+    <header class="sec-head" data-ghost="06">
+      <h2><span class="h-num">6.</span> Grief for the job that could have been</h2>
+      <button class="sec-anchor" type="button" data-anchor="grief" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>What makes this exit heavier than an ordinary job change is that you lose two things at once: the actual job, which was harming you, and the <em>possible</em> job — the version where the culture was healthy and the good work could continue. The second loss has no funeral. There is no last day for the career you imagined at that company, no farewell for the team as it should have been. Losses without a clear ending are harder to process precisely because nothing tangible marks them; naming them explicitly is the first step.</p>
+    <p>Anger plays a specific role here. It is the emotion of violated standards — it insists that what happened was wrong and should not be normalized. Suppressed, it tends to turn into rumination (replaying scenes) or into cynicism (deciding all workplaces are like this). Expressed with direction, it becomes useful: a written account of what happened, a crisp list of non-negotiables for your next role, and the resolve to report or warn where appropriate.</p>
+    <h3>What helps</h3>
+    <ul>
+      <li><strong>Name the losses separately.</strong> Write two short lists: what you are glad to be rid of, and what you genuinely miss. The second list is your grief; the first is your relief. Both are true.</li>
+      <li><strong>Time-box the venting.</strong> Give the story a container — twenty minutes with a trusted friend, a journal page — rather than letting it run all day.</li>
+      <li><strong>Write the two stories.</strong> One factual timeline of events; one narrative of what you learned and what you will require next time. Facts settle dissonance; narrative restores agency.</li>
+      <li><strong>Mark the ending.</strong> A small ritual — returning the badge, a farewell note to the people who mattered — gives the loss an edge the mind can hold.</li>
+      <li><strong>Escalate to professional support</strong> if sleep, mood, or functioning stay impaired for weeks. That is a health decision, not a verdict on your resilience.</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="costs" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="07">
+      <h2><span class="h-num">7.</span> What toxicity costs — and who pays</h2>
+      <button class="sec-anchor" type="button" data-anchor="costs" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>The individual pays first, in health and career time; the organization pays next, in turnover it rarely prices correctly. Verified figures, as of 18 December 2026:</p>
+    <ul>
+      <li><strong>WHO:</strong> an estimated 16% of working-age adults had a mental disorder in 2023; depression and anxiety cost the global economy about 12 billion working days and US$ 1 trillion in lost productivity every year.</li>
+      <li><strong>Gallup (2019):</strong> replacing an individual employee costs roughly one-half to two times their annual salary — a conservative estimate — and U.S. voluntary turnover costs about USD 1 trillion a year. Crucially for the quote’s “unnecessarily”: 52% of exiting employees said their manager or organization could have done something to prevent their leaving, and 51% said no leader had spoken with them about their satisfaction or future in the three months before they left.</li>
+      <li><strong>APA, Work in America 2024:</strong> 15% of U.S. workers described their workplace as somewhat or very toxic. Workers with higher psychological safety were ten times less likely to do so (3% versus 30%). Stress tracks the same gradient: 43% of workers typically feel tense or stressed during the workday, rising to 61% among those with lower psychological safety. And 39% worried that disclosing a mental health condition to their employer would hurt them at work.</li>
+    </ul>
+    <h3>Worked example: one departure, priced</h3>
+    <p>A simple build-up for a single replacement, in the spirit of Gallup’s range. For an annual salary \(S\), the replacement cost is</p>
+    \[ C_{\text{replace}} \;=\; C_{\text{exit}} + C_{\text{hire}} + C_{\text{onboard}} + C_{\text{ramp}} \]
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Illustrative replacement cost for one departure (USD)" aria-label="Illustrative replacement cost for one departure (USD)">
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">Basis (illustrative)</th><th scope="col">Amount (USD)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Separation and administration</th><td>HR processing, final-pay administration, exit interview</td><td class="num">3,000</td></tr>
+            <tr><th scope="row">Recruiting and selection</th><td>Advertising, agency share, interview time</td><td class="num">6,000</td></tr>
+            <tr><th scope="row">Onboarding and training</th><td>Training, equipment setup, buddy time</td><td class="num">9,000</td></tr>
+            <tr><th scope="row">Lost productivity during ramp-up</th><td>Output gap until the replacement reaches full performance</td><td class="num">24,000</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total replacement cost</th><td>Sum of the four components</td><td class="num">42,000</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Illustrative, exact whole USD. Salary base USD 60,000 (memo). Total = 3,000 + 6,000 + 9,000 + 24,000 = 42,000 = 0.70 × salary, inside Gallup’s 0.5–2× range.</p>
+    <p>For the memo salary of USD 60,000, the ratio is \( C_{\text{replace}} / S = 42{,}000 / 60{,}000 = 0.70 \) — comfortably inside Gallup’s \(0.5\,S\) to \(2\,S\) band. Multiply by the number of people a toxic unit drives out each year and the “few people” become a line item. And the spreadsheet still understates it: Gallup notes the costs that never register directly — lost innovators and problem-solvers, broken team morale, damaged customer relationships, and a weakened employer brand. The annoyance in the quote is economically literate: the loss really was unnecessary.</p>
+  </section>
+
+  <section class="doc-section" id="decision" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="08">
+      <h2><span class="h-num">8.</span> Stay, fix, or leave: a decision framework</h2>
+      <button class="sec-anchor" type="button" data-anchor="decision" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>Leaving is one option on a ladder, not the only one. Climb in order, and skip straight to the top only for red lines:</p>
+    <ol>
+      <li><strong>Fix locally.</strong> Name the specific behavior to the specific person, once, calmly, with an example and a request. Watch the response — it is data about the culture.</li>
+      <li><strong>Escalate with evidence.</strong> Bring your timeline to a manager, skip-level, or HR. Ask for a concrete change with a date. A second failure is stronger data than the first.</li>
+      <li><strong>Transfer.</strong> If the organization is sound but the unit is not, an internal move can keep the good job and drop the bad culture.</li>
+      <li><strong>Exit.</strong> When the pattern survives escalation, or leadership is the source, the environment is telling you it will not change on your timeline.</li>
+    </ol>
+    <h3>Worked example: a weighted decision matrix</h3>
+    <p>Score each option 0–10 per criterion; weight the criteria to sum to 100; points are \( p_i = w_i \cdot s_i / 10 \). The “leave” column assumes a concrete alternative offer, not a fantasy. All figures are illustrative.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Illustrative stay-versus-leave weighted decision matrix" aria-label="Illustrative stay-versus-leave weighted decision matrix">
+          <thead>
+            <tr><th scope="col">Criterion</th><th scope="col">Weight (%)</th><th scope="col">Stay score (0–10)</th><th scope="col">Leave score (0–10)</th><th scope="col">Stay points</th><th scope="col">Leave points</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Health and safety</th><td class="num">30</td><td class="num">2</td><td class="num">8</td><td class="num">6.0</td><td class="num">24.0</td></tr>
+            <tr><th scope="row">Growth and learning</th><td class="num">20</td><td class="num">4</td><td class="num">7</td><td class="num">8.0</td><td class="num">14.0</td></tr>
+            <tr><th scope="row">Finances and runway</th><td class="num">20</td><td class="num">8</td><td class="num">7</td><td class="num">16.0</td><td class="num">14.0</td></tr>
+            <tr><th scope="row">People and support</th><td class="num">15</td><td class="num">3</td><td class="num">6</td><td class="num">4.5</td><td class="num">9.0</td></tr>
+            <tr><th scope="row">Values and meaning</th><td class="num">15</td><td class="num">3</td><td class="num">8</td><td class="num">4.5</td><td class="num">12.0</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td class="num">100</td><td class="num">—</td><td class="num">—</td><td class="num">39.0</td><td class="num">73.0</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Illustrative. Points = weight × score ÷ 10, one decimal, exact. Weights sum to 100; column totals are 39.0 and 73.0. Red lines override any score.</p>
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>The matrix informs; it does not decide.</strong> Its value is forcing trade-offs into the open — here, staying wins only on finances, while health and values collapse. Re-score after any real change (a transfer, a new manager). And no score outranks a red line: safety and legality are gates, not weights.</p>
+    </div>
+    <p>Finally, check the runway before the resignation: months of essential expenses covered, dependents and visas considered, health coverage continuity, and at least a plausible next step. Courage is easier to sustain with a buffer behind it.</p>
+  </section>
+
+  <section class="doc-section" id="exit" style="--sec-acc:var(--acc-plum)">
+    <header class="sec-head" data-ghost="09">
+      <h2><span class="h-num">9.</span> Leaving well: the exit workflow</h2>
+      <button class="sec-anchor" type="button" data-anchor="exit" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>A clean exit protects three assets: your reputation, your references, and your recovery. The sequence below is typical; adapt it to your contract, jurisdiction, and safety.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Exit workflow: phases, actions, and records" aria-label="Exit workflow: phases, actions, and records">
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Timing (typical)</th><th scope="col">Key actions</th><th scope="col">Records to keep</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Decide and prepare</th><td>Weeks −8 to −4</td><td>Confirm the pattern; run the matrix; build financial runway; line up options quietly</td><td>Personal incident timeline; contract; payslips</td></tr>
+            <tr><th scope="row">Quiet preparation</th><td>Weeks −4 to −1</td><td>Update CV and portfolio; refresh references; interview; secure personal copies of your own non-confidential records</td><td>Offer in writing; reference contacts</td></tr>
+            <tr><th scope="row">Resignation</th><td>Day 0</td><td>Tell your manager first; hand in a short, neutral letter; agree the last day per contract</td><td>Copy of the letter and its acknowledgment</td></tr>
+            <tr><th scope="row">Notice period</th><td>Per contract</td><td>Professional handover; document your work; decline counter-attacks and gossip; keep boundaries</td><td>Handover notes; agreed responsibilities</td></tr>
+            <tr><th scope="row">Last week</th><td>Final days</td><td>Return equipment; confirm final pay, benefits end-dates, and references; say clean goodbyes</td><td>Final payslip; reference agreements; personal contacts</td></tr>
+            <tr><th scope="row">After the exit</th><td>Weeks 1+</td><td>Rest first; debrief lessons; watch for rumination; start the recovery plan (Section 11)</td><td>Your two lists and two stories (Section 6)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Typical sequence; adapt to contract, jurisdiction, and safety.</p>
+    <h3>Details that matter</h3>
+    <ul>
+      <li><strong>The letter is a receipt, not an essay.</strong> “I am resigning from my position as [role], effective [date]. Thank you for the opportunity. I will support a smooth handover.” Grievances belong in a separate, factual channel if you choose to raise them — never in the resignation letter.</li>
+      <li><strong>References are cultivated, not requested at the door.</strong> Identify two or three people who saw your work at its best, ask while you are still in daily contact, and agree what they will say.</li>
+      <li><strong>The exit interview is optional candor.</strong> If you speak, be factual and specific, describe behavior and impact rather than character, and calibrate to how safe the channel really is. You owe honesty to the record, not a performance of forgiveness.</li>
+      <li><strong>Counter-offers:</strong> judge them against the pattern, not the number. If the source of toxicity is unchanged, a raise is rent paid on the same problem.</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="protect" style="--sec-acc:var(--acc-amber)">
+    <header class="sec-head" data-ghost="10">
+      <h2><span class="h-num">10.</span> Protecting yourself: records, rights, and help</h2>
+      <button class="sec-anchor" type="button" data-anchor="protect" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>General information, not legal advice.</strong> Employment law varies by country and even by region, and it changes. Everything below is a map of concepts to discuss with your local labor authority, union, or a qualified adviser. Stated as of 18 December 2026 — re-verify before relying on any of it.</p>
+    </div>
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Psychosocial risk is an occupational health matter.</strong> The WHO’s <em>Guidelines on mental health at work</em> (28 September 2022), with the accompanying WHO/ILO policy brief, recommend organizational interventions that assess and modify working conditions, manager training, reasonable accommodations, and return-to-work programs. Harmful culture is increasingly treated as a hazard employers must manage — not a personality clash employees must absorb.</p>
+    </div>
+    <h3>Concepts to ask about in your jurisdiction</h3>
+    <ul>
+      <li><strong>Constructive dismissal</strong> — in some systems, resigning because the employer’s conduct made continued work intolerable can carry legal consequences for the employer. The thresholds and deadlines are strict; get advice <em>before</em> resigning if you may rely on this.</li>
+      <li><strong>Harassment and discrimination protections</strong> — defined categories, complaint procedures, and anti-retaliation rules.</li>
+      <li><strong>Whistleblower protection</strong> — for reporting illegal conduct through defined channels.</li>
+      <li><strong>Notice, final pay, and accrued leave</strong> — what you owe and what you are owed.</li>
+      <li><strong>Settlement and non-disparagement clauses</strong> — understand every clause before signing anything at exit; take independent advice.</li>
+    </ul>
+    <h3>Documentation discipline</h3>
+    <ul>
+      <li>Keep a contemporaneous log: date, place, who, what was said or done, witnesses, impact. Facts, not adjectives.</li>
+      <li>Preserve your own non-confidential records — contract, payslips, reviews, your log — in personal storage, within the law and your contract.</li>
+      <li><strong>Never take confidential company data.</strong> It can convert you from complainant to defendant and undermine an otherwise strong position.</li>
+      <li>Use formal channels in writing where possible; note ticket numbers and responses.</li>
+      <li>If you feel unsafe, prioritize safety over process: leave the situation first, document and report from safety.</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="recovery" style="--sec-acc:var(--acc-emerald)">
+    <header class="sec-head" data-ghost="11">
+      <h2><span class="h-num">11.</span> Recovery: the first months after leaving</h2>
+      <button class="sec-anchor" type="button" data-anchor="recovery" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>Recovery from a toxic workplace is real work with a rough shape. The phases below are typical, not a schedule; people move through them at different speeds, and waves of old feeling are normal, not relapse.</p>
+    <h3>Phase 1 — Stand down (first weeks)</h3>
+    <p>The nervous system does not know the threat is gone until it is told, repeatedly, by safe days. Prioritize sleep, movement, daylight, and unstructured time. Postpone big decisions where possible. Expect flatness before joy — depletion lifts before motivation returns.</p>
+    <h3>Phase 2 — Rewrite the story (weeks two to six, roughly)</h3>
+    <p>Build the account from Section 6: the factual timeline and the lesson narrative. The target sentence is precise: <em>the culture failed, and I responded</em> — not “I failed to cope,” and not “all work is like this.” Reconnect with people who knew you before the job; they hold evidence about who you are that the toxic environment distorted.</p>
+    <h3>Phase 3 — Calibrate trust (months two to three and onward)</h3>
+    <p>In the next team, hypervigilance will over-read ordinary events: a terse message becomes a threat, a closed door becomes a conspiracy. Test interpretations against evidence before reacting. Give new colleagues provisional trust in small increments, and let consistent behavior earn more. Watch for the opposite failure too — ignoring early red flags because you promised yourself this time would be different.</p>
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+      <p><strong>Recovery is not forgetting; it is updating.</strong> The goal is not to erase what happened but to file it correctly: a specific environment, specific people, specific choices — from which you extracted specific standards. Keep the standards; retire the fear.</p>
+    </div>
+    <p>If symptoms persist — broken sleep, intrusive replay, dread, low mood for weeks — seek professional support. The WHO’s work recommendations include individual interventions and supported return to work precisely because this kind of harm is occupational, treatable, and common. Using help is maintenance, not weakness.</p>
+  </section>
+
+  <section class="doc-section" id="screening" style="--sec-acc:var(--acc-red)">
+    <header class="sec-head" data-ghost="12">
+      <h2><span class="h-num">12.</span> Screening the next job before you sign</h2>
+      <button class="sec-anchor" type="button" data-anchor="screening" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>After a toxic job, the highest-leverage habit is interviewing the employer as hard as it interviews you. Culture leaks into the hiring process — the process <em>is</em> a sample of the culture.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Interview red flags and probing questions" aria-label="Interview red flags and probing questions">
+          <thead>
+            <tr><th scope="col">Signal in hiring</th><th scope="col">What it can mean</th><th scope="col">Question to ask</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">“We’re a family here”</th><td>Blurred boundaries; guilt-based overtime</td><td>What does a typical evening or weekend look like for this team?</td></tr>
+            <tr><th scope="row">The role has churned</th><td>Unresolved conflict or a bad manager</td><td>Why is this role open, and what happened to the last person?</td></tr>
+            <tr><th scope="row">Interviewer badmouths staff</th><td>Blame culture; contempt is normalized</td><td>How does the team handle mistakes? Can you give a recent example?</td></tr>
+            <tr><th scope="row">Vague answers about conflict</th><td>Low psychological safety; issues go underground</td><td>Tell me about the last disagreement on the team and how it was resolved.</td></tr>
+            <tr><th scope="row">Always-on messaging norms</th><td>Exploitation dressed as commitment</td><td>What are the expectations for replies outside work hours?</td></tr>
+            <tr><th scope="row">Pressure to decide immediately</th><td>Control tactics; they fear your scrutiny</td><td>Can I have the offer in writing and a few days to decide?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Signals, not proof. Verify patterns with follow-up questions and backchannel references.</p>
+    <ul>
+      <li><strong>Backchannel the team.</strong> Ask to speak with a future peer, not only managers; where possible, reach someone who left and ask why.</li>
+      <li><strong>Watch behavior, not slogans.</strong> How interviewers treat each other, whether they listen, whether questions are welcomed — that is your preview.</li>
+      <li><strong>Use probation both ways.</strong> Define your own 90-day check: is feedback safe, are agreements kept, does reality match the interview? Decide in advance what would make you leave early rather than normalize again.</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="managers" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="13">
+      <h2><span class="h-num">13.</span> If you lead: keeping culture from turning</h2>
+      <button class="sec-anchor" type="button" data-anchor="managers" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>The quote is also a management indictment: a few people ruined the job <em>and leadership let them</em>. The U.S. Surgeon General’s 2022 <em>Framework for Workplace Mental Health and Well-Being</em> puts <strong>Protection from Harm</strong> first among its Five Essentials — physical and psychological safety, adequate rest, and normalized mental-health support — followed by Connection and Community, Work-Life Harmony, Mattering at Work, and Opportunity for Growth. Read it as a checklist of what the people in the photograph’s quote were missing.</p>
+    <h3>Build psychological safety deliberately</h3>
+    <p>Edmondson’s research program shows safety is built through observable leader behavior: frame work as learning, invite dissent, respond productively to bad news, and make it visibly safe to admit mistakes. The APA 2024 gradient — 3% versus 30% calling the workplace toxic depending on psychological safety — is the payoff of those behaviors.</p>
+    <h3>Act on bad apples — in order</h3>
+    <ol>
+      <li><strong>Coach:</strong> name the behavior, its impact, and the required change, with a date.</li>
+      <li><strong>Constrain:</strong> limit the blast radius — scope, interfaces, authority — while the change is tested.</li>
+      <li><strong>Remove:</strong> if the pattern persists, exit the person. Protecting a high performer who poisons the team is a decision to lose everyone else slowly.</li>
+    </ol>
+    <h3>Measure what the spreadsheet misses</h3>
+    <ul>
+      <li>Voluntary turnover and <em>regretted</em> loss, by team — toxicity is local before it is global.</li>
+      <li>Exit-interview themes, coded and reviewed quarterly, not filed.</li>
+      <li>Short pulse items on safety: “I can raise a concern without fear,” “Mistakes are treated as learning.”</li>
+      <li>Sickness absence and internal-transfer requests as early-warning signals.</li>
+      <li>The Gallup conversation test: has every person heard from a leader about their satisfaction and future this quarter?</li>
+    </ul>
+    <p>The operating principle is uncomfortable and simple: <strong>culture is shaped less by what leaders celebrate than by what they tolerate.</strong> Every unaddressed put-down is a policy announcement.</p>
+  </section>
+
+  <section class="doc-section" id="myths" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="14">
+      <h2><span class="h-num">14.</span> Myths that keep people stuck</h2>
+      <button class="sec-anchor" type="button" data-anchor="myths" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Myths about toxic workplaces versus practice" aria-label="Myths about toxic workplaces versus practice">
+          <thead>
+            <tr><th scope="col">Myth</th><th scope="col">What evidence and practice show</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">“Toxic just means demanding”</th><td>High standards with support build people. Toxicity is sustained harm — fear, humiliation, exploitation — listed by WHO among psychosocial risks, not among job demands.</td></tr>
+            <tr><th scope="row">“Only weak people suffer”</th><td>APA 2024: 15% of workers report toxic workplaces; exposure is structural. Workers with a cognitive, emotional, learning, or mental disability reported toxic environments at 24% versus 14% — harm follows exposure, not character.</td></tr>
+            <tr><th scope="row">“One bad person can be ignored”</th><td>Felps and colleagues: one persistent negative member shifts trust, mood, and coordination across the whole team. Unchecked, the barrel spoils.</td></tr>
+            <tr><th scope="row">“You must fix it before you may leave”</th><td>Repair is the organization’s duty — WHO recommends organizational interventions led by employers. Leaving a harmful setting is a legitimate option, not desertion.</td></tr>
+            <tr><th scope="row">“Time heals automatically”</th><td>Recovery is active: rest, narrative work, calibrated trust. Persistent symptoms warrant professional help; WHO recommends individual support and structured return to work.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">Synthesis of the sources in Section 15; no new statistics.</p>
+  </section>
+
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-plum)">
+    <header class="sec-head" data-ghost="15">
+      <h2><span class="h-num">15.</span> References</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" target="_blank" rel="noopener noreferrer"><span class="ref-title">World Health Organization — Mental health at work (fact sheet)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">who.int</span>
+        <p>Psychosocial risk list (including cultures that enable negative behaviors); 16% of working-age adults with a mental disorder in 2023; 12 billion working days and US$ 1 trillion lost annually to depression and anxiety.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.who.int/publications/i/item/9789240053052" target="_blank" rel="noopener noreferrer"><span class="ref-title">World Health Organization — Guidelines on mental health at work (28 September 2022)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">who.int</span>
+        <p>Evidence-based recommendations: organizational interventions, manager and worker training, individual interventions, return to work, gaining employment. Accompanied by the WHO/ILO policy brief <em>Mental health at work</em>.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener noreferrer"><span class="ref-title">World Health Organization — Burn-out an “occupational phenomenon”: International Classification of Diseases (28 May 2019)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">who.int</span>
+        <p>ICD-11 definition of burnout: chronic, unmanaged workplace stress; exhaustion, mental distance or cynicism, reduced professional efficacy; explicitly not a medical condition.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.hhs.gov/surgeongeneral/priorities/workplace-well-being/index.html" target="_blank" rel="noopener noreferrer"><span class="ref-title">U.S. Surgeon General — Framework for Workplace Mental Health and Well-Being (2022)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">hhs.gov</span>
+        <p>Five Essentials: Protection from Harm; Connection and Community; Work-Life Harmony; Mattering at Work; Opportunity for Growth. Foundation for Section 13.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.apa.org/pubs/reports/work-in-america/2024" target="_blank" rel="noopener noreferrer"><span class="ref-title">American Psychological Association — Work in America 2024: U.S. workers adjust to the changing nature of employment (June 2024)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">apa.org</span>
+        <p>Harris Poll of 2,027 employed adults (March–April 2024): 15% report toxic workplaces; 3% vs 30% by psychological safety; 43% vs 61% daily stress; 39% fear disclosing mental health conditions; disability exposure gap (24% vs 14%).</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx" target="_blank" rel="noopener noreferrer"><span class="ref-title">Gallup — This Fixable Problem Costs U.S. Businesses $1 Trillion (Shane McFeely and Ben Wigert, 13 March 2019)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">gallup.com</span>
+        <p>Replacement cost of one-half to two times annual salary; USD 1 trillion annual U.S. voluntary turnover cost; 52% of exits preventable; 51% had no leader conversation in the prior three months.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://doi.org/10.1016/S0191-3085(06)27005-9" target="_blank" rel="noopener noreferrer"><span class="ref-title">Felps, W., Mitchell, T. R., and Byington, E. — How, When, and Why Bad Apples Spoil the Barrel: Negative Group Members and Dysfunctional Groups (2006)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">doi.org</span>
+        <p>Research in Organizational Behavior, vol. 27, pp. 175–222. Three negative-member behaviors (effort withholding, negative affect, norm violation), defensive reactions, and group-level spillover. Source of Section 4.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://amycedmondson.com/psychological-safety/" target="_blank" rel="noopener noreferrer"><span class="ref-title">Amy C. Edmondson — Psychological Safety (concept hub; The Fearless Organization)</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">amycedmondson.com</span>
+        <p>Concept overview, courses, and the book <em>The Fearless Organization</em>; the research originates in Edmondson (1999), “Psychological Safety and Learning Behavior in Work Teams,” Administrative Science Quarterly.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Your controlling documents — employment contract, company policies, and local labor law</span>
+        <p>No stable URL exists for these; they govern notice, pay, reporting channels, and remedies in your specific case. Consult your labor authority, union, or a qualified adviser, and re-verify before acting.</p>
+      </li>
+    </ol>
+    <p class="table-note">Sources verified reachable as of 18 December 2026; re-verify figures and legal concepts before relying on them. Worked numbers in Sections 7 and 8 are illustrative computations, not empirical data. The image quote is anonymous as credited; no verified author or location was found.</p>
+  </section>
+
+  <section class="closing-panel" id="summary" aria-label="Summary">
+    <h2>Summary</h2>
+    <p>The strange feeling in the photograph is coherent: relief reports that a real threat is gone; annoyance reports that a valued, good thing was destroyed preventably. Research backs both halves — toxicity is a pattern of tolerated harm, a few persistent negative people can degrade an entire team, the health and turnover costs are enormous, and most regrettable exits could have been prevented by someone with authority. If you are inside such a place: name the pattern, try the ladder, price the options, protect your records and rights, and leave cleanly when the environment proves it will not change. After you leave: stand down, grieve the job that could have been, rewrite the story accurately, and calibrate trust in the next one — with sharper screening and firmer standards. And if you lead: the culture is your responsibility, measured most honestly by what you refuse to tolerate.</p>
+    <p class="principle">A good job deserves a good culture — and you are allowed to leave the culture without abandoning the career.</p>
+  </section>
+
+  <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>Reference guide · Leaving a Toxic Workplace · Compiled 18 December 2026 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
