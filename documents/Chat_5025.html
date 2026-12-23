@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PPh 21 in December: The Annual Reconciliation — Reference Guide</title>
-<meta name="description" content="An English reference guide to Indonesia's PPh Pasal 21 December reconciliation under PP 58/2023 and PMK 168/2023, including net income and tax credits from a previous employer, with three recomputed worked examples.">
+<title>PPh 21 in December: Annual Reconciliation &amp; Payroll Control Review</title>
+<meta name="description" content="An English reference guide to Indonesia's PPh Pasal 21 December reconciliation under PP 58/2023 and PMK 168/2023, including net income and tax credits from a previous employer, with three recomputed worked examples and a 2026 payroll workbook review.">
 <link rel="stylesheet" href="assets/style_chat.css">
 <style>
-/* Page-scoped containment & defensive workarounds (shared assets left unmodified). */
+/* Page-scoped workarounds only. Shared assets (assets/style_chat.css, assets/script_chat.js) are reused unmodified. */
+/* S11.1 / A7: root clip with hidden fallback for engines without overflow-x:clip. */
 html{overflow-x:hidden;overflow-x:clip}
-body{overflow-x:clip}
-.math-display{max-width:var(--measure)}
-/* A8: decorative watermark escapes the viewport below ~980px; hide across the whole interval. */
+/* A8: watermark right:-30px on the 920px column escapes the viewport below ~998px;
+   the shared sheet hides it only at <=900px, so hide across the whole escape interval. */
 @media (max-width:1000px){.hero-watermark{display:none!important}}
-/* A4: if the shared stylesheet hides JS controls under @media all, restore them on screen. */
+/* A4: the shared stylesheet carries the benchmark's no-JS hiding rules under @media all;
+   restore the JS controls on screen. The no-JS rules live in the <noscript> block below. */
 @media screen{
 .hero-actions{display:flex!important}
 .tv-search-wrap{display:flex!important}
@@ -26,7 +27,7 @@ body{overflow-x:clip}
 </head>
 <body>
 <span id="top" class="anchor-point"></span>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol></svg>
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -46,20 +47,20 @@ body{overflow-x:clip}
 <div class="toc-scroll-wrap" id="daftar-isi">
 <div class="toc-fade left" aria-hidden="true"></div>
 <nav id="tocBar" aria-label="Table of contents"><ul>
-<li style="--i:1"><a class="toc-link" href="#two-phase"><span class="toc-num">1</span>TER vs December</a></li>
-<li style="--i:2"><a class="toc-link" href="#components"><span class="toc-num">2</span>Components</a></li>
-<li style="--i:3"><a class="toc-link" href="#formula"><span class="toc-num">3</span>The formula</a></li>
-<li style="--i:4"><a class="toc-link" href="#example-1"><span class="toc-num">4</span>Example 1</a></li>
-<li style="--i:5"><a class="toc-link" href="#example-2"><span class="toc-num">5</span>Example 2 · job change</a></li>
-<li style="--i:6"><a class="toc-link" href="#example-3"><span class="toc-num">6</span>Example 3 · no merge</a></li>
-<li style="--i:7"><a class="toc-link" href="#bpa1"><span class="toc-num">7</span>Reading BPA1</a></li>
-<li style="--i:8"><a class="toc-link" href="#coretax"><span class="toc-num">8</span>Coretax workflow</a></li>
-<li style="--i:9"><a class="toc-link" href="#annualized"><span class="toc-num">9</span>Actual vs annualized</a></li>
-<li style="--i:10"><a class="toc-link" href="#mistakes"><span class="toc-num">10</span>Common mistakes</a></li>
-<li style="--i:11"><a class="toc-link" href="#last-period"><span class="toc-num">11</span>Last tax period</a></li>
-<li style="--i:12"><a class="toc-link" href="#formulas"><span class="toc-num">12</span>Formula sheet</a></li>
-<li style="--i:13"><a class="toc-link" href="#regulations"><span class="toc-num">13</span>Regulations</a></li>
-<li style="--i:14"><a class="toc-link" href="#references"><span class="toc-num">14</span>References</a></li>
+<li style="--i:0"><a class="toc-link" href="#workbook-review"><span class="toc-num">1</span>Workbook review</a></li>
+<li style="--i:1"><a class="toc-link" href="#two-phase"><span class="toc-num">2</span>TER vs December</a></li>
+<li style="--i:2"><a class="toc-link" href="#components"><span class="toc-num">3</span>Components</a></li>
+<li style="--i:3"><a class="toc-link" href="#formula"><span class="toc-num">4</span>The formula</a></li>
+<li style="--i:4"><a class="toc-link" href="#example-1"><span class="toc-num">5</span>Example 1</a></li>
+<li style="--i:5"><a class="toc-link" href="#example-2"><span class="toc-num">6</span>Example 2 · job change</a></li>
+<li style="--i:6"><a class="toc-link" href="#example-3"><span class="toc-num">7</span>Example 3 · no merge</a></li>
+<li style="--i:7"><a class="toc-link" href="#bpa1"><span class="toc-num">8</span>Reading BPA1</a></li>
+<li style="--i:8"><a class="toc-link" href="#coretax"><span class="toc-num">9</span>Coretax workflow</a></li>
+<li style="--i:9"><a class="toc-link" href="#annualized"><span class="toc-num">10</span>Actual vs annualized</a></li>
+<li style="--i:10"><a class="toc-link" href="#mistakes"><span class="toc-num">11</span>Common mistakes</a></li>
+<li style="--i:11"><a class="toc-link" href="#last-period"><span class="toc-num">12</span>Last tax period</a></li>
+<li style="--i:12"><a class="toc-link" href="#formulas"><span class="toc-num">13</span>Formula sheet</a></li>
+<li style="--i:13"><a class="toc-link" href="#regulations"><span class="toc-num">14</span>Regulations</a></li>
 </ul></nav>
 <div class="toc-fade right" aria-hidden="true"></div>
 </div>
@@ -75,8 +76,8 @@ body{overflow-x:clip}
 <ul class="meta-badges">
 <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 21 December 2026</li>
 <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: complete 13-part source guide, in order</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>14 sections · 20 tables</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: workbook review + 13-part source guide</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>14 sections · 24 tables</li>
 </ul>
 <div class="hero-actions">
 <button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
@@ -84,17 +85,158 @@ body{overflow-x:clip}
 </div>
 <div class="hero-quicklinks">
 <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
-<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>References</a>
 </div>
 <div class="tenun-band" aria-hidden="true"></div>
 </section>
 <noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p>JavaScript is disabled. All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
-<section class="doc-section" id="two-phase" style="--sec-acc:#1D4ED8">
+<section class="doc-section" id="workbook-review" style="--sec-acc:#1D4ED8">
 <div class="sec-head" data-ghost="01">
-<h2><span class="h-num">1.</span> The Two-Phase System: TER Months vs the December Reconciliation</h2>
+<h2><span class="h-num">1.</span> 2026 Workbook Review: Payroll &amp; Tax Reconciliation</h2>
+<button class="sec-anchor" type="button" data-anchor="workbook-review" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+</div>
+<p>This review summarizes the uploaded workbook <strong>Salaries YJKN 2026 MP Terakhir AK 202612.xlsm</strong>. It is an aggregate review of saved calculation results and deliberately excludes employee-level personal and tax identifiers.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope note.</strong> The workbook's Tax_Calculation sheet contains 96 employee records for the 2026 final tax period. All 96 are marked “No” for the previous-employer flag and “No” for Gross Up in that sheet. The job-change examples later in this guide are therefore general reference scenarios, not cases identified in this workbook snapshot.</p></div>
+<h3>Coverage and flags</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Workbook snapshot — employment coverage and flags" aria-label="Workbook snapshot — employment coverage and flags">
+<thead><tr>
+<th scope="col">Metric</th>
+<th scope="col">Value</th>
+<th scope="col">Basis</th>
+</tr></thead><tbody>
+<tr>
+<td>Employees calculated</td>
+<td class="num">96</td>
+<td>Tax_Calculation records</td>
+</tr>
+<tr>
+<td>Full-year employment</td>
+<td class="num">50</td>
+<td>12-month employment period</td>
+</tr>
+<tr>
+<td>Partial-year employment</td>
+<td class="num">46</td>
+<td>Employment started after January</td>
+</tr>
+<tr>
+<td>Previous employer flagged</td>
+<td class="num">0</td>
+<td>Prior BPA1 reference recorded</td>
+</tr>
+</tbody></table></div>
+</div>
+<h3>Aggregate tax position</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Workbook aggregate tax position (Tax_Calculation totals)" aria-label="Workbook aggregate tax position (Tax_Calculation totals)">
+<thead><tr>
+<th scope="col">Tax calculation line</th>
+<th scope="col">Workbook total</th>
+</tr></thead><tbody>
+<tr>
+<td>Penghasilan Bruto</td>
+<td class="num">Rp 25.639.104.864</td>
+</tr>
+<tr>
+<td>Penghasilan Neto</td>
+<td class="num">Rp 24.700.829.562</td>
+</tr>
+<tr>
+<td>PPh 21 terutang setahun</td>
+<td class="num">Rp 3.786.284.550</td>
+</tr>
+<tr>
+<td>PPh Pasal 21 yang sudah disetor</td>
+<td class="num">Rp 3.179.301.669</td>
+</tr>
+<tr>
+<td><strong>PPh 21 masa terakhir</strong></td>
+<td class="num"><strong>Rp 606.982.881</strong></td>
+</tr>
+</tbody></table></div>
+</div>
+<p class="table-note">Source: Tax_Calculation totals in row 2, columns AA, AB, AC, AE and AF. Values are displayed to the nearest rupiah; the workbook retains decimal precision.</p>
+<h3>Control checks and employee-level direction</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Workbook control checks and final-period direction" aria-label="Workbook control checks and final-period direction">
+<thead><tr>
+<th scope="col">Check</th>
+<th scope="col">Result</th>
+<th scope="col">Basis</th>
+</tr></thead><tbody>
+<tr>
+<td>Payroll vs BPMP gross difference</td>
+<td class="num">Rp 0</td>
+<td>Payroll_Checked aggregate check</td>
+</tr>
+<tr>
+<td>BPA1 check differences</td>
+<td class="num">Rp 0</td>
+<td>Displayed BPA1_Checked control cells</td>
+</tr>
+<tr>
+<td>Positive final-period amounts</td>
+<td class="num">60</td>
+<td>Records with positive AF value</td>
+</tr>
+<tr>
+<td>Negative final-period amounts</td>
+<td class="num">36</td>
+<td>Records with negative AF value</td>
+</tr>
+</tbody></table></div>
+</div>
+<p>The 96 employee-level final-period values comprise 60 positive and 36 negative amounts. A positive amount generally indicates further withholding; a negative amount generally indicates an over-withholding/refund position. The workbook's aggregate AF total is positive, Rp 606.982.881.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Review before filing.</strong> Zero reconciliation differences show that the compared totals agree; they do not independently prove that every tax classification, deduction, PTKP status, taxable benefit, or regulatory treatment is correct. Validate source payroll inputs, employee status and effective dates, deductible contributions, tax objects, and final BPA1 output before submission.</p></div>
+<h3>Workbook architecture: what each layer does</h3>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Workbook architecture — what each layer does" aria-label="Workbook architecture — what each layer does">
+<thead><tr>
+<th scope="col">Workbook sheet / layer</th>
+<th scope="col">Role in the process</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Payroll_1_to_11 / Payroll_12</strong></td>
+<td>Monthly payroll inputs and the December payroll dataset, including salary, allowances, benefits, contributions and tax-related components.</td>
+</tr>
+<tr>
+<td><strong>BPMP_1_to_11 / BPMP_Pembetulan</strong></td>
+<td>Monthly withholding data and correction inputs feeding the annual calculation.</td>
+</tr>
+<tr>
+<td><strong>Staff / Staff_Review</strong></td>
+<td>Employee master data, start dates, PTKP status and review inputs.</td>
+</tr>
+<tr>
+<td><strong>Tax_Calculation</strong></td>
+<td>Aggregates annual payroll components, computes net income and annual PPh 21, and derives the final-period balance.</td>
+</tr>
+<tr>
+<td><strong>BPA1_Temp / BPA1_Checked</strong></td>
+<td>Prepares BPA1 data and compares selected aggregate values against the calculation output.</td>
+</tr>
+<tr>
+<td><strong>Payroll_Checked</strong></td>
+<td>Checks gross income totals between BPMP and payroll sheets.</td>
+</tr>
+<tr>
+<td><strong>Calculator</strong></td>
+<td>Provides a separate calculation interface for testing an individual employee's tax inputs.</td>
+</tr>
+</tbody></table></div>
+</div>
+<h3>How this connects to the guide</h3>
+<p>The workbook supplies the operational evidence behind the guide's core sequence: aggregate gross income, determine net income, deduct PTKP once, calculate annual tax using progressive rates, then reconcile amounts already withheld. The guide's previous-employer examples explain a separate branch of the process; the uploaded workbook currently shows no previous-employer flag among its 96 Tax_Calculation records.</p>
+</section>
+<section class="doc-section" id="two-phase" style="--sec-acc:#0E7490">
+<div class="sec-head" data-ghost="02">
+<h2><span class="h-num">2.</span> The Two-Phase System: TER Months vs the December Reconciliation</h2>
 <button class="sec-anchor" type="button" data-anchor="two-phase" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>Indonesia's monthly employee income tax — <strong>PPh Pasal 21</strong> — is built on a two-phase design introduced by <strong>Government Regulation PP 58/2023</strong> and its implementing rule <strong>PMK 168/2023</strong>, effective 1 January 2024. For eleven months the employer withholds using a simple <em>Average Effective Rate</em> (Tarif Efektif Rata-Rata, <strong>TER</strong>) applied to gross monthly pay. In the final tax period — December, or the month an employee stops working — the employer recomputes the whole year's tax on annual net income using the progressive Article 17 rates, then subtracts what was already withheld. December is therefore not a twelfth TER month; it is a <strong>reconciliation</strong>.</p>
 <p>The central argument of the source guide is that most December errors come from treating the reconciliation as if it were an ordinary month, or — when someone changes jobs — from confusing the previous employer's <em>net income</em> with the previous employer's <em>tax already withheld</em>. The two numbers travel in different directions: net income is <strong>added</strong> to the new employer's net income; the old tax is <strong>subtracted</strong> from the annual tax due. Keeping those two flows apart is the thread that runs through every section below.</p>
 <div class="table-shell">
@@ -138,16 +280,14 @@ body{overflow-x:clip}
 </tbody></table></div>
 </div>
 <h3>How this guide is organized</h3>
-<p>The guide follows the source conversation's thirteen parts in their original order. Sections 1–3 establish the mechanism, the components, and the formula. Sections 4–6 are three worked examples of increasing difficulty: one employer all year; a mid-year job change with the old slip combined; and the same job change with the old slip <em>not</em> combined. Sections 7–9 cover the practical machinery — reading the old withholding slip, the Coretax workflow, and the distinction between actual and annualized income. Sections 10–12 consolidate the common mistakes, the meaning of the "last tax period," and a complete formula sheet. Section 13 maps the regulations, and the References list the verified primary sources. Each section closes with its implication for payroll teams, employees, and employers.</p>
+<p>The guide opens with a review of the uploaded 2026 payroll workbook (Section 1), then follows the source conversation's thirteen parts in their original order as Sections 2–14. Sections 2–4 establish the mechanism, the components, and the formula. Sections 5–7 are three worked examples of increasing difficulty: one employer all year; a mid-year job change with the old slip combined; and the same job change with the old slip <em>not</em> combined. Sections 8–10 cover the practical machinery — reading the old withholding slip, the Coretax workflow, and the distinction between actual and annualized income. Sections 11–13 consolidate the common mistakes, the meaning of the "last tax period," and a complete formula sheet. Section 14 maps the regulatory framework. Each section closes with its implication for payroll teams, employees, and employers.</p>
 <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Who this is for.</strong> Payroll and tax staff who run the December reconciliation, HR teams handling mid-year joiners and leavers, and employees who changed jobs and want to understand why their December slip — or their annual return — looks the way it does. Amounts are in rupiah using Indonesian thousands separators; all worked figures were independently recomputed for this guide.</p></div>
-
 </section>
-<section class="doc-section" id="components" style="--sec-acc:#0E7490">
-<div class="sec-head" data-ghost="02">
-<h2><span class="h-num">2.</span> The Building Blocks: Gross Income, Deductions, PTKP, and Rates</h2>
+<section class="doc-section" id="components" style="--sec-acc:#6D28D9">
+<div class="sec-head" data-ghost="03">
+<h2><span class="h-num">3.</span> The Building Blocks: Gross Income, Deductions, PTKP, and Rates</h2>
 <button class="sec-anchor" type="button" data-anchor="components" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>Before computing anything, four inputs must be assembled correctly: gross income, the deductions that turn it into net income, the non-taxable allowance (PTKP), and the rate schedule. The reasoning behind the caps matters as much as the numbers.</p>
 <h3>Gross income</h3>
 <p>For a permanent employee, gross income is everything that is a PPh 21 object from that employer: base salary; fixed and non-fixed allowances; tax allowances; overtime; the holiday allowance (THR); bonuses; tantiem; gratifications; employer-paid insurance premiums; and taxable benefits in kind (natura/kenikmatan). Counting only base salary understates the base and is one of the most common errors.</p>
@@ -276,14 +416,12 @@ body{overflow-x:clip}
 </div>
 <p>The rates are progressive: each slice of taxable income is taxed at its own rate, not the whole amount at the top rate. Taxable income (PKP) is rounded <strong>down</strong> to full thousands of rupiah before the rates are applied (PMK 168/2023, Article 8(4)).</p>
 <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Implication.</strong> A payroll system that stores only base salary, applies a flat Rp6.000.000 occupational cost regardless of months worked, or deducts PTKP twice for a joiner will produce a wrong December figure every time. These four inputs are the control points.</p></div>
-
 </section>
-<section class="doc-section" id="formula" style="--sec-acc:#6D28D9">
-<div class="sec-head" data-ghost="03">
-<h2><span class="h-num">3.</span> The Five-Step December Formula</h2>
+<section class="doc-section" id="formula" style="--sec-acc:#B45309">
+<div class="sec-head" data-ghost="04">
+<h2><span class="h-num">4.</span> The Five-Step December Formula</h2>
 <button class="sec-anchor" type="button" data-anchor="formula" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>For someone who stayed with one employer all year, the December computation is a five-step chain. Each step narrows the base until the progressive rates can be applied, and the final step converts an annual liability into a single December amount.</p>
 <ol>
 <li><strong>Annual gross.</strong> Sum every PPh 21 object received from the employer across the year.</li>
@@ -297,14 +435,12 @@ body{overflow-x:clip}
 <div class="math-display">\[ \boxed{\text{PPh 21}_{\text{December}}=\text{PPh 21}_{\text{annual}}-\text{PPh 21}_{\text{Jan–Nov}}} \]</div>
 <p>The result can be positive (additional tax to withhold in December) or negative (over-withholding to refund). The next three sections run this chain on real numbers, then extend it to the job-change case where a second employer enters the picture.</p>
 <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why TER is not an extra tax.</strong> TER is only a withholding convenience during the year. The annual liability is always the Article 17 computation; December simply settles the difference between that liability and the TER amounts already taken. Over a full year with one employer, the total tax is unchanged by the TER mechanism.</p></div>
-
 </section>
-<section class="doc-section" id="example-1" style="--sec-acc:#B45309">
-<div class="sec-head" data-ghost="04">
-<h2><span class="h-num">4.</span> Worked Example 1 — One Employer for the Full Year</h2>
+<section class="doc-section" id="example-1" style="--sec-acc:#047857">
+<div class="sec-head" data-ghost="05">
+<h2><span class="h-num">5.</span> Worked Example 1 — One Employer for the Full Year</h2>
 <button class="sec-anchor" type="button" data-anchor="example-1" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>The first example is the simplest case: Tuan A works at PT ABC from January to December 2026, single with no dependants (TK/0), earning Rp10.000.000 a month and paying Rp100.000 a month into a pension fund. There is no THR, bonus, or zakat. It isolates the five-step chain without the complications of a job change.</p>
 <div class="table-shell">
 <div class="table-container">
@@ -393,14 +529,12 @@ body{overflow-x:clip}
 </tbody></table></div>
 </div>
 <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Lesson.</strong> The December amount (Rp740.000) is larger than a normal TER month (Rp200.000) because TER under-withheld relative to the true annual liability. That is by design — TER smooths withholding during the year and December trues it up. The annual total, Rp2.940.000, is unchanged by the TER mechanism.</p></div>
-
 </section>
-<section class="doc-section" id="example-2" style="--sec-acc:#047857">
-<div class="sec-head" data-ghost="05">
-<h2><span class="h-num">5.</span> Worked Example 2 — Changing Employers Mid-Year</h2>
+<section class="doc-section" id="example-2" style="--sec-acc:#1D4ED8">
+<div class="sec-head" data-ghost="06">
+<h2><span class="h-num">6.</span> Worked Example 2 — Changing Employers Mid-Year</h2>
 <button class="sec-anchor" type="button" data-anchor="example-2" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>This is the heart of the guide. Tuan D worked at PT W from January to August 2026, then moved to PT AB from September to December. He is single with no dependants (TK/0) and a domestic tax resident throughout the year. PT W is the <em>old withholder</em>; PT AB is the <em>new withholder</em>. The example mirrors the official illustration in the appendix of PMK 168/2023 (Tuan D moving from PT W to PT AB on 1 September); every figure below was independently recomputed.</p>
 <h3>A. Net income at the old employer (PT W)</h3>
 <p>PT W pays Rp17.500.000 a month for eight months. The occupational cost is 5% × Rp140.000.000 = Rp7.000.000, but the ceiling for eight months is 8 × Rp500.000 = Rp4.000.000, so only Rp4.000.000 is deducted. Pension is Rp800.000.</p>
@@ -452,7 +586,7 @@ body{overflow-x:clip}
 </tr>
 <tr>
 <td><strong>Total (PKP Rp81.200.000)</strong></td>
-<td></td>
+<td><strong></strong></td>
 <td class="num"><strong>Rp6.180.000</strong></td>
 </tr>
 </tbody></table></div>
@@ -561,7 +695,7 @@ body{overflow-x:clip}
 <tr>
 <td><strong>Total</strong></td>
 <td class="num"><strong>Rp67.500.000</strong></td>
-<td></td>
+<td><strong></strong></td>
 <td class="num"><strong>Rp6.075.000</strong></td>
 </tr>
 </tbody></table></div>
@@ -617,14 +751,12 @@ body{overflow-x:clip}
 </tbody></table></div>
 </div>
 <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The classic error.</strong> Adding the old net income correctly but forgetting to subtract the old employer's tax — or subtracting the gross TER total (Rp9.800.000) instead of the recomputed slip amount (Rp6.180.000). Net income is added; the final-slip tax is subtracted. Two different numbers, two different directions.</p></div>
-
 </section>
-<section class="doc-section" id="example-3" style="--sec-acc:#1D4ED8">
-<div class="sec-head" data-ghost="06">
-<h2><span class="h-num">6.</span> Worked Example 3 — When the Old Slip Is Not Combined</h2>
+<section class="doc-section" id="example-3" style="--sec-acc:#0E7490">
+<div class="sec-head" data-ghost="07">
+<h2><span class="h-num">7.</span> Worked Example 3 — When the Old Slip Is Not Combined</h2>
 <button class="sec-anchor" type="button" data-anchor="example-3" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>The third example uses the same facts as Example 2 but assumes Tuan D does <strong>not</strong> hand PT W's withholding slip to PT AB. It shows why combining matters, and why the annual return remains the ultimate reconciliation even when the employers do not combine.</p>
 <h3>A. PT AB computes on its own income only</h3>
 <p>Without the old slip, PT AB uses only its own net income: Rp87.600.000 − Rp54.000.000 = Rp33.600.000, taxed at 5% = <strong>Rp1.680.000</strong>. But PT AB already withheld Rp6.075.000 via TER in September–November, so it has over-withheld Rp6.075.000 − Rp1.680.000 = <strong>Rp4.395.000</strong>, which it refunds to Tuan D. On paper, each employer's withholding now looks settled.</p>
@@ -707,14 +839,12 @@ body{overflow-x:clip}
 </tbody></table></div>
 </div>
 <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Implication.</strong> Combining the old slip at the new employer is the employee's choice under the Coretax guidance, but reporting all income in the annual return is mandatory. An employee who skips combination and assumes the refunds mean “nothing more to pay” faces a large SPT underpayment. For employers, offering to combine avoids surprising the employee; for employees, combining usually smooths the cash flow.</p></div>
-
 </section>
-<section class="doc-section" id="bpa1" style="--sec-acc:#0E7490">
-<div class="sec-head" data-ghost="07">
-<h2><span class="h-num">7.</span> Reading the Previous Employer's Withholding Slip (BPA1 / 1721-A1)</h2>
+<section class="doc-section" id="bpa1" style="--sec-acc:#6D28D9">
+<div class="sec-head" data-ghost="08">
+<h2><span class="h-num">8.</span> Reading the Previous Employer's Withholding Slip (BPA1 / 1721-A1)</h2>
 <button class="sec-anchor" type="button" data-anchor="bpa1" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>In practice the new employer does not recompute the old employer's whole payroll. It reads the annual withholding slip the old employer issued — the <strong>BPA1</strong> in Coretax, formerly Form <strong>1721-A1</strong> for private-sector employees (1721-A2 for civil servants). Two fields do the work.</p>
 <div class="table-shell">
 <div class="table-container">
@@ -777,14 +907,12 @@ body{overflow-x:clip}
 </div>
 <p>The new employer enters Rp135.200.000 as the previous employer's net income and Rp6.180.000 as the tax already withheld. In Coretax the previous slip's number is entered and the system retrieves and validates the data.</p>
 <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Do not confuse gross with net.</strong> Rp140.000.000 is the gross; it still has the occupational cost and pension to come out. The number to add is the net Rp135.200.000. Likewise the credit is the final-slip tax Rp6.180.000, not the gross TER total that was originally deducted.</p></div>
-
 </section>
-<section class="doc-section" id="coretax" style="--sec-acc:#6D28D9">
-<div class="sec-head" data-ghost="08">
-<h2><span class="h-num">8.</span> The Coretax Workflow, Step by Step</h2>
+<section class="doc-section" id="coretax" style="--sec-acc:#B45309">
+<div class="sec-head" data-ghost="09">
+<h2><span class="h-num">9.</span> The Coretax Workflow, Step by Step</h2>
 <button class="sec-anchor" type="button" data-anchor="coretax" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>For an employee moving between employers with different NPWP (tax IDs), the Coretax flow splits into duties at the old and the new employer. The steps below follow the source guide and the DJP Coretaxpedia guidance.</p>
 <h3>At the old employer</h3>
 <ol>
@@ -811,14 +939,12 @@ body{overflow-x:clip}
 <li>Determine the December (final-period) PPh 21.</li>
 </ol>
 <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Branch transfers are different.</strong> Under Coretax's centralized NPWP, moving an employee between branches (NITKU) within the same NPWP does not require a new BPA1/BPA2 — the monthly withholding is simply adjusted to the NITKU of the branch paying the income. A new BPA1 is issued only when the employee moves to an employer with a different NPWP. Both employers' slips are reported in the employee's annual return.</p></div>
-
 </section>
-<section class="doc-section" id="annualized" style="--sec-acc:#B45309">
-<div class="sec-head" data-ghost="09">
-<h2><span class="h-num">9.</span> Actual-Year Income vs Annualized Income</h2>
+<section class="doc-section" id="annualized" style="--sec-acc:#047857">
+<div class="sec-head" data-ghost="10">
+<h2><span class="h-num">10.</span> Actual-Year Income vs Annualized Income</h2>
 <button class="sec-anchor" type="button" data-anchor="annualized" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>Two terms are easily confused. <strong>Actual-year income</strong> (penghasilan setahun) is what was really earned over the year or the part-year worked. <strong>Annualized income</strong> (penghasilan disetahunkan) is net income projected as if earned for a full year, with the tax then pro-rated to the months in the part-year. PMK 168/2023 distinguishes them by when the subjective tax obligation starts and ends.</p>
 <div class="table-shell">
 <div class="table-container">
@@ -847,14 +973,12 @@ body{overflow-x:clip}
 </div>
 <p>The key consequence: an employee who simply moves from one Indonesian employer to another is <strong>not</strong> automatically annualized. As long as domestic resident status existed from the start of the year and continues, the computation uses the actual income from each employer. That is why Example 2 added the actual January–August and September–December incomes rather than projecting either to a full year.</p>
 <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implication.</strong> Annualization is for genuine part-year residency, not for job changes. Treating a mid-year joiner as annualized would overstate the base and the tax. Payroll systems should key the annualization flag to residency dates, not to employment start dates.</p></div>
-
 </section>
-<section class="doc-section" id="mistakes" style="--sec-acc:#047857">
-<div class="sec-head" data-ghost="10">
-<h2><span class="h-num">10.</span> Common Mistakes and How to Avoid Them</h2>
+<section class="doc-section" id="mistakes" style="--sec-acc:#B91C1C">
+<div class="sec-head" data-ghost="11">
+<h2><span class="h-num">11.</span> Common Mistakes and How to Avoid Them</h2>
 <button class="sec-anchor" type="button" data-anchor="mistakes" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>The source guide's tenth part is a checklist of the errors that produce wrong December figures. Each maps to a control a payroll team can build into its process or software.</p>
 <div class="table-shell">
 <div class="table-container">
@@ -902,14 +1026,12 @@ body{overflow-x:clip}
 </tbody></table></div>
 </div>
 <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>For managers.</strong> Most of these are data and sequencing errors, not rate errors. The highest-value controls are: capture full gross; pro-rate the occupational cost by months; read net (not gross) and final-slip tax (not TER total) from the old slip; deduct PTKP once; and reconcile the annual return even when employers did not combine.</p></div>
-
 </section>
 <section class="doc-section" id="last-period" style="--sec-acc:#1D4ED8">
-<div class="sec-head" data-ghost="11">
-<h2><span class="h-num">11.</span> The Last Tax Period Is Not Always December</h2>
+<div class="sec-head" data-ghost="12">
+<h2><span class="h-num">12.</span> The Last Tax Period Is Not Always December</h2>
 <button class="sec-anchor" type="button" data-anchor="last-period" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>"December" is shorthand. The reconciliation happens in the <strong>final tax period</strong> (masa pajak terakhir), defined in PMK 168/2023 Article 1(18) as December, the month a permanent employee stops working, or the month a pensioner stops receiving the pension. The annual recomputation and the annual slip belong to that period, whatever month it falls in.</p>
 <ul>
 <li>Works January–June and resigns in June: <strong>June</strong> is the final period at that employer.</li>
@@ -918,14 +1040,12 @@ body{overflow-x:clip}
 </ul>
 <p>Per the DJP Coretax guidance, in the final period the employer issues the annual BPA1 only — not a separate monthly slip (BPMP) for the same employee in that period. The final-period income flows automatically into the monthly return's attachment; creating both a BPMP and a BPA1 in the same period triggers a system error.</p>
 <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Implication.</strong> Leavers mid-year need their annual reconciliation and BPA1 at departure, not in December. HR and payroll should trigger the final-period computation on the exit date, which is also what makes the old slip available to a new employer.</p></div>
-
 </section>
 <section class="doc-section" id="formulas" style="--sec-acc:#0E7490">
-<div class="sec-head" data-ghost="12">
-<h2><span class="h-num">12.</span> The Complete Formula Sheet</h2>
+<div class="sec-head" data-ghost="13">
+<h2><span class="h-num">13.</span> The Complete Formula Sheet</h2>
 <button class="sec-anchor" type="button" data-anchor="formulas" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>This section consolidates the formulas the source guide presents as a desk reference for payroll and tax staff. Letters A–G follow the source's ordering.</p>
 <ol>
 <li><strong>A — Old employer's net income.</strong> Old gross minus old occupational cost, old pension, and qualifying zakat.</li>
@@ -949,14 +1069,12 @@ body{overflow-x:clip}
 <p>Combining F and G gives the single master identity for a job changer who combines the old slip:</p>
 <div class="math-display">\[ \boxed{\text{PPh 21}_{\text{December}}=\text{PPh 21}_{\text{annual (combined)}}-\text{PPh 21}_{\text{old employer}}-\text{PPh 21}_{\text{new employer, prior months}}} \]</div>
 <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Desk rule.</strong> Add net incomes; subtract PTKP once; tax the whole progressively; subtract the old slip's tax; subtract your own prior withholding. What remains is the final-period amount — positive to withhold, negative to refund.</p></div>
-
 </section>
 <section class="doc-section" id="regulations" style="--sec-acc:#6D28D9">
-<div class="sec-head" data-ghost="13">
-<h2><span class="h-num">13.</span> The Regulatory Framework</h2>
+<div class="sec-head" data-ghost="14">
+<h2><span class="h-num">14.</span> The Regulatory Framework</h2>
 <button class="sec-anchor" type="button" data-anchor="regulations" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
 </div>
-
 <p>The mechanism rests on a small stack of instruments. The source guide's thirteenth part lists them; the table states what each contributes.</p>
 <div class="table-shell">
 <div class="table-container">
@@ -987,21 +1105,7 @@ body{overflow-x:clip}
 </tr>
 </tbody></table></div>
 </div>
-<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Currency of the rules.</strong> This guide is stated as of 21 December 2026. PER-11/PJ/2025 (22 May 2025) was amended by PER-12/PJ/2026 (28 September 2026, effective 1 October 2026), chiefly on return corrections and slip formats. The TER rates, Article 17 brackets, and PTKP amounts used here were checked against the primary sources listed in the References. Re-verify against the current regulations before relying on any figure for filing.</p></div>
-
-</section>
-<section class="doc-section" id="references" style="--sec-acc:#047857">
-<div class="sec-head" data-ghost="14">
-<h2><span class="h-num">14.</span> References</h2>
-<button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-
-<p>The primary sources below were verified reachable as of 21 December 2026. They are official regulations and DJP guidance; no file-sharing links are used. The worked numbers in this guide are illustrative computations recomputed from the source conversation, not empirical data.</p>
-<ol class="ref-list">
-<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/274247/pp-no-58-tahun-2023-tarif-pemotongan-pajak-penghasilan-pasal-21-atas-penghasilan" target="_blank" rel="noopener noreferrer">PP No. 58 Tahun 2023 — Tarif Pemotongan PPh Pasal 21 <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>The TER regulation: monthly categories A/B/C and daily rates, with Article 17 at the final period. Source of the TER bands used in Sections 1, 4 and 5.</p></li><li class="ref-card"><a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023" target="_blank" rel="noopener noreferrer">PMK No. 168 Tahun 2023 — Petunjuk Pelaksanaan Pemotongan Pajak <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jdih.kemenkeu.go.id</span><p>Implementing rule: gross, deductions (Article 10), PTKP (Article 9), rounding (Article 8), combining a previous employer (Article 17), refunds (Article 21), and the Tuan D worked example in the appendix.</p></li><li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/185162/uu-no-7-tahun-2021" target="_blank" rel="noopener noreferrer">UU No. 7 Tahun 2021 — Harmonisasi Peraturan Perpajakan (HPP) <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>The Article 17 progressive brackets (5/15/25/30/35%) and the PTKP amounts (Rp54.000.000 base plus increments).</p></li><li class="ref-card"><a href="https://jdih.kemenkeu.go.id/api/download/465612a0-fca6-4f3e-8c9f-b32970ad49af/Lampiran%20PER-11%20PJ%202025.pdf" target="_blank" rel="noopener noreferrer">PER-11/PJ/2025 — Appendix: BPA1 formats and instructions <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jdih.kemenkeu.go.id</span><p>Coretax withholding-slip formats, filling instructions, and procedures for the annual BPA1 referenced in Sections 7, 8 and 11.</p></li><li class="ref-card"><a href="https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026" target="_blank" rel="noopener noreferrer">PER-12/PJ/2026 — Amendment of PER-11/PJ/2025 <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pajak.go.id</span><p>Amends PER-11/PJ/2025 (effective 1 October 2026), chiefly on return corrections and slip formats; noted for regulatory currency in Section 13.</p></li><li class="ref-card"><a href="https://pajak.go.id/id/coretaxpedia/bupot-pegawai-yang-pindah-tempat-kerja" target="_blank" rel="noopener noreferrer">Coretaxpedia DJP — Bupot pegawai yang pindah tempat kerja <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pajak.go.id</span><p>Operational guidance: branch transfer within one NPWP (NITKU), new BPA1 on a different NPWP, combining via the previous slip number, and SPT reporting.</p></li><li class="ref-card"><a href="https://pajak.go.id/id/coretaxpedia/bupot-pph-21-desember" target="_blank" rel="noopener noreferrer">Coretaxpedia DJP — Bupot PPh 21 Desember <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pajak.go.id</span><p>Final-period guidance: issue the annual BPA1 only (no separate BPMP), with final-period income flowing to the monthly return attachment.</p></li><li class="ref-card"><a href="https://static.pajak.go.id/download/kalkulator/Buku_PPh2126_Release_20240108.pdf" target="_blank" rel="noopener noreferrer">DJP — Cermat Pemotongan PPh Pasal 21/26 (guide book) <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">static.pajak.go.id</span><p>The DJP's worked guide to PPh 21/26 withholding under PP 58/2023 and PMK 168/2023, including the TER tables and examples.</p></li>
-</ol>
-<p class="table-note">The source conversation also pointed to DJP's online PPh 21 calculator (kalkulator.pajak.go.id) for interactive checks. Concepts and figures here were cross-checked against the regulations above; re-verify before filing.</p>
-
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Currency of the rules.</strong> This guide is stated as of 21 December 2026. PER-11/PJ/2025 (22 May 2025) was amended by PER-12/PJ/2026 (28 September 2026, effective 1 October 2026), chiefly on return corrections and slip formats. The TER rates, Article 17 brackets, and PTKP amounts used here were checked against the primary instruments listed above. Re-verify against the current regulations before relying on any figure for filing.</p></div>
 </section>
 <div class="closing-panel">
 <h2>Summary</h2>
@@ -1013,6 +1117,6 @@ body{overflow-x:clip}
 <footer>Reference guide · PPh 21 December reconciliation · Compiled 21 December 2026 · Tables Viewer v2.1 · Authored explanation of the source conversation, not a transcript</footer>
 <button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
-<script src="assets/script_chat.js" defer></script>
+<script src="assets/script_chat.js"></script>
 </body>
 </html>
