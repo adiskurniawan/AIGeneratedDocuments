@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comprehensive, panel-by-panel reference guide to Josh Aharonoff's infographic 'How to Forecast the Balance Sheet': accrual logic, the six forecast accounts, the BASE roll-forward framework, actuals cutover, waterfall tables, worked examples, journal entries, controls, and management implications.">
+<title>How to Forecast the Balance Sheet — Reference Guide</title>
+<link rel="stylesheet" href="assets/style_chat.css">
+<script>
+/* Page-scoped MathJax pre-configuration (disclosed deviation).
+   The shared engine enables single-dollar inline math by default. This guide
+   quotes source text containing a literal "$" (e.g. "A $ Amount Per New Hire"),
+   so single-dollar delimiters are disabled page-side; \( \) and \[ \] remain. */
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    packages: { '[+]': ['ams'] }
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<style>
+/* Page-scoped containment fallback (shared CSS clips body only). */
+html { overflow-x: hidden; overflow-x: clip; }
+/* Small page-specific helpers; shared assets are untouched. */
+.doc-table .nv { color: var(--muted); font-style: italic; }
+.doc-table tr.subtotal th, .doc-table tr.subtotal td { font-weight: 700; }
+.closing-panel h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
+.formula-block { max-width: var(--measure); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Z"/><path d="m2 14 10 6 10-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16"/><path d="m6 7-3 7h6Z"/><path d="m18 7-3 7h6Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 13v4"/><path d="M12 9v8"/><path d="M17 5v12"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+</svg>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+
+<header id="stickyMainHeader">
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <a class="toc-brand" href="#top">
+        <svg class="icon" aria-hidden="true"><use href="#i-toc"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span id="tocCount">…</span></span>
+      </a>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search the guide…" aria-label="Search document" autocomplete="off">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <nav id="tocBar" aria-label="Section navigation">
+        <ul>
+          <li style="--i:0"><a class="toc-link" href="#why"><span class="toc-num">1</span>Why forecast</a></li>
+          <li style="--i:1"><a class="toc-link" href="#accounts"><span class="toc-num">2</span>The six accounts</a></li>
+          <li style="--i:2"><a class="toc-link" href="#example"><span class="toc-num">3</span>Example balance sheet</a></li>
+          <li style="--i:3"><a class="toc-link" href="#base"><span class="toc-num">4</span>BASE framework</a></li>
+          <li style="--i:4"><a class="toc-link" href="#actuals"><span class="toc-num">5</span>Latest actuals</a></li>
+          <li style="--i:5"><a class="toc-link" href="#waterfalls"><span class="toc-num">6</span>Waterfall tables</a></li>
+          <li style="--i:6"><a class="toc-link" href="#integration"><span class="toc-num">7</span>How pieces connect</a></li>
+          <li style="--i:7"><a class="toc-link" href="#worked"><span class="toc-num">8</span>Worked quarter</a></li>
+          <li style="--i:8"><a class="toc-link" href="#entries"><span class="toc-num">9</span>Journal entries</a></li>
+          <li style="--i:9"><a class="toc-link" href="#controls"><span class="toc-num">10</span>Controls &amp; audit</a></li>
+          <li style="--i:10"><a class="toc-link" href="#edge"><span class="toc-num">11</span>Edge cases &amp; standards</a></li>
+          <li style="--i:11"><a class="toc-link" href="#implications"><span class="toc-num">12</span>Implications &amp; KPIs</a></li>
+          <li style="--i:12"><a class="toc-link" href="#references"><span class="toc-num">13</span>References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+  <section class="hero" aria-labelledby="pageTitle">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Finance &amp; Accounting · Reference Guide</p>
+    <h1 id="pageTitle">How to Forecast the Balance Sheet</h1>
+    <p class="lead">A comprehensive, panel-by-panel explanation of Josh Aharonoff's (Your CFO Guy) balance-sheet forecasting infographic: why the balance sheet completes a forecast, the six accounts you roll forward, the BASE framework, the actuals-to-projection cutover, and waterfall tables — with verified worked examples, journal entries, controls, and management implications. Panels are covered in their original order.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reference date: 24 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: <span id="secCount">–</span> sections · <span id="tblCount">–</span> tables</li>
+    </ul>
+    <div class="hero-actions">
+      <button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-toc"/></svg>Contents</a>
+      <a href="#worked"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>Worked example</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
+    </div>
+    <div class="hero-watermark" aria-hidden="true">Σ</div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </section>
+
+  <noscript>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, table sorting, and Excel export require JavaScript.</p></div>
+  </noscript>
+
+  <!-- ============ 1 · WHY ============ -->
+  <section class="doc-section" id="why" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="01"><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span><h2>Why you need to forecast the balance sheet</h2><button class="sec-anchor" type="button" data-anchor="why" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The infographic opens with a challenge to the most common forecasting habit: building a profit &amp; loss projection and stopping there. Its central argument is that a P&amp;L-only forecast is structurally incomplete, because most companies report on the <strong>accrual basis</strong> — revenue is recorded when earned and expenses when incurred, not when cash moves. The three cards in this panel give the reasoning.</p>
+    <h3>Reason 1 — Most companies report on the accrual basis</h3>
+    <p>Under accrual accounting, a sale can be recognized months before the customer pays, and a cost can be recognized long after — or before — cash leaves. The gap between "earned" and "collected" lives on the balance sheet as accounts receivable, deferred revenue, accounts payable, inventory, and prepaids. If you forecast only the P&amp;L, you forecast the earned numbers and silently ignore the timing gaps that determine whether the business can actually pay its bills. The SEC's introductory guide makes the same point: the income statement shows what a company earned over a period, while the balance sheet shows what it owns and owes at a point in time, and the cash flow statement reorders information from both.</p>
+    <h3>Reason 2 — Cash becomes simple when you have both statements</h3>
+    <p>This is the panel's most practical claim: <em>"It's Really Simple to Forecast Cash When You Have Both a Profit &amp; Loss and a Balance Sheet."</em> Once every balance-sheet account is rolled forward, cash is no longer a guess — it is the residual that makes the accounting equation hold:</p>
+    <div class="formula-block">\[ \text{Assets} = \text{Liabilities} + \text{Equity} \]</div>
+    <p>Forecast the non-cash assets, the liabilities, and equity (opening equity plus forecast net income less distributions), and forecast cash is simply liabilities plus equity minus the other assets. Equivalently, in cash-flow terms: ending cash equals beginning cash plus receipts minus payments. Both routes are shown with numbers in <a href="#worked">Section 8</a>. This is why practitioners call the balance sheet the "plug" that makes a three-statement model <em>balance</em> — and why an unbalanced model is a diagnostic, not a cosmetic problem.</p>
+    <h3>Reason 3 — The balance sheet provides context</h3>
+    <p>A P&amp;L tells you the rate of activity; the balance sheet tells you the accumulated consequences. Two companies with identical revenue and margin can be in opposite health: one collecting in 30 days with little debt, another financing 90-day receivables with a maxed-out credit line. The balance sheet supplies the context — liquidity, leverage, working-capital intensity, and the stock of obligations already promised to customers — that turns a profit number into a decision.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The management concept here is a bias correction.</strong> Revenue and profit are visible, celebrated, and reviewed monthly; balances are quiet and cumulative. Teams therefore over-manage the flow statement and under-manage the stock statement. The infographic's overarching message is to give the stocks equal forecasting discipline — because cash, covenants, and runway are stock problems.</p></div>
+    <p class="muted">Connection forward: every later panel operationalizes this argument — Section 2 names the accounts, Section 4 gives the roll-forward engine, Section 5 anchors it in actuals, and Section 6 spreads drivers over time.</p>
+  </section>
+
+  <!-- ============ 2 · ACCOUNTS ============ -->
+  <section class="doc-section" id="accounts" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="02"><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h2>The six accounts you'll be forecasting</h2><button class="sec-anchor" type="button" data-anchor="accounts" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The second panel — <em>"Here are some of the most common accounts you'll be forecasting"</em> — presents six cards. Each card follows one template: a definition, one green <strong>addition</strong> driver, and one red <strong>subtraction</strong> driver. That template is the whole method in miniature: every balance is a container, and forecasting means predicting what flows in and what flows out.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Forecast accounts at a glance" aria-label="Forecast accounts at a glance">
+          <thead><tr><th scope="col">Account</th><th scope="col">What it represents (source definition, condensed)</th><th scope="col">Addition (+)</th><th scope="col">Subtraction (−)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inventory</th><td>Merchandise on hand; often split into Raw Materials, Work in Process, and Finished Goods</td><td>New Inventory Purchased</td><td>Cost of Goods Sold</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td>Amounts committed to customers as services / products owed</td><td>New Invoices Issued</td><td>Revenue recognized</td></tr>
+            <tr><th scope="row">Accounts Receivable</th><td>Money owed by customers for delivered goods or services; unpaid invoices</td><td>New Invoices Issued</td><td>Cash collected</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td>Money owed to suppliers for received goods or services; short-term obligations</td><td>Bills received</td><td>Amounts Paid</td></tr>
+            <tr><th scope="row">Capex</th><td>Funds used to acquire, upgrade, or maintain physical assets for long-term growth</td><td>Amounts Purchased</td><td>Depreciation Expense</td></tr>
+            <tr><th scope="row">Debt</th><td>Borrowed money repaid over time — loans and bonds; financial leverage</td><td>Debt draw down</td><td>Repayment</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Drivers reproduced from the six account cards. Definitions condensed from the card text; full mechanics below.</p>
+    </div>
+
+    <h3>Inventory — buy ahead of the sale, expense at the sale</h3>
+    <p>The card stresses that inventory is "often times broken out by Raw Materials, Work in Process, and Finished Goods." That breakdown matters operationally: raw materials track purchasing, WIP tracks production lead time, and finished goods track service readiness. The addition is purchasing "to be prepared for future sales"; the subtraction is Cost of Goods Sold — "inventory utilized in your sales." The reasoning is the matching principle: inventory is an asset until the related revenue is recognized, at which point its cost becomes an expense (IAS 2 requires exactly this timing). Forecasting implication: purchases are driven by expected future sales plus a target buffer, while COGS is driven by current sales — the two rarely move together, which is why inventory swings.</p>
+    <h3>Deferred Revenue — the promise you've been paid for but haven't delivered</h3>
+    <p>Deferred revenue "reflects the amounts committed to customers in the form of services / products owed." It grows when new invoices are issued for undelivered performance and shrinks as revenue is recognized. This is the subscription and prepayment account: cash (or a receivable) arrives first, revenue follows over the service window. Under IFRS 15 / ASC 606 it is presented as a contract liability. Forecasting implication: you need a recognition schedule — the waterfall in Section 6 — not a single growth rate.</p>
+    <h3>Accounts Receivable — revenue that hasn't become cash</h3>
+    <p>AR is "money owed to your business by customers for delivered goods or services, reflecting unpaid invoices." Additions are new invoices; subtractions are cash collected. The gap between invoicing and collecting is the company's credit policy made visible. Forecasting implication: collections are usually modeled as a percentage of current and prior invoices (a collections curve), which is the mirror image of the revenue waterfall.</p>
+    <h3>Accounts Payable — the suppliers financing you</h3>
+    <p>AP is "money your business owes to suppliers for received goods or services, representing short-term obligations." It rises with bills received and falls with amounts paid. AP is spontaneous financing: stretching payment terms preserves cash, but over-stretching damages supply reliability. Forecasting implication: payments are driven by the bills schedule and your payment policy, not by this period's expenses alone.</p>
+    <h3>Capex — spend now, expense over years</h3>
+    <p>The capex card covers funds "to acquire, upgrade, or maintain physical assets, crucial for long-term growth." Additions are amounts purchased (capitalized on the balance sheet); the subtraction is depreciation expense, which allocates that cost across useful life (IAS 16). Note the two-speed nature: the cash leaves at purchase, but the P&amp;L absorbs it gradually. Forecasting implication: model a fixed-asset schedule — gross cost, accumulated depreciation, net book value — rather than expensing purchases directly.</p>
+    <h3>Debt — leverage with a repayment clock</h3>
+    <p>Debt is "borrowed money to be repaid over time, including loans and bonds, essential for financial leverage." Drawdowns add; repayments subtract. Debt is the only one of the six whose drivers are financing decisions rather than operations, which is why the waterfall panel later assigns it a manual input. Forecasting implication: pair every drawdown with an interest assumption and a repayment schedule, and watch covenant headroom.</p>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Pattern to remember:</strong> four of the six accounts are working capital (inventory, deferred revenue, AR, AP) and two are long-term (capex, debt). Working-capital drivers come from the operating forecast; long-term drivers come from plans and contracts. That split tells you where each assumption should live in your model.</p></div>
+  </section>
+
+  <!-- ============ 3 · EXAMPLE ============ -->
+  <section class="doc-section" id="example" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="03"><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><h2>Reading the example balance sheet (Q1–Q4 2024)</h2><button class="sec-anchor" type="button" data-anchor="example" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The third panel is a worked specimen: a quarterly balance sheet for 2024. It is reproduced below exactly as legible in the source. A callout bubble in the original image obscures part of the liabilities-and-equity block; those cells are marked <span class="nv">n/v</span> (not visible) and partially legible values keep an ellipsis. Nothing has been invented to fill the gaps.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" data-caption="Example balance sheet Q1 to Q4 2024 as shown in source" aria-label="Example balance sheet Q1 to Q4 2024 as shown in source">
+          <thead><tr><th scope="col">Line item</th><th scope="col">Q1 2024</th><th scope="col">Q2 2024</th><th scope="col">Q3 2024</th><th scope="col">Q4 2024</th></tr></thead>
+          <tbody>
+            <tr class="subtotal"><th scope="row">Assets</th><td class="num">142,204</td><td class="num">188,593</td><td class="num">226,696</td><td class="num">260,320</td></tr>
+            <tr><th scope="row">Cash &amp; Cash Equivalents</th><td class="num">(2,867)</td><td class="num">31,170</td><td class="num">4,310</td><td class="num">21,077</td></tr>
+            <tr class="subtotal"><th scope="row">Current Assets</th><td class="num">127,873</td><td class="num">103,025</td><td class="num">160,788</td><td class="num">191,239</td></tr>
+            <tr><th scope="row">Accounts Receivable</th><td class="num">21,167</td><td class="num">59,581</td><td class="num">93,635</td><td class="num">80,980</td></tr>
+            <tr><th scope="row">Inventory</th><td class="num">94,361</td><td class="num">18,244</td><td class="num">54,807</td><td class="num">84,637</td></tr>
+            <tr><th scope="row">Prepaid Expenses</th><td class="num">12,345</td><td class="num">25,200</td><td class="num">12,345</td><td class="num">25,622</td></tr>
+            <tr class="subtotal"><th scope="row">Fixed Assets</th><td class="num">15,030</td><td class="num">42,530</td><td class="num">40,030</td><td class="num">34,306</td></tr>
+            <tr><th scope="row">Laptops &amp; Computers</th><td class="num">8,765</td><td class="num">28,765</td><td class="num">28,765</td><td class="num">18,256</td></tr>
+            <tr><th scope="row">Furniture</th><td class="num">8,765</td><td class="num">18,765</td><td class="num">18,765</td><td class="num">26,050</td></tr>
+            <tr><th scope="row">Accumulated Depreciation</th><td class="num">(2,500)</td><td class="num">(5,000)</td><td class="num">(7,500)</td><td class="num">(10,000)</td></tr>
+            <tr class="subtotal"><th scope="row">Intangible Assets</th><td class="num">2,168</td><td class="num">11,868</td><td class="num">21,568</td><td class="num">13,698</td></tr>
+            <tr><th scope="row">Goodwill</th><td class="num">2,468</td><td class="num">12,468</td><td class="num">22,468</td><td class="num">14,898</td></tr>
+            <tr><th scope="row">Accumulated Amortization</th><td class="num">(300)</td><td class="num">(600)</td><td class="num">(900)</td><td class="num">(1,200)</td></tr>
+            <tr class="subtotal"><th scope="row">Liabilities</th><td class="num">96,941</td><td class="num">131,750</td><td class="num">123,209</td><td class="num">139,404</td></tr>
+            <tr class="subtotal"><th scope="row">Current Liabilities</th><td class="num">51,796</td><td class="num">86,458</td><td class="num">72,771</td><td class="num">78,759</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td class="num">10,584</td><td class="num">41,848</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Credit Cards</th><td class="num">16,000</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td class="num">25,212</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr class="subtotal"><th scope="row">Long Term Liabilities</th><td class="num nv">45,1…</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Line of Credit</th><td class="num nv">35,0…</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Convertible Notes</th><td class="num nv">10,0…</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Accrued Interest</th><td class="num nv">146…</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr class="subtotal"><th scope="row">Owners Equity</th><td class="num">45,263</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num nv">n/v</td></tr>
+            <tr><th scope="row">Common Stock</th><td class="num">6,852</td><td class="num nv">n/v</td><td class="num nv">n/v</td><td class="num">2,225</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">As printed in the source infographic (amounts in USD). n/v = cell obscured by the callout bubble in the original image; "…" = partially legible. Bold rows are subtotals as grouped in the source; column sorting will mix hierarchy rows with detail rows.</p>
+    </div>
+    <h3>What the visible numbers teach</h3>
+    <ul>
+      <li><strong>Balances are cumulative snapshots.</strong> The bubble over this panel states the key contrast with the P&amp;L: balance-sheet values "get shown CUMULATIVELY." Accumulated depreciation marches (2,500) → (5,000) → (7,500) → (10,000): a steady 2,500 per quarter of depreciation accumulating on the balance sheet, while each quarter's P&amp;L shows only that quarter's 2,500 charge.</li>
+      <li><strong>Working capital breathes.</strong> Inventory runs 94,361 → 18,244 → 54,807 → 84,637 while receivables climb 21,167 → 93,635 before easing to 80,980. A P&amp;L-only view would miss that the business is alternately building and burning stock and credit.</li>
+      <li><strong>Negative cash is a real state.</strong> Q1 cash is (2,867) — an overdraft-style position. The forecast must be able to represent it (and flag it), not clamp it at zero.</li>
+      <li><strong>The structure is the standard one:</strong> current assets ordered by liquidity, fixed assets shown gross less accumulated depreciation, intangibles gross less accumulated amortization, liabilities split current / long-term, then equity.</li>
+    </ul>
+    <h3>Audit of the visible example (recomputed)</h3>
+    <p>Each quarter's visible asset components were re-added and compared with the printed total; all four tie exactly. The accounting equation also ties in Q1, the only quarter whose equity is fully visible.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Audit of visible example totals by quarter" aria-label="Audit of visible example totals by quarter">
+          <thead><tr><th scope="col">Quarter</th><th scope="col">Cash + Current + Fixed (net) + Intangibles (net)</th><th scope="col">Printed total assets</th><th scope="col">Tie</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q1 2024</th><td class="num">(2,867) + 127,873 + 15,030 + 2,168 = 142,204</td><td class="num">142,204</td><td>Yes</td></tr>
+            <tr><th scope="row">Q2 2024</th><td class="num">31,170 + 103,025 + 42,530 + 11,868 = 188,593</td><td class="num">188,593</td><td>Yes</td></tr>
+            <tr><th scope="row">Q3 2024</th><td class="num">4,310 + 160,788 + 40,030 + 21,568 = 226,696</td><td class="num">226,696</td><td>Yes</td></tr>
+            <tr><th scope="row">Q4 2024</th><td class="num">21,077 + 191,239 + 34,306 + 13,698 = 260,320</td><td class="num">260,320</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Recomputed from the visible cells. Q1 also satisfies Assets = Liabilities + Equity: 96,941 + 45,263 = 142,204, and Current Liabilities 10,584 + 16,000 + 25,212 = 51,796.</p>
+    </div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Audit-only observations (source preserved, not corrected).</strong> (1) Q1 long-term liabilities are partially legible as "45,1…"; the printed totals imply 45,145 (96,941 − 51,796). Implied equity for Q2–Q4 would be 56,843 / 103,487 / 120,916 — derived, not read from the image. (2) The specimen shows accumulated amortization beneath a block that includes Goodwill; under IFRS and US GAAP goodwill is not amortized but tested for impairment. Treat the specimen as a teaching layout, not a GAAP-compliant presentation.</p></div>
+  </section>
+
+  <!-- ============ 4 · BASE ============ -->
+  <section class="doc-section" id="base" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="04"><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h2>The BASE framework</h2><button class="sec-anchor" type="button" data-anchor="base" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The fourth panel generalizes the six cards into one universal roll-forward. Its caption: the balance sheet "showcases its balances each period with the following structure." The four letters, as defined in the source:</p>
+    <ul>
+      <li><strong>B — Beginning Balance:</strong> "This is equal to last periods ending balance."</li>
+      <li><strong>A — Additions:</strong> "Amounts added to the account during the period."</li>
+      <li><strong>S — Subtractions:</strong> "Amounts subtracted to the account during the period."</li>
+      <li><strong>E — Ending:</strong> "The ending balance, taken by taking the Beginning balance + The amounts added – the amounts subtracted."</li>
+    </ul>
+    <div class="formula-block">\[ E = B + A - S \qquad\text{and}\qquad B_{t} = E_{t-1} \]</div>
+    <p>The second identity is the one people forget: continuity. Each period opens exactly where the last one closed. Together they turn a balance sheet from a static picture into a chain — and they give you two free error checks (does every ending balance flow into the next beginning balance, and does every roll-forward recompute?).</p>
+    <h3>Worked single-unit example: accounts receivable</h3>
+    <p>Illustrative company, monthly, USD. Invoices issued are the addition; cash collected is the subtraction. Every ending balance becomes the next beginning balance.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Accounts receivable BASE roll-forward illustrative" aria-label="Accounts receivable BASE roll-forward illustrative">
+          <thead><tr><th scope="col">Month</th><th scope="col">Beginning (B)</th><th scope="col">Invoices issued (A)</th><th scope="col">Collections (S)</th><th scope="col">Ending (E)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jan</th><td class="num">40,000</td><td class="num">120,000</td><td class="num">105,000</td><td class="num">55,000</td></tr>
+            <tr><th scope="row">Feb</th><td class="num">55,000</td><td class="num">130,000</td><td class="num">118,000</td><td class="num">67,000</td></tr>
+            <tr><th scope="row">Mar</th><td class="num">67,000</td><td class="num">125,000</td><td class="num">120,000</td><td class="num">72,000</td></tr>
+            <tr><th scope="row">Apr</th><td class="num">72,000</td><td class="num">140,000</td><td class="num">131,000</td><td class="num">81,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative. Each row: E = B + A − S (e.g., Jan 40,000 + 120,000 − 105,000 = 55,000). Continuity holds across all rows.</p>
+    </div>
+    <p>Read the story the roll-forward tells: collections lag invoicing, so receivables drift upward even in a healthy month. That drift is cash the P&amp;L says you earned but the bank doesn't have yet — precisely the accrual gap from Section 1. The same four-line structure applies unchanged to all six accounts; only the meaning of A and S changes (Section 2's table is the mapping).</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why BASE is a management tool, not just arithmetic.</strong> It forces every forecast number to be justified as a flow ("what will we invoice, collect, buy, pay, draw, repay?") instead of a plugged balance. Flows are owned by teams and can be challenged; balances alone cannot.</p></div>
+  </section>
+
+  <!-- ============ 5 · ACTUALS ============ -->
+  <section class="doc-section" id="actuals" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="05"><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h2>The latest month of actuals</h2><button class="sec-anchor" type="button" data-anchor="actuals" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The fifth panel (titled <em>"The Lastest Month of Actuals"</em> in the source, spelling as printed) argues that <em>"the best forecasts include both historicals &amp; projections"</em> because this "gives you the ability to analyze where the business has BEEN, as well as where the business is GOING." Its spreadsheet snippet shows a deferred-revenue roll-forward with columns labeled Projected Feb-24 / Mar-24 / Apr-24 and rows Opening, Add: Invoices, Sub: Revenue, Ending — the BASE structure live in a model.</p>
+    <h3>The cutover logic</h3>
+    <p>Three annotations in the snippet explain the engine of a hybrid actuals-plus-forecast model:</p>
+    <ul>
+      <li>"Evaluates whether we are in a historical month, or projection month" — a date test (an IF/AND comparison of the column's month against the last closed month).</li>
+      <li>"If we are in a historical month, pull the value from the balance sheet" — an INDEX-style lookup into an ACTUALS tab, so history is never re-forecast.</li>
+      <li>"Else, take the beginning balance + invoices added – revenue recognized to get our ending balance" — the BASE roll-forward for future columns.</li>
+    </ul>
+    <p>The snippet's own formulas are only partially legible in the image, so the pattern below is an illustrative reconstruction of that logic, not a transcription:</p>
+    <pre class="formula-block"><code>=IF(C$4 &lt;= LastActualMonth,
+    INDEX(ACTUALS!$B:$Z, MATCH($A52, ACTUALS!$A:$A, 0), MATCH(C$4, ACTUALS!$B$4:$Z$4, 0)),
+    C52 + C53 - C54)</code></pre>
+    <h3>Why the cutover matters</h3>
+    <p>Anchoring to the latest closed month does three things. First, it inherits reality: the opening balance of the first projected period is an audited actual, not an assumption. Second, it enables variance analysis — with history and projection side by side you can compare where the business has been against where it is going, and re-forecast from the newest actual each close (a rolling forecast). Third, it prevents double-counting: actual months are looked up, projected months are computed, and the two never overlap.</p>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Worked cutover (ties to Section 6).</strong> Suppose February is the last actual month and its closing deferred revenue is 110,000. The March column computes 110,000 + 0 new invoices − 70,000 recognized = 40,000. April then opens at 40,000 and recognizes the final 40,000, closing at 0. The forecast stands on the actuals, one period at a time.</p></div>
+    <p class="muted">The bubble overlapping this panel and Section 3 repeats the cumulative-vs-periodic contrast: P&amp;L values describe a period; balance-sheet values accumulate. The cutover is where those two worlds meet in one model.</p>
+  </section>
+
+  <!-- ============ 6 · WATERFALLS ============ -->
+  <section class="doc-section" id="waterfalls" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="06"><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><h2>Waterfall tables</h2><button class="sec-anchor" type="button" data-anchor="waterfalls" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The sixth panel defines the technique that feeds the additions column: <em>"Waterfall Tables allows you to spread out values from one cohort into multiple periods."</em> A single event — a booking, a purchase, a hire — rarely hits one period; a waterfall distributes it across the periods it actually affects. The panel gives two lookup tables and one spreadsheet example.</p>
+    <h3>What makes each account go up (source table)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="What makes each account go up source panel" aria-label="What makes each account go up source panel">
+          <thead><tr><th scope="col">Account</th><th scope="col">Addition</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inventory</th><td>Amounts Purchased</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td>Gross Sales</td></tr>
+            <tr><th scope="row">Accounts receivable</th><td>Amounts Invoiced</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td>Bills Received</td></tr>
+            <tr><th scope="row">Capex</th><td>Amounts Purchased</td></tr>
+            <tr><th scope="row">Debt</th><td>Debt Drawn Down</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Reproduced from the left mini-table of the Waterfall Tables panel ("Here are examples of the way each account goes up").</p>
+    </div>
+    <h3>How to forecast those additions (source table)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Methods to forecast additions source panel" aria-label="Methods to forecast additions source panel">
+          <thead><tr><th scope="col">Account</th><th scope="col">Method to forecast additions</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inventory</th><td>Create A Waterfall</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td>Link To Revenue Build</td></tr>
+            <tr><th scope="row">Accounts Receivable</th><td>Link To Revenue Build</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td>Link To Expenses</td></tr>
+            <tr><th scope="row">Capex</th><td>Manual Input, Or A $ Amount Per New Hire</td></tr>
+            <tr><th scope="row">Debt</th><td>Manual Input</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Reproduced from the right mini-table ("Here are some ways to forecast these line items"). Note the hierarchy: operational accounts link to driver builds; capex and debt are deliberate manual decisions.</p>
+    </div>
+    <h3>The bookings-to-revenue waterfall (source example, verified)</h3>
+    <p>The panel's spreadsheet sets an <strong>Amortization period of 3 Months</strong> and shows Bookings of 90,000 in Jan-24 and 120,000 in Feb-24. Each booking cohort recognizes one third per month for three months: \( r = B / n \), here 90,000 ÷ 3 = 30,000 and 120,000 ÷ 3 = 40,000. The resulting revenue grid matches the source exactly:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Bookings to revenue waterfall three month recognition" aria-label="Bookings to revenue waterfall three month recognition">
+          <thead><tr><th scope="col">Cohort</th><th scope="col">Bookings</th><th scope="col">Jan-24</th><th scope="col">Feb-24</th><th scope="col">Mar-24</th><th scope="col">Apr-24</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jan-24 cohort</th><td class="num">90,000</td><td class="num">30,000</td><td class="num">30,000</td><td class="num">30,000</td><td class="num">—</td></tr>
+            <tr><th scope="row">Feb-24 cohort</th><td class="num">120,000</td><td class="num">—</td><td class="num">40,000</td><td class="num">40,000</td><td class="num">40,000</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="subtotal"><th scope="row">Revenue total</th><td class="num">210,000</td><td class="num">30,000</td><td class="num">70,000</td><td class="num">70,000</td><td class="num">40,000</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-note">Source example reproduced and recomputed: column totals 30,000 / 70,000 / 70,000 / 40,000; each cohort's row sums to its bookings. "—" = no recognition in that month. Later cohorts are cut off in the source image and are not invented here.</p>
+    </div>
+    <p>Two lessons. First, revenue in any month is the <em>sum of overlapping cohorts</em> — February's 70,000 is January's tail plus February's start. Second, the same matrix, read differently, is the deferred-revenue forecast: bookings are the addition, recognized revenue is the subtraction, and BASE does the rest.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Deferred revenue roll-forward from the waterfall" aria-label="Deferred revenue roll-forward from the waterfall">
+          <thead><tr><th scope="col">Month</th><th scope="col">Beginning (B)</th><th scope="col">New invoices (A)</th><th scope="col">Revenue recognized (S)</th><th scope="col">Ending (E)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jan-24</th><td class="num">0</td><td class="num">90,000</td><td class="num">30,000</td><td class="num">60,000</td></tr>
+            <tr><th scope="row">Feb-24</th><td class="num">60,000</td><td class="num">120,000</td><td class="num">70,000</td><td class="num">110,000</td></tr>
+            <tr><th scope="row">Mar-24</th><td class="num">110,000</td><td class="num">0</td><td class="num">70,000</td><td class="num">40,000</td></tr>
+            <tr><th scope="row">Apr-24</th><td class="num">40,000</td><td class="num">0</td><td class="num">40,000</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative roll-forward assuming invoices are issued at booking and both cohorts are fully recognized by April. Every row satisfies E = B + A − S; the balance drains to zero exactly when the last cohort finishes.</p>
+    </div>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The same technique generalizes.</strong> Inventory purchases spread into future COGS; a capex cohort spreads into depreciation across its useful life; a hiring cohort spreads into equipment capex ("A $ Amount Per New Hire"); a collections curve spreads invoices into cash. Waterfalls are how a one-time decision becomes a multi-period consequence — the balance sheet's memory, made computable.</p></div>
+  </section>
+
+  <!-- ============ 7 · INTEGRATION ============ -->
+  <section class="doc-section" id="integration" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="07"><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><h2>How the pieces connect — the overarching message</h2><button class="sec-anchor" type="button" data-anchor="integration" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>Read in order, the six panels form one pipeline rather than six tips:</p>
+    <ol>
+      <li><strong>Why (Panel 1)</strong> establishes the goal: a complete, cash-capable forecast on the accrual basis.</li>
+      <li><strong>Accounts (Panel 2)</strong> decomposes the balance sheet into six containers, each with one addition and one subtraction driver.</li>
+      <li><strong>Example (Panel 3)</strong> shows the target artifact — cumulative quarterly balances that must satisfy Assets = Liabilities + Equity.</li>
+      <li><strong>BASE (Panel 4)</strong> supplies the engine that moves each container from one period to the next.</li>
+      <li><strong>Actuals (Panel 5)</strong> anchors the engine to the latest closed month and switches history to lookup, future to computation.</li>
+      <li><strong>Waterfalls (Panel 6)</strong> feed the engine's addition column by spreading cohorts across periods.</li>
+    </ol>
+    <p>The dependency chain is: <em>driver builds → waterfalls → additions/subtractions → BASE roll-forwards → forecast balance sheet → cash as the balancing residual → three-statement model.</em> Break any link and the model stops balancing; the unbalanced plug is the error signal telling you which link broke.</p>
+    <h3>A practical build workflow</h3>
+    <ol>
+      <li>Close the books and load the latest actual balance sheet into an ACTUALS tab.</li>
+      <li>Set the cutover month; historical columns look up, projected columns compute.</li>
+      <li>Build the revenue/bookings driver and its recognition waterfall (deferred revenue, AR).</li>
+      <li>Build the expense/purchasing driver and its waterfalls (inventory, AP).</li>
+      <li>Enter capex and debt decisions manually, with depreciation and repayment schedules.</li>
+      <li>Roll every account forward with BASE; enforce B(t) = E(t−1).</li>
+      <li>Compute equity from net income; let cash balance the equation; cross-check with a direct cash bridge.</li>
+      <li>Review variances vs the prior forecast, update assumptions, and roll the cutover forward next close.</li>
+    </ol>
+    <div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Overarching message:</strong> a forecast is not a guessed income statement — it is a system of connected roll-forwards. Profit is a flow; solvency is a stock. Forecast both, and cash stops being a mystery.</p></div>
+  </section>
+
+  <!-- ============ 8 · WORKED ============ -->
+  <section class="doc-section" id="worked" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="08"><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span><h2>Worked example: forecasting a full quarter</h2><button class="sec-anchor" type="button" data-anchor="worked" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>This capstone applies every panel at once to a small illustrative company (USD). All sales are invoiced as bookings and recognized over time; the term loan is classified long-term. Every figure below was recomputed and ties; rounding is exact integers.</p>
+    <h3>Step 1 — BASE roll-forwards for Q1</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Q1 BASE roll-forwards sample company USD" aria-label="Q1 BASE roll-forwards sample company USD">
+          <thead><tr><th scope="col">Account</th><th scope="col">Beginning</th><th scope="col">Additions</th><th scope="col">Subtractions</th><th scope="col">Ending</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accounts Receivable</th><td class="num">40,000</td><td class="num">90,000</td><td class="num">82,000</td><td class="num">48,000</td></tr>
+            <tr><th scope="row">Inventory</th><td class="num">30,000</td><td class="num">55,000</td><td class="num">52,000</td><td class="num">33,000</td></tr>
+            <tr><th scope="row">Prepaid Expenses</th><td class="num">6,000</td><td class="num">0</td><td class="num">4,500</td><td class="num">1,500</td></tr>
+            <tr><th scope="row">Fixed Assets (gross)</th><td class="num">60,000</td><td class="num">12,000</td><td class="num">0</td><td class="num">72,000</td></tr>
+            <tr><th scope="row">Accumulated Depreciation</th><td class="num">(12,000)</td><td class="num">(9,000)</td><td class="num">0</td><td class="num">(21,000)</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td class="num">25,000</td><td class="num">70,000</td><td class="num">66,000</td><td class="num">29,000</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td class="num">60,000</td><td class="num">90,000</td><td class="num">100,000</td><td class="num">50,000</td></tr>
+            <tr><th scope="row">Term Loan</th><td class="num">20,000</td><td class="num">10,000</td><td class="num">5,000</td><td class="num">25,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative. Additions to the contra account (accumulated depreciation) increase its negative balance. AP additions of 70,000 = inventory purchases 55,000 + operating expenses bought on credit 15,000.</p>
+    </div>
+    <h3>Step 2 — the quarter's P&amp;L (flows only)</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Q1 income statement sample company USD" aria-label="Q1 income statement sample company USD">
+          <thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Revenue recognized</th><td class="num">100,000</td></tr>
+            <tr><th scope="row">Cost of Goods Sold</th><td class="num">(52,000)</td></tr>
+            <tr class="subtotal"><th scope="row">Gross profit</th><td class="num">48,000</td></tr>
+            <tr><th scope="row">Operating expenses</th><td class="num">(30,000)</td></tr>
+            <tr><th scope="row">Depreciation</th><td class="num">(9,000)</td></tr>
+            <tr><th scope="row">Prepaid amortization</th><td class="num">(4,500)</td></tr>
+            <tr class="subtotal"><th scope="row">Net income</th><td class="num">4,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative. Operating expenses of 30,000 = 15,000 paid in cash + 15,000 on credit (inside AP additions). Net income 48,000 − 30,000 − 9,000 − 4,500 = 4,500.</p>
+    </div>
+    <h3>Step 3 — the forecast balance sheet balances</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Forecast balance sheet January versus March USD" aria-label="Forecast balance sheet January versus March USD">
+          <thead><tr><th scope="col">Line</th><th scope="col">1 Jan (actual)</th><th scope="col">31 Mar (forecast)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cash</th><td class="num">50,000</td><td class="num">44,000</td></tr>
+            <tr><th scope="row">Accounts Receivable</th><td class="num">40,000</td><td class="num">48,000</td></tr>
+            <tr><th scope="row">Inventory</th><td class="num">30,000</td><td class="num">33,000</td></tr>
+            <tr><th scope="row">Prepaid Expenses</th><td class="num">6,000</td><td class="num">1,500</td></tr>
+            <tr class="subtotal"><th scope="row">Current Assets</th><td class="num">126,000</td><td class="num">126,500</td></tr>
+            <tr><th scope="row">Fixed Assets (net)</th><td class="num">48,000</td><td class="num">51,000</td></tr>
+            <tr class="subtotal"><th scope="row">Total Assets</th><td class="num">174,000</td><td class="num">177,500</td></tr>
+            <tr><th scope="row">Accounts Payable</th><td class="num">25,000</td><td class="num">29,000</td></tr>
+            <tr><th scope="row">Deferred Revenue</th><td class="num">60,000</td><td class="num">50,000</td></tr>
+            <tr class="subtotal"><th scope="row">Current Liabilities</th><td class="num">85,000</td><td class="num">79,000</td></tr>
+            <tr><th scope="row">Term Loan</th><td class="num">20,000</td><td class="num">25,000</td></tr>
+            <tr class="subtotal"><th scope="row">Total Liabilities</th><td class="num">105,000</td><td class="num">104,000</td></tr>
+            <tr><th scope="row">Equity (69,000 + 4,500)</th><td class="num">69,000</td><td class="num">73,500</td></tr>
+            <tr class="subtotal"><th scope="row">Liabilities + Equity</th><td class="num">174,000</td><td class="num">177,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative. Fixed assets net = gross − accumulated depreciation (60,000 − 12,000 = 48,000; 72,000 − 21,000 = 51,000). Cash of 44,000 is the balancing residual and is independently confirmed by the cash bridge below.</p>
+    </div>
+    <h3>Step 4 — cross-check with a direct cash bridge</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560" data-caption="Q1 direct cash bridge sample company USD" aria-label="Q1 direct cash bridge sample company USD">
+          <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Opening cash</th><td class="num">50,000</td></tr>
+            <tr><th scope="row">Collections from customers</th><td class="num">82,000</td></tr>
+            <tr><th scope="row">Payments to suppliers (AP)</th><td class="num">(66,000)</td></tr>
+            <tr><th scope="row">Cash operating expenses</th><td class="num">(15,000)</td></tr>
+            <tr><th scope="row">Capex purchases</th><td class="num">(12,000)</td></tr>
+            <tr><th scope="row">Loan drawdown</th><td class="num">10,000</td></tr>
+            <tr><th scope="row">Loan repayment</th><td class="num">(5,000)</td></tr>
+            <tr class="subtotal"><th scope="row">Closing cash</th><td class="num">44,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative. 50,000 + 82,000 − 66,000 − 15,000 − 12,000 + 10,000 − 5,000 = 44,000, matching the balance-sheet residual. Indirect check: 4,500 + 9,000 + 4,500 − 8,000 − 3,000 + 4,000 − 10,000 = 1,000 operating; − 12,000 investing; + 5,000 financing; net − 6,000.</p>
+    </div>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The lesson of the capstone:</strong> the company is profitable (4,500) yet its cash fell by 6,000, because receivables and inventory absorbed cash and deferred revenue unwound. That divergence — profit up, cash down — is exactly what a P&amp;L-only forecast cannot see, and exactly what Panel 1 warned about.</p></div>
+  </section>
+
+  <!-- ============ 9 · ENTRIES ============ -->
+  <section class="doc-section" id="entries" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="09"><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><h2>The journal entries behind each driver</h2><button class="sec-anchor" type="button" data-anchor="entries" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>Every addition and subtraction in the infographic is a double-entry event. Knowing the entry tells you which <em>other</em> account moves at the same time — the hidden coupling that keeps a model balanced. Debits and credits below are shown at book value, ignoring tax for clarity.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Journal entries behind each forecast driver" aria-label="Journal entries behind each forecast driver">
+          <thead><tr><th scope="col">Event (driver)</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inventory purchased on credit (+ Inventory)</th><td>Inventory</td><td>Accounts Payable</td></tr>
+            <tr><th scope="row">Goods sold (− Inventory)</th><td>Cost of Goods Sold</td><td>Inventory</td></tr>
+            <tr><th scope="row">Invoice issued for undelivered service (+ AR, + Deferred Revenue)</th><td>Accounts Receivable</td><td>Deferred Revenue</td></tr>
+            <tr><th scope="row">Service delivered (− Deferred Revenue)</th><td>Deferred Revenue</td><td>Revenue</td></tr>
+            <tr><th scope="row">Customer pays (− AR)</th><td>Cash</td><td>Accounts Receivable</td></tr>
+            <tr><th scope="row">Supplier bill received (+ AP)</th><td>Expense or Inventory</td><td>Accounts Payable</td></tr>
+            <tr><th scope="row">Supplier paid (− AP)</th><td>Accounts Payable</td><td>Cash</td></tr>
+            <tr><th scope="row">Equipment bought (+ Capex)</th><td>Property, Plant &amp; Equipment</td><td>Cash (or AP)</td></tr>
+            <tr><th scope="row">Depreciation charged (− Capex, net)</th><td>Depreciation Expense</td><td>Accumulated Depreciation</td></tr>
+            <tr><th scope="row">Loan drawn (+ Debt)</th><td>Cash</td><td>Loan Payable</td></tr>
+            <tr><th scope="row">Loan repaid (− Debt)</th><td>Loan Payable</td><td>Cash</td></tr>
+            <tr><th scope="row">Interest accrued</th><td>Interest Expense</td><td>Accrued Interest (or Cash)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Standard double-entry mappings for the six account drivers; the accrued-interest row explains the "Accrued Interest" line visible in the source specimen.</p>
+    </div>
+    <p>Notice the pairs: issuing a deferred invoice moves <em>two</em> balance-sheet accounts at once (AR up, deferred revenue up) with no cash and no revenue yet. Collecting moves cash and AR with no P&amp;L effect. Depreciation touches the P&amp;L and a contra-asset with no cash. A model that books each driver as a single-line change will drift out of balance; a model that books the full entry stays balanced by construction.</p>
+  </section>
+
+  <!-- ============ 10 · CONTROLS ============ -->
+  <section class="doc-section" id="controls" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="10"><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h2>Budget vs actual, controls, and audit evidence</h2><button class="sec-anchor" type="button" data-anchor="controls" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>A forecast is a control instrument only if it is checked. The BASE structure and the cutover give you a ready-made control framework:</p>
+    <ul>
+      <li><strong>Balance check:</strong> forecast Assets = Liabilities + Equity in every period. A non-zero plug is an error flag, not a formatting issue.</li>
+      <li><strong>Continuity check:</strong> B(t) = E(t−1) for every account, including the first projected period opening from the latest actual.</li>
+      <li><strong>Roll-forward reperformance:</strong> recompute E = B + A − S independently (the audit performed on the source specimen in Section 3 is the same test).</li>
+      <li><strong>Cash cross-check:</strong> the balancing-residual cash must equal the direct cash bridge and the indirect reconciliation (Section 8 shows all three agreeing).</li>
+      <li><strong>Subledger tie-outs:</strong> AR to the aging, AP to the vendor ledger, inventory to the stock count, deferred revenue to the contract schedule, debt to the loan statements.</li>
+      <li><strong>Variance review:</strong> each close, compare actual vs forecast for every driver (invoices, collections, purchases, payments, drawdowns), explain the gaps, and update assumptions — the rolling-forecast cadence that Panel 5's hybrid layout enables.</li>
+    </ul>
+    <h3>Audit evidence and ownership</h3>
+    <p>For reviewers and auditors, the model's evidence trail is: the ACTUALS tab tied to the closed trial balance; dated assumption logs for each driver; the waterfall schedules; and the variance commentary. Assign ownership by driver, not by statement — sales owns bookings and collections behavior, operations owns purchasing and inventory policy, treasury owns drawdowns and repayments, FP&amp;L owns assembly and the balance check. Segregation matters: the person who sets assumptions should not be the only person who validates the output.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Common control failures:</strong> hard-coded balances that break continuity; a "plug" figure hidden in other assets; depreciation computed on gross additions without a schedule; collections modeled as a flat percentage of revenue instead of a lag curve; and forecast cash clamped at zero, concealing a funding need. Each produces a model that looks tidy and lies.</p></div>
+  </section>
+
+  <!-- ============ 11 · EDGE ============ -->
+  <section class="doc-section" id="edge" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="11"><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><h2>Edge cases, risks, and the regulatory frame</h2><button class="sec-anchor" type="button" data-anchor="edge" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>The six-card method is a core, not a complete chart of accounts. Real forecasts meet these edges:</p>
+    <ul>
+      <li><strong>Negative cash / overdrafts.</strong> The specimen's Q1 (2,867) is legitimate; present it as a bank overdraft within current liabilities rather than negative assets, and let the forecast trigger a drawdown decision.</li>
+      <li><strong>Deferred revenue vs contract liabilities.</strong> IFRS 15 / ASC 606 use "contract liability" and require recognition as performance obligations are satisfied; refunds, variable consideration, and multi-element contracts complicate the simple invoices-minus-recognition waterfall.</li>
+      <li><strong>Inventory write-downs.</strong> IAS 2 measures inventory at the lower of cost and net realizable value; obsolescence adds a subtraction driver beyond COGS.</li>
+      <li><strong>Capex vs opex judgment.</strong> IAS 16 capitalizes only costs that bring probable future benefits and are reliably measurable; repairs expense immediately. IAS 16 also prohibits revenue-based depreciation — a useful guardrail when building schedules.</li>
+      <li><strong>Debt classification and covenants.</strong> Current vs long-term split follows repayment timing; a covenant breach can reclassify long-term debt to current and change the liquidity picture overnight. Model interest and fees, not just principal.</li>
+      <li><strong>Leases are off-card.</strong> IFRS 16 / ASC 842 put right-of-use assets and lease liabilities on the balance sheet; a forecast that omits them understates both assets and leverage.</li>
+      <li><strong>Goodwill and intangibles.</strong> Goodwill is not amortized under IFRS/US GAAP (impairment-tested); the specimen's amortization block is a teaching simplification (see Section 3 audit note).</li>
+      <li><strong>FX and seasonality.</strong> Multi-currency balances revalue each period; seasonal cohorts need waterfalls that reflect actual delivery windows, not straight lines.</li>
+    </ul>
+    <h3>Standards that govern the six accounts</h3>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Standards governing the six forecast accounts" aria-label="Standards governing the six forecast accounts">
+          <thead><tr><th scope="col">Account / topic</th><th scope="col">IFRS</th><th scope="col">US GAAP (ASC)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inventory</th><td>IAS 2</td><td>ASC 330</td></tr>
+            <tr><th scope="row">Deferred revenue / contracts</th><td>IFRS 15</td><td>ASC 606</td></tr>
+            <tr><th scope="row">Receivables &amp; credit losses</th><td>IFRS 9 (with IFRS 15)</td><td>ASC 606 / ASC 326</td></tr>
+            <tr><th scope="row">Payables &amp; borrowings</th><td>IFRS 9</td><td>ASC 405 / ASC 470</td></tr>
+            <tr><th scope="row">Capex &amp; depreciation</th><td>IAS 16</td><td>ASC 360</td></tr>
+            <tr><th scope="row">Leases</th><td>IFRS 16</td><td>ASC 842</td></tr>
+            <tr><th scope="row">Cash flow presentation</th><td>IAS 7</td><td>ASC 230</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Regulatory frame as of 24 December 2026; re-verify before relying on it. IFRS 15 and ASC 606 were issued jointly in May 2014 (per the IFRS Foundation's standard history). ASC references are named for orientation; verify current codification text before application.</p>
+    </div>
+  </section>
+
+  <!-- ============ 12 · IMPLICATIONS ============ -->
+  <section class="doc-section" id="implications" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="12"><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h2>Implications for managers, employees, teams, and organizations</h2><button class="sec-anchor" type="button" data-anchor="implications" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <h3>For managers and founders</h3>
+    <p>The balance sheet converts strategy into timing. Growth consumes cash before it produces cash: receivables and inventory rise first, collections arrive later. A manager who reads only the P&amp;L will approve growth that the balance sheet cannot fund. Runway, covenant headroom, and the cash conversion cycle are the decision variables — and they are all balance-sheet derived.</p>
+    <h3>For employees and teams</h3>
+    <p>Every operational action is a driver: a salesperson's payment terms set the collections curve; a buyer's order batch sets inventory; an AP clerk's payment run sets the cash dip; a hiring plan sets capex per head. Making the BASE chain visible turns abstract "cash discipline" into concrete, owned behaviors. FP&amp;L assembles, accounting validates the actuals cutover, operations owns the driver assumptions — the model becomes a shared contract rather than a finance spreadsheet.</p>
+    <h3>KPIs you can compute from the worked example</h3>
+    <p>Using Section 8's closing balances and Q1 flows (90-day quarter; ratios use ending balances for simplicity; values rounded to one decimal or two as shown, computed on unrounded inputs):</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Working capital and leverage KPIs from worked example" aria-label="Working capital and leverage KPIs from worked example">
+          <thead><tr><th scope="col">KPI</th><th scope="col">Computation</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Days sales outstanding (DSO)</th><td>48,000 ÷ 100,000 × 90</td><td class="num">43.2 days</td></tr>
+            <tr><th scope="row">Days inventory outstanding (DIO)</th><td>33,000 ÷ 52,000 × 90</td><td class="num">57.1 days</td></tr>
+            <tr><th scope="row">Days payable outstanding (DPO)</th><td>29,000 ÷ 52,000 × 90</td><td class="num">50.2 days</td></tr>
+            <tr><th scope="row">Cash conversion cycle</th><td>43.2 + 57.115 − 50.192</td><td class="num">50.1 days</td></tr>
+            <tr><th scope="row">Current ratio</th><td>126,500 ÷ 79,000</td><td class="num">1.60</td></tr>
+            <tr><th scope="row">Debt-to-equity</th><td>25,000 ÷ 73,500</td><td class="num">0.34</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative, recomputed. A 50-day cash conversion cycle means roughly 50 days of operations must be financed before cash returns — the number a P&amp;L-only forecast never shows.</p>
+    </div>
+    <h3>Implementation roadmap</h3>
+    <ol>
+      <li>Start with the six accounts and the BASE template; resist adding complexity early.</li>
+      <li>Load actuals and set the cutover; prove continuity for one quarter.</li>
+      <li>Add the revenue waterfall, then purchasing, then capex/debt schedules.</li>
+      <li>Enforce the balance and cash-bridge checks automatically.</li>
+      <li>Review variances monthly with driver owners; roll the forecast forward.</li>
+      <li>Extend to leases, FX, and covenants only when the core balances reliably.</li>
+    </ol>
+  </section>
+
+  <!-- ============ 13 · REFERENCES ============ -->
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="13"><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><h2>References</h2><button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+    <p>Primary and authoritative sources, verified reachable as of 24 December 2026. Per the commission, no Dropbox links are included; shared-asset references are local file paths in the document header, not citations.</p>
+    <ol class="ref-list">
+      <li class="ref-card"><a href="https://yourcfoguy.com/forecast-the-balance-sheet" target="_blank" rel="noopener noreferrer">Josh Aharonoff (Your CFO Guy) — Forecast the Balance Sheet<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">yourcfoguy.com</span><p>The source infographic explained by this guide; free template page describing the three-statement forecasting walkthrough.</p></li>
+      <li class="ref-card"><a href="https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide" target="_blank" rel="noopener noreferrer">U.S. SEC — Beginners' Guide to Financial Statement<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">sec.gov</span><p>Balance sheet as a point-in-time snapshot; Assets = Liabilities + Equity; depreciation; the three cash-flow activities; working capital and leverage ratios.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IFRS 15 Revenue from Contracts with Customers<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Five-step recognition model and contract liabilities; history confirms joint issuance with FASB ASC 606 in May 2014.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IAS 2 Inventories<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Cost of inventories, lower of cost and net realizable value, and expensing carrying amount when related revenue is recognized.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IAS 16 Property, Plant and Equipment<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Capitalization criteria, cost components, depreciation; 2014 amendment prohibiting revenue-based depreciation.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IAS 7 Statement of Cash Flows<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Operating / investing / financing classification; direct vs indirect methods; reconciliation to balance-sheet cash.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IFRS 9 Financial Instruments<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Recognition and amortized-cost measurement of receivables, payables, and borrowings; expected credit losses.</p></li>
+      <li class="ref-card"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/" target="_blank" rel="noopener noreferrer">IFRS Foundation — IFRS 16 Leases<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">ifrs.org</span><p>Single lessee model: right-of-use assets and lease liabilities for leases over 12 months (unless low value).</p></li>
+      <li class="ref-card"><a href="https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k" target="_blank" rel="noopener noreferrer">Investor.gov (U.S. SEC) — How to Read a 10-K<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><span class="ref-domain">investor.gov</span><p>Where audited balance sheets, income statements, and cash-flow statements live in filings, alongside MD&amp;A context.</p></li>
+    </ol>
+    <p class="muted">Worked numbers in this guide are illustrative computations, not empirical data. Regulatory statements are dated and should be re-verified against current standard text before professional use.</p>
+  </section>
+
+  <section class="closing-panel" aria-label="Summary">
+    <h2>Summary</h2>
+    <p>The infographic's six panels are one argument: because companies report on the accrual basis, a forecast that stops at the P&amp;L cannot see cash. Name the six containers (inventory, deferred revenue, receivables, payables, capex, debt), give each an addition and a subtraction, roll them forward with BASE (E = B + A − S, B(t) = E(t−1)), anchor the chain to the latest month of actuals, and spread cohorts with waterfall tables. The balance sheet then balances by construction, cash emerges as the residual, and profit and solvency can finally be managed together.</p>
+    <p class="principle">Forecast the balances, not just the profit: every balance is a beginning plus what you add minus what you use — and cash is what the whole chain says it must be.</p>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  </section>
+</main>
+
+<footer>Reference guide · How to Forecast the Balance Sheet · Compiled 24 December 2026 · Tables Viewer v2.1 · Authored explanation of Josh Aharonoff's infographic (Your CFO Guy) — not a conversation transcript</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="assets/script_chat.js"></script>
+<script>
+/* Derived counts, computed from the final DOM (never hardcoded). */
+(function () {
+  function fill() {
+    var s = document.querySelectorAll('.doc-section').length;
+    var t = document.querySelectorAll('.doc-table').length;
+    var a = document.getElementById('tocCount'); if (a) a.textContent = s + ' sections';
+    var b = document.getElementById('secCount'); if (b) b.textContent = String(s);
+    var c = document.getElementById('tblCount'); if (c) c.textContent = String(t);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+  else fill();
+})();
+</script>
+</body>
+</html>
