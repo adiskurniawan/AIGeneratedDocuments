@@ -1,17 +1,21 @@
 /* style_chat.css — Tables Viewer
-   REV 6 — the "/" keyboard-hint chip is removed from the search field's
-   right corner in every state. With an empty query the corner is now clean;
-   with a query the count / prev-next / clear controls own it. The "/" focus
-   shortcut still works (it is engine-bound, not chip-bound). Base right
-   padding trimmed 78px -> 40px (mobile 70px -> 40px) to match.
-   REV 5 (mobile TOC) retained: rigid pill rail, coarse-pointer tap targets,
-   mouse-only focus reset, scroll-padding, reveal safety net, and the no-JS
-   block gated behind html:not(.js). */
+REV 7 — mobile row-number legibility: at <=760px, table index cells
+(.doc-table .idx) render as 14px bold section-accent numerals and the
+index column shrinks to its content (the sticky first-column floor is
+lifted for .idx cells only). Nothing else changed.
+REV 6 — the "/" keyboard-hint chip is removed from the search field's
+right corner in every state. With an empty query the corner is now clean;
+with a query the count / prev-next / clear controls own it. The "/" focus
+shortcut still works (it is engine-bound, not chip-bound). Base right
+padding trimmed 78px -> 40px (mobile 70px -> 40px) to match.
+REV 5 (mobile TOC) retained: rigid pill rail, coarse-pointer tap targets,
+mouse-only focus reset, scroll-padding, reveal safety net, and the no-JS
+block gated behind html:not(.js). */
 :root{
-color-scheme: light dark;
---acc-blue:#1D4ED8;  --acc-blue-2:#2563EB; --acc-blue-3:#3B82F6;
---acc-cyan:#0E7490;  --acc-plum:#6D28D9;
---acc-amber:#B45309; --acc-red:#B91C1C;    --acc-emerald:#047857;
+color-scheme:light dark;
+--acc-blue:#1D4ED8; --acc-blue-2:#2563EB; --acc-blue-3:#3B82F6;
+--acc-cyan:#0E7490; --acc-plum:#6D28D9;
+--acc-amber:#B45309; --acc-red:#B91C1C; --acc-emerald:#047857;
 --paper:#F6F3EC; --surface:#FFFFFF; --surface-2:#FBFAF5; --overlay:#FFFFFF;
 --ink:#101B2D; --muted:#5B6472; --line:#E4E0D4; --line-2:#D6D2C4;
 --scrim:rgba(16,27,45,.45);
@@ -102,7 +106,7 @@ color-scheme:dark;
 }
 :root[data-theme="light"]{color-scheme:light}
 /* ---------- Base ---------- */
-*,*::before,*::after{box-sizing:border-box}
+*,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--tv-header-h) + 14px)}
 body{
 margin:0;background:var(--paper);color:var(--ink);
@@ -187,7 +191,7 @@ font-variant-numeric:tabular-nums}
 .toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0;width:100%}
 #tocBar{display:flex;align-items:center;gap:12px;width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-padding-inline:32px;touch-action:manipulation}
 #tocBar ul{display:flex;flex:0 0 auto;gap:7px;list-style:none;margin:0;padding:0;align-items:center}
-#tocBar li{flex:0 0 auto;animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*22ms)}
+#tocBar li{flex:0 0 auto;animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 22ms)}
 #tocBar>a{flex:0 0 auto}
 @keyframes pillIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .toc-link{
@@ -498,7 +502,7 @@ background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border
 /* ---------- Motion & print ---------- */
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+*,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 .bg-mesh{animation:none}
 .doc-section.rv{opacity:1;transform:none}
 }
@@ -560,58 +564,78 @@ button,.toc-num,.ref-card,.callout,.table-container{border-color:ButtonText}
 .doc-section mjx-container,
 .bubble mjx-container,
 .callout mjx-container,
-.table-shell mjx-container { color: inherit; max-width: 100%; }
+.table-shell mjx-container{color:inherit;max-width:100%}
 .doc-section mjx-container[jax="CHTML"],
 .bubble mjx-container[jax="CHTML"],
 .callout mjx-container[jax="CHTML"],
-.table-shell mjx-container[jax="CHTML"] { font-size: 1.02em; }
-mjx-container[display="true"] {
-  display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
-  padding: .72em .9em; margin: 1em 0;
-  border: 1px solid var(--line); border-left: 4px solid var(--acc-blue);
-  border-radius: 12px; background: var(--surface);
-  text-align: left !important; -webkit-overflow-scrolling: touch;
+.table-shell mjx-container[jax="CHTML"]{font-size:1.02em}
+mjx-container[display="true"]{
+display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;
+padding:.72em .9em;margin:1em 0;
+border:1px solid var(--line);border-left:4px solid var(--acc-blue);
+border-radius:12px;background:var(--surface);
+text-align:left!important;-webkit-overflow-scrolling:touch;
 }
-mjx-container:not([display="true"]) {
-  display: inline-block; vertical-align: -0.08em; max-width: 100%;
+mjx-container:not([display="true"]){
+display:inline-block;vertical-align:-0.08em;max-width:100%;
 }
 .doc-section p mjx-container:not([display="true"]),
-.doc-section li mjx-container:not([display="true"]) { margin: 0 .06em; }
-.doc-table mjx-container[display="true"] { margin: .45em 0; padding: .45em .55em; border-radius: 8px; }
+.doc-section li mjx-container:not([display="true"]){margin:0 .06em}
+.doc-table mjx-container[display="true"]{margin:.45em 0;padding:.45em .55em;border-radius:8px}
 .math-render-fallback .doc-section,
 .math-render-fallback .bubble,
-.math-render-fallback .callout { overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  mjx-container[display="true"] { padding: .55em .6em; margin: .75em 0; font-size: .94em; }
+.math-render-fallback .callout{overflow-wrap:anywhere}
+@media (max-width:600px){
+mjx-container[display="true"]{padding:.55em .6em;margin:.75em 0;font-size:.94em}
 }
-@media print {
-  mjx-container[display="true"] { overflow: visible !important; border-color: #bbb !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+@media print{
+mjx-container[display="true"]{overflow:visible!important;border-color:#bbb!important;background:#fff!important;color:#000!important;break-inside:avoid}
 }
 /* ---------- MathJax rendering refinements ---------- */
-#mainContent mjx-container { color: inherit; }
-#mainContent mjx-container[display="true"] {
-  display: block; box-sizing: border-box; max-width: 100%;
-  overflow-x: auto; overflow-y: hidden;
-  padding: .7em .85em; margin: .9em 0;
-  border: 1px solid var(--line); border-left: 4px solid var(--acc-blue);
-  border-radius: 11px; background: var(--surface);
-  text-align: left !important; -webkit-overflow-scrolling: touch;
+#mainContent mjx-container{color:inherit}
+#mainContent mjx-container[display="true"]{
+display:block;box-sizing:border-box;max-width:100%;
+overflow-x:auto;overflow-y:hidden;
+padding:.7em .85em;margin:.9em 0;
+border:1px solid var(--line);border-left:4px solid var(--acc-blue);
+border-radius:11px;background:var(--surface);
+text-align:left!important;-webkit-overflow-scrolling:touch;
 }
-#mainContent mjx-container:not([display="true"]) {
-  display: inline-block; max-width: 100%; vertical-align: -0.08em;
+#mainContent mjx-container:not([display="true"]){
+display:inline-block;max-width:100%;vertical-align:-0.08em;
 }
 #mainContent li mjx-container:not([display="true"]),
-#mainContent p mjx-container:not([display="true"]) { margin-inline: .08em; }
-#mainContent mjx-container mjx-math { color: inherit; }
-.math-render-fallback #mainContent { overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  #mainContent mjx-container[display="true"] {
-    padding: .5em .55em; margin: .7em 0; font-size: .92em;
-  }
+#mainContent p mjx-container:not([display="true"]){margin-inline:.08em}
+#mainContent mjx-container mjx-math{color:inherit}
+.math-render-fallback #mainContent{overflow-wrap:anywhere}
+@media (max-width:600px){
+#mainContent mjx-container[display="true"]{
+padding:.5em .55em;margin:.7em 0;font-size:.92em;
 }
-@media print {
-  #mainContent mjx-container[display="true"] {
-    overflow: visible !important; background: #fff !important; color: #000 !important;
-    border-color: #bbb !important; break-inside: avoid;
-  }
+}
+@media print{
+#mainContent mjx-container[display="true"]{
+overflow:visible!important;background:#fff!important;color:#000!important;
+border-color:#bbb!important;break-inside:avoid;
+}
+}
+/* ---------- REV 7 — mobile row-number legibility ----------
+   Scope: table index cells (.doc-table .idx) at <=760px only.
+   Digits become 14px bold section-accent numerals; the index column
+   shrinks to its content so numbers no longer float in a wide empty
+   sticky column. Desktop, non-index cells, striping, sticky behaviour,
+   sorting, search, copy and Excel export are untouched. */
+@media (max-width:760px){
+.doc-table .idx{
+width:1%;
+font-size:14px;
+font-weight:700;
+color:var(--sec-acc,var(--acc-blue));
+font-variant-numeric:tabular-nums;
+}
+.doc-table.sticky-col tbody td.idx:first-child,
+.doc-table.sticky-col tbody th.idx:first-child{
+min-width:0;
+max-width:none;
+}
 }
