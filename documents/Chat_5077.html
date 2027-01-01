@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal Checklist VBA Suite — Comprehensive Reference Guide (37 sections)</title>
+<meta name="description" content="A comprehensive, chapter-by-chapter reference guide to the three-part VBA collection (modJournalBatchXlsxToYaml v3.3 and modJournalYamlImporter v2.4) that round-trips a Payment Supporting Document Checklist between Excel and a YAML ledger, with frameworks, worked examples, management implications, and verified references.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 6-6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+</defs></svg>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>37 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>Overview</a></li>
+<li style="--i:1"><a class="toc-link" href="#architecture"><span class="toc-num">2</span>Architecture</a></li>
+<li style="--i:2"><a class="toc-link" href="#p1-decls"><span class="toc-num">3</span>Declarations &amp; helpers</a></li>
+<li style="--i:3"><a class="toc-link" href="#p1-columns"><span class="toc-num">4</span>Column framework</a></li>
+<li style="--i:4"><a class="toc-link" href="#p1-extract"><span class="toc-num">5</span>Discovery &amp; extraction</a></li>
+<li style="--i:5"><a class="toc-link" href="#p1-quote"><span class="toc-num">6</span>Quoting &amp; scalars</a></li>
+<li style="--i:6"><a class="toc-link" href="#p1-anchors"><span class="toc-num">7</span>Anchors</a></li>
+<li style="--i:7"><a class="toc-link" href="#p1-mergeback"><span class="toc-num">8</span>Merge-back parser</a></li>
+<li style="--i:8"><a class="toc-link" href="#p1-normalize"><span class="toc-num">9</span>Normalization &amp; header</a></li>
+<li style="--i:9"><a class="toc-link" href="#p1-utf8"><span class="toc-num">10</span>UTF-8 &amp; atomic commit</a></li>
+<li style="--i:10"><a class="toc-link" href="#p1-entry"><span class="toc-num">11</span>Entry points</a></li>
+<li style="--i:11"><a class="toc-link" href="#p2-guarantees"><span class="toc-num">12</span>Guarantees &amp; versions</a></li>
+<li style="--i:12"><a class="toc-link" href="#p2-main"><span class="toc-num">13</span>Main pipeline</a></li>
+<li style="--i:13"><a class="toc-link" href="#p2-decode"><span class="toc-num">14</span>File input &amp; decoding</a></li>
+<li style="--i:14"><a class="toc-link" href="#p2-parser"><span class="toc-num">15</span>YAML parser</a></li>
+<li style="--i:15"><a class="toc-link" href="#p2-values"><span class="toc-num">16</span>Values &amp; aliases</a></li>
+<li style="--i:16"><a class="toc-link" href="#p2-options"><span class="toc-num">17</span>Options &amp; defaults</a></li>
+<li style="--i:17"><a class="toc-link" href="#p2-colmodel"><span class="toc-num">18</span>Column model</a></li>
+<li style="--i:18"><a class="toc-link" href="#p2-resolve"><span class="toc-num">19</span>Value resolution</a></li>
+<li style="--i:19"><a class="toc-link" href="#p2-snapshot"><span class="toc-num">20</span>Snapshot &amp; lock</a></li>
+<li style="--i:20"><a class="toc-link" href="#p2-clear"><span class="toc-num">21</span>Clear &amp; widths</a></li>
+<li style="--i:21"><a class="toc-link" href="#p2-build"><span class="toc-num">22</span>Build &amp; merge</a></li>
+<li style="--i:22"><a class="toc-link" href="#p2-flags"><span class="toc-num">23</span>Flag catalogue</a></li>
+<li style="--i:23"><a class="toc-link" href="#p2-format"><span class="toc-num">24</span>Formatting</a></li>
+<li style="--i:24"><a class="toc-link" href="#p2-validation"><span class="toc-num">25</span>Validation &amp; CF</a></li>
+<li style="--i:25"><a class="toc-link" href="#p2-listsconfig"><span class="toc-num">26</span>Lists &amp; Config</a></li>
+<li style="--i:26"><a class="toc-link" href="#p2-reports"><span class="toc-num">27</span>Reporting sheets</a></li>
+<li style="--i:27"><a class="toc-link" href="#p3-helpers"><span class="toc-num">28</span>Generic helpers</a></li>
+<li style="--i:28"><a class="toc-link" href="#p3-sanitize"><span class="toc-num">29</span>Sanitization &amp; logging</a></li>
+<li style="--i:29"><a class="toc-link" href="#p3-selftest"><span class="toc-num">30</span>Self-test</a></li>
+<li style="--i:30"><a class="toc-link" href="#worked-single"><span class="toc-num">31</span>Worked: single voucher</a></li>
+<li style="--i:31"><a class="toc-link" href="#worked-matrix"><span class="toc-num">32</span>Worked: flag matrix</a></li>
+<li style="--i:32"><a class="toc-link" href="#operating"><span class="toc-num">33</span>Operating workflow</a></li>
+<li style="--i:33"><a class="toc-link" href="#implications"><span class="toc-num">34</span>Implications</a></li>
+<li style="--i:34"><a class="toc-link" href="#pitfalls"><span class="toc-num">35</span>Pitfalls</a></li>
+<li style="--i:35"><a class="toc-link" href="#connections"><span class="toc-num">36</span>Connections</a></li>
+<li style="--i:36"><a class="toc-link" href="#references"><span class="toc-num">37</span>References</a></li>
+</ul></nav>
+<div class="toc-fade left" aria-hidden="true"></div><div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero">
+<div class="hero-watermark" aria-hidden="true">{}</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Journal Checklist VBA Suite · Comprehensive Reference Guide</p>
+<h1>The Journal Checklist VBA Suite: A Complete Guide</h1>
+<p class="lead">A fully expanded, chapter-by-chapter explanation of the three-part VBA collection that round-trips a Payment Supporting Document Checklist between Excel and a YAML ledger — covering every module’s central argument, the engineering and management concepts it embodies, its frameworks and safeguards, worked examples, and the practical lessons for managers, employees, teams, and organizations. All worked numbers are recomputed from the source logic, not hand-typed.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 2 January 2027</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: 37 sections · 27 references · 2 worked examples</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="01"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> What this collection is</h2><button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>This collection is a two-module automation system for an accounting workflow: the <strong>Payment Supporting Document Checklist</strong> that accompanies journal-voucher batches. It is delivered as three plain-text VBA source files, in a fixed order, and together they implement a complete <em>round trip</em> between Microsoft Excel workbooks and a human-readable YAML ledger.</p>
+<p>The three parts are not three independent tools. Part 1 is a standalone exporter module; Parts 2 and 3 are two halves of a single importer module that was split only because of its size. Read in order, they describe one pipeline: Excel → YAML → Excel, with the YAML file acting as the durable, reviewable record of which supporting documents were verified for each voucher.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The collection at a glance" aria-label="The collection at a glance">
+<thead><tr><th scope="col">Part</th><th scope="col">Module</th><th scope="col">Version</th><th scope="col">Role</th><th scope="col">Public entry points</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 of 3</th><td><code>modJournalBatchXlsxToYaml</code></td><td><code>3.3-VBA</code></td><td>Exporter: checklist workbook → YAML merge-back</td><td><code>Convert_Journal_Checklists_To_YAML</code>, <code>ConvertWorkbookToYaml</code>, <code>JBC_Show_Version</code></td></tr>
+<tr><th scope="row">2 of 3</th><td><code>modJournalYamlImporter</code> (core)</td><td><code>2.4-VBA</code></td><td>Importer: YAML → formatted, validated workbook</td><td><code>Import_Journal_YAML_To_Excel</code>, <code>JYI_ShowLastLog</code>, <code>JYI_CheckFileDecode</code></td></tr>
+<tr><th scope="row">3 of 3</th><td><code>modJournalYamlImporter</code> (helpers + self-test)</td><td><code>2.4-VBA</code></td><td>Utilities, diagnostics, and the built-in test suite</td><td><code>JYI_SelfTest</code></td></tr>
+</tbody>
+</table></div></div>
+<p>The importer’s header names its lineage explicitly: it is benchmarked against a Python generator, <code>Journal_Batch_Checklist.py v2.4.1</code>, and an <code>XLSX_to_YAML v3.1</code> ledger format. The VBA modules reproduce that behaviour in pure VBA so the workflow runs inside Excel with no Python installation, no external YAML library, and no add-ins beyond the standard Windows scripting components.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>How to read this guide.</strong> Sections 3–11 follow Part 1 in source order; sections 12–27 follow Part 2; sections 28–30 follow Part 3. Sections 31–36 then step back to worked examples, operating practice, management implications, pitfalls, and the connections that hold the collection together. Every code fragment quoted is taken verbatim from the source files.</p></div>
+</section>
+
+<section class="doc-section" id="architecture" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="02"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">2.</span> The round-trip architecture</h2><button class="sec-anchor" type="button" data-anchor="architecture" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The central design decision is that the spreadsheet is a <em>view</em> and the YAML file is the <em>ledger</em>. Reviewers work in Excel because that is where dropdowns, colours, and filters live; but the authoritative, diff-able, version-controllable record of the checklist is the YAML text file. The exporter writes that record; the importer rebuilds a working view from it without destroying the human judgement already captured in the sheet.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Division of labour" aria-label="Division of labour">
+<thead><tr><th scope="col">Concern</th><th scope="col">Exporter (Part 1)</th><th scope="col">Importer (Parts 2–3)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Direction</th><td>XLSX/XLSM → YAML</td><td>YAML → XLSX (active workbook)</td></tr>
+<tr><th scope="row">Naming prefix</th><td><code>JBC_</code> / unprefixed helpers</td><td><code>JYI_</code>, <code>TJyi</code>, <code>m</code> module state</td></tr>
+<tr><th scope="row">YAML handling</th><td>Reads existing header; replaces <code>rows:</code> block</td><td>Full parser: blocks, flow, anchors, aliases, merge keys</td></tr>
+<tr><th scope="row">File safety</th><td>Atomic replace via <code>MoveFileExW</code>; UTF-8 without BOM</td><td>No save, no <code>.bak</code>, no <code>.tmp</code>; writes only named sheets</td></tr>
+<tr><th scope="row">Human judgement</th><td>Preserves header, categories, aliases, anchors</td><td>Snapshot before clear; <code>Confirmed</code> rows locked; manual cells carried</td></tr>
+<tr><th scope="row">Output</th><td>One <code>.yaml</code> per workbook</td><td>Checklist + Lists / Config / Run_Log / Batch_Manifest / Summary / _Lists</td></tr>
+</tbody>
+</table></div></div>
+<p>Two guarantees recur in both modules and form the system’s ethical core. First, <strong>nothing is silently persisted</strong>: the exporter writes through a temporary file and an atomic rename, and the importer deliberately leaves the workbook unsaved so a human must inspect and then save. Second, <strong>human review outranks regeneration</strong>: the exporter preserves the YAML header it did not generate, and the importer refuses to overwrite cells belonging to a row a reviewer has marked <code>Confirmed</code>.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The overarching message.</strong> Automation should be reversible, auditable, and deferential to human confirmation. The YAML ledger makes the checklist portable and reviewable; the merge-safe importer makes regeneration safe; the run log and manifest make every run traceable.</p></div>
+</section>
+
+<section class="doc-section" id="p1-decls" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="03"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">3.</span> Part 1 · Declarations, constants, and defensive helpers</h2><button class="sec-anchor" type="button" data-anchor="p1-decls" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Part 1 opens with the declarations that let pure VBA touch the Windows file system safely, and with the constants that fix the module’s behaviour.</p>
+<pre><code>#If VBA7 Then
+    Private Declare PtrSafe Function MoveFileExW Lib "kernel32" ( _
+        ByVal lpExistingFileName As LongPtr, _
+        ByVal lpNewFileName As LongPtr, _
+        ByVal dwFlags As Long) As Long
+    Private Declare PtrSafe Function GetLastError Lib "kernel32" () As Long
+#Else
+    Private Declare Function MoveFileExW Lib "kernel32" ( _
+        ByVal lpExistingFileName As Long, _
+        ByVal lpNewFileName As Long, _
+        ByVal dwFlags As Long) As Long
+    Private Declare Function GetLastError Lib "kernel32" () As Long
+#End If
+
+Private Const MOVEFILE_REPLACE_EXISTING As Long = &amp;H1
+Private Const MOVEFILE_WRITE_THROUGH As Long = &amp;H8
+Private Const JBC_VERSION As String = "3.3-VBA"
+Private Const HEADER_SCAN_ROWS As Long = 12
+Private Const DEFAULT_CURRENCY As String = "IDR"</code></pre>
+<p>The <code>#If VBA7</code> branch is the 64-bit compatibility pattern: on modern Office, API declarations must carry <code>PtrSafe</code> and use <code>LongPtr</code> for pointers, while older 32-bit hosts fall back to <code>Long</code>. <code>MoveFileExW</code> is the wide-character Windows move function; the two flags combine to mean “replace the target if it exists, and do not return until the write is flushed to disk”. This is what makes the exporter’s commit atomic and durable rather than a hopeful overwrite.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Constants and their meaning" aria-label="Constants and their meaning">
+<thead><tr><th scope="col">Constant</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>MOVEFILE_REPLACE_EXISTING</code></th><td><code>&amp;H1</code></td><td>Allow the rename to overwrite an existing YAML file</td></tr>
+<tr><th scope="row"><code>MOVEFILE_WRITE_THROUGH</code></th><td><code>&amp;H8</code></td><td>Block until the move is committed to storage</td></tr>
+<tr><th scope="row"><code>JBC_VERSION</code></th><td><code>3.3-VBA</code></td><td>Stamped into the generated YAML header comment</td></tr>
+<tr><th scope="row"><code>HEADER_SCAN_ROWS</code></th><td><code>12</code></td><td>How many top rows are searched for the header pair</td></tr>
+<tr><th scope="row"><code>DEFAULT_CURRENCY</code></th><td><code>IDR</code></td><td>Currency assumed when a row omits it</td></tr>
+</tbody>
+</table></div></div>
+<p>The helper layer that follows is uniformly defensive. <code>NewDict</code> creates a <code>Scripting.Dictionary</code> with <code>vbTextCompare</code> so keys are case-insensitive. <code>HasValue</code> rejects errors, nulls, empties, and whitespace. <code>SafeLong</code> coerces a setting to a 32-bit integer only if it is numeric, non-boolean, and within <code>±2147483647</code>, otherwise it keeps the default and writes a <code>Debug.Print</code> notice. <code>ElapsedSeconds</code> adds 86400 when <code>Timer</code> wraps past midnight, so batch timings never go negative.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Management lesson.</strong> Every coercion has a fallback and a logged reason. A mis-typed threshold in the Config sheet degrades to a safe default instead of crashing the batch — the same principle as a well-designed approval workflow: invalid input is rejected gracefully, not catastrophically.</p></div>
+</section>
+
+<section class="doc-section" id="p1-columns" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="04"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">4.</span> Part 1 · The column-definition framework</h2><button class="sec-anchor" type="button" data-anchor="p1-columns" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The exporter knows the checklist’s vocabulary through <code>ColumnDefs()</code>, a dictionary mapping each human-readable header to a short YAML key and a type. Seven data columns carry the voucher itself; eighteen check keys carry the supporting-document verification. The stamp-duty header is registered twice — once with ASCII <code>&gt;=</code> and once with the Unicode <code>≥</code> — so either spelling in the workbook maps to the same <code>stamp</code> key.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Data columns" aria-label="Data columns">
+<thead><tr><th scope="col">Header</th><th scope="col">Key</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><td>PDF Filename</td><td><code>file</code></td><td>text</td></tr>
+<tr><td>Journal Batch Number</td><td><code>batch</code></td><td>text</td></tr>
+<tr><td>Description</td><td><code>desc</code></td><td>text</td></tr>
+<tr><td>Currency</td><td><code>cur</code></td><td>currency</td></tr>
+<tr><td>Amount</td><td><code>amount</code></td><td>number</td></tr>
+<tr><td>Category</td><td><code>cat</code></td><td>category</td></tr>
+<tr><td>Note</td><td><code>note</code></td><td>text</td></tr>
+</tbody>
+</table></div></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Supporting-document check columns" aria-label="Supporting-document check columns">
+<thead><tr><th scope="col">Header</th><th scope="col">Key</th><th scope="col">What it verifies</th></tr></thead>
+<tbody>
+<tr><td>PI Approval</td><td><code>pi</code></td><td>Purchase / payment instruction approval</td></tr>
+<tr><td>Payment Calculation and Amount Verification</td><td><code>calc</code></td><td>Arithmetic and amount checked</td></tr>
+<tr><td>Quotation / Offer Letter</td><td><code>quote</code></td><td>Quotation or offer letter present</td></tr>
+<tr><td>Signed Delivery Note / GRN / DSN</td><td><code>dsn</code></td><td>Goods received / delivery evidenced</td></tr>
+<tr><td>Invoice / Billing Statement</td><td><code>inv</code></td><td>Invoice or billing statement present</td></tr>
+<tr><td>Vendor-Signed Invoice or Receipt</td><td><code>ven</code></td><td>Vendor signature on invoice/receipt</td></tr>
+<tr><td>Stamp Duty (Invoice ≥ IDR 5 million)</td><td><code>stamp</code></td><td>Stamp duty applied where required</td></tr>
+<tr><td>VAT Tax Invoice</td><td><code>vat</code></td><td>Faktur Pajak (VAT tax invoice) present</td></tr>
+<tr><td>Mileage Claim Form</td><td><code>mile</code></td><td>Mileage claim form</td></tr>
+<tr><td>Google Maps Screenshot</td><td><code>maps</code></td><td>Route evidence for mileage</td></tr>
+<tr><td>Boarding Pass</td><td><code>board</code></td><td>Travel boarding pass</td></tr>
+<tr><td>Taxi Travel Receipt</td><td><code>taxi</code></td><td>Taxi receipt</td></tr>
+<tr><td>Utility Bill</td><td><code>util</code></td><td>Utility bill</td></tr>
+<tr><td>Online Platform Screenshot</td><td><code>online</code></td><td>Platform transaction screenshot</td></tr>
+<tr><td>Participant Payment List</td><td><code>part</code></td><td>List of paid participants</td></tr>
+<tr><td>Form A (Non-PO Purchase) &gt; IDR 1.3 million</td><td><code>fa</code></td><td>Non-PO purchase form above threshold</td></tr>
+<tr><td>Form B / Form C (Purchase &gt; IDR 1.3 million)</td><td><code>fbc</code></td><td>Purchase forms above threshold</td></tr>
+<tr><td>Informed Consent Form</td><td><code>icf</code></td><td>Informed consent form</td></tr>
+</tbody>
+</table></div></div>
+<p><code>CheckOrder()</code> fixes the canonical order of the eighteen keys (<code>pi|calc|quote|dsn|inv|ven|stamp|vat|mile|maps|board|taxi|util|online|part|fa|fbc|icf</code>) so rendered YAML is stable and diff-friendly. <code>WorkflowDefs()</code> adds six review columns — <code>po</code>, <code>runid</code>, <code>checked</code>, <code>review</code>, <code>evidence</code>, <code>flags</code> — which the exporter reads but treats specially. Unknown headers are not lost: <code>MakeKey</code> slugifies them to a safe, unique, lower-case key (prefixing <code>col_</code> if they begin with a digit), and the first data row is sampled to guess <code>number</code> versus <code>text</code>.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why eighteen checks?</strong> Each key is a distinct control in the payment-supporting-document process. The checklist is, in effect, an internal-control matrix: a voucher is not “done” until the relevant documents are marked present. The two IDR thresholds (5 million for stamp duty, 1.3 million for Forms A/B/C) are configurable policy parameters, not universal constants.</p></div>
+</section>
+
+<section class="doc-section" id="p1-extract" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="05"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="h-num">5.</span> Part 1 · Worksheet discovery and row extraction</h2><button class="sec-anchor" type="button" data-anchor="p1-extract" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Extraction begins by finding the right worksheet and the right header row. <code>FindMainSheet</code> prefers a sheet named <code>Payment_Checklist</code>, then falls back to any sheet whose first <code>HEADER_SCAN_ROWS</code> (12) rows contain both <code>PDF Filename</code> and <code>Journal Batch Number</code>. If none qualifies it raises error 2100; if columns cannot be built it raises 2101.</p>
+<p><code>ExtractRows</code> then walks the header, builds a per-column spec, and reads every row down to the last used cell (located with <code>Cells.Find</code> searching backwards, which correctly ignores trailing formatted-but-empty rows). For each cell it dispatches on type: <code>check</code> values go into a nested <code>checks</code> dictionary; workflow columns are handled specially (<code>po</code> and <code>evidence</code> are kept, <code>runid</code> is collected into a set); everything else is stored as a plain value via <code>PlainValue</code>, which formats dates as <code>yyyy-mm-dd hh:nn:ss</code> and leaves numbers numeric. A row is emitted only if at least one cell has a value.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Side sheets read during extraction" aria-label="Side sheets read during extraction">
+<thead><tr><th scope="col">Sheet</th><th scope="col">Columns read</th><th scope="col">Becomes</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>Config</code></th><td>col 1 (allowed categories); cols 5–6 (parameter / value)</td><td><code>allowed</code> list; <code>cfg</code> parameters</td></tr>
+<tr><th scope="row"><code>Lists</code></th><td>col 1 categories; col 3 documents (falls back to col 4)</td><td><code>lists.categories</code> / <code>lists.documents</code></td></tr>
+<tr><th scope="row">(any)</th><td>Run ID column across rows</td><td><code>cfg.__run_id</code> when exactly one distinct run id exists</td></tr>
+</tbody>
+</table></div></div>
+<p>Two details show the module’s care. The <code>amount</code> column captures its Excel <code>NumberFormat</code> (unless it is <code>General</code> or text <code>@</code>) so the importer can restore the same display format; the <code>desc</code> column is flagged <code>wrap: true</code>. Column widths are recorded to one decimal. These metadata travel into the YAML header so the round trip preserves the sheet’s appearance, not just its data.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Practical lesson.</strong> Header discovery by content (not by fixed row number) makes the exporter tolerant of title rows and banners. Sampling the first data row to infer type is a pragmatic heuristic; it is why an unknown numeric column still exports as a number rather than text.</p></div>
+</section>
+
+<section class="doc-section" id="p1-quote" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="06"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></span><span class="h-num">6.</span> Part 1 · YAML quoting and scalar rendering</h2><button class="sec-anchor" type="button" data-anchor="p1-quote" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>YAML is unforgiving about quoting, so the exporter centralises it in <code>YQuote</code>, which always emits a double-quoted scalar and escapes the characters that would otherwise break parsing. Control characters become <code>\xNN</code> escapes; the common ones get short forms.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="YQuote escape table" aria-label="YQuote escape table">
+<thead><tr><th scope="col">Input character</th><th scope="col">Code</th><th scope="col">Emitted</th></tr></thead>
+<tbody>
+<tr><td>Double quote</td><td>34</td><td><code>\"</code></td></tr>
+<tr><td>Backslash</td><td>92</td><td><code>\\</code></td></tr>
+<tr><td>Backspace</td><td>8</td><td><code>\b</code></td></tr>
+<tr><td>Tab</td><td>9</td><td><code>\t</code></td></tr>
+<tr><td>Line feed</td><td>10</td><td><code>\n</code></td></tr>
+<tr><td>Form feed</td><td>12</td><td><code>\f</code></td></tr>
+<tr><td>Carriage return</td><td>13</td><td><code>\r</code></td></tr>
+<tr><td>Other control / DEL</td><td>0–31, 127</td><td><code>\xNN</code></td></tr>
+</tbody>
+</table></div></div>
+<p>Check values are rendered by <code>RenderCheckValue</code>: the four plain marks <code>Y</code>, <code>N</code>, <code>N/A</code>, and <code>lt5</code> are emitted unquoted; anything else is quoted. <code>ScalarText</code> renders amounts: an integral value is formatted with <code>Format$(v, "0")</code> (no decimals, no thousands separators), while a fractional value is converted with the decimal comma replaced by a dot so YAML reads it as a number. <code>YamlList</code> renders a collection as a quoted inline list.</p>
+<pre><code>Private Function IsPlainCheck(ByVal s As String) As Boolean
+    IsPlainCheck = (s = "Y" Or s = "N" Or s = "N/A" Or s = "lt5")
+End Function</code></pre>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why quote everything else?</strong> A description like <code>Invoice: July</code> or a filename containing <code>#</code> would be misread as YAML structure if left bare. Always quoting text scalars is the simplest correct policy, and it is exactly what the importer’s <code>JYI_Unquote</code> reverses.</p></div>
+</section>
+
+<section class="doc-section" id="p1-anchors" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="07"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">7.</span> Part 1 · Check compression with anchors</h2><button class="sec-anchor" type="button" data-anchor="p1-anchors" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Writing eighteen check keys per row would bloat the ledger. Instead, the exporter compresses recurring check patterns with YAML anchors. <code>DefaultAnchors()</code> defines twelve named patterns; <code>RenderChecks</code> compares a row’s checks against each anchor with <code>DictEqual</code> and, on an exact match, emits a one-token alias such as <code>*k_ra</code> instead of a full map. An empty check set becomes <code>*k_none</code>.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The twelve default anchors" aria-label="The twelve default anchors">
+<thead><tr><th scope="col">Anchor</th><th scope="col">Expanded checks</th><th scope="col">Typical meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>k_none</code></th><td><code>{}</code></td><td>No documents recorded</td></tr>
+<tr><th scope="row"><code>k_lt5</code></th><td><code>{stamp: lt5}</code></td><td>Only the under-threshold stamp mark</td></tr>
+<tr><th scope="row"><code>k_allow</code></th><td><code>{pi: N, calc: Y, dsn: N, inv: N, ven: N, stamp: lt5}</code></td><td>Allowed non-PO pattern, under threshold</td></tr>
+<tr><th scope="row"><code>k_allowN</code></th><td><code>{pi: N, calc: Y, dsn: N, inv: N, ven: N, stamp: N}</code></td><td>Allowed pattern, stamp marked N</td></tr>
+<tr><th scope="row"><code>k_piY</code></th><td><code>{pi: Y, calc: Y, stamp: lt5}</code></td><td>PI approved, under threshold</td></tr>
+<tr><th scope="row"><code>k_piN</code></th><td><code>{pi: N, calc: Y, stamp: lt5}</code></td><td>PI not required, under threshold</td></tr>
+<tr><th scope="row"><code>k_piYc</code></th><td><code>{pi: Y, calc: Y}</code></td><td>PI approved, no stamp field</td></tr>
+<tr><th scope="row"><code>k_piNc</code></th><td><code>{pi: N, calc: Y}</code></td><td>PI not required, no stamp field</td></tr>
+<tr><th scope="row"><code>k_invY</code></th><td><code>{pi: Y, calc: Y, inv: Y, stamp: lt5}</code></td><td>Invoice present, PI approved</td></tr>
+<tr><th scope="row"><code>k_invN</code></th><td><code>{pi: N, calc: Y, inv: Y, stamp: lt5}</code></td><td>Invoice present, PI not required</td></tr>
+<tr><th scope="row"><code>k_invNv</code></th><td><code>{pi: N, calc: Y, inv: Y, ven: N, stamp: lt5}</code></td><td>Invoice present, vendor sign-off pending</td></tr>
+<tr><th scope="row"><code>k_ra</code></th><td><code>{pi: Y, calc: Y, dsn: Y, inv: Y, ven: Y, stamp: Y}</code></td><td>Fully documented (all present)</td></tr>
+</tbody>
+</table></div></div>
+<p>When no anchor matches, <code>RenderChecks</code> emits an inline map in <code>CheckOrder</code> sequence, followed by any extra keys. <code>AnchorsYaml</code> writes the <code>_anchors:</code> block itself, each entry as <code>name: &amp;name { ... }</code> so the alias and its definition stay in sync. The importer later expands these aliases back into full check maps, completing the compression round trip.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Design insight.</strong> Anchors are not just compression; they are a vocabulary of standard control states. A reviewer reading the YAML sees <code>*k_ra</code> and instantly knows “fully documented”. Naming the patterns turns raw data into a shared language.</p></div>
+</section>
+
+<section class="doc-section" id="p1-mergeback" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="08"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">8.</span> Part 1 · The merge-back parser and header preservation</h2><button class="sec-anchor" type="button" data-anchor="p1-mergeback" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The exporter’s most subtle job is <em>merge-back</em>: when a YAML file already exists, it must replace only the <code>rows:</code> block and preserve everything above it — the meta, options, categories, aliases, lists, and column definitions that a human or the Python generator may have curated.</p>
+<p><code>HeaderBeforeRows</code> scans for the first top-level <code>rows:</code> line (zero indent, key exactly <code>rows</code>) and returns everything before it. <code>LoadYamlSettings</code> then parses that header for four things only: <code>categories</code>, <code>aliases</code>, <code>_anchors</code>, and <code>options.default_currency</code>. Crucially, it reads these into working dictionaries but keeps the original header text verbatim for re-emission. If the existing file has no <code>_anchors</code> block, the exporter appends its own; otherwise it leaves the curated anchors untouched.</p>
+<pre><code>Private Function IsRowsHeader(ByVal lineText As String) As Boolean
+    Dim p As Long
+    ' Only a top-level rows: line terminates the preserved YAML header.
+    If Len(LTrim$(lineText)) &lt;&gt; Len(lineText) Then Exit Function
+    p = InStr(1, lineText, ":")
+    If p &gt; 0 Then
+        IsRowsHeader = (LCase$(Trim$(Left$(lineText, p - 1))) = "rows")
+    End If
+End Function</code></pre>
+<p>To read inline YAML structures the exporter carries a small parser of its own: <code>SplitTopLevel</code> and <code>FindTopLevelColon</code> track quote state and bracket depth so a comma or colon inside <code>{...}</code> or a quoted string is never mistaken for a separator; <code>UnquoteYaml</code> reverses double- and single-quote escapes; <code>ParseInlineMap</code>, <code>ParseInlineList</code>, and <code>ParseScalar</code> build dictionaries and collections, recognising <code>null</code>/<code>~</code>, <code>true</code>, and <code>false</code>.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Why this matters.</strong> A naive exporter that regenerated the whole file would silently discard a team’s custom categories, aliases, and thresholds on every save. By preserving the header, the exporter treats the YAML as a shared, evolving document rather than a throwaway export.</p></div>
+</section>
+
+<section class="doc-section" id="p1-normalize" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="09"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span class="h-num">9.</span> Part 1 · Row normalization and the fresh-header contract</h2><button class="sec-anchor" type="button" data-anchor="p1-normalize" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Before rendering, each extracted row is normalised by <code>LedgerRow</code>. The description is split on <code> | </code> into a YAML list; the currency is omitted when it equals the default (keeping the ledger terse); the category label is reverse-mapped to its short code via <code>CategoryCode</code>; and each check label is reverse-mapped to its alias key via <code>AliasCode</code> (so <code>Invoice &lt; IDR 5 million</code> becomes <code>lt5</code>). Optional <code>note</code>, <code>evidence</code>, and <code>po</code> fields pass through only when present.</p>
+<p><code>RenderRow</code> then emits a single flow-style mapping per row: <code>- {file: "...", batch: "...", desc: [...], amount: ..., cat: ..., checks: *alias, ...}</code>. When no YAML file exists yet, <code>FreshHeader</code> generates the complete contract. Its defaults are the exporter’s opinion about how the workbook should look and behave:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="FreshHeader defaults (exporter)" aria-label="FreshHeader defaults (exporter)">
+<thead><tr><th scope="col">Option</th><th scope="col">Value</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>title</code></th><td>PAYMENT SUPPORTING DOCUMENT CHECKLIST</td><td>Merged title row</td></tr>
+<tr><th scope="row"><code>header_row</code></th><td><code>4</code></td><td>Data starts row 5</td></tr>
+<tr><th scope="row"><code>freeze_panes</code></th><td><code>C5</code></td><td>Freeze first two columns + header</td></tr>
+<tr><th scope="row"><code>default_currency</code></th><td><code>IDR</code></td><td></td></tr>
+<tr><th scope="row"><code>row_height</code> / <code>header_height</code></th><td><code>42</code> / <code>60</code></td><td>Emitted, but importer ignores (AutoFit)</td></tr>
+<tr><th scope="row"><code>zoom</code></th><td>window zoom (default 100)</td><td>Captured from the source window</td></tr>
+<tr><th scope="row"><code>auto_lt5</code></th><td><code>false</code></td><td>Under-threshold auto-mark off by default</td></tr>
+<tr><th scope="row"><code>merge_existing</code></th><td><code>true</code></td><td>Merge-safe by default</td></tr>
+<tr><th scope="row"><code>validation_rows_ahead</code></th><td><code>1000</code></td><td>Dropdowns extend 1000 rows past data</td></tr>
+<tr><th scope="row"><code>check_values</code></th><td><code>[Y, N, N/A, "Invoice &lt; IDR 5 million"]</code></td><td></td></tr>
+<tr><th scope="row"><code>required_generator_version</code></th><td><code>2.4</code></td><td>Version gate</td></tr>
+<tr><th scope="row"><code>workflow.batch_size</code></th><td><code>50</code></td><td>From Config, default 50</td></tr>
+<tr><th scope="row"><code>workflow.stamp_threshold</code></th><td><code>5000000</code></td><td>From Config</td></tr>
+<tr><th scope="row"><code>workflow.form_threshold</code></th><td><code>1300000</code></td><td>From Config</td></tr>
+<tr><th scope="row"><code>workflow.review_values</code></th><td><code>[Pending, Confirmed, "Needs info"]</code></td><td></td></tr>
+<tr><th scope="row"><code>categories</code></th><td>A–E standard labels</td><td>Non-PO / Reimbursement / Advance / Collaborator / Other</td></tr>
+</tbody>
+</table></div></div>
+<p>The five standard categories are <code>A. Non-PO Supplier Payments</code>, <code>B. Staff Reimbursement</code>, <code>C. Staff Advance</code>, <code>D. Collaborator &amp; Partner Payment</code>, and <code>E. Other</code>. The header also writes the <code>lists_sheet</code> layout (column A for categories, column C for documents) and the full <code>columns:</code> model with widths, types, formats, and wrap flags.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Connection to Part 2.</strong> Every option written here is consumed by the importer’s <code>JYI_BuildOptions</code>. Note one deliberate asymmetry: the exporter sets <code>merge_existing: true</code> and <code>zoom: 100</code>, while the importer’s own defaults are <code>false</code> and <code>85</code>. The YAML header is the contract that reconciles them.</p></div>
+</section>
+
+<section class="doc-section" id="p1-utf8" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="10"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">10.</span> Part 1 · UTF-8 without BOM and atomic commit</h2><button class="sec-anchor" type="button" data-anchor="p1-utf8" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Two file-handling routines give the exporter its reliability. <code>ReadUtf8</code> loads text through an <code>ADODB.Stream</code> with <code>Charset = "utf-8"</code> and strips a leading BOM (<code>U+FEFF</code>) if present. <code>WriteUtf8NoBom</code> solves a classic VBA problem: <code>ADODB.Stream</code> always prepends a UTF-8 BOM when writing text, which can corrupt downstream parsers. The trick is to write the text, switch the stream to binary, seek to position 3 (skipping the three BOM bytes <code>EF BB BF</code>), read the remaining bytes, and save those through a second binary stream.</p>
+<pre><code>st.Type = 2            ' text
+st.Charset = "utf-8"
+st.Open
+st.WriteText content
+st.Position = 0
+st.Type = 1            ' switch to binary
+st.Position = 3        ' skip the 3-byte UTF-8 BOM
+bytes = st.Read
+st.Close
+' ... write bytes via a second binary stream, SaveToFile path, 2</code></pre>
+<p><code>CommitTempFile</code> performs the atomic replace: it calls <code>MoveFileExW</code> with <code>MOVEFILE_REPLACE_EXISTING Or MOVEFILE_WRITE_THROUGH</code> to move <code>target.yaml.tmp</code> onto <code>target.yaml</code>. If the API returns 0 it raises error 2199 carrying the Windows <code>GetLastError</code> code. Because the rename is atomic, a reader never sees a half-written YAML file, and no <code>.bak</code> clutter is created.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why BOM-free matters here.</strong> The importer’s decoder tolerates a BOM, but other tools in the pipeline (and the Python benchmark) may not. Writing BOM-free UTF-8 is the conservative, interoperable choice, and the position-3 technique is the standard pure-VBA way to achieve it.</p></div>
+</section>
+
+<section class="doc-section" id="p1-entry" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="11"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">11.</span> Part 1 · ConvertOne and the public entry points</h2><button class="sec-anchor" type="button" data-anchor="p1-entry" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>ConvertOne</code> orchestrates a single conversion. It reuses an already-open workbook if one matches the source path (this is how a <code>Workbook_AfterSave</code> hook can call it without reopening the user’s file); otherwise it opens the source read-only with <code>UpdateLinks:=0</code> and <code>AddToMru:=False</code>, and closes only what it opened. It extracts rows, then branches: if the target YAML exists, it preserves the header and replaces rows; if not, it writes a fresh header. Finally it writes the temp file and commits it. The <code>CleanFail</code> handler restores <code>ScreenUpdating</code>, closes any workbook it opened, kills the temp file, and re-raises the original error.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Public entry points" aria-label="Public entry points">
+<thead><tr><th scope="col">Macro</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>Convert_Journal_Checklists_To_YAML</code></th><td>Folder picker; scans <code>.xlsx</code>/<code>.xlsm</code>, excluding <code>~$</code> lock files and dot-files; converts each; shows a timed OK/ERROR log</td></tr>
+<tr><th scope="row"><code>ConvertWorkbookToYaml(wb, silent)</code></th><td>Single-workbook wrapper; requires a saved path; silent mode logs to the Immediate window instead of a MsgBox; suitable for an AfterSave event</td></tr>
+<tr><th scope="row"><code>JBC_Show_Version</code></th><td>Displays the module version</td></tr>
+</tbody>
+</table></div></div>
+<p>The batch macro’s per-file error handling is worth noting: on failure it increments a counter, appends the error description to the log, clears the error, and <code>Resume ContinueFile</code> — so one bad workbook never aborts the whole batch. The final MsgBox reports counts plus the full log.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Operational lesson.</strong> Batch jobs should be resilient per item and transparent in aggregate. The exporter’s log gives the operator exactly what they need: which files succeeded, which failed, why, and how long each took.</p></div>
+</section>
+
+<section class="doc-section" id="p2-guarantees" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="12"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">12.</span> Part 2 · Design guarantees and version policy</h2><button class="sec-anchor" type="button" data-anchor="p2-guarantees" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Part 2 begins with a header comment that is effectively a design specification. It states the module’s guarantees and its version history, and these guarantees are the importer’s contract with the user.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Design guarantees (from the module header)" aria-label="Design guarantees (from the module header)">
+<thead><tr><th scope="col">Guarantee</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Active workbook only</th><td>Never opens or saves another workbook</td></tr>
+<tr><th scope="row">No Save / .bak / .tmp</th><td>The workbook is left unsaved; the user saves manually after inspection</td></tr>
+<tr><th scope="row">Writes only named sheets</th><td>Checklist + Lists / Config / Run_Log / Batch_Manifest / Summary / _Lists</td></tr>
+<tr><th scope="row">Snapshot before clearing</th><td>With <code>merge_existing:true</code>, existing data is captured in memory before <code>Cells.Clear</code></td></tr>
+<tr><th scope="row">Confirmed lock</th><td>Rows a reviewer marked <code>Confirmed</code> are protected from overwrite</td></tr>
+<tr><th scope="row">Prefixed internals</th><td><code>JYI_</code> / <code>TJyi</code> / <code>m</code> avoid any clash with the exporter</td></tr>
+</tbody>
+</table></div></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Version evolution" aria-label="Version evolution">
+<thead><tr><th scope="col">Version</th><th scope="col">Changes retained</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>2.2-VBA</code></th><td>Correct UTF-8 decoder (<code>&amp;HFFFF&amp;</code> / <code>&amp;HD800&amp;</code> / <code>&amp;HDC00&amp;</code>), <code>TakeAnchor</code> parentheses, <code>Set st = Nothing</code>, guarded CF flags rule, self-contained <code>JYI_BuildSummary</code>, corrected self-test</td></tr>
+<tr><th scope="row"><code>2.3-VBA</code></th><td>NO column widths anywhere; user widths preserved across <code>Cells.Clear</code>; all rows AutoFit (merged title row stays 26pt)</td></tr>
+<tr><th scope="row"><code>2.4-VBA</code></th><td>Config built from YAML <code>config_sheet:</code> block; <code>config_mode = auto|yaml|derive|keep</code>; Config merged (manual entries preserved); defined names located by header text; <code>config_add_used</code>; wipe guard; root-key lint</td></tr>
+</tbody>
+</table></div></div>
+<p>The header also defines four regular-expression constants used later to flag ambiguous descriptions: <code>JYI_PAT_RECONCILE</code> (reconcile / differs / versus / vs / bank), <code>JYI_PAT_PROVISIONAL</code> (provisional), <code>JYI_PAT_ROUTE</code> (route not established / procurement route / PO/non-PO), and <code>JYI_PAT_CATCONF</code> (requires confirmation / not established / to confirm). These turn free-text reviewer notes into structured flags.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Management concept.</strong> The version history is a changelog of hard-won safety properties. Each version removed a way the tool could damage user data — width clobbering, accidental wipes, config loss. This is defensive engineering expressed as policy.</p></div>
+</section>
+
+<section class="doc-section" id="p2-main" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="13"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">13.</span> Part 2 · MAIN: the staged pipeline</h2><button class="sec-anchor" type="button" data-anchor="p2-main" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>Import_Journal_YAML_To_Excel</code> is a staged pipeline. A module-level <code>mStage</code> string tracks progress so that, on failure, the error message names the exact stage. The stages run in this order:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Pipeline stages" aria-label="Pipeline stages">
+<thead><tr><th scope="col">#</th><th scope="col">Stage</th><th scope="col">Key action</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>init</td><td>Reset counters, log, anchors; require an active, unprotected workbook</td></tr>
+<tr><td class="num">2</td><td>pick file</td><td>File dialog for <code>.yaml</code>/<code>.yml</code></td></tr>
+<tr><td class="num">3</td><td>read file</td><td>Binary read + Unicode decode</td></tr>
+<tr><td class="num">4</td><td>parse yaml</td><td><code>JYI_ParseYaml</code> + root-key lint</td></tr>
+<tr><td class="num">5</td><td>options</td><td>Build options; collect aliases, categories, anchors, check/review values</td></tr>
+<tr><td class="num">6</td><td>columns</td><td>Load column model + workflow columns</td></tr>
+<tr><td class="num">7</td><td>rows</td><td>Read <code>rows:</code>; apply the wipe guard</td></tr>
+<tr><td class="num">8</td><td>snapshot</td><td>If merging, snapshot existing sheet + capture Run_Log/Manifest history</td></tr>
+<tr><td class="num">9</td><td>clear sheet</td><td>Clear contents, preserve widths and hidden flags</td></tr>
+<tr><td class="num">10</td><td>build+write</td><td>Resolve, merge, lock, flag, lint, write array</td></tr>
+<tr><td class="num">11</td><td>headers</td><td>Merged title + header row</td></tr>
+<tr><td class="num">12</td><td>format</td><td>Banding, static status fills, AutoFit, freeze, print setup</td></tr>
+<tr><td class="num">13</td><td>lists</td><td>Build Lists sheet</td></tr>
+<tr><td class="num">14</td><td>config</td><td>Build/merge Config sheet (if workflow enabled)</td></tr>
+<tr><td class="num">15</td><td>validation</td><td>Dropdown validation</td></tr>
+<tr><td class="num">16</td><td>conditional formatting</td><td>Live status rules + flags rule</td></tr>
+<tr><td class="num">17</td><td>run log / manifest</td><td>Append run history and per-voucher manifest</td></tr>
+<tr><td class="num">18</td><td>summary</td><td>Optional Summary sheet</td></tr>
+</tbody>
+</table></div></div>
+<p>The <strong>wipe guard</strong> (error 3308) is the headline safety feature of v2.4: if <code>rows:</code> parsed as zero rows but the sheet already holds data and <code>merge_existing</code> is true, the importer refuses to clear the sheet and tells the user to fix the YAML list (every entry must start with <code>- </code>) or explicitly set <code>merge_existing: false</code>. With merging off, zero rows is allowed but warned. The run id defaults to <code>RUN-</code> plus a timestamp when absent.</p>
+<p><code>JYI_AppState(True)</code> saves and suspends calculation, events, screen updating, and alerts for speed; <code>JYI_AppState(False)</code> restores them even on failure. After writing, the importer sets <code>ForceFullCalculation</code> (when configured), calls <code>CalculateFullRebuild</code>, and shows a completion MsgBox reporting rows added/updated/carried/locked/flagged, the Config note, warnings, and the explicit reminder: “The workbook has NOT been saved. Check it, then save manually.”</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The human in the loop.</strong> The refusal to auto-save is intentional. Regeneration is powerful enough that a human must verify the result before it becomes the new record. The tool prepares; the person commits.</p></div>
+</section>
+
+<section class="doc-section" id="p2-decode" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="14"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="h-num">14.</span> Part 2 · File input and Unicode decoding</h2><button class="sec-anchor" type="button" data-anchor="p2-decode" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The importer reads the file as raw bytes (<code>Open ... For Binary</code>, <code>Get</code>) rather than trusting VBA’s text input, then decodes it in <code>JYI_DecodeBytes</code> with a careful priority order:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Decode decision table" aria-label="Decode decision table">
+<thead><tr><th scope="col">Leading bytes</th><th scope="col">Detected encoding</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><code>FF FE</code></td><td>UTF-16 little-endian</td><td>Swap-free decode from offset 2</td></tr>
+<tr><td><code>FE FF</code></td><td>UTF-16 big-endian</td><td>Byte-swap, then decode</td></tr>
+<tr><td><code>EF BB BF</code></td><td>UTF-8 with BOM</td><td>Skip 3 bytes, decode UTF-8</td></tr>
+<tr><td>valid UTF-8 (no BOM)</td><td>UTF-8</td><td>ADODB.Stream decode; manual fallback</td></tr>
+<tr><td>invalid UTF-8</td><td>Windows ANSI</td><td><code>StrConv(b, vbUnicode)</code> + a warning</td></tr>
+</tbody>
+</table></div></div>
+<p><code>JYI_Utf8Valid</code> validates lead/continuation bytes before trusting the stream: a lead byte must be <code>C2–DF</code> (1 continuation), <code>E0–EF</code> (2), or <code>F0–F4</code> (3), and every continuation must match <code>10xxxxxx</code>. If validation passes, <code>JYI_Utf8ViaStream</code> uses <code>ADODB.Stream</code>; if that yields nothing, <code>JYI_Utf8Manual</code> reconstructs code points bit by bit. For a two-byte sequence the reconstruction is:</p>
+<div class="math-block">\[ \mathrm{cp} = (b_0 \mathbin{\&} \text{0x1F})\cdot\text{0x40} + (b_1 \mathbin{\&} \text{0x3F}) \]</div>
+<p>When a code point exceeds \( \text{0xFFFF} \) it cannot fit in one VBA <code>ChrW</code> unit, so the manual decoder emits a UTF-16 surrogate pair. With \( v = \mathrm{cp} - \text{0x10000} \) the high and low surrogates are:</p>
+<div class="math-block">\[ \text{hi} = \text{0xD800} + \left\lfloor\frac{\mathrm{cp}-\text{0x10000}}{\text{0x400}}\right\rfloor,\qquad \text{lo} = \text{0xDC00} + \big((\mathrm{cp}-\text{0x10000})\bmod\text{0x400}\big) \]</div>
+<p>This is why the v2.2 changelog specifically mentions <code>&amp;HFFFF&amp;</code>, <code>&amp;HD800&amp;</code>, and <code>&amp;HDC00&amp;</code>: the unsigned mask and the surrogate bases must be written as long literals to avoid VBA’s signed-integer overflow. <code>JYI_Utf16ToStr</code> handles the UTF-16 branches by swapping bytes for big-endian input and assigning the byte array directly to a string for little-endian.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Worked check.</strong> The Unicode “greater-than-or-equal” sign \( \text{U+2265} \) (≥) encodes in UTF-8 as <code>E2 89 A5</code>. Applying the three-byte rule gives \( (2)\cdot\text{0x1000} + (9)\cdot\text{0x40} + 37 = 8805 = \text{0x2265} \) — exactly the character the exporter accepts in the stamp-duty header. The decoder and the header normaliser agree.</p></div>
+</section>
+
+<section class="doc-section" id="p2-parser" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="15"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">15.</span> Part 2 · The YAML parser: lines, blocks, and flow</h2><button class="sec-anchor" type="button" data-anchor="p2-parser" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_ParseYaml</code> is a hand-written parser for the YAML subset the pipeline uses. It works in two phases: line preparation, then recursive block parsing.</p>
+<p><code>JYI_PrepareLines</code> normalises line endings, expands leading tabs to two spaces each, strips comments, and joins continuation lines while a flow collection (<code>{</code> or <code>[</code>) remains open — this is what lets a single row span several physical lines. It skips document markers (<code>---</code>, <code>...</code>) and directives (<code>%</code>). A sequence item like <code>- key: value</code> is split into two logical lines: a <code>-</code> marker at the original indent and the body at an increased indent, so the recursive parser can treat it uniformly.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Recursive descent" aria-label="Recursive descent">
+<thead><tr><th scope="col">Function</th><th scope="col">Handles</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>JYI_ParseBlock</code></th><td>Dispatches to sequence or mapping by lookahead</td></tr>
+<tr><th scope="row"><code>JYI_ParseMapping</code></th><td>key: value pairs at a base indent; unexpected deeper indent warns and skips</td></tr>
+<tr><th scope="row"><code>JYI_ParseSequence</code></th><td><code>- </code> items at a base indent</td></tr>
+<tr><th scope="row"><code>JYI_ParseChild</code></th><td>Nested block, including a sequence at the same indent as its key</td></tr>
+<tr><th scope="row"><code>JYI_ParseFlowMap</code> / <code>JYI_ParseFlowSeq</code></th><td>Inline <code>{...}</code> / <code>[...]</code></td></tr>
+<tr><th scope="row"><code>JYI_BlockScalar</code></th><td>Literal <code>|</code> and folded <code>&gt;</code> scalars, with <code>-</code> chomping</td></tr>
+</tbody>
+</table></div></div>
+<p>The lexical helpers are quote- and depth-aware. <code>JYI_QuoteOpens</code> decides whether a quote character actually opens a string (it must follow whitespace, a comma, colon, or an opening bracket) so an apostrophe inside a word is not mistaken for a quote. <code>JYI_StripComment</code> removes a <code>#</code> comment only when it is at line start or preceded by whitespace and not inside a string. <code>JYI_FindColon</code> finds the key/value colon at depth zero, optionally requiring a following space (the YAML rule). <code>JYI_SplitTopLevel</code> splits flow collections on commas at depth zero.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why hand-write a parser?</strong> Pure VBA has no YAML library. Implementing exactly the subset the pipeline emits — and no more — keeps the code auditable and avoids dependencies. The self-test (section 30) exercises every construct the parser claims to support.</p></div>
+</section>
+
+<section class="doc-section" id="p2-values" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="16"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">16.</span> Part 2 · Values, anchors, aliases, and merge keys</h2><button class="sec-anchor" type="button" data-anchor="p2-values" title="Copy section link" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_ParseValue</code> resolves a scalar or collection, handling anchors and aliases as it goes. <code>JYI_TakeAnchor</code> peels a leading <code>&amp;name</code> off a value; <code>JYI_RegisterAnchor</code> stores a <em>deep copy</em> (<code>JYI_CopyValue</code>) so later mutation cannot corrupt the anchor. <code>JYI_ResolveAlias</code> expands <code>*name</code>; an unknown alias is kept as literal text with a warning rather than crashing. <code>JYI_CollectAnchors</code> additionally loads the <code>_anchors:</code> (or <code>anchors:</code>) block so aliases used in rows resolve even if defined only there.</p>
+<p>The merge key <code>&lt;&lt;</code> is honoured in both block and flow mappings: <code>JYI_MergeInto</code> copies the referenced mapping’s keys into the current one, and an explicit key afterwards overrides the merged value. This is exactly how a row can inherit a standard check pattern and then override one field:</p>
+<pre><code>checks:
+  &lt;&lt;: *k_all
+  tax: Y        # overrides the merged tax: N</code></pre>
+<p><code>JYI_Scalar</code> types plain scalars conservatively: <code>true</code>/<code>false</code> become booleans, <code>null</code>/<code>~</code>/<code></code> become empty, a numeric-looking token becomes a number <em>unless</em> it has a leading zero (so <code>00123</code> stays text), and an overflowing number like <code>1E999</code> stays text. <code>JYI_Unquote</code> reverses double-quote escapes including <code>\n</code>, <code>\t</code>, <code>\uXXXX</code>, and <code>\xNN</code>, and single-quote doubling (<code>''</code> → <code>'</code>).</p>
+<p>Immediately after parsing, <code>JYI_CheckRootKeys</code> lints for the defects actually seen in converter output: a root key that normalises to <code>columns</code> but is spelled wrong (e.g. <code>column s:</code>) is flagged with a rename instruction; a <code>rows:</code> that parsed as a mapping rather than a list triggers “every row must start with ‘- ’”; and a <code>config_sheet.columns</code> mapping gets the same advice.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Concept: deep-copy anchors.</strong> Storing a reference would let one row’s edits leak into every other row sharing the anchor. Deep copying at registration is what makes alias expansion safe — a small detail with large correctness consequences.</p></div>
+</section>
+
+<section class="doc-section" id="p2-options" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="17"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">17.</span> Part 2 · Options and defaults</h2><button class="sec-anchor" type="button" data-anchor="p2-options" title="Copy section link" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_BuildOptions</code> deep-merges the YAML <code>options:</code> block over <code>JYI_Defaults()</code> (recursively merging nested dictionaries), then trims every string key and value via <code>JYI_CleanVar</code>. The defaults are the importer’s baseline behaviour when the YAML is silent:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Key importer defaults" aria-label="Key importer defaults">
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Option</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td><code>sheet_name</code></td><td><code>Payment_Checklist</code></td><td><code>header_row</code></td><td><code>4</code></td></tr>
+<tr><td><code>freeze_panes</code></td><td><code>C5</code></td><td><code>zoom</code></td><td><code>85</code></td></tr>
+<tr><td><code>default_currency</code></td><td><code>IDR</code></td><td><code>banded_rows</code></td><td><code>true</code></td></tr>
+<tr><td><code>validation</code></td><td><code>true</code></td><td><code>validation_rows_ahead</code></td><td><code>1000</code></td></tr>
+<tr><td><code>auto_lt5</code></td><td><code>false</code></td><td><code>merge_existing</code></td><td><code>false</code></td></tr>
+<tr><td><code>allow_empty_rows</code></td><td><code>true</code></td><td><code>trim_strings</code></td><td><code>true</code></td></tr>
+<tr><td><code>tab_color</code></td><td><code>1F4E79</code></td><td><code>autofilter</code></td><td><code>true</code></td></tr>
+<tr><td><code>currencies</code></td><td><code>IDR, EUR, GBP, USD, VND</code></td><td><code>check_values</code></td><td><code>Y, N, N/A, Invoice &lt; IDR 5 million</code></td></tr>
+</tbody>
+</table></div></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Nested default groups" aria-label="Nested default groups">
+<thead><tr><th scope="col">Group</th><th scope="col">Defaults</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>colors</code></th><td><code>title_bg 1F4E79, header_bg 2E75B6, band F7F9FC, base FFFFFF</code></td></tr>
+<tr><th scope="row"><code>check_styles</code></th><td>Y green <code>E2EFDA/375623</code>, N red <code>FFC7CE/9C0006</code>, N/A grey <code>EDEDED/666666</code>, lt5 light <code>F2F2F2/808080</code> size 8</td></tr>
+<tr><th scope="row"><code>conditional_formatting</code></th><td>enabled; <code>trim_case_insensitive</code>; applies to rows ahead; <code>recalculate_on_open</code>; <code>highlight_unknown</code> amber <code>FFF2CC/7F6000</code>; <code>keep_static_fill</code></td></tr>
+<tr><th scope="row"><code>summary</code></th><td>disabled; sheet <code>Summary</code></td></tr>
+<tr><th scope="row"><code>print</code></th><td>landscape; fit to 1 page wide; A3</td></tr>
+<tr><th scope="row"><code>workflow</code></th><td>disabled; batch 50; review <code>Pending/Confirmed/Needs info</code>; stamp 5,000,000; form 1,300,000; <code>config_mode auto</code>; <code>config_add_used true</code>; approvers list</td></tr>
+</tbody>
+</table></div></div>
+<p>The workflow defaults include a named approver list (<code>Raph, Anuraj, Mutia, Eka, Iqbal, Agus, Marlous, Mary, Jenifer</code>) and review-status styles: <code>Confirmed</code> green <code>C6EFCE/006100</code>, <code>Pending</code> amber <code>FFEB9C/9C6500</code>, <code>Needs info</code> orange <code>FCE4D6/C65911</code>. These are organisational configuration, illustrating that the tool encodes a specific team’s workflow rather than a generic one.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Exporter vs importer defaults.</strong> The exporter writes <code>merge_existing: true</code> and <code>zoom: 100</code>; the importer defaults to <code>false</code> and <code>85</code>. Because the YAML header normally carries the exporter’s values, a round-tripped file merges safely and keeps the source zoom. The defaults only govern files that omit those options.</p></div>
+</section>
+
+<section class="doc-section" id="p2-colmodel" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="18"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">18.</span> Part 2 · The column model</h2><button class="sec-anchor" type="button" data-anchor="p2-colmodel" title="Copy section link" aria-label="Copy link to section 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_LoadColumns</code> reads the <code>columns:</code> list into an array of <code>TJyiCol</code> records (key, header, type, width, wrap, number format). A missing or empty <code>columns:</code> section raises error 3310; a column without a <code>key</code> raises 3311. The <code>width</code> field is parsed but deliberately never applied — the v2.3 width-preservation policy.</p>
+<p><code>JYI_SetupWorkflowColumns</code> appends up to six workflow columns when <code>workflow.enabled</code> is true, but only those whose keys are not already present in the checklist (checked by <code>JYI_HasChecklistKey</code>):</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Workflow columns" aria-label="Workflow columns">
+<thead><tr><th scope="col">Key</th><th scope="col">Header</th><th scope="col">Width (parsed)</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>po</code></th><td>PO Number</td><td>16</td><td>text</td></tr>
+<tr><th scope="row"><code>runid</code></th><td>Run ID</td><td>18</td><td>text</td></tr>
+<tr><th scope="row"><code>checked</code></th><td>Last Checked</td><td>14</td><td>text</td></tr>
+<tr><th scope="row"><code>review</code></th><td>Review Status</td><td>15</td><td>review</td></tr>
+<tr><th scope="row"><code>evidence</code></th><td>Evidence Ref (pages)</td><td>20</td><td>text</td></tr>
+<tr><th scope="row"><code>flags</code></th><td>Flags</td><td>46</td><td>text</td></tr>
+</tbody>
+</table></div></div>
+<p><code>mTotalCols = mColCount + mWfCount</code>, and a dictionary <code>mKeyIdx</code> maps every key to its column index. <code>JYI_ColIndex</code>, <code>JYI_HeaderOf</code>, <code>JYI_TypeOf</code>, and <code>JYI_KeyOf</code> are the accessors used throughout the rest of the module. This single index is what lets the flag engine, the summary, and the formatter all refer to columns by meaning (<code>amount</code>, <code>stamp</code>, <code>flags</code>) rather than by position.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Design principle.</strong> Address columns by key, not by letter. The checklist may have any number of custom columns; the workflow logic still finds <code>stamp</code> and <code>batch</code> wherever they live. This is what makes the tool generic across different checklist layouts.</p></div>
+</section>
+
+<section class="doc-section" id="p2-resolve" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="19"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">19.</span> Part 2 · Value resolution and canonicalization</h2><button class="sec-anchor" type="button" data-anchor="p2-resolve" title="Copy section link" aria-label="Copy link to section 19"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_ResolveChecks</code> expands a row’s <code>checks</code> field: if it is an alias string (<code>*k_all</code>) it loads the anchor map; if it is a map it copies it; nested alias values are merged in; and every value is normalised by <code>JYI_NormCheck</code>. <code>JYI_NormCheck</code> maps booleans to <code>Y</code>/<code>N</code>, expands alias keys (so <code>lt5</code> becomes <code>Invoice &lt; IDR 5 million</code>) and canonicalises against <code>check_values</code> case-insensitively; an unknown mark is kept literally rather than forced.</p>
+<p><code>JYI_ResolveValue</code> resolves a single cell by column type:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Resolution by type" aria-label="Resolution by type">
+<thead><tr><th scope="col">Type</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>check</code></th><td>From checks map (or row), then <code>JYI_NormCheck</code></td></tr>
+<tr><th scope="row"><code>review</code></th><td>Canonicalised against review values</td></tr>
+<tr><th scope="row">collection / dictionary</th><td>Joined with <code> | </code> (this rebuilds the description list)</td></tr>
+<tr><th scope="row"><code>currency</code></th><td>Blank becomes the default currency</td></tr>
+<tr><th scope="row"><code>category</code></th><td>Code mapped to its label via <code>JYI_CategoryLabel</code></td></tr>
+<tr><th scope="row"><code>number</code></th><td>Commas, spaces, and non-breaking spaces stripped, then parsed; non-numeric kept as text</td></tr>
+<tr><th scope="row">text</th><td>Trimmed when <code>trim_strings</code> is true</td></tr>
+</tbody>
+</table></div></div>
+<p><code>JYI_AutoLt5</code> is an optional convenience: when <code>auto_lt5</code> is true and a row’s stamp cell is blank, an amount below the stamp threshold is auto-marked <code>Invoice &lt; IDR 5 million</code>. It only fills blanks — it never overrides a reviewer’s explicit mark. <code>JYI_CanonText</code> is the shared canonicaliser: it squeezes whitespace and matches the allowed list case-insensitively, returning the allowed spelling.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Boundary note.</strong> <code>JYI_AutoLt5</code> uses a strict <code>&lt;</code> comparison against the threshold, while the flag engine (section 23) uses <code>&gt;=</code> to demand a stamp entry. At exactly IDR 5,000,000 the two rules meet: the amount is not auto-marked under-threshold, and a blank stamp cell is flagged. This is a conservative boundary, stricter than the statute (section 35).</p></div>
+</section>
+
+<section class="doc-section" id="p2-snapshot" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="20"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">20.</span> Part 2 · Snapshot, history, and the Confirmed lock</h2><button class="sec-anchor" type="button" data-anchor="p2-snapshot" title="Copy section link" aria-label="Copy link to section 20"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>When <code>merge_existing</code> is true, the importer captures the existing sheet <em>before</em> clearing it. <code>JYI_Snapshot</code> detects the real header row (<code>JYI_DetectHeaderRow</code> scores the first 15 rows against the expected column headers and requires at least two matches), maps headers to columns by normalised key, locates the batch and review columns by any of several accepted spellings (<code>JYI_HdrColAny</code>), reads the data block into a variant array, and builds a case-insensitive index from batch number to row. Duplicate batch keys warn and keep the first row.</p>
+<p><code>JYI_CaptureHistory</code> separately reads the existing <code>Run_Log</code> and <code>Batch_Manifest</code> sheets into collections so they can be prepended to the rebuilt versions — history is never lost. <code>JYI_SnapVal</code> is a bounds-checked accessor into the snapshot array.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The Confirmed lock.</strong> During the merge (section 22), if a matched existing row’s Review Status is <code>Confirmed</code>, the importer locks that row’s check cells and its Review/Evidence/PO columns: the YAML cannot overwrite a reviewer’s confirmed judgement. The review status itself is always carried forward when present. This is the technical expression of a segregation-of-duties principle — regeneration prepares data, but confirmation is a human act that the machine must not undo.</p></div>
+</section>
+
+<section class="doc-section" id="p2-clear" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="21"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">21.</span> Part 2 · Clear with width preservation</h2><button class="sec-anchor" type="button" data-anchor="p2-clear" title="Copy section link" aria-label="Copy link to section 21"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_ClearSheet</code> is the routine that makes regeneration non-destructive to layout. It first removes autofilter, conditional formats, validation, and merges; then it records every column’s width and hidden flag (up to the used range, capped at 16384); then it calls <code>Cells.Clear</code>; and finally it restores the recorded widths and hidden flags.</p>
+<pre><code>ReDim wArr(1 To lastC)
+ReDim hArr(1 To lastC)
+For j = 1 To lastC
+    wArr(j) = ws.Columns(j).ColumnWidth
+    hArr(j) = ws.Columns(j).Hidden
+Next j
+ws.Cells.Clear
+For j = 1 To lastC
+    ws.Columns(j).Hidden = hArr(j)
+    If wArr(j) &gt; 0 Then ws.Columns(j).ColumnWidth = wArr(j)
+Next j</code></pre>
+<p>The consequence is the v2.3 policy stated in the header: <strong>no column widths are ever set by the importer</strong>. Whatever widths the user arranged survive every import; only the contents are rebuilt. Rows, by contrast, are auto-fitted after writing so wrapped descriptions remain readable. The single exception is the merged title row, which Excel cannot auto-fit and which is fixed at 26 points.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why this distinction?</strong> Column width is a deliberate human layout choice; row height is a mechanical consequence of content. Preserving the former and recomputing the latter respects user intent while keeping the sheet readable. It is a precise, defensible line between “the user’s” and “the tool’s” responsibility.</p></div>
+</section>
+
+<section class="doc-section" id="p2-build" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="22"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">22.</span> Part 2 · BuildAndWrite: merge, flags, and lint</h2><button class="sec-anchor" type="button" data-anchor="p2-build" title="Copy section link" aria-label="Copy link to section 22"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_BuildAndWrite</code> is the heart of the importer. It resolves every checklist cell, applies <code>JYI_AutoLt5</code>, then fills the workflow columns: <code>runid</code> gets the run id, <code>checked</code> gets today’s date, <code>review</code> gets the default (<code>Pending</code>), and <code>po</code>/<code>evidence</code> pass through. It then performs the merge against the snapshot.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Merge outcome per row" aria-label="Merge outcome per row">
+<thead><tr><th scope="col">Condition</th><th scope="col">Result</th><th scope="col">Counter</th></tr></thead>
+<tbody>
+<tr><th scope="row">Batch key not in snapshot</th><td>New row</td><td>added</td></tr>
+<tr><th scope="row">Batch key matched</th><td>Existing row updated</td><td>updated</td></tr>
+<tr><th scope="row">Matched row is <code>Confirmed</code></th><td>Check cells + Review/Evidence/PO locked to old values</td><td>locked</td></tr>
+<tr><th scope="row">New cell blank, old cell present</th><td>Old value carried forward</td><td>carried</td></tr>
+<tr><th scope="row">Review status present in old row</th><td>Always carried forward</td><td>(carried)</td></tr>
+</tbody>
+</table></div></div>
+<p>After merging, <code>JYI_Recanonicalise</code> re-normalises check, review, and currency cells against their allowed lists (so carried-forward values adopt the canonical spelling). Then the flag engine runs: <code>JYI_DupSeen</code> counts batch-number occurrences, and <code>JYI_FlagsForRow</code> produces a semicolon-joined flag string per row, written to the <code>flags</code> column and counted. <code>JYI_Lint</code> then emits structural warnings (duplicate column keys, check values without a colour style, marks outside <code>check_values</code>, duplicate batch numbers, and placeholder rows containing <code>…</code>, <code>...</code>, <code>TBC</code>, or <code>TBD</code>).</p>
+<p>Finally the whole resolved array is written in one operation (<code>Range.Value = outArr</code>) after <code>JYI_SetNumberFormats</code> applies each column’s number format (default <code>#,##0.00</code> for numbers, <code>@</code> for text) across the data rows plus the validation rows ahead. Writing as a single array is both fast and atomic at the Excel level.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Order matters.</strong> Resolve → auto-mark → merge/lock → re-canonicalise → flag → lint → write. Flags are computed <em>after</em> the merge, so they reflect the final merged state a reviewer will actually see, not the raw YAML.</p></div>
+</section>
+
+<section class="doc-section" id="p2-flags" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="23"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">23.</span> Part 2 · The flag catalogue</h2><button class="sec-anchor" type="button" data-anchor="p2-flags" title="Copy section link" aria-label="Copy link to section 23"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_FlagsForRow</code> turns the resolved row into a list of machine-readable flags. Each flag is a prompt to a human, not an automatic rejection. The complete catalogue:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Flag catalogue" aria-label="Flag catalogue">
+<thead><tr><th scope="col">Flag</th><th scope="col">Trigger</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>FILENAME-JOURNAL-MISMATCH</code></th><td>The 5-digit journal number in the filename differs from the voucher’s batch number (prefix PV/CV/OT may differ; only digits are compared)</td></tr>
+<tr><th scope="row"><code>FILENAME-DATE-FORMAT</code></th><td>Filename does not begin with the <code>DD-MM-</code> date pattern</td></tr>
+<tr><th scope="row"><code>AMOUNT-RECONCILE</code></th><td>Description matches the reconcile/differs/versus/vs/bank pattern</td></tr>
+<tr><th scope="row"><code>PROVISIONAL</code></th><td>Description or category contains “provisional”</td></tr>
+<tr><th scope="row"><code>ROUTE-UNRESOLVED</code></th><td>Description matches the procurement-route pattern</td></tr>
+<tr><th scope="row"><code>CATEGORY-CONFIRM</code></th><td>Description matches the confirmation pattern, or category is <code>E.</code> / contains “statutory”</td></tr>
+<tr><th scope="row"><code>MISSING-DOCS</code></th><td>Any check cell is <code>N</code></td></tr>
+<tr><th scope="row"><code>STAMP-DUTY-BLANK</code></th><td>Currency IDR, amount ≥ threshold, and stamp cell blank</td></tr>
+<tr><th scope="row"><code>CHECKLIST-EMPTY</code></th><td>Every check cell is blank</td></tr>
+<tr><th scope="row"><code>DUPLICATE-JOURNAL</code></th><td>The batch number appears more than once in the batch</td></tr>
+</tbody>
+</table></div></div>
+<p>The filename comparison is deliberately lenient about prefixes. <code>JYI_JournalDigits</code> extracts the five digits with a loose pattern (<code>(PV|CV|OT)[_ ]?(\d{5})</code>) from the filename and a strict pattern (<code>(PV|CV|OT)_(\d{5})</code>) from the batch number, then compares only the digits. So <code>07-01-CV_00009 renamed.pdf</code> against batch <code>PV_00009</code> is <em>not</em> a mismatch (same digits), but <code>07-01-PV_00009 renamed.pdf</code> against <code>PV_00001</code> <em>is</em>. The self-test verifies both directions.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Flags are advice, not verdicts.</strong> A flagged row is highlighted (the flags column gets a red conditional-format rule) so a reviewer notices it, but the importer never deletes or auto-corrects the row. The judgement stays with the person — consistent with the system’s human-in-the-loop philosophy.</p></div>
+</section>
+
+<section class="doc-section" id="p2-format" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="24"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="h-num">24.</span> Part 2 · Title, headers, and formatting</h2><button class="sec-anchor" type="button" data-anchor="p2-format" title="Copy section link" aria-label="Copy link to section 24"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_WriteTitleAndHeaders</code> writes the header row and, if a title is configured, merges row 1 across all columns with the title background (<code>1F4E79</code>), white bold 14-point text, and a fixed 26-point height. <code>JYI_FormatSheet</code> then applies the working appearance:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Formatting actions" aria-label="Formatting actions">
+<thead><tr><th scope="col">Element</th><th scope="col">Treatment</th></tr></thead>
+<tbody>
+<tr><td>Data range</td><td>Thin <code>D9D9D9</code> borders, 9-point font, vertical centre</td></tr>
+<tr><td>Number columns</td><td>Right-aligned</td></tr>
+<tr><td>Check / currency / review</td><td>Centre-aligned, wrapped</td></tr>
+<tr><td>Text columns</td><td>Left-aligned, wrap per column model</td></tr>
+<tr><td>Status cells</td><td>Static fill from <code>check_styles</code> / <code>review_styles</code> when <code>keep_static_fill</code></td></tr>
+<tr><td>Other cells</td><td>Banded <code>F7F9FC</code> on odd rows, base <code>FFFFFF</code> otherwise</td></tr>
+<tr><td>Header row</td><td>Bold white on <code>2E75B6</code>, wrapped, auto-fitted</td></tr>
+<tr><td>Rows</td><td>AutoFit (header + data)</td></tr>
+<tr><td>Window</td><td>Gridlines off, zoom (default 85, clamped 10–400), freeze panes (default C5)</td></tr>
+<tr><td>Print</td><td>Landscape, fit 1 page wide, A3, repeat header row, centre horizontally</td></tr>
+</tbody>
+</table></div></div>
+<p>The freeze address is validated by <code>JYI_SafeFreeze</code> (a real <code>A1</code>-style address, else <code>C</code> + header row + 1) and split by <code>JYI_SplitAddress</code>. <code>JYI_ColLetter</code> converts a column number to letters (27 → <code>AA</code>); <code>JYI_PaperSize</code> maps A3/A4/Letter/Legal to Excel paper codes. Tab colour, autofilter, and print titles complete the sheet.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Static fill + live rules.</strong> The formatter paints a static status colour so the sheet looks right even before recalculation, and the conditional-formatting layer (section 25) keeps it correct as values change. The two layers are complementary, governed by <code>keep_static_fill</code>.</p></div>
+</section>
+
+<section class="doc-section" id="p2-validation" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="25"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">25.</span> Part 2 · Validation and conditional formatting</h2><button class="sec-anchor" type="button" data-anchor="p2-validation" title="Copy section link" aria-label="Copy link to section 25"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_ApplyValidation</code> adds list dropdowns to check, currency, review, and category columns, extending <code>validation_rows_ahead</code> (default 1000) rows past the data so future entries are validated too. Sources prefer the defined names <code>L_Checks</code>, <code>L_Review</code>, <code>L_Categories</code> when they exist; otherwise <code>JYI_ListSource</code> builds an inline comma list (if ≤ 255 characters and free of commas/quotes) or writes a hidden helper list. Validation uses <code>xlValidateList</code> with <code>ShowError = False</code> (a dropdown guide, not a hard block) and an input prompt.</p>
+<p><code>JYI_ApplyConditionalFormatting</code> adds live rules. For check and review columns, <code>JYI_AddStatusRules</code> creates one <code>xlExpression</code> rule per styled value using <code>JYI_MatchFormula</code> (default <code>=UPPER(TRIM(ref))="VALUE"</code>), each with <code>StopIfTrue = True</code>, then an amber “unknown value” rule, then banded/base rules for blank cells. For the flags column it adds a single guarded rule that turns the cell red when non-empty:</p>
+<pre><code>Set fc = ws.Range(L &amp; firstRow &amp; ":" &amp; L &amp; lastR).FormatConditions.Add( _
+         Type:=xlExpression, Formula1:="=LEN(TRIM($" &amp; L &amp; firstRow &amp; """))&gt;0")
+fc.StopIfTrue = True
+fc.Interior.Color = JYI_Color("FFC7CE", "FFC7CE")
+fc.Font.Color = JYI_Color("9C0006", "9C0006")
+fc.Font.Bold = True</code></pre>
+<p>A version gate runs here: if the YAML’s <code>generator_version</code> is older than <code>required_generator_version</code> (compared by <code>JYI_VerCmp</code>), a warning is logged. <code>JYI_ApplyDxf</code> applies fill/font/bold/italic to a rule; <code>JYI_ResetDxfFont</code> clears font overrides on banding rules so they only set background.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why ShowError = False?</strong> The dropdowns guide entry without rejecting unusual values, because the flag engine and lint already surface anomalies. Hard validation would fight the reviewer; soft validation plus flags informs them. This is a deliberate UX choice aligned with human judgement.</p></div>
+</section>
+
+<section class="doc-section" id="p2-listsconfig" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="26"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span class="h-num">26.</span> Part 2 · Lists and the Config sheet</h2><button class="sec-anchor" type="button" data-anchor="p2-listsconfig" title="Copy section link" aria-label="Copy link to section 26"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_BuildListsSheet</code> renders the <code>lists_sheet:</code> spec (default name <code>Lists</code>, tab <code>BFBFBF</code>): each layout entry places a source list (<code>categories</code>, <code>documents</code>) in a given column, optionally under a header. A layout entry with <code>role: categories</code> defines the <code>L_Categories</code> name pointing at its populated range.</p>
+<p>The Config sheet is the most configuration-rich part, governed by <code>workflow.config_mode</code> with four modes:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="config_mode behaviour" aria-label="config_mode behaviour">
+<thead><tr><th scope="col">Mode</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>auto</code></th><td>Use the YAML <code>config_sheet:</code> block if it has usable columns; otherwise derive</td></tr>
+<tr><th scope="row"><code>yaml</code></th><td>Require the YAML block; warn and derive if absent</td></tr>
+<tr><th scope="row"><code>derive</code></th><td>Ignore the YAML block; derive from categories/check/review/approver lists</td></tr>
+<tr><th scope="row"><code>keep</code></th><td>Never touch the sheet; only refresh defined names</td></tr>
+</tbody>
+</table></div></div>
+<p>When building, the importer reads the existing Config <em>before</em> clearing it, then merges: manual entries in matching columns are kept, extra unnamed manual columns are preserved and moved to the right, and custom parameter rows survive (YAML wins on conflicts). <code>config_add_used</code> (default true) appends any category labels actually used in the checklist. The Parameter/Value pair is placed in configured or free columns. Defined names <code>L_Categories</code>, <code>L_Checks</code>, <code>L_Review</code> are located <em>by header text</em> (not fixed A/B/C) via <code>JYI_ConfigDefineNames</code>, so a rearranged Config sheet still works. A protected Config sheet is skipped with a warning; the <code>Script version</code> parameter is always stamped with the running module version for provenance.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Management concept: configuration as data.</strong> Thresholds, approvers, allowed categories, and review states live in the YAML and the Config sheet, not in code. A team can change its policy by editing data, and the merge logic ensures manual refinements are not lost on the next import.</p></div>
+</section>
+
+<section class="doc-section" id="p2-reports" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="27"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="h-num">27.</span> Part 2 · Run_Log, Batch_Manifest, and Summary</h2><button class="sec-anchor" type="button" data-anchor="p2-reports" title="Copy section link" aria-label="Copy link to section 27"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Three reporting sheets make each run auditable. <code>JYI_BuildRunLog</code> writes an 11-column <code>Run_Log</code> (Run ID, Timestamp, Source YAML, Rows, Added, Updated, Carried cells, Locked rows, Flagged rows, Output, Notes), prepending the captured history so the log accumulates across runs. <code>JYI_BuildManifest</code> writes a 9-column <code>Batch_Manifest</code> (Run ID, Seq, PDF Filename, SHA-256, Journal No from filename, Journal No from voucher, Status, Excel Row, Notes), one row per voucher, extracting the filename journal number with the <code>(?:PV|CV|OT)[_ ]?\d{5}</code> pattern. The SHA-256 column is reserved for evidence hashing.</p>
+<p><code>JYI_BuildSummary</code> (optional, off by default) aggregates the checklist: total vouchers; a by-category/by-currency table of counts and amounts (sorted with an insertion sort); a supporting-document status table counting Y / N / Other / Blank per check column; a list of rows with missing documents; and, when workflow is enabled, an auto-flag frequency table plus a per-row flag listing. Amounts are summed only from genuinely numeric cells, and the category/currency/amount columns are found by key or by type fallback.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Reporting sheets" aria-label="Reporting sheets">
+<thead><tr><th scope="col">Sheet</th><th scope="col">Columns / blocks</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>Run_Log</code></th><td>11 columns, history preserved</td><td>Per-run audit trail</td></tr>
+<tr><th scope="row"><code>Batch_Manifest</code></th><td>9 columns, one row per voucher</td><td>Voucher-to-row evidence index</td></tr>
+<tr><th scope="row"><code>Summary</code></th><td>Vouchers; category/currency; doc status; missing docs; flags</td><td>Management overview</td></tr>
+</tbody>
+</table></div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Audit evidence.</strong> Together these sheets answer the questions an auditor asks: what was run, when, from which source, what changed, which vouchers are present, which documents are missing, and which rows were flagged. The tool generates its own audit trail as a by-product of doing the work.</p></div>
+</section>
+
+<section class="doc-section" id="p3-helpers" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="28"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">28.</span> Part 2/3 · Generic helpers</h2><button class="sec-anchor" type="button" data-anchor="p3-helpers" title="Copy section link" aria-label="Copy link to section 28"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The end of Part 2 and the start of Part 3 are one continuous helper library (the file split falls inside it). These are the generic containers and coercions every other routine relies on.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Generic container helpers" aria-label="Generic container helpers">
+<thead><tr><th scope="col">Helper</th><th scope="col">Role</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>JYI_NewDict</code></th><td>Case-insensitive <code>Scripting.Dictionary</code></td></tr>
+<tr><th scope="row"><code>JYI_Put</code> / <code>JYI_GetVar</code> / <code>JYI_Val</code></th><td>Object-aware set/get with defaults (handles <code>Set</code> vs let)</td></tr>
+<tr><th scope="row"><code>JYI_Dict</code> / <code>JYI_Seq</code> / <code>JYI_AsDict</code></th><td>Typed accessors returning an empty container when absent or wrong-typed</td></tr>
+<tr><th scope="row"><code>JYI_MergeInto</code></th><td>Copy keys of one dictionary into another (merge key support)</td></tr>
+<tr><th scope="row"><code>JYI_CopyValue</code></th><td>Recursive deep copy of dictionaries/collections (anchor safety)</td></tr>
+<tr><th scope="row"><code>JYI_DeepMerge</code></th><td>Recursive option merge (YAML over defaults)</td></tr>
+<tr><th scope="row"><code>JYI_CleanVar</code></th><td>Recursively trim string keys/values</td></tr>
+<tr><th scope="row"><code>JYI_SeqOf</code> / <code>JYI_SeqHas</code> / <code>JYI_JoinSeq</code> / <code>JYI_JoinDict</code> / <code>JYI_JoinKeys</code></th><td>Collection construction, membership, and joining</td></tr>
+</tbody>
+</table></div></div>
+<p>The coercion family is uniformly null-safe: <code>JYI_Str</code> renders booleans as <code>true</code>/<code>false</code> and returns empty for objects/errors; <code>JYI_Squeeze</code> collapses CR/LF/tab/non-breaking-space and repeated spaces; <code>JYI_NonBlank</code> tests for meaningful content; <code>JYI_Lng</code>, <code>JYI_Dbl</code>, and <code>JYI_Bool</code> coerce with fallbacks (<code>JYI_Bool</code> accepts <code>true/yes/on/1</code> and <code>false/no/off/0</code>). <code>JYI_HKey</code> normalises a header to a comparison key: lower-case, squeezed, Unicode <code>≥</code>/<code>≤</code> folded to <code>&gt;=</code>/<code>&lt;=</code>, en/em dashes to hyphen, spaces removed — which is why the ASCII and Unicode stamp headers compare equal.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why so many tiny helpers?</strong> VBA’s native types are unforgiving (object vs value assignment, signed overflow, null propagation). Wrapping every operation in a safe helper is what lets the larger routines read cleanly and fail softly. The helpers are the module’s immune system.</p></div>
+</section>
+
+<section class="doc-section" id="p3-sanitize" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="29"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">29.</span> Part 3 · Sanitization, workbook management, and logging</h2><button class="sec-anchor" type="button" data-anchor="p3-sanitize" title="Copy section link" aria-label="Copy link to section 29"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Part 3 continues with naming, workbook, and diagnostic utilities.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Naming and colour" aria-label="Naming and colour">
+<thead><tr><th scope="col">Helper</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>JYI_SafeName</code></th><td>Restrict to letters/digits/underscore (for defined names); fallback <code>List</code></td></tr>
+<tr><th scope="row"><code>JYI_SafeSheet</code></th><td>Strip <code>[ ] : * ? / \</code>, trim leading/trailing apostrophes, cap at 31 chars</td></tr>
+<tr><th scope="row"><code>JYI_SafeFreeze</code></th><td>Validate an A1 address; fallback <code>C</code>(headerRow+1)</td></tr>
+<tr><th scope="row"><code>JYI_Color</code></th><td>Parse <code>#RRGGBB</code> (or 8-digit, take last 6) to <code>RGB</code>, fallback white</td></tr>
+<tr><th scope="row"><code>JYI_VerCmp</code></th><td>Component-wise numeric version comparison</td></tr>
+</tbody>
+</table></div></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Workbook and state" aria-label="Workbook and state">
+<thead><tr><th scope="col">Helper</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>JYI_FindSheet</code> / <code>JYI_GetOrCreateSheet</code></th><td>Find or append a sheet; warn if naming fails</td></tr>
+<tr><th scope="row"><code>JYI_LastRow</code> / <code>JYI_LastCol</code></th><td>Backwards <code>Cells.Find</code> for the true used extent</td></tr>
+<tr><th scope="row"><code>JYI_CountDataRows</code></th><td>Rows below the header (wipe-guard input)</td></tr>
+<tr><th scope="row"><code>JYI_AppState</code></th><td>Save/restore Calculation, EnableEvents, ScreenUpdating, DisplayAlerts</td></tr>
+<tr><th scope="row"><code>JYI_DefineName</code> / <code>JYI_NameExists</code></th><td>Delete-and-recreate workbook names; test existence</td></tr>
+<tr><th scope="row"><code>JYI_HelperName</code></th><td>Write a hidden <code>_Lists</code> column and define <code>L_&lt;name&gt;</code> for long validation lists</td></tr>
+</tbody>
+</table></div></div>
+<p>Logging is centralised: <code>JYI_Log</code> appends a timestamped line to a collection; <code>JYI_Warn</code> increments a warning counter and logs <code>WARN:</code>; <code>JYI_DumpLog</code> prints the whole log to the Immediate window between 70-character rules; <code>JYI_LogText</code> returns the tail (last 1400 characters) for a MsgBox. <code>JYI_ShowLastLog</code> replays the last run’s log, and <code>JYI_CheckFileDecode</code> is a stand-alone decoder verifier that touches no workbook.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Diagnostics without side effects.</strong> <code>JYI_CheckFileDecode</code> and <code>JYI_SelfTest</code> let an operator validate the tool and a file before risking real data. This is the same idea as a pre-flight check: verify the instrument before the procedure.</p></div>
+</section>
+
+<section class="doc-section" id="p3-selftest" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="30"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">30.</span> Part 3 · The self-test suite</h2><button class="sec-anchor" type="button" data-anchor="p3-selftest" title="Copy section link" aria-label="Copy link to section 30"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><code>JYI_SelfTest</code> is a built-in regression suite that runs entirely in memory against a fixture (<code>JYI_TestYaml</code>) and reports pass/fail counts via <code>JYI_Assert</code>. It exercises the parser, options, columns, value resolution, flags, and helpers without touching a workbook. The fixture deliberately includes a flow row, a block row with a merge-key override, and a multi-line flow row, plus a <code>config_sheet:</code> block and an <code>_anchors:</code> entry <code>k_all: &amp;k_all {inv: Y, tax: N}</code>.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="What the self-test proves (assertion groups)" aria-label="What the self-test proves (assertion groups)">
+<thead><tr><th scope="col">Group</th><th scope="col">Assertions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Options</th><td>header_row 4; nested stamp_threshold 5,000,000; flow check_values count 4; config_mode default auto</td></tr>
+<tr><th scope="row">Structure</th><td>10 checklist columns; 6 workflow columns; 3 rows (flow + block + multi-line); sequence at parent indent; block list labels</td></tr>
+<tr><th scope="row">config_sheet</th><td>4 columns; 2 parameters; column values count 2; mangled <code>column s</code> detectable</td></tr>
+<tr><th scope="row">Aliases &amp; merge</th><td><code>*k_all</code> gives inv Y / tax N; merge key <code>&lt;&lt;</code> overrides tax to Y; multi-line row batch PV_00003</td></tr>
+<tr><th scope="row">Values</th><td><code>1,300,000</code> parses to 1300000; category A → <code>A. Services</code>; default currency IDR; auto_lt5 fills under-threshold stamp</td></tr>
+<tr><th scope="row">Flags</th><td>STAMP-DUTY-BLANK + MISSING-DOCS at 6,000,000; CHECKLIST-EMPTY; prefix-only difference not a mismatch; digit mismatch flagged; DUPLICATE-JOURNAL; flags joined with <code>; </code></td></tr>
+<tr><th scope="row">Normalisation</th><td>Unicode <code>≥</code> header equals ASCII; <code>y </code> → Y; lt5 alias; boolean → Y; unknown <code>no</code> stays literal</td></tr>
+<tr><th scope="row">Scalars &amp; escapes</th><td><code>no</code> stays text; <code>00123</code> stays text; <code>1E999</code> stays text; <code>\n</code> and <code>''</code> escapes; safe Mid/ChrW; comment stripping</td></tr>
+<tr><th scope="row">Geometry &amp; colour</th><td>freeze fallback C5; column 27 → AA; C5 splits to (3,5); <code>#1F4E79</code> → RGB(31,78,121); version 2.4.1 &gt; 2.4</td></tr>
+</tbody>
+</table></div></div>
+<p>On success it advises the next step verbatim: “Debug &gt; Compile VBAProject, then import a real YAML into a COPY.” On failure it lists the failed labels. The fixture’s categories (<code>A. Services</code>, <code>B. Goods</code>) differ from the production defaults — a reminder that categories are configuration, and the tool must work with any set.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Engineering lesson.</strong> A self-test that runs before any real data is touched is the cheapest possible insurance. It turns “does this macro work on my machine?” into a one-click, reproducible answer, and it documents the intended behaviour of every helper.</p></div>
+</section>
+
+<section class="doc-section" id="worked-single" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="31"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="h-num">31.</span> Worked example: one voucher through the round trip</h2><button class="sec-anchor" type="button" data-anchor="worked-single" title="Copy section link" aria-label="Copy link to section 31"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Trace one voucher through the whole pipeline. Take row 1 of the self-test fixture: a non-PO supplier payment of IDR 1,300,000 with invoice and VAT invoice present.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Single-voucher round trip" aria-label="Single-voucher round trip">
+<thead><tr><th scope="col">Stage</th><th scope="col">Representation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Excel row</th><td>PDF <code>07-01-PV_00001 a.pdf</code>, batch <code>PV_00001</code>, desc <code>Invoice | Faktur: pajak</code>, cat A, amount 1,300,000, checks inv Y / tax Y</td></tr>
+<tr><th scope="row">Exporter normalises</th><td>desc split to <code>["Invoice", "Faktur: pajak"]</code>, cat A kept, currency omitted (equals default IDR), checks compressed</td></tr>
+<tr><th scope="row">YAML row</th><td><code>- {file: "07-01-PV_00001 a.pdf", batch: PV_00001, desc: ["Invoice", "Faktur: pajak"], cat: A, amount: 1300000, checks: *k_all}</code></td></tr>
+<tr><th scope="row">Importer resolves</th><td><code>*k_all</code> → inv Y, tax N (fixture anchor); amount string <code>1,300,000</code> → 1300000; cat A → label</td></tr>
+<tr><th scope="row">Auto Lt5</th><td>amount 1,300,000 &lt; 5,000,000; if stamp blank and auto_lt5 on, stamp → <code>Invoice &lt; IDR 5 million</code></td></tr>
+<tr><th scope="row">Flags</th><td>digits 00001 match; date prefix present; no N; not empty; under threshold → no flags</td></tr>
+</tbody>
+</table></div></div>
+<p>The amount is the key numeric transformation: the exporter writes the integral value as <code>1300000</code> (no separators); even if a source writes <code>1,300,000</code> as text, the importer’s number resolver strips commas and parses it to the double 1,300,000. The Y check style is fill <code>E2EFDA</code> / font <code>375623</code>, i.e. RGB(226,239,218) on RGB(55,86,35) — a soft green that reads as “present” without shouting.</p>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Recomputed.</strong> 1,300,000 &lt; 5,000,000 is true, so this voucher is under the stamp-duty threshold; with no <code>N</code> marks and a matching filename, it produces zero flags. Every number here was recomputed programmatically, not hand-typed.</p></div>
+</section>
+
+<section class="doc-section" id="worked-matrix" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="32"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">32.</span> Worked matrix: flags across a batch</h2><button class="sec-anchor" type="button" data-anchor="worked-matrix" title="Copy section link" aria-label="Copy link to section 32"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>A five-voucher batch shows the flag engine working across rows. The flags below were recomputed with a faithful model of <code>JYI_FlagsForRow</code> (threshold IDR 5,000,000; duplicate detection across the batch). Illustrative data; logic exact.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-900" data-caption="Worked flag matrix (recomputed)" aria-label="Worked flag matrix (recomputed)">
+<thead><tr><th scope="col">#</th><th scope="col">PDF Filename</th><th scope="col">Batch</th><th scope="col">Amount (IDR)</th><th scope="col">Checks</th><th scope="col">Flags</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><code>07-01-PV_00001 a.pdf</code></td><td><code>PV_00001</code></td><td class="num">1,300,000</td><td>pi=Y, calc=Y, inv=Y, vat=Y, stamp=lt5</td><td>(none)</td></tr>
+<tr><td class="num">2</td><td><code>07-01-PV_00002 b.pdf</code></td><td><code>PV_00002</code></td><td class="num">6,000,000</td><td>pi=Y, calc=Y, inv=Y, stamp=blank</td><td>STAMP-DUTY-BLANK</td></tr>
+<tr><td class="num">3</td><td><code>07-01-PV_00003 c.pdf</code></td><td><code>PV_00003</code></td><td class="num">250,000</td><td>pi=blank, calc=blank, inv=blank, stamp=blank</td><td>AMOUNT-RECONCILE; CHECKLIST-EMPTY</td></tr>
+<tr><td class="num">4</td><td><code>07-01-CV_00004 d.pdf</code></td><td><code>PV_00004</code></td><td class="num">700,000</td><td>pi=N, calc=Y, inv=blank, stamp=blank</td><td>PROVISIONAL; ROUTE-UNRESOLVED; CATEGORY-CONFIRM; MISSING-DOCS</td></tr>
+<tr><td class="num">5</td><td><code>07-02-PV_00005 e.pdf</code></td><td><code>PV_00001</code></td><td class="num">150,000</td><td>pi=Y, calc=Y, taxi=Y, stamp=lt5</td><td>FILENAME-JOURNAL-MISMATCH; DUPLICATE-JOURNAL</td></tr>
+</tbody>
+</table></div></div>
+<p>Reading the results: row 1 is clean. Row 2 trips <code>STAMP-DUTY-BLANK</code> because IDR 6,000,000 ≥ 5,000,000 and the stamp cell is blank. Row 3 has an empty checklist (<code>CHECKLIST-EMPTY</code>) and a description mentioning a difference versus the bank (<code>AMOUNT-RECONCILE</code>). Row 4 accumulates four flags: a provisional description, an unresolved route, category E (confirmation), and a missing document (pi = N). Row 5 reuses batch <code>PV_00001</code> (<code>DUPLICATE-JOURNAL</code>) and its filename digits 00005 differ from the batch digits 00001 (<code>FILENAME-JOURNAL-MISMATCH</code>).</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why a matrix?</strong> Single examples show one mechanism; a matrix shows how flags compose and how batch-level checks (duplicates) interact with row-level checks. This is the view a reviewer actually works from: scan the flags column, then drill into the highlighted rows.</p></div>
+</section>
+
+<section class="doc-section" id="operating" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="33"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">33.</span> Operating the pipeline</h2><button class="sec-anchor" type="button" data-anchor="operating" title="Copy section link" aria-label="Copy link to section 33"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The collection implies a concrete operating procedure. The self-test’s closing advice — compile, then import into a copy — is the safe path.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Operating workflow" aria-label="Operating workflow">
+<thead><tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Tool</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Import both modules into the VBA project; Debug &gt; Compile</td><td><code>JYI_SelfTest</code> first</td></tr>
+<tr><td class="num">2</td><td>Run the self-test; confirm all checks pass</td><td><code>JYI_SelfTest</code></td></tr>
+<tr><td class="num">3</td><td>(Optional) verify a file decodes cleanly</td><td><code>JYI_CheckFileDecode</code></td></tr>
+<tr><td class="num">4</td><td>Export checklists to YAML (folder or single)</td><td><code>Convert_Journal_Checklists_To_YAML</code> / <code>ConvertWorkbookToYaml</code></td></tr>
+<tr><td class="num">5</td><td>Review/edit the YAML ledger (categories, thresholds, rows)</td><td>text editor / version control</td></tr>
+<tr><td class="num">6</td><td>Import YAML into a COPY of the workbook</td><td><code>Import_Journal_YAML_To_Excel</code></td></tr>
+<tr><td class="num">7</td><td>Inspect flags, Summary, Run_Log; resolve anomalies</td><td>Excel</td></tr>
+<tr><td class="num">8</td><td>Mark reviewed rows Confirmed; save manually</td><td>Excel</td></tr>
+</tbody>
+</table></div></div>
+<p>For automation, the exporter’s silent <code>ConvertWorkbookToYaml</code> wrapper can be called from a <code>Workbook_AfterSave</code> event so the YAML ledger refreshes on every save. The importer is intentionally manual: regeneration is a decision, not a background side effect.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Always work on a copy first.</strong> The importer clears and rebuilds the checklist sheet. Although it preserves widths, carries manual cells, and locks Confirmed rows, the first run on a new layout should be on a duplicate workbook until the behaviour is trusted.</p></div>
+</section>
+
+<section class="doc-section" id="implications" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="34"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">34.</span> Implications for managers, teams, and organizations</h2><button class="sec-anchor" type="button" data-anchor="implications" title="Copy section link" aria-label="Copy link to section 34"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Although the source is code, it encodes a management philosophy. The concepts below are the ones actually embodied in the modules.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Management concepts in the code" aria-label="Management concepts in the code">
+<thead><tr><th scope="col">Concept</th><th scope="col">Where it appears</th><th scope="col">Implication</th></tr></thead>
+<tbody>
+<tr><td>Internal-control matrix</td><td>18 check keys per voucher</td><td>Completeness of supporting evidence is explicit and testable</td></tr>
+<tr><td>Segregation of duties</td><td>Confirmed lock; no auto-save</td><td>Preparation and approval are separate acts; the machine cannot approve</td></tr>
+<tr><td>Audit trail</td><td>Run_Log, Batch_Manifest, Summary</td><td>Every run is traceable; evidence is indexed to vouchers</td></tr>
+<tr><td>Configuration as data</td><td>Config sheet; YAML options; approver list</td><td>Policy changes without code changes; manual refinements preserved</td></tr>
+<tr><td>Graceful degradation</td><td>Safe coercions; wipe guard; per-file batch error handling</td><td>Bad input is contained, not catastrophic</td></tr>
+<tr><td>Human-in-the-loop</td><td>Flags are advice; soft validation; manual save</td><td>Judgement stays with people; the tool informs rather than decides</td></tr>
+<tr><td>Provenance</td><td>Script version parameter; generator version gate</td><td>Outputs carry their origin; stale generators are flagged</td></tr>
+</tbody>
+</table></div></div>
+<p>For <strong>managers</strong>, the system turns a fuzzy compliance question (“are the vouchers documented?”) into a measurable one: the Summary counts Y/N/blank per document and lists missing items. For <strong>employees</strong>, the dropdowns and colours reduce cognitive load and the flags tell them exactly what to fix. For <strong>teams</strong>, the shared YAML ledger and preserved Config make policy a common, editable artifact. For <strong>the organisation</strong>, the audit trail and the confirmation lock support accountability without slowing the work.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The deeper lesson.</strong> Good automation does not remove human judgement; it structures it. The code’s repeated refusal to overwrite, auto-save, or auto-approve is a design statement: the purpose of the tool is to make human review easier and more reliable, not to replace it.</p></div>
+</section>
+
+<section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="35"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">35.</span> Pitfalls and edge cases</h2><button class="sec-anchor" type="button" data-anchor="pitfalls" title="Copy section link" aria-label="Copy link to section 35"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The modules anticipate many failure modes; a few deserve explicit attention.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Pitfalls and edge cases" aria-label="Pitfalls and edge cases">
+<thead><tr><th scope="col">Situation</th><th scope="col">Behaviour / caution</th></tr></thead>
+<tbody>
+<tr><td>Stamp duty at exactly IDR 5,000,000</td><td>Tool uses &gt;= (flags blank stamp); the statute taxes nominal &gt; 5,000,000. The tool is stricter at the boundary — conservative, but note the difference</td></tr>
+<tr><td>Leading-zero identifiers</td><td><code>00123</code> stays text (not converted to 123); preserves voucher/filename ids</td></tr>
+<tr><td>YAML no / yes</td><td>Only true/false become booleans in <code>JYI_Scalar</code>; <code>no</code> stays text, then <code>JYI_NormCheck</code> leaves unknown marks literal</td></tr>
+<tr><td>Mangled root keys</td><td><code>column s:</code> is detected and a rename is advised; rows must start with <code>- </code></td></tr>
+<tr><td>Zero parsed rows + existing data</td><td>Wipe guard refuses to clear (merge mode) — fix the YAML list</td></tr>
+<tr><td>Protected sheets/workbook</td><td>Import raises a clear error; protected Config is skipped</td></tr>
+<tr><td>Unknown alias</td><td>Kept as literal text with a warning, not a crash</td></tr>
+<tr><td>Column widths</td><td>Never set by the importer; your layout survives; rows AutoFit</td></tr>
+<tr><td>Long validation lists</td><td>Lists over 255 chars or containing commas/quotes go to hidden <code>_Lists</code></td></tr>
+<tr><td>Timer past midnight</td><td><code>ElapsedSeconds</code> adds 86400 so timings stay positive</td></tr>
+</tbody>
+</table></div></div>
+<p>The stamp-duty boundary is the most important nuance for finance staff. UU No. 10 Tahun 2020, Pasal 3 ayat (2) huruf g, covers documents stating a sum of money with nominal value <em>more than</em> Rp5,000,000, and Pasal 5 sets a fixed tariff of Rp10,000 (effective 1 January 2021). The tool’s <code>&gt;=</code> threshold therefore treats exactly Rp5,000,000 as requiring a stamp entry, which is stricter than the law. This is a safe default for a checklist, but reviewers should know the legal line is “more than”, not “at least”.</p>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Regulatory note (as of 2 January 2027).</strong> Stamp duty: UU No. 10 Tahun 2020, Pasal 3(2)g and Pasal 5 (fixed Rp10,000; nominal &gt; Rp5,000,000), effective 1 January 2021; implementing regulation PP No. 86 Tahun 2021. VAT tax invoice (Faktur Pajak) is the PPN collection evidence issued by a taxable entrepreneur (PKP). The IDR 1.3 million Form A/B/C threshold is an internal policy parameter, not a statutory figure. Re-verify thresholds and regulations before relying on them.</p></div>
+</section>
+
+<section class="doc-section" id="connections" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="36"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">36.</span> Connections and the overarching message</h2><button class="sec-anchor" type="button" data-anchor="connections" title="Copy section link" aria-label="Copy link to section 36"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Read as a whole, the three files argue a single thesis: <strong>a spreadsheet is a view; the durable record is a portable, reviewable ledger; and automation must be reversible, auditable, and deferential to human confirmation.</strong> Every major mechanism serves that thesis.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="How the parts connect" aria-label="How the parts connect">
+<thead><tr><th scope="col">Thread</th><th scope="col">Part 1</th><th scope="col">Parts 2–3</th></tr></thead>
+<tbody>
+<tr><td>The ledger contract</td><td><code>FreshHeader</code> writes options/columns/categories/anchors</td><td><code>JYI_BuildOptions</code> / <code>JYI_LoadColumns</code> consume them</td></tr>
+<tr><td>Check vocabulary</td><td>18 keys + 12 anchors compress patterns</td><td>Aliases/merge keys expand them; flags interpret them</td></tr>
+<tr><td>Human judgement</td><td>Preserves the curated YAML header</td><td>Snapshot + Confirmed lock + carried cells protect review</td></tr>
+<tr><td>Safety</td><td>Atomic commit; BOM-free UTF-8</td><td>Wipe guard; width preservation; no auto-save</td></tr>
+<tr><td>Traceability</td><td>Version stamped in header</td><td>Run_Log / Manifest / Summary; version gate</td></tr>
+<tr><td>Unicode</td><td>Accepts ASCII and <code>≥</code> stamp headers</td><td><code>JYI_HKey</code> folds them equal; decoder rebuilds code points</td></tr>
+</tbody>
+</table></div></div>
+<p>The exporter and importer are mirror images: one compresses Excel into a terse, anchored YAML ledger; the other expands that ledger back into a rich, validated, colour-coded view — without losing what humans added in between. The self-test is the contract that keeps the mirror honest. The reporting sheets are the memory that makes the whole process accountable.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Bottom line.</strong> The collection is not really about YAML or VBA. It is about building automation that earns trust: it preserves your layout, respects your confirmations, explains its warnings, records its runs, and never commits without you. That is the standard any tool that touches financial records should meet.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="37"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">37.</span> References</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 37"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The three source files are listed as plain cards (they were supplied directly, not as public links, and the Dropbox links are intentionally omitted). The remaining references are verified primary sources for the platform APIs, the YAML and Unicode standards, and the Indonesian stamp-duty and VAT regime. All live URLs were checked reachable as of 2 January 2027.</p>
+<ol class="ref-list">
+<li class="ref-card plain"><span class="ref-title">modJournalBatchXlsxToYaml v3.3-VBA (Part 1 of 3)</span><p>Source module: the XLSX/XLSM → YAML exporter explained in sections 3–11. Plain card; the source was supplied as a file, not a public URL.</p></li>
+<li class="ref-card plain"><span class="ref-title">modJournalYamlImporter v2.4-VBA (Parts 2–3 of 3)</span><p>Source module: the YAML → Excel importer, helpers, and self-test explained in sections 12–30. Plain card; supplied as a file.</p></li>
+<li class="ref-card plain"><span class="ref-title">Journal_Batch_Checklist.py v2.4.1 and XLSX_to_YAML v3.1 ledger</span><p>The Python benchmark and ledger format named in the importer header as the behavioural reference. Internal project artifacts; no stable public URL.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/149748/uu-no-10-tahun-2020" target="_blank" rel="noopener noreferrer">UU No. 10 Tahun 2020 tentang Bea Meterai<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Indonesian stamp-duty law. Fixed tariff Rp10,000 (Pasal 5); effective 1 January 2021. Source of the regulatory context in section 35.</p></li>
+<li class="ref-card"><a href="https://perpajakan.ddtc.co.id/id/sumber-hukum/peraturan-pusat/undang-undang-10-tahun-2020" target="_blank" rel="noopener noreferrer">UU 10/2020 consolidated text (Pasal 3 &amp; 5)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ddtc.co.id</span><p>Pasal 3(2)g: documents stating money with nominal more than Rp5,000,000; Pasal 5: fixed Rp10,000. Confirms the &gt; (not &gt;=) legal boundary.</p></li>
+<li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/175651/pp-no-86-tahun-2021" target="_blank" rel="noopener noreferrer">PP No. 86 Tahun 2021 (stamp procurement &amp; management)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Implementing regulation for UU 10/2020 on the procurement, management, and sale of stamps.</p></li>
+<li class="ref-card"><a href="https://jdih.kemenkeu.go.id/kamus-hukum/faktur-pajak?id=4ab587ffdb792be37535bacdc8798cea" target="_blank" rel="noopener noreferrer">Faktur Pajak definition (JDIH Kemenkeu)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">kemenkeu.go.id</span><p>Legal definition of the VAT tax invoice (Faktur Pajak) as PPN collection evidence issued by a PKP.</p></li>
+<li class="ref-card"><a href="https://www.pajak.go.id/en/taxpayer/government-agency/pelaporan/e-faktur" target="_blank" rel="noopener noreferrer">e-Faktur (Directorate General of Taxes)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pajak.go.id</span><p>DJP guidance on the electronic VAT tax invoice application; context for the vat check column.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw" target="_blank" rel="noopener noreferrer">MoveFileExW function (winbase.h)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>The atomic move API used by CommitTempFile; documents MOVEFILE_REPLACE_EXISTING and MOVEFILE_WRITE_THROUGH.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror" target="_blank" rel="noopener noreferrer">GetLastError function (errhandlingapi.h)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Retrieves the calling thread's last-error code; used to report a failed atomic commit.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/stream-object-ado" target="_blank" rel="noopener noreferrer">Stream object (ADO)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>ADODB.Stream: WriteText, ReadText, Charset, Type, Position — the basis of the BOM-free UTF-8 technique.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/savetofile-method-ado" target="_blank" rel="noopener noreferrer">SaveToFile method (ADO)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Saves stream contents to a file; used with the binary stream to write BOM-free bytes.</p></li>
+<li class="ref-card"><a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer">YAML Ain't Markup Language 1.2.2 specification<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">yaml.org</span><p>The YAML language reference: mappings, sequences, flow collections, anchors, aliases, and scalars.</p></li>
+<li class="ref-card"><a href="https://yaml.org/spec/1.2.2/ext/glossary/" target="_blank" rel="noopener noreferrer">YAML vocabulary glossary (anchor / alias)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">yaml.org</span><p>Defines node anchors and aliases — the mechanism behind the check-pattern compression.</p></li>
+<li class="ref-card"><a href="https://www.rfc-editor.org/rfc/rfc3629" target="_blank" rel="noopener noreferrer">RFC 3629: UTF-8, a transformation format of ISO 10646<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">rfc-editor.org</span><p>The UTF-8 encoding standard underlying the importer's byte-level decoder and validation rules.</p></li>
+<li class="ref-card"><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener noreferrer">Unicode FAQ: UTF-8, UTF-16, UTF-32 &amp; BOM<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">unicode.org</span><p>Byte order marks and encoding forms; context for BOM detection and surrogate pairs.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.workbook.aftersave" target="_blank" rel="noopener noreferrer">Workbook.AfterSave event (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>The event hook that can call the silent exporter after each save.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.validation.add" target="_blank" rel="noopener noreferrer">Validation.Add method (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Adds list data validation; used for the check/currency/review/category dropdowns.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.formatconditions.add" target="_blank" rel="noopener noreferrer">FormatConditions.Add method (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Adds expression-based conditional formats; used for the live status and flags rules.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/language/concepts/getting-started/64-bit-visual-basic-for-applications-overview" target="_blank" rel="noopener noreferrer">64-bit Visual Basic for Applications overview<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>PtrSafe and LongPtr requirements for API declarations on 64-bit Office.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/ptrsafe-keyword" target="_blank" rel="noopener noreferrer">PtrSafe keyword (VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>The keyword that marks a Declare statement safe for 64-bit environments.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.application.filedialog" target="_blank" rel="noopener noreferrer">Application.FileDialog property (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Folder/file picker dialogs used by the batch exporter and the importer.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/dictionary-object" target="_blank" rel="noopener noreferrer">Dictionary object (Scripting runtime)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>The case-insensitive key/value container used throughout both modules.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/filesystemobject-object" target="_blank" rel="noopener noreferrer">FileSystemObject object (Scripting runtime)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Folder/file enumeration used by the batch conversion macro.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/chr-function" target="_blank" rel="noopener noreferrer">Chr / ChrW functions (VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Character-code conversion; ChrW returns Unicode characters, central to the decoder.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.range.autofit" target="_blank" rel="noopener noreferrer">Range.AutoFit method (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Row/column auto-fit; the importer auto-fits rows but never sets column widths.</p></li>
+<li class="ref-card"><a href="https://learn.microsoft.com/en-us/office/vba/api/excel.application.calculatefullrebuild" target="_blank" rel="noopener noreferrer">Application.CalculateFullRebuild method (Excel VBA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">microsoft.com</span><p>Forces a full recalculation and dependency rebuild after import.</p></li>
+</ol>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope of verification.</strong> Regulatory claims (stamp duty threshold and tariff, Faktur Pajak) were checked against the primary Indonesian legal sources cited above; platform behaviour was checked against Microsoft Learn and the YAML/Unicode standards. The IDR 1.3 million form threshold and the approver list are internal configuration, not law.</p></div>
+</section>
+
+<div class="closing-panel">
+<p>This collection turns a compliance checklist into a governed, round-trippable record. The exporter compresses Excel into an anchored YAML ledger while preserving the curated header; the importer expands that ledger back into a validated, colour-coded workbook while protecting every confirmed judgement, every manual cell, and every column width. Flags advise rather than decide; the run log, manifest, and summary make each run auditable; and nothing is saved without a human. The same principles recur at every scale: graceful coercion, deep-copied anchors, atomic commits, BOM-free UTF-8, and a self-test that proves the contract before real data is touched.</p>
+<p class="principle">Structure drives trust: preserve the human record, make regeneration safe, and never commit without confirmation.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+<footer>Reference guide · Journal Checklist VBA Suite · 37 sections · Compiled 2 January 2027 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true,packages:{'[+]':['ams']}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};
+window.tvConfig={highlight:true,debounceMs:150,chunkSize:300};
+</script>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
