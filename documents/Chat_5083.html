@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 4 Pillars of Problem-Solving — Comprehensive Reference Guide (18 sections)</title>
+<meta name="description" content="A complete chapter-by-chapter reference guide to Patrik Ian Meyer's The 4 Pillars of Problem-Solving: the Understand, Strategize, Decide, and Overcome pillars, with frameworks, research context, worked computations, and a manager's playbook.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>/* page-scoped containment reinforcement (shared asset clips body only) */
+html{overflow-x:hidden;overflow-x:clip}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"/><path d="m2 14 10 6 10-6"/></symbol><symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 7h10"/><path d="m10 4 3 3-3 3"/><path d="M21 17H11"/><path d="m14 14-3 3 3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol></defs></svg>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>18 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:0"><a class="toc-link" href="#book"><span class="toc-num">1</span>The book &amp; its architecture</a></li>
+<li style="--i:1"><a class="toc-link" href="#fundamentals"><span class="toc-num">2</span>Ch 1 · Fundamentals</a></li>
+<li style="--i:2"><a class="toc-link" href="#define"><span class="toc-num">3</span>Ch 2 · Define the problem</a></li>
+<li style="--i:3"><a class="toc-link" href="#analyze"><span class="toc-num">4</span>Ch 3 · Analyze the problem</a></li>
+<li style="--i:4"><a class="toc-link" href="#information"><span class="toc-num">5</span>Ch 4 · Gather information</a></li>
+<li style="--i:5"><a class="toc-link" href="#diagrams"><span class="toc-num">6</span>Ch 5 · Flowcharts &amp; diagrams</a></li>
+<li style="--i:6"><a class="toc-link" href="#swot"><span class="toc-num">7</span>Ch 6 · SWOT analysis</a></li>
+<li style="--i:7"><a class="toc-link" href="#sixsigma"><span class="toc-num">8</span>Ch 7 · Six Sigma</a></li>
+<li style="--i:8"><a class="toc-link" href="#options"><span class="toc-num">9</span>Ch 8 · Identify options</a></li>
+<li style="--i:9"><a class="toc-link" href="#evaluate"><span class="toc-num">10</span>Ch 9 · Evaluate &amp; prioritize</a></li>
+<li style="--i:10"><a class="toc-link" href="#decide"><span class="toc-num">11</span>Ch 10 · Make decisions</a></li>
+<li style="--i:11"><a class="toc-link" href="#implement"><span class="toc-num">12</span>Ch 11 · Implement</a></li>
+<li style="--i:12"><a class="toc-link" href="#clarity"><span class="toc-num">13</span>Ch 12 · Lack of clarity</a></li>
+<li style="--i:13"><a class="toc-link" href="#biases"><span class="toc-num">14</span>Ch 13 · Biases &amp; assumptions</a></li>
+<li style="--i:14"><a class="toc-link" href="#constraints"><span class="toc-num">15</span>Ch 14 · Time &amp; resources</a></li>
+<li style="--i:15"><a class="toc-link" href="#synthesis"><span class="toc-num">16</span>How the chapters connect</a></li>
+<li style="--i:16"><a class="toc-link" href="#playbook"><span class="toc-num">17</span>The manager's playbook</a></li>
+<li style="--i:17"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li>
+</ul></nav>
+<div class="toc-fade left" aria-hidden="true"></div><div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero">
+<div class="hero-watermark" aria-hidden="true">?</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The 4 Pillars of Problem-Solving · Comprehensive Reference Guide</p>
+<h1>The 4 Pillars of Problem-Solving: A Complete Guide</h1>
+<p class="lead">A chapter-by-chapter reference guide to Patrik Ian Meyer’s handbook (Mind Mentor, 2023) — the Understand, Strategize, Decide, and Overcome pillars, their psychological and management concepts, frameworks and research, worked computations, and the implications for managers, employees, teams, and organizations. All worked numbers are computed, not hand-typed.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 2 January 2027</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: 18 sections · 29 references · 9 worked computations</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<section class="doc-section" id="book" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="01"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> The book and its four-pillar architecture</h2><button class="sec-anchor" type="button" data-anchor="book" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><em>The 4 Pillars of Problem-Solving</em> (Patrik Ian Meyer, Mind Mentor, 2023; ISBN 9781961398160) is a practical, technique-dense handbook. Its cover promises <strong>169 techniques and hacks</strong> for solving challenges with strategic thinking and for collaborating with people to fix tough problems using creative solutions. Rather than treating problem-solving as a flash of insight, the book argues it is a <strong>learnable, repeatable discipline</strong> built on four sequential pillars: <strong>Understand, Strategize, Decide, and Overcome</strong>. This guide walks the complete book in its original order — Chapter 1 through Chapter 14 — explaining each chapter's central argument, the concepts and frameworks it introduces, and what it means for managers, employees, teams, and organizations.</p>
+<h3>The four pillars at a glance</h3>
+<p>The pillars form a pipeline. You cannot choose a good solution before you understand the problem; you cannot understand it without strategy tools to structure it; and even a sound decision fails if you cannot overcome the human and resource obstacles that surround it. The book opens directly with fundamentals (there is no separate formal introduction) and closes after Chapter 14 with the claim that applying these strategies lets people and organizations “develop new and innovative solutions to problems, improve quality, reduce costs, and save time.”</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="The four pillars and their chapters" aria-label="The four pillars and their chapters">
+<thead><tr><th scope="col">Pillar</th><th scope="col">Chapters</th><th scope="col">Guiding question</th><th scope="col">Primary output</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Understand the Problem</th><td>2–4</td><td>What exactly is wrong, why, and what do we know?</td><td>A precise problem statement, root causes, and evidence</td></tr>
+<tr><th scope="row">2 · Strategize</th><td>5–7</td><td>How do we structure and analyze the situation?</td><td>Visual models, a SWOT picture, and a quality method</td></tr>
+<tr><th scope="row">3 · Decide</th><td>8–11</td><td>Which option is best, and how do we execute it?</td><td>A chosen solution, an action plan, and monitoring</td></tr>
+<tr><th scope="row">4 · Overcome</th><td>12–14</td><td>What blocks us, and how do we push through?</td><td>Clarity, de-biased judgment, and prioritized resources</td></tr>
+</tbody></table></div>
+<p class="table-note">Chapter 1 (Fundamentals) precedes the pillars and supplies the shared vocabulary. Pillar 4 is not a final step so much as a set of obstacles that can appear at any stage.</p></div>
+<h3>The reasoning behind the structure</h3>
+<p>Meyer's underlying logic is that most failed problem-solving fails <em>early</em> — people solve the wrong problem, skip analysis, or jump to the first idea. The front-loaded pillars (Understand, then Strategize) deliberately slow the solver down before any decision is made. The Decide pillar then converts analysis into action, and the Overcome pillar acknowledges that the process is psychological and organizational, not merely technical. The result is a loop rather than a straight line: monitoring in Chapter 11 feeds back into re-definition in Chapter 12, and bias checks in Chapter 13 protect every earlier stage.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>How to read this guide.</strong> Sections 2–15 follow the book chapter by chapter in order. Section 16 synthesizes the connections between chapters, Section 17 turns the whole book into a role-based manager's playbook, and Section 18 lists verified primary sources. Worked numbers are computed, not hand-typed; illustrative figures are labeled as such.</p></div>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><p><strong>Provenance.</strong> This is an authored reference guide explaining the book, not a transcript of a conversation. Quotations are drawn from the source e-book; research context and worked examples are authored and cited separately.</p></div>
+</section>
+
+<section class="doc-section" id="fundamentals" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="02"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">2.</span> Chapter 1 — Problem-Solving Fundamentals</h2><button class="sec-anchor" type="button" data-anchor="fundamentals" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Problem-solving is “the ability to create solutions” — finding effective answers to challenges through identification. Meyer frames it as a core professional and life skill that rests on critical thinking and decision-making, and that can be deliberately strengthened. The chapter's reasoning is that capability is built from identifiable component skills and mindsets, not innate talent, so it can be trained.</p>
+<h3>The five component skills</h3>
+<ul>
+<li><strong>Creativity</strong> — generating new ideas and exploring solutions that are not immediately apparent.</li>
+<li><strong>Analytical thinking</strong> — interpreting data to find root causes and choose the best solution.</li>
+<li><strong>Open-mindedness</strong> — considering multiple perspectives without bias.</li>
+<li><strong>Persistence</strong> — staying focused and resilient through setbacks.</li>
+<li><strong>Collaboration</strong> — leveraging other people's skills and perspectives on complex problems.</li>
+</ul>
+<h3>Three approaches to a problem</h3>
+<p>The book distinguishes an <strong>analytical approach</strong> (break the problem into pieces to find cause and effect), a <strong>creative approach</strong> (generate innovative, outside-the-box solutions), and a <strong>behavioral approach</strong> (consider how people are affected and design solutions that benefit them). Together they anticipate the whole book: analysis dominates Pillars 1–2, creativity drives Pillar 3's option generation, and the behavioral lens recurs in the Overcome pillar.</p>
+<h3>Problem-solving across fields</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Why every field depends on problem-solving" aria-label="Why every field depends on problem-solving">
+<thead><tr><th scope="col">Field</th><th scope="col">Typical problems</th><th scope="col">What good solving looks like</th></tr></thead>
+<tbody>
+<tr><th scope="row">Business</th><td>Cost, revenue, risk, customer loyalty</td><td>Cut costs, raise retention, mitigate risk</td></tr>
+<tr><th scope="row">Education</th><td>Student behavior, enrollment, resources</td><td>An analytical mindset and systematic learning</td></tr>
+<tr><th scope="row">Science</th><td>Hypotheses, experiments, data</td><td>Inquiry-based method combining creativity and rigor</td></tr>
+<tr><th scope="row">Technology</th><td>Product and engineering challenges</td><td>A key hiring skill at Apple, Microsoft, Amazon</td></tr>
+<tr><th scope="row">Medicine</th><td>Diagnosis and treatment plans</td><td>Detail-oriented, analytical, quick thinking</td></tr>
+<tr><th scope="row">Law</th><td>Complex cases and evidence</td><td>Root-cause identification and crafted arguments</td></tr>
+</tbody></table></div>
+<p class="table-note">The technology row reflects the book's observation that major firms name problem-solving as a top hiring criterion.</p></div>
+<h3>Implications</h3>
+<ul>
+<li><strong>Managers:</strong> hire and develop for the five skills explicitly, not just technical experience.</li>
+<li><strong>Employees:</strong> treat problem-solving as a trainable craft with named sub-skills.</li>
+<li><strong>Teams:</strong> blend analytical, creative, and behavioral thinkers deliberately.</li>
+<li><strong>Organizations:</strong> make problem-solving a shared language across functions.</li>
+</ul>
+<h3>Practical applications</h3>
+<ol>
+<li>Audit a recent problem against the five skills — which was missing?</li>
+<li>Match the approach to the problem: analyze first, then create, then check human impact.</li>
+<li>Use the field examples to translate the discipline into your own domain.</li>
+</ol>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> The five skills are exercised by every later chapter: analytical thinking in Chapters 3–7, creativity in Chapter 8, collaboration and open-mindedness in Chapters 13–14.</p></div>
+</section>
+
+<section class="doc-section" id="define" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="03"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">3.</span> Chapter 2 — Define the Problem</h2><button class="sec-anchor" type="button" data-anchor="define" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><p><strong>Pillar 1 · Understand the Problem.</strong> The book's first pillar insists that without a clear understanding of the problem it is impossible to develop effective solutions. It covers defining, analyzing, and gathering information so you can address the root cause systematically.</p></div>
+<p><strong>Central argument.</strong> The first and most integral step is understanding the problem, and that begins with separating <em>symptoms</em> from the <em>underlying problem</em>. Meyer's reasoning: symptoms are manifestations of deeper issues, so treating a symptom (low morale, missed deadlines) leaves the cause untouched. A crisp definition and bounded scope prevent wasted effort.</p>
+<h3>Symptoms versus the real problem</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Reading symptoms back to their causes" aria-label="Reading symptoms back to their causes">
+<thead><tr><th scope="col">Symptom you see</th><th scope="col">Possible underlying problem</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lack of teamwork</th><td>Unclear roles, conflicting incentives, poor communication</td></tr>
+<tr><th scope="row">Feeling overwhelmed by endless tasks</th><td>No prioritization; scope creep; understaffing</td></tr>
+<tr><th scope="row">Low morale and high turnover</th><td>Weak management, limited growth, unfair rewards</td></tr>
+<tr><th scope="row">Decreased productivity, absenteeism, negativity</th><td>Disengagement driven by the issues above</td></tr>
+</tbody></table></div>
+<p class="table-note">Illustrative pairings consistent with the chapter's examples; the actual cause must be confirmed by analysis (Chapter 3).</p></div>
+<h3>Clarifying scope and writing the statement</h3>
+<p>Defining the problem identifies its characteristics; identifying its <strong>scope</strong> sets its boundaries. Techniques include open-ended questions, brainstorming, research, and surfacing assumptions and biases. A well-crafted <strong>problem statement</strong> is brief but rich, and answers: <em>What is the problem? Why does it matter? Who does it affect? Where and when does it occur?</em> The book offers a problem-statement frame built from <strong>need, scope, cause, consequence, and criteria</strong>.</p>
+<h3>Objectives with SMART</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="SMART objectives" aria-label="SMART objectives">
+<thead><tr><th scope="col">Letter</th><th scope="col">Meaning</th><th scope="col">Test question</th></tr></thead>
+<tbody>
+<tr><th scope="row">S</th><td>Specific</td><td>Is the target precise and unambiguous?</td></tr>
+<tr><th scope="row">M</th><td>Measurable</td><td>Can progress be quantified?</td></tr>
+<tr><th scope="row">A</th><td>Achievable</td><td>Is it realistic with available resources?</td></tr>
+<tr><th scope="row">R</th><td>Relevant</td><td>Does it address the problem statement?</td></tr>
+<tr><th scope="row">T</th><td>Time-bound</td><td>Is there a deadline or milestone?</td></tr>
+</tbody></table></div></div>
+<p>To set objectives: identify the solution domain, prioritize objectives, break them into sub-tasks, define metrics and indicators, and set deadlines and milestones. Supporting tools named here include root cause analysis, SWOT, the decision matrix, the fishbone diagram, and the Gantt chart — each developed later.</p>
+<h3>Framing and reframing</h3>
+<ul>
+<li><strong>Boundary examination</strong> — define what is in and out of scope.</li>
+<li><strong>Challenging assumptions</strong> — test the beliefs baked into the framing.</li>
+<li><strong>Divergent thinking</strong> — generate many alternative framings.</li>
+<li><strong>Analogies</strong> — compare to a previous or different problem.</li>
+</ul>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Worked statement (illustrative).</strong> “Annual voluntary turnover in the operations team has risen to 24% (need), concentrated in staff with under two years' tenure (scope), driven by limited development and uneven workload (cause), raising hiring cost and slowing delivery (consequence); success is a 15% relative reduction within four quarters (criteria).” This single sentence feeds the Chapter 11 case study.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> refuse to fund a solution until a problem statement exists.</li>
+<li><strong>Employees:</strong> write the what/why/who/where/when before proposing fixes.</li>
+<li><strong>Teams:</strong> agree scope explicitly to stop scope creep.</li>
+<li><strong>Organizations:</strong> standardize a problem-statement template.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> The statement is tested by Chapter 3's root-cause work, refined under Chapter 12's clarity tools, and protected from bias by Chapter 13.</p></div>
+</section>
+
+<section class="doc-section" id="analyze" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="04"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">4.</span> Chapter 3 — Analyze the Problem</h2><button class="sec-anchor" type="button" data-anchor="analyze" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Starting without analysis wastes time and produces suboptimal outcomes. The chapter teaches you to step back and study the problem, distinguishing <strong>causal factors</strong> (the underlying drivers that produce symptoms) from <strong>contributing factors</strong> (conditions that trigger or perpetuate it). The reasoning is that solutions aimed at causes endure, while solutions aimed at contributors only reduce friction.</p>
+<h3>Causal and contributing factors</h3>
+<p>For a leaky roof, causal factors might be lack of maintenance, age, or poor materials. Common contributing factors are <strong>human error, communication breakdown, inadequate training, and lack of resources</strong>. The book evaluates their importance with <strong>risk assessment</strong> and <strong>impact analysis</strong>.</p>
+<h3>Root cause analysis toolkit</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Root cause analysis tools in the chapter" aria-label="Root cause analysis tools in the chapter">
+<thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Best used when</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fishbone (Ishikawa)</th><td>Sorts possible causes into categories off a problem 'head'</td><td>Brainstorming causes across people/process/material/equipment</td></tr>
+<tr><th scope="row">5 Whys</th><td>Asks 'why' repeatedly to drill to the root</td><td>A single clear failure chain</td></tr>
+<tr><th scope="row">Pareto analysis</th><td>Ranks causes by frequency (the vital few)</td><td>Many causes, limited effort</td></tr>
+<tr><th scope="row">Fault tree analysis</th><td>Maps conditions contributing to a top fault</td><td>Safety and reliability failures</td></tr>
+<tr><th scope="row">Process mapping</th><td>Visualizes the process to spot weak steps</td><td>Workflow and handoff problems</td></tr>
+<tr><th scope="row">FMEA</th><td>Scores failure modes by severity/occurrence/detection</td><td>Preventing failures before they happen</td></tr>
+</tbody></table></div></div>
+<h3>The 5 Whys, worked (the book's example)</h3>
+<ol>
+<li>Why did the machine malfunction? — The circuit board overheated.</li>
+<li>Why did it overheat? — The ventilation system was not working correctly.</li>
+<li>Why was ventilation faulty? — It had not been maintained properly.</li>
+<li>Why was it not maintained? — There was no scheduled maintenance program.</li>
+<li>Why no program? — Maintenance was reactive, not planned (the root to fix).</li>
+</ol>
+<h3>Pareto analysis, worked</h3>
+<p>Pareto analysis focuses on the roughly 20% of causes that produce 80% of the effect. The exhibit below ranks warehouse error causes; the top three account for 85% of errors, so they are the vital few to attack first.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Pareto of warehouse errors (illustrative, computed)" aria-label="Pareto of warehouse errors (illustrative, computed)">
+<thead><tr><th scope="col">Cause</th><th scope="col">Count</th><th scope="col">Share %</th><th scope="col">Cumulative %</th></tr></thead>
+<tbody>
+<tr><th scope="row">Late deliveries</th><td class="num">42</td><td class="num">42.0</td><td class="num">42.0</td></tr>
+<tr><th scope="row">Wrong items picked</th><td class="num">28</td><td class="num">28.0</td><td class="num">70.0</td></tr>
+<tr><th scope="row">Damaged packaging</th><td class="num">15</td><td class="num">15.0</td><td class="num">85.0</td></tr>
+<tr><th scope="row">Incorrect invoices</th><td class="num">9</td><td class="num">9.0</td><td class="num">94.0</td></tr>
+<tr><th scope="row">Label errors</th><td class="num">4</td><td class="num">4.0</td><td class="num">98.0</td></tr>
+<tr><th scope="row">Other</th><td class="num">2</td><td class="num">2.0</td><td class="num">100.0</td></tr>
+</tbody></table></div>
+<p class="table-note">Total 100 errors. Top three causes = 85% of all errors — the 'vital few'. Shares and cumulative shares computed from the counts.</p></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context.</strong> The fishbone diagram was created by Kaoru Ishikawa; ASQ describes its standard 6M categories (Materials, Machinery, Methods, Measurement, Manpower, Mother Nature). The 5 Whys is associated with Toyota's production system. See Section 18.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> fund cause-fixes, not symptom patches; ask 'which factor is causal?'</li>
+<li><strong>Employees:</strong> run a 5 Whys before escalating.</li>
+<li><strong>Teams:</strong> build a fishbone together to surface hidden causes.</li>
+<li><strong>Organizations:</strong> use Pareto to target the vital few across incidents.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Causes identified here become criteria in Chapter 9's decision matrix and the targets of Chapter 10's Pareto-based selection; process mapping reappears in Chapters 5 and 14.</p></div>
+</section>
+
+<section class="doc-section" id="information" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="05"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg></span><span class="h-num">5.</span> Chapter 4 — Gathering Information</h2><button class="sec-anchor" type="button" data-anchor="information" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Gathering information is the cornerstone of successful problem-solving: it paves the way for innovative solutions and strategic decisions. Research is defined as systematically investigating a subject for new knowledge or insight. The reasoning is that the quality of any later decision is capped by the quality of the evidence beneath it.</p>
+<h3>Primary methods and what each yields</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Information-gathering methods" aria-label="Information-gathering methods">
+<thead><tr><th scope="col">Method</th><th scope="col">Data type</th><th scope="col">Strength</th><th scope="col">Watch-out</th></tr></thead>
+<tbody>
+<tr><th scope="row">Surveys</th><td>Quantitative</td><td>Reach a large group cheaply</td><td>Wording bias; low response</td></tr>
+<tr><th scope="row">Interviews</th><td>Qualitative</td><td>Depth of opinion and perspective</td><td>Small, non-random samples</td></tr>
+<tr><th scope="row">Observation</th><td>Qualitative</td><td>Non-invasive, cost-effective</td><td>Observer effect</td></tr>
+<tr><th scope="row">Experiments</th><td>Quantitative</td><td>Evidence for causality</td><td>Control and cost</td></tr>
+<tr><th scope="row">Simulations</th><td>Quantitative</td><td>Test scenarios safely</td><td>Model fidelity</td></tr>
+<tr><th scope="row">Records / databases</th><td>Quantitative</td><td>Existing, objective data</td><td>Cleaning needed</td></tr>
+<tr><th scope="row">Secondary sources</th><td>Mixed</td><td>Fast background context</td><td>May be dated</td></tr>
+</tbody></table></div></div>
+<h3>Improving data quality</h3>
+<ul>
+<li>Use <strong>open-ended questions</strong> to avoid leading respondents.</li>
+<li>Offer <strong>anonymity</strong> to reduce social-desirability bias.</li>
+<li>Use a <strong>diverse sample</strong> so results generalize.</li>
+<li><strong>Triangulate</strong> across surveys, interviews, observation, and experiments to confirm accuracy.</li>
+</ul>
+<h3>Working with existing and digital data</h3>
+<p>For databases and records, identify appropriate sources, organize them, <strong>clean</strong> discrepancies, then apply statistical techniques such as <strong>clustering, regression, and correlation</strong>. For digital signals, install tracking codes or pixels, configure analytics, and use <strong>cohort analysis, A/B testing, and funnel analysis</strong>. Secondary sources (books, articles, reports) supply background while saving time and resources.</p>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> require evidence and triangulation before accepting a diagnosis.</li>
+<li><strong>Employees:</strong> match the method to the question (depth vs. breadth).</li>
+<li><strong>Teams:</strong> combine qualitative interviews with quantitative surveys.</li>
+<li><strong>Organizations:</strong> invest in clean data pipelines and analytics literacy.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Evidence gathered here feeds Chapter 7's Measure phase, Chapter 8's probability analysis, and Chapter 13's assumption testing; poor data is a root source of the bias discussed in Chapter 13.</p></div>
+</section>
+
+<section class="doc-section" id="diagrams" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="06"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">6.</span> Chapter 5 — Flow Charts &amp; Diagrams</h2><button class="sec-anchor" type="button" data-anchor="diagrams" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><p><strong>Pillar 2 · Strategize.</strong> With the problem understood, the second pillar supplies tools to structure and analyze it. Visual models turn complex processes into something a team can see, discuss, and improve.</p></div>
+<p><strong>Central argument.</strong> Flowcharts and diagrams are graphical representations that give a visual overview of a process or system. They let teams visualize intricate systems, recognize patterns, and analyze data — saving time, reducing inefficiency, and improving collaboration. The reasoning is cognitive: a shared picture reduces ambiguity faster than prose.</p>
+<h3>The diagram types and their symbols</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Diagram types in the chapter" aria-label="Diagram types in the chapter">
+<thead><tr><th scope="col">Type</th><th scope="col">Core symbols / parts</th><th scope="col">Use it to</th></tr></thead>
+<tbody>
+<tr><th scope="row">Process flowchart</th><td>Ovals (start/end), rectangles (steps), diamonds (decisions), arrows</td><td>Map a sequence of steps</td></tr>
+<tr><th scope="row">Swimlane diagram</th><td>Lanes per person/team + flowchart shapes</td><td>Show handoffs and responsibility</td></tr>
+<tr><th scope="row">Fishbone diagram</th><td>Problem 'head' + category 'bones'</td><td>Sort causes (people/process/equipment/material)</td></tr>
+<tr><th scope="row">Mind map</th><td>Central idea, branches, sub-branches, keywords, images</td><td>Explore and organize ideas</td></tr>
+<tr><th scope="row">Decision tree</th><td>Root, decision, chance, and leaf nodes</td><td>Map choices, outcomes, probabilities</td></tr>
+<tr><th scope="row">Gantt chart</th><td>Task bars, milestones, dependencies on a timeline</td><td>Schedule and track a project</td></tr>
+</tbody></table></div></div>
+<h3>How to build one</h3>
+<ol>
+<li>Determine the purpose and scope.</li>
+<li>Identify the process and collect/organize the information.</li>
+<li>Determine the sequence of steps.</li>
+<li>Draft with standard symbols.</li>
+<li>Review and refine with stakeholders.</li>
+</ol>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Limitations the book flags.</strong> Overcomplication, lack of clarity, ignoring stakeholder input, incomplete data, and failing to update the diagram. A diagram is a living model, not a one-time artifact.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> ask for a swimlane map to expose handoff failures.</li>
+<li><strong>Employees:</strong> sketch a flowchart before changing a process.</li>
+<li><strong>Teams:</strong> use mind maps to diverge, decision trees to converge.</li>
+<li><strong>Organizations:</strong> keep process maps current as standard documentation.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> The fishbone returns from Chapter 3; decision trees are formalized in Chapters 9–10; Gantt charts schedule the Chapter 11 action plan; process mapping drives Chapter 14's streamlining.</p></div>
+</section>
+
+<section class="doc-section" id="swot" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="07"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">7.</span> Chapter 6 — SWOT Analysis</h2><button class="sec-anchor" type="button" data-anchor="swot" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Remaining competitive requires a deep understanding of strengths, weaknesses, opportunities, and threats. SWOT separates <strong>internal</strong> factors (strengths and weaknesses you control) from <strong>external</strong> factors (opportunities and threats arising from markets, competition, saturation, or regulation). The reasoning is strategic fit: align what you can do with what the environment rewards.</p>
+<h3>The five-step process</h3>
+<ol>
+<li>Identify the subject or problem.</li>
+<li>Gather internal and external data.</li>
+<li>Identify strengths and weaknesses.</li>
+<li>Identify opportunities and threats.</li>
+<li>Create the SWOT matrix.</li>
+</ol>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="A SWOT matrix (illustrative)" aria-label="A SWOT matrix (illustrative)">
+<thead><tr><th scope="col"></th><th scope="col">Helpful</th><th scope="col">Harmful</th></tr></thead>
+<tbody>
+<tr><th scope="row">Internal</th><td>Strengths: skilled team, strong brand</td><td>Weaknesses: legacy systems, thin bench</td></tr>
+<tr><th scope="row">External</th><td>Opportunities: new market, partner channel</td><td>Threats: new regulation, price war</td></tr>
+</tbody></table></div>
+<p class="table-note">Illustrative content. The book's contribution is the structure and process; the cells here are an example, not a case from the text.</p></div>
+<h3>Limitations and considerations</h3>
+<ul>
+<li><strong>Limited data and results</strong> — a SWOT is only as good as its inputs.</li>
+<li><strong>Overemphasis and unreliability</strong> — lists can feel authoritative without evidence.</li>
+<li><strong>Not action-oriented</strong> — a matrix alone does not choose a strategy.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Turning SWOT into action (authored extension).</strong> Pair the quadrants into strategies: use strengths to seize opportunities (SO), use strengths to counter threats (ST), fix weaknesses to unlock opportunities (WO), and minimize weaknesses to avoid threats (WT). This TOWS-style pairing answers the book's 'not action-oriented' critique. Label it as an extension, not a quoted method.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> run SWOT with evidence, then convert pairs into initiatives.</li>
+<li><strong>Employees:</strong> contribute honest internal weaknesses, not just strengths.</li>
+<li><strong>Teams:</strong> separate internal from external to avoid blaming the market for self-inflicted issues.</li>
+<li><strong>Organizations:</strong> refresh SWOT as conditions change.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> SWOT is named as a supporting tool in Chapter 2 and used to frame options in Chapter 8; its 'not action-oriented' gap is closed by Chapter 9's prioritization.</p></div>
+</section>
+
+<section class="doc-section" id="sixsigma" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="08"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="h-num">8.</span> Chapter 7 — Six Sigma Methodology</h2><button class="sec-anchor" type="button" data-anchor="sixsigma" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Six Sigma is a data-driven methodology that uses statistical tools to lower errors and raise process quality by removing defects and minimizing variability. Its numerical target is <strong>3.4 defects per million opportunities (DPMO)</strong> — a 99.99966% chance of a defect-free output. The reasoning is that variation, not average performance, is what produces defects and unhappy customers.</p>
+<h3>DMAIC: the improvement cycle</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="The DMAIC phases" aria-label="The DMAIC phases">
+<thead><tr><th scope="col">Phase</th><th scope="col">Purpose</th><th scope="col">Key activity</th></tr></thead>
+<tbody>
+<tr><th scope="row">Define</th><td>Set scope, stakeholders, goals</td><td>Charter the problem and the customer need</td></tr>
+<tr><th scope="row">Measure</th><td>Establish the baseline</td><td>Collect data; assess process capability</td></tr>
+<tr><th scope="row">Analyze</th><td>Find root causes</td><td>Examine data to locate drivers of defects</td></tr>
+<tr><th scope="row">Improve</th><td>Test and optimize fixes</td><td>Pilot, verify, and implement solutions</td></tr>
+<tr><th scope="row">Control</th><td>Sustain the gains</td><td>Policies, monitoring, contingency plans</td></tr>
+</tbody></table></div></div>
+<h3>DPMO and sigma level, worked</h3>
+<p>Defects per million opportunities is computed as \(\text{DPMO}=\dfrac{\text{defects}}{\text{units}\times\text{opportunities per unit}}\times 10^{6}\). For 10,000 units with 5 opportunities each and 17 defects, DPMO = 340, a yield of 99.966%, roughly a 4.9-sigma process (with the standard 1.5-sigma shift).</p>
+<p>\[\text{DPMO}=\frac{17}{10{,}000\times 5}\times 10^{6}=340\]</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Sigma level versus defects (computed, 1.5σ shift)" aria-label="Sigma level versus defects (computed, 1.5σ shift)">
+<thead><tr><th scope="col">Sigma</th><th scope="col">DPMO</th><th scope="col">Yield %</th></tr></thead>
+<tbody>
+<tr><th scope="row">3</th><td class="num">66,807.2</td><td class="num">93.31928</td></tr>
+<tr><th scope="row">4</th><td class="num">6,209.7</td><td class="num">99.37903</td></tr>
+<tr><th scope="row">5</th><td class="num">232.6</td><td class="num">99.97674</td></tr>
+<tr><th scope="row">6</th><td class="num">3.4</td><td class="num">99.99966</td></tr>
+</tbody></table></div>
+<p class="table-note">Computed from the normal distribution with the conventional 1.5-sigma shift. The 6-sigma row reproduces the book's 3.4 DPMO and 99.99966% yield.</p></div>
+<h3>Variations and limitations</h3>
+<p>The book lists <strong>Design for Six Sigma (DFSS)</strong>, <strong>Lean Six Sigma</strong>, <strong>Six Sigma for Services</strong>, and <strong>Six Sigma for Software</strong>. Limitations: complexity, resistance to change, limited scope, and overemphasis on metrics.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context.</strong> ASQ confirms the 3.4 DPMO target and the DMAIC cycle, and traces Six Sigma's origins to Motorola's quality work in the 1980s. Lean Six Sigma adds waste elimination to variation reduction. See Section 18.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> charter DMAIC projects with a measured baseline and a control plan.</li>
+<li><strong>Employees:</strong> measure before improving; let data, not opinion, locate causes.</li>
+<li><strong>Teams:</strong> use DMAIC as a shared project rhythm.</li>
+<li><strong>Organizations:</strong> reserve Six Sigma for high-volume, measurable processes; avoid metric worship.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> DMAIC operationalizes Chapters 2–4 (Define/Measure/Analyze) and Chapters 9–11 (Improve/Control); its statistical mindset underpins Chapter 8's probability analysis.</p></div>
+</section>
+
+<section class="doc-section" id="options" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="09"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">9.</span> Chapter 8 — Identifying Options</h2><button class="sec-anchor" type="button" data-anchor="options" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><p><strong>Pillar 3 · Decide.</strong> The decide phase evaluates and prioritizes the solutions generated earlier. Careful, methodical consideration — not speed — determines the best solution for the problem's needs.</p></div>
+<p><strong>Central argument.</strong> Selecting the best course of action requires first creating a spectrum of viable options. The more alternatives you generate, the greater the chance of finding the optimal one. The chapter supplies three engines for option creation: brainstorming, probability analysis, and idea-generation workshops.</p>
+<h3>Brainstorming sessions</h3>
+<ul>
+<li>Set a peaceful location and establish rules: everyone contributes equally, <strong>without negative criticism</strong>.</li>
+<li>Set the tone and present the problem clearly.</li>
+<li>Use techniques such as mind mapping, free writing, and 'what-if' scenarios.</li>
+<li>Establish evaluation criteria before judging ideas.</li>
+</ul>
+<h3>Probability analysis</h3>
+<p>Probability analysis assigns likelihoods to possible outcomes using past data or expert insight, supported by regression analysis and risk assessment. It is applied in finance, insurance, and healthcare. Its limitations are biased assumptions and small sample sizes. The expected-value exhibit below is an <em>illustrative</em> application of the idea (authored, not a case from the book).</p>
+<p>\[\text{EV}=\sum_{i} p_i\, v_i\]</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Expected value of two options (illustrative, computed; USD)" aria-label="Expected value of two options (illustrative, computed; USD)">
+<thead><tr><th scope="col">Option</th><th scope="col">Outcome (probability)</th><th scope="col">Payoff</th><th scope="col">Contribution</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>Strong (0.50)</td><td class="num">120,000</td><td class="num">60,000</td></tr>
+<tr><th scope="row">A</th><td>Moderate (0.30)</td><td class="num">40,000</td><td class="num">12,000</td></tr>
+<tr><th scope="row">A</th><td>Weak (0.20)</td><td class="num">-30,000</td><td class="num">-6,000</td></tr>
+<tr><th scope="row">B</th><td>Likely (0.70)</td><td class="num">70,000</td><td class="num">49,000</td></tr>
+<tr><th scope="row">B</th><td>Otherwise (0.30)</td><td class="num">10,000</td><td class="num">3,000</td></tr>
+</tbody></table></div>
+<p class="table-note">Probabilities sum to 1.00 within each option. EV(A) = 66,000; EV(B) = 52,000. Option A has the higher expected value but a downside tail; risk attitude (Chapter 10) decides.</p></div>
+<h3>Idea-generation workshops</h3>
+<ol>
+<li>Define the problem.</li>
+<li>Invite the right participants — diverse backgrounds.</li>
+<li>Set ground rules: equal opportunity, non-judgmental, think outside the box.</li>
+<li>Encourage idea generation and use visualization techniques.</li>
+<li>Group and prioritize ideas (voting or weighted ranking).</li>
+<li>Develop an action plan.</li>
+</ol>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context.</strong> The 'no criticism' rule reflects Alex Osborn's brainstorming principles, and its success depends on psychological safety — Amy Edmondson's work shows teams learn and innovate when people can speak up without fear. See Section 18.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> separate idea generation from idea judgment in time.</li>
+<li><strong>Employees:</strong> quantify uncertainty with probabilities, not gut feel alone.</li>
+<li><strong>Teams:</strong> protect psychological safety so quiet voices contribute.</li>
+<li><strong>Organizations:</strong> run diverse workshops to widen the option set.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Options created here are scored in Chapter 9 and stress-tested for risk in Chapter 10; the no-criticism rule is the behavioral counterpart of Chapter 13's bias controls.</p></div>
+</section>
+
+<section class="doc-section" id="evaluate" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="10"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">10.</span> Chapter 9 — Evaluate and Prioritize Solutions</h2><button class="sec-anchor" type="button" data-anchor="evaluate" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Generating options is not enough; without a structured way to evaluate and prioritize them, choice becomes arbitrary. The chapter's reasoning is that explicit criteria and weights make trade-offs visible and defensible, converting a debate into a calculation.</p>
+<h3>Decision matrices and decision trees</h3>
+<p>A <strong>decision matrix</strong> lists the factors that matter, assigns each a weight, scores every option against each factor, multiplies score by weight, and sums the results. A <strong>decision tree</strong> visualizes the problem, the possible actions, and their requirements and outcomes. Evaluation criteria should be <strong>SMART</strong> and <strong>mutually exclusive and collectively exhaustive</strong>, and directly relevant to the problem statement.</p>
+<h3>Weighting schemes</h3>
+<ul>
+<li><strong>Equal weighting</strong> — every criterion counts the same.</li>
+<li><strong>Subjective weighting</strong> — judgment assigns importance.</li>
+<li><strong>Analytical weighting</strong> — pairwise comparison, the Analytic Hierarchy Process (AHP), and weighted decision matrices.</li>
+</ul>
+<p>These sit within a <strong>Multi-Criteria Decision Analysis (MCDA)</strong> framework: break the problem into components, weight each, and aggregate. Utility analysis and decision trees handle more complex alternatives.</p>
+<h3>Worked weighted decision matrix</h3>
+<p>The weighted score of option \(j\) is \(S_j=\sum_{i} w_i\, s_{ij}\), where \(w_i\) is the criterion weight and \(s_{ij}\) the score (1–5). Weights below sum to 1.00.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Criterion weights (illustrative)" aria-label="Criterion weights (illustrative)">
+<thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cost savings</th><td class="num">0.30</td></tr>
+<tr><th scope="row">Speed to implement</th><td class="num">0.25</td></tr>
+<tr><th scope="row">Low risk</th><td class="num">0.20</td></tr>
+<tr><th scope="row">Team fit</th><td class="num">0.15</td></tr>
+<tr><th scope="row">Customer impact</th><td class="num">0.10</td></tr>
+</tbody></table></div>
+<p class="table-note">Weights sum to 1.00. Scores run 1 (weak) to 5 (strong); for risk, a higher score means lower risk.</p></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Weighted decision matrix (illustrative, computed)" aria-label="Weighted decision matrix (illustrative, computed)">
+<thead><tr><th scope="col">Option</th><th scope="col">Cost savings</th><th scope="col">Speed to implement</th><th scope="col">Low risk</th><th scope="col">Team fit</th><th scope="col">Customer impact</th><th scope="col">Weighted total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Automate workflow</th><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3.65</td></tr>
+<tr><th scope="row">Hire two staff</th><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">2.55</td></tr>
+<tr><th scope="row">Outsource process</th><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">3.10</td></tr>
+<tr><th scope="row">Redesign process</th><td class="num">5</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">3.90</td></tr>
+</tbody></table></div>
+<p class="table-note">Each total = sum of weight × score. Winner: Redesign process (3.90). All totals recomputed programmatically.</p></div>
+<p>Single-option build-up for the winner, <strong>Redesign process</strong>: \(0.30(5)+0.25(2)+0.20(4)+0.15(4)+0.10(5)=1.50+0.50+0.80+0.60+0.50=3.90\). The matrix makes clear that its strength on cost savings and customer impact outweighs its slow speed.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context.</strong> Weighted criteria scoring descends from Kepner-Tregoe rational decision making; the Analytic Hierarchy Process was formalized by Thomas Saaty. See Section 18.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> agree criteria and weights before scoring, to prevent motivated reasoning.</li>
+<li><strong>Employees:</strong> score options against the same rubric.</li>
+<li><strong>Teams:</strong> use pairwise comparison when weights are contested.</li>
+<li><strong>Organizations:</strong> keep a decision record showing the matrix and rationale.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Scores depend on Chapter 4's evidence and Chapter 3's causes; the chosen option is risk-tested in Chapter 10 and executed in Chapter 11.</p></div>
+</section>
+
+<section class="doc-section" id="decide" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="11"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">11.</span> Chapter 10 — Making Decisions</h2><button class="sec-anchor" type="button" data-anchor="decide" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> A good choice must survive uncertainty. The chapter adds risk assessment, scenario analysis, and sensitivity analysis on top of the matrix, then uses the Pareto principle to focus effort. The reasoning: the best-looking option on average can still fail in the tail, so stress-test it before committing.</p>
+<h3>Assessing risk and uncertainty</h3>
+<p>First identify potential hazards thoroughly — internal and external — via brainstorming, past experience, and expert advice. Then evaluate each risk's <strong>probability and impact</strong>; high-probability, high-impact risks are prioritized for mitigation. Tools: a <strong>risk matrix</strong> (plot likelihood against impact) and a <strong>risk register</strong> (document each risk, its probability, impact, and mitigation).</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Risk matrix (illustrative, computed)" aria-label="Risk matrix (illustrative, computed)">
+<thead><tr><th scope="col">Risk</th><th scope="col">Likelihood (1–5)</th><th scope="col">Impact (1–5)</th><th scope="col">Score</th><th scope="col">Priority</th></tr></thead>
+<tbody>
+<tr><th scope="row">Key supplier fails</th><td class="num">4</td><td class="num">5</td><td class="num">20</td><td>High</td></tr>
+<tr><th scope="row">Budget overrun</th><td class="num">3</td><td class="num">4</td><td class="num">12</td><td>Medium</td></tr>
+<tr><th scope="row">Staff resistance</th><td class="num">3</td><td class="num">3</td><td class="num">9</td><td>Medium</td></tr>
+<tr><th scope="row">Scope creep</th><td class="num">2</td><td class="num">3</td><td class="num">6</td><td>Low</td></tr>
+<tr><th scope="row">Minor delay</th><td class="num">2</td><td class="num">2</td><td class="num">4</td><td>Low</td></tr>
+</tbody></table></div>
+<p class="table-note">Score = likelihood × impact. Priority bands: High ≥ 15, Medium 8–14, Low < 8 (illustrative thresholds).</p></div>
+<h3>Scenario and sensitivity analysis</h3>
+<p><strong>Scenario analysis</strong> identifies key drivers and builds best-case, worst-case, and most-likely scenarios. <strong>Sensitivity analysis</strong> tests how sensitive the decision is to changes in key factors, using <strong>one-way analysis</strong> (change one assumption at a time), <strong>multi-way analysis</strong> (change several together), and <strong>tornado diagrams</strong> (rank assumptions by their effect on the outcome).</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="One-way sensitivity on adoption (illustrative, computed; USD)" aria-label="One-way sensitivity on adoption (illustrative, computed; USD)">
+<thead><tr><th scope="col">Scenario</th><th scope="col">Adoption rate</th><th scope="col">Net benefit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Low (-20%)</th><td class="num">0.48</td><td class="num">30,000</td></tr>
+<tr><th scope="row">Base</th><td class="num">0.60</td><td class="num">60,000</td></tr>
+<tr><th scope="row">High (+20%)</th><td class="num">0.72</td><td class="num">90,000</td></tr>
+</tbody></table></div>
+<p class="table-note">Net benefit = adoption × 250,000 − 90,000 fixed cost. Base case 60,000; the ±20% adoption swing moves the outcome by 60,000, so adoption is the dominant assumption.</p></div>
+<h3>Refine, select, and apply Pareto</h3>
+<p>Refine and select using a formal process — a decision matrix or decision tree. The <strong>Pareto principle (80/20)</strong> says roughly 20% of causes produce 80% of effects; apply it to selection by identifying the most critical factors and choosing the solution that most improves them.</p>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> require a risk register and a worst-case scenario before sign-off.</li>
+<li><strong>Employees:</strong> run a one-way sensitivity on the assumption you are least sure of.</li>
+<li><strong>Teams:</strong> build a tornado diagram to see which unknowns matter most.</li>
+<li><strong>Organizations:</strong> align risk scoring with ISO 31000-style practice.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> This chapter stress-tests Chapter 9's winner using Chapter 8's probabilities and Chapter 4's evidence; the selected solution moves to Chapter 11's action plan.</p></div>
+</section>
+
+<section class="doc-section" id="implement" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="12"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">12.</span> Chapter 11 — Implementing the Solution</h2><button class="sec-anchor" type="button" data-anchor="implement" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> A decision creates value only when executed. The chapter treats implementation as a managed project: an action plan, a timeline with milestones, monitoring against KPIs, and a disciplined adjustment loop. The reasoning is that most solutions fail in execution, not in design.</p>
+<h3>Creating an action plan</h3>
+<p>An action plan is a roadmap to objectives: it outlines strategies, resources, responsibilities, and timelines. Establish priorities (using Pareto), identify necessary resources (funds, workforce, equipment, technology), assign responsibilities, build a communication plan, anticipate obstacles with contingency plans, and plan evaluation against objectives.</p>
+<h3>Timeline and milestones — the turnover case</h3>
+<p>The book's running example is high employee turnover. Candidate solutions include better benefits, higher salaries, and more training. For the benefits workstream, steps such as employee surveys, researching industry standards, and negotiating with insurers each take about <strong>two to four weeks</strong>; milestones such as completing surveys, finalizing the package, and communicating changes each take about <strong>four to six weeks</strong> and must be SMART.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Turnover-case schedule ranges (computed from the book's figures)" aria-label="Turnover-case schedule ranges (computed from the book's figures)">
+<thead><tr><th scope="col">Element</th><th scope="col">Count</th><th scope="col">Each</th><th scope="col">Total range</th></tr></thead>
+<tbody>
+<tr><th scope="row">Implementation steps</th><td>3</td><td>2–4 weeks</td><td>6–12 weeks</td></tr>
+<tr><th scope="row">Milestones</th><td>3</td><td>4–6 weeks</td><td>12–18 weeks</td></tr>
+</tbody></table></div>
+<p class="table-note">Ranges are sums of the book's per-item estimates (3 × 2–4 and 3 × 4–6 weeks).</p></div>
+<h3>Monitoring progress with KPIs</h3>
+<p>The organization sets KPIs — employee satisfaction, retention, and feedback — with targets: a <strong>20% increase in satisfaction</strong>, a <strong>15% reduction in turnover</strong>, and a <strong>50% increase in feedback</strong>. Data is gathered regularly (quarterly or semi-annually) from surveys, exit interviews, and performance evaluations, then reviewed for trends.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="KPI baselines and targets (illustrative baselines, computed targets)" aria-label="KPI baselines and targets (illustrative baselines, computed targets)">
+<thead><tr><th scope="col">KPI</th><th scope="col">Baseline</th><th scope="col">Target change</th><th scope="col">Target value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Employee satisfaction index</th><td class="num">62</td><td>+20%</td><td class="num">74.4</td></tr>
+<tr><th scope="row">Annual turnover rate (%)</th><td class="num">24.0</td><td>-15% relative</td><td class="num">20.4</td></tr>
+<tr><th scope="row">Feedback responses / quarter</th><td class="num">40</td><td>+50%</td><td class="num">60</td></tr>
+</tbody></table></div>
+<p class="table-note">Baselines are illustrative; targets apply the book's percentage changes (turnover reduced 15% relative: 24.0 → 20.4).</p></div>
+<h3>Making adjustments</h3>
+<p>Signs of failure include missed targets, customer complaints, and falling productivity. Confirm with data, find the root cause (inadequate resources, poor implementation, unclear objectives), brainstorm new solutions, set metrics for the replacement, and keep adjusting until the desired result is delivered.</p>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> name an owner and a metric for every action.</li>
+<li><strong>Employees:</strong> report against milestones, not activity.</li>
+<li><strong>Teams:</strong> hold a regular review that compares actuals to targets.</li>
+<li><strong>Organizations:</strong> treat adjustment as normal, not as failure.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> The plan executes Chapter 10's choice; its monitoring loop feeds Chapter 12's re-definition; its KPIs are the SMART objectives of Chapter 2 made operational.</p></div>
+</section>
+
+<section class="doc-section" id="clarity" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="13"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="h-num">13.</span> Chapter 12 — Lack of Clarity</h2><button class="sec-anchor" type="button" data-anchor="clarity" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p><strong>Pillar 4 · Overcome.</strong> The final pillar addresses the limitations and challenges that arise while applying the process: lack of clarity, biases and assumptions, and time and resource constraints.</p></div>
+<p><strong>Central argument.</strong> Confusion usually traces to a poorly defined problem statement or unclear objectives. The remedy is to <strong>deconstruct ambiguity</strong> before solving — a 'divide and conquer' strategy that breaks the problem into smaller, manageable components so each sub-problem can be solved independently. The reasoning: complexity hides confusion; decomposition exposes it.</p>
+<h3>Breaking the problem down</h3>
+<ul>
+<li><strong>Mind maps</strong> to explore ideas and perspectives.</li>
+<li><strong>Task breakdown structures</strong> to split work into parts.</li>
+<li><strong>Root cause analysis, Pareto analysis, and fishbone diagrams</strong> to isolate the real issue.</li>
+</ul>
+<h3>Refining through iterative feedback</h3>
+<p>Refine the problem definition and objectives through iterative feedback and testing. This ensures the statement and objectives are well-defined and aligned with the desired outcome, surfaces answers that were not obvious initially, and enables continuous improvement. Techniques for the statement include brainstorming, the problem-statement frame, root cause analysis, and SWOT; objectives use SMART; framing uses boundary examination, challenging assumptions, divergent thinking, and analogies.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Practical test.</strong> If two competent people read your problem statement and picture different problems, it is not yet clear. Decompose, restate, and test it on a colleague before proceeding.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> send vague briefs back for decomposition.</li>
+<li><strong>Employees:</strong> restate the problem in one sentence and check it.</li>
+<li><strong>Teams:</strong> use a mind map to align on what is actually being solved.</li>
+<li><strong>Organizations:</strong> build feedback loops into problem definition.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> This chapter re-uses Chapters 2–5's tools at a later stage; it is the clarity counterpart of Chapter 13's bias controls and Chapter 14's prioritization.</p></div>
+</section>
+
+<section class="doc-section" id="biases" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="14"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">14.</span> Chapter 13 — Biases &amp; Assumptions</h2><button class="sec-anchor" type="button" data-anchor="biases" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Biases and assumptions quietly corrupt every earlier stage. The chapter names their sources and gives a five-part process to surface and test them. The reasoning: you cannot debias what you have not made explicit, so the first move is always to identify and articulate.</p>
+<h3>Sources of bias the book names</h3>
+<ul>
+<li><strong>Personal beliefs and values</strong>.</li>
+<li><strong>Lack of information or understanding</strong>.</li>
+<li><strong>Cultural norms and stereotypes</strong>.</li>
+<li><strong>Groupthink</strong> — when a group favors consensus and uniformity over independent thought.</li>
+</ul>
+<h3>The five sub-processes</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="De-biasing workflow" aria-label="De-biasing workflow">
+<thead><tr><th scope="col">Sub-process</th><th scope="col">Core actions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Identify sources</th><td>Self-reflection and feedback from others</td></tr>
+<tr><th scope="row">Clarify assumptions & define terms</th><td>Research (literature, surveys, interviews, case studies), consult experts, open dialogue</td></tr>
+<tr><th scope="row">Question & challenge</th><td>Seek disconfirming information; engage diverse views; acknowledge mistakes</td></tr>
+<tr><th scope="row">Gather diverse input</th><td>Surveys, focus groups, ground rules for equal voice, mixed working groups</td></tr>
+<tr><th scope="row">Test assumptions & biases</th><td>Clear hypotheses, designed experiments, objective data analysis, feedback and evaluation</td></tr>
+</tbody></table></div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context (external, not a quote from the book).</strong> Tversky and Kahneman (1974) documented three judgment heuristics — representativeness, availability, and anchoring — that produce systematic, predictable errors. Irving Janis's work on groupthink explains why cohesive groups suppress dissent. These classic findings give the book's categories their scientific grounding; the book itself names the sources above rather than this full taxonomy. See Section 18.</p></div>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> assign a devil's advocate and reward disconfirming evidence.</li>
+<li><strong>Employees:</strong> write down your assumptions before analyzing.</li>
+<li><strong>Teams:</strong> use anonymous input and ground rules to counter groupthink.</li>
+<li><strong>Organizations:</strong> test critical assumptions with small experiments.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Bias control protects Chapter 2's framing, Chapter 4's evidence, Chapter 8's probabilities, and Chapter 9's weights; diverse input echoes Chapter 8's workshops.</p></div>
+</section>
+
+<section class="doc-section" id="constraints" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="15"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">15.</span> Chapter 14 — Time &amp; Resource Constraints</h2><button class="sec-anchor" type="button" data-anchor="constraints" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Central argument.</strong> Even a clear, de-biased plan fails without time and resources. The chapter supplies prioritization, streamlining, and resource strategies, plus creative methods to do more with less. The reasoning: constraints are not excuses but design parameters — prioritize, simplify, and reallocate.</p>
+<h3>Prioritizing tasks and goals</h3>
+<p>The <strong>ABC approach</strong> labels tasks A (most important and urgent — do first), B (important but not urgent — next), and C (neither — set aside). The <strong>Eisenhower matrix</strong> sorts by urgency and importance into four quadrants.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Eisenhower matrix (illustrative task counts)" aria-label="Eisenhower matrix (illustrative task counts)">
+<thead><tr><th scope="col">Quadrant</th><th scope="col">Action</th><th scope="col">Tasks</th></tr></thead>
+<tbody>
+<tr><th scope="row">Urgent & important</th><td>Do</td><td class="num">6</td></tr>
+<tr><th scope="row">Important, not urgent</th><td>Schedule</td><td class="num">9</td></tr>
+<tr><th scope="row">Urgent, not important</th><td>Delegate</td><td class="num">5</td></tr>
+<tr><th scope="row">Neither</th><td>Delete</td><td class="num">4</td></tr>
+</tbody></table></div>
+<p class="table-note">Illustrative distribution of 24 tasks. The point is to schedule the important-but-not-urgent quadrant before it becomes urgent.</p></div>
+<h3>Streamlining and eliminating inefficiencies</h3>
+<ul>
+<li><strong>Process mapping</strong> — map the current process, find bottlenecks, delays, repetition, and unnecessary stages, then design a leaner one.</li>
+<li><strong>Automation</strong> — use technology for repetitive tasks (data entry, customer support, inventory); chatbots can handle routine inquiries.</li>
+</ul>
+<h3>Utilizing resources effectively</h3>
+<ul>
+<li><strong>Resource allocation</strong> — direct resources to the highest-priority tasks.</li>
+<li><strong>Outsourcing</strong> — hand non-core functions to outside specialists to focus on core strengths.</li>
+<li><strong>Cross-training</strong> — prepare people to perform multiple roles for flexibility.</li>
+</ul>
+<h3>Creative problem-solving and innovation</h3>
+<p>Use <strong>brainstorming</strong> (many ideas quickly, without criticism), <strong>design thinking</strong> (prioritize users' needs and perspectives), and a <strong>culture of experimentation and learning</strong>. The book closes by noting that applying these strategies lets individuals and organizations develop innovative solutions, improve quality, reduce costs, and save time.</p>
+<h3>Implications & applications</h3>
+<ul>
+<li><strong>Managers:</strong> protect time for important-but-not-urgent work; fund cross-training.</li>
+<li><strong>Employees:</strong> classify your task list with Eisenhower before starting the day.</li>
+<li><strong>Teams:</strong> map and prune the process before adding people.</li>
+<li><strong>Organizations:</strong> outsource non-core work and automate the repetitive.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><p><strong>Connections.</strong> Prioritization operationalizes Chapter 10's Pareto; process mapping returns from Chapters 3 and 5; design thinking and brainstorming return from Chapter 8 under resource pressure.</p></div>
+</section>
+
+<section class="doc-section" id="synthesis" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="16"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">16.</span> How the chapters connect — the book's message</h2><button class="sec-anchor" type="button" data-anchor="synthesis" title="Copy section link" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>The overarching message.</strong> Problem-solving is a structured, iterative, human-centered discipline. Understand before you strategize; strategize before you decide; and expect to overcome clarity, bias, and resource obstacles at every stage. The four pillars are not a one-way assembly line but a loop: implementation monitoring (Ch 11) re-opens definition (Ch 12), and bias controls (Ch 13) guard the whole chain.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Key cross-chapter links" aria-label="Key cross-chapter links">
+<thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Relationship</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ch 2 statement</th><td>Ch 3 analysis</td><td>The statement is tested by root-cause work</td></tr>
+<tr><th scope="row">Ch 3 causes</th><td>Ch 9 criteria</td><td>Causes become evaluation criteria</td></tr>
+<tr><th scope="row">Ch 4 evidence</th><td>Ch 7–8 measure & probability</td><td>Evidence feeds measurement and likelihoods</td></tr>
+<tr><th scope="row">Ch 5 diagrams</th><td>Ch 9–11 trees & Gantt</td><td>Visual models become decision and schedule tools</td></tr>
+<tr><th scope="row">Ch 8 options</th><td>Ch 9–10 scoring & risk</td><td>Options are scored, then stress-tested</td></tr>
+<tr><th scope="row">Ch 10 choice</th><td>Ch 11 plan</td><td>The choice becomes an action plan</td></tr>
+<tr><th scope="row">Ch 11 monitoring</th><td>Ch 12 re-definition</td><td>Feedback re-opens the problem</td></tr>
+<tr><th scope="row">Ch 13–14 controls</th><td>All stages</td><td>Bias and resource checks protect every step</td></tr>
+</tbody></table></div></div>
+<h3>The four pillars as one loop</h3>
+<p>Read sequentially, the book is a method; read as a system, it is a feedback loop. The Decide pillar's monitoring step is what turns a linear process into a learning cycle, and the Overcome pillar is the set of forces that can derail that cycle if left unmanaged. This is why the book ends on application rather than theory: the value is in running the loop, not in memorizing the 169 techniques.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Common failure modes.</strong> Solving the wrong problem (skipping Ch 2–3); choosing the first idea (skipping Ch 8–9); ignoring the tail risk (skipping Ch 10); declaring victory at launch (skipping Ch 11); and letting groupthink or urgency override the process (skipping Ch 13–14).</p></div>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The book's closing claim.</strong> Applying these strategies lets individuals and organizations “develop new and innovative solutions to problems, improve quality, reduce costs, and save time.”</p></div>
+</section>
+
+<section class="doc-section" id="playbook" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="17"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">17.</span> The manager's playbook — applying the whole book</h2><button class="sec-anchor" type="button" data-anchor="playbook" title="Copy section link" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>This section turns the complete book into role-based practice. It synthesizes the chapter implications into a single playbook for managers, employees, teams, and organizations, then gives a 30-day adoption path and the metrics of a healthy problem-solving culture.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Role-based playbook" aria-label="Role-based playbook">
+<thead><tr><th scope="col">Role</th><th scope="col">Use the book to</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Managers</th><td>Gate decisions on a problem statement, evidence, a scored matrix, and a risk register</td><td>Rewarding speed over definition; metric worship</td></tr>
+<tr><th scope="row">Employees</th><td>Define, analyze, and quantify before proposing; write assumptions down</td><td>Jumping to the first idea; hiding uncertainty</td></tr>
+<tr><th scope="row">Teams</th><td>Diverge safely (Ch 8), converge with criteria (Ch 9), map handoffs (Ch 5)</td><td>Groupthink; unclear ownership</td></tr>
+<tr><th scope="row">Organizations</th><td>Standardize templates, clean data, DMAIC rhythm, and a learning loop</td><td>Treating adjustment as failure; skipping control</td></tr>
+</tbody></table></div></div>
+<h3>A 30-day adoption roadmap</h3>
+<ol>
+<li><strong>Days 1–7 · Understand.</strong> Adopt a problem-statement template (Ch 2) and a 5 Whys / fishbone habit (Ch 3).</li>
+<li><strong>Days 8–14 · Strategize.</strong> Map one core process (Ch 5) and run an evidence-based SWOT (Ch 6).</li>
+<li><strong>Days 15–21 · Decide.</strong> Introduce a weighted decision matrix (Ch 9) and a risk register (Ch 10) for live choices.</li>
+<li><strong>Days 22–30 · Overcome & sustain.</strong> Add an Eisenhower triage (Ch 14), a devil's-advocate rule (Ch 13), and a monitoring review (Ch 11).</li>
+</ol>
+<h3>KPIs for a problem-solving culture</h3>
+<ul>
+<li>Percentage of decisions with a written problem statement and scored matrix.</li>
+<li>Share of projects with a measured baseline and a control plan (DMAIC).</li>
+<li>Cycle time from problem statement to tested solution.</li>
+<li>Number of assumptions explicitly tested per quarter.</li>
+<li>Psychological-safety / speak-up indicators in team surveys.</li>
+</ul>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Research context.</strong> Gallup's workplace research links engagement and clear expectations to retention and performance — the outcomes the Chapter 11 turnover case targets. Psychological safety (Edmondson) is the team-level enabler of the brainstorming and de-biasing steps. See Section 18.</p></div>
+</section>
+
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="18"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span><span class="h-num">18.</span> References</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Primary and authoritative sources for the frameworks, research, and methods discussed in this guide. Per the commission, the source e-book's Dropbox links are not listed here; the book is cited through its publisher and bibliographic records instead. Linked sources were checked for reachability as of 2 January 2027; a few publisher sites block automated requests but resolve normally in a browser. Plain cards name classic works with stable bibliographic identity.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.amazon.co.uk/Pillars-Problem-Solving-Techniques-Relationships-Collaborate/dp/1961398168" target="_blank" rel="noopener noreferrer">Patrik Ian Meyer — The 4 Pillars of Problem-Solving (Mind Mentor, 2023)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">amazon.co.uk</span><p>The source book (ISBN 9781961398160). Publisher listing with edition and details.</p></li>
+<li class="ref-card"><a href="https://www.goodreads.com/book/show/202331379-the-4-pillars-of-problem-solving" target="_blank" rel="noopener noreferrer">The 4 Pillars of Problem-Solving — Goodreads edition<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">goodreads.com</span><p>Bibliographic record and reader context for the 2023 Mind Mentor edition.</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/six-sigma" target="_blank" rel="noopener noreferrer">ASQ — Six Sigma<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Confirms the 3.4 DPMO target, the DMAIC cycle, and Motorola origins (Ch 7).</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/fishbone" target="_blank" rel="noopener noreferrer">ASQ — Fishbone (Ishikawa) Diagram<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Cause-and-effect diagram, Ishikawa attribution, and the 6M categories (Ch 3, 5).</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/five-whys" target="_blank" rel="noopener noreferrer">ASQ — Five Whys<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Root-cause questioning method used in Chapter 3.</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/pareto" target="_blank" rel="noopener noreferrer">ASQ — Pareto Chart<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>The vital-few principle behind Chapters 3 and 10.</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/fmea" target="_blank" rel="noopener noreferrer">ASQ — Failure Mode and Effects Analysis (FMEA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Failure-mode scoring referenced in Chapter 3.</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/lean" target="_blank" rel="noopener noreferrer">ASQ — Lean<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Waste elimination paired with Six Sigma in Chapter 7's variations.</p></li>
+<li class="ref-card"><a href="https://asq.org/quality-resources/flowchart" target="_blank" rel="noopener noreferrer">ASQ — Flowchart<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Process-mapping symbols and usage (Ch 5, 14).</p></li>
+<li class="ref-card"><a href="https://www.mindtools.com/amtbj63/swot-analysis/" target="_blank" rel="noopener noreferrer">MindTools — SWOT Analysis<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">mindtools.com</span><p>Internal/external framework and process behind Chapter 6.</p></li>
+<li class="ref-card"><a href="https://www.mindtools.com/a4wo118/smart-goals/" target="_blank" rel="noopener noreferrer">MindTools — SMART Goals<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">mindtools.com</span><p>Specific, Measurable, Achievable, Relevant, Time-bound objectives (Ch 2, 11, 12).</p></li>
+<li class="ref-card"><a href="https://www.eisenhower.me/eisenhower-matrix/" target="_blank" rel="noopener noreferrer">Eisenhower — The Eisenhower Matrix<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">eisenhower.me</span><p>Urgent/important quadrants used in Chapter 14.</p></li>
+<li class="ref-card"><a href="https://www.franklincovey.com/the-7-habits/habit-3/" target="_blank" rel="noopener noreferrer">FranklinCovey — Habit 3: Put First Things First<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">franklincovey.com</span><p>Priority management lineage of the Eisenhower approach (Ch 14).</p></li>
+<li class="ref-card"><a href="https://www.science.org/doi/10.1126/science.185.4157.1124" target="_blank" rel="noopener noreferrer">Tversky &amp; Kahneman — Judgment under Uncertainty: Heuristics and Biases (Science, 1974)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">science.org</span><p>Representativeness, availability, anchoring — research context for Chapter 13.</p></li>
+<li class="ref-card"><a href="https://amycedmondson.com/psychological-safety/" target="_blank" rel="noopener noreferrer">Amy C. Edmondson — Psychological Safety<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">amycedmondson.com</span><p>Team speak-up climate enabling brainstorming and de-biasing (Ch 8, 13).</p></li>
+<li class="ref-card"><a href="https://www.ideou.com/pages/design-thinking" target="_blank" rel="noopener noreferrer">IDEO U — What Is Design Thinking?<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ideou.com</span><p>Human-centered innovation method named in Chapter 14.</p></li>
+<li class="ref-card"><a href="https://www.interaction-design.org/literature/topics/brainstorming" target="_blank" rel="noopener noreferrer">Interaction Design Foundation — Brainstorming<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">interaction-design.org</span><p>Osborn's ideation rules behind Chapter 8.</p></li>
+<li class="ref-card"><a href="https://www.interaction-design.org/literature/topics/design-thinking" target="_blank" rel="noopener noreferrer">Interaction Design Foundation — Design Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">interaction-design.org</span><p>User-needs-first process referenced in Chapter 14.</p></li>
+<li class="ref-card"><a href="https://www.iso.org/iso-31000-risk-management.html" target="_blank" rel="noopener noreferrer">ISO 31000:2018 — Risk management Guidelines<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iso.org</span><p>Risk identification/assessment/treatment framework behind Chapter 10.</p></li>
+<li class="ref-card"><a href="https://doi.org/10.1504/IJSSCI.2008.017590" target="_blank" rel="noopener noreferrer">Saaty — Decision making with the Analytic Hierarchy Process (2008)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">doi.org</span><p>AHP weighting method named in Chapter 9.</p></li>
+<li class="ref-card"><a href="https://kepner-tregoe.com/" target="_blank" rel="noopener noreferrer">Kepner-Tregoe — Rational Decision Making<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">kepner-tregoe.com</span><p>Criteria-and-weight decision analysis lineage (Ch 9).</p></li>
+<li class="ref-card"><a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">Gallup — State of the Global Workplace<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">gallup.com</span><p>Engagement/retention research relevant to the Chapter 11 turnover case.</p></li>
+<li class="ref-card"><a href="https://www.gantt.com/" target="_blank" rel="noopener noreferrer">Gantt.com — Gantt Charts<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">gantt.com</span><p>Timeline and dependency charting used in Chapters 5 and 11.</p></li>
+<li class="ref-card"><a href="https://www.nrc.gov/reading-rm/doc-collections/nuregs/staff/sr0492/index.html" target="_blank" rel="noopener noreferrer">U.S. NRC — Fault Tree Handbook (NUREG-0492)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">nrc.gov</span><p>Fault tree analysis reference for Chapter 3.</p></li>
+<li class="ref-card plain"><span class="ref-title">Irving L. Janis — Victims of Groupthink (Houghton Mifflin, 1972)</span><p>Classic source on consensus pressure and dissent suppression (Chapter 13 context).</p></li>
+<li class="ref-card plain"><span class="ref-title">Alex F. Osborn — Applied Imagination (Scribner, 1953)</span><p>Origin of brainstorming's defer-judgment rules (Chapter 8).</p></li>
+<li class="ref-card plain"><span class="ref-title">Juran &amp; Godfrey — Juran's Quality Handbook (5th ed., McGraw-Hill, 1999)</span><p>Pareto principle and quality management foundations (Chapters 3, 7, 10).</p></li>
+<li class="ref-card plain"><span class="ref-title">Buzan &amp; Buzan — The Mind Map Book (BBC Books, 1993)</span><p>Mind-mapping method used in Chapters 5 and 12.</p></li>
+<li class="ref-card plain"><span class="ref-title">Kaoru Ishikawa — Guide to Quality Control (Asian Productivity Organization, 1976)</span><p>Fishbone diagram and quality-control foundations (Chapters 3, 5).</p></li>
+</ol>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Verification note.</strong> Reachability was confirmed via direct fetch or web extraction for the ASQ, ISO, Science, Edmondson, MindTools, Eisenhower, IDEO, IxDF, Saaty/DOI, Kepner-Tregoe, Gallup, Gantt, and Amazon listings. FranklinCovey and NRC return bot-block responses to automated clients but are live, stable URLs. Goodreads was confirmed via search. Re-verify before formal citation.</p></div>
+</section>
+
+<div class="closing-panel">
+<h2>Summary</h2>
+<p>The 4 Pillars of Problem-Solving turns a vague skill into a repeatable discipline. Understand the problem before you touch it (Ch 1–4); structure and analyze it with visual and strategic tools (Ch 5–7); generate, score, risk-test, and execute the best option (Ch 8–11); and overcome the clarity, bias, and resource obstacles that recur at every stage (Ch 12–14). The pillars form a learning loop, not a straight line.</p>
+<p>Define the problem in one sentence. Find the root cause. Gather evidence. Draw the process. Weigh the options. Stress-test the winner. Plan, monitor, and adjust. Guard against bias and protect time for what matters. Run the loop again.</p>
+<p class="principle">Solve the right problem, with evidence, through a loop you can repeat.</p>
+</div>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+<footer>Reference guide · The 4 Pillars of Problem-Solving · 18 sections · Compiled 2 January 2027 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>

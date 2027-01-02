@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think in Systems — Chapter-by-Chapter Reference Guide (15 sections)</title>
+<meta name="description" content="A comprehensive chapter-by-chapter reference guide to Zoe McKey's Think in Systems (2019): central arguments, concepts, frameworks, cases, and practical implications for managers, employees, teams, and organizations.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped containment fallback (PROMPT_134 §11.1 / A7). Shared asset unmodified. */
+html{overflow-x:hidden;overflow-x:clip}
+</style>
+<script>
+/* Page-scoped MathJax delimiter policy (A12): single-dollar math disabled so literal
+   currency amounts in prose are never typeset. Engine merges this over its defaults. */
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] } };
+</script>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"/><path d="m2 14 10 6 10-6"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 7h10"/><path d="m10 4 3 3-3 3"/><path d="M21 17H11"/><path d="m14 14-3 3 3 3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.3c1.2 4.3 1 7.4-2.2 11.3A8.4 8.4 0 0 1 11 20z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 6-6"/></symbol>
+</defs></svg>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>15 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:0"><a class="toc-link" href="#intro"><span class="toc-num">1</span>Introduction</a></li>
+<li style="--i:1"><a class="toc-link" href="#ch1"><span class="toc-num">2</span>Ch 1 · The Beginning</a></li>
+<li style="--i:2"><a class="toc-link" href="#ch2"><span class="toc-num">3</span>Ch 2 · Elements</a></li>
+<li style="--i:3"><a class="toc-link" href="#ch3"><span class="toc-num">4</span>Ch 3 · How Systems Work</a></li>
+<li style="--i:4"><a class="toc-link" href="#ch4"><span class="toc-num">5</span>Ch 4 · Bottlenecks &amp; Leverage</a></li>
+<li style="--i:5"><a class="toc-link" href="#ch5"><span class="toc-num">6</span>Ch 5 · Adoption Barriers</a></li>
+<li style="--i:6"><a class="toc-link" href="#ch6"><span class="toc-num">7</span>Ch 6 · Making the Shift</a></li>
+<li style="--i:7"><a class="toc-link" href="#ch7"><span class="toc-num">8</span>Ch 7 · Solving Problems</a></li>
+<li style="--i:8"><a class="toc-link" href="#ch8"><span class="toc-num">9</span>Ch 8 · Social Problems</a></li>
+<li style="--i:9"><a class="toc-link" href="#ch9"><span class="toc-num">10</span>Ch 9 · Story of the Bins</a></li>
+<li style="--i:10"><a class="toc-link" href="#ch10"><span class="toc-num">11</span>Ch 10 · Individual Practice</a></li>
+<li style="--i:11"><a class="toc-link" href="#conclusion"><span class="toc-num">12</span>Conclusion</a></li>
+<li style="--i:12"><a class="toc-link" href="#synthesis"><span class="toc-num">13</span>Overarching Message</a></li>
+<li style="--i:13"><a class="toc-link" href="#playbook"><span class="toc-num">14</span>Manager’s Playbook</a></li>
+<li style="--i:14"><a class="toc-link" href="#references"><span class="toc-num">15</span>References</a></li>
+</ul></nav>
+<div class="toc-fade left" aria-hidden="true"></div><div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+
+<section class="hero">
+<div class="hero-watermark" aria-hidden="true">∞</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Think in Systems · Zoe McKey · Chapter-by-Chapter Guide</p>
+<h1>Think in Systems: The Complete Chapter-by-Chapter Guide</h1>
+<p class="lead">A fully expanded English reference guide to Zoe McKey’s <em>Think in Systems</em> (2019), covering the complete two-part collection in its original order — each chapter’s central argument and reasoning, its psychological and management concepts, frameworks and cases, and the practical implications for managers, employees, teams, and organizations.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 2 January 2027</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: 15 sections · 10 chapters · 2 source parts</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<!-- ============= 1. Introduction: A Dropped Bag and a New Lens ============= -->
+<section class="doc-section" id="intro" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="01"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> Introduction: A Dropped Bag and a New Lens</h2><button class="sec-anchor" type="button" data-anchor="intro" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p>Zoe McKey opens <em>Think in Systems</em> (2019) with a small, ordinary incident. On a rainy September morning, in her very first university class at the age of nineteen, a classmate hurries in, fumbles for a book at the last moment, loses her balance, and drops her bag. The linear explanation writes itself: she was startled, she lost balance, the bag fell. The professor — teaching international relations — refuses to stop there. Why did the bag fall <em>down</em> rather than float? Why did she reach for the book at the last minute? Was she late? Why was she late — did the bus run late? Was the bus late because of a traffic jam, or because of an organizational failure inside the bus company? Each answer opens another layer of causes, and the lesson lands: a dropped bag is never just a dropped bag. It is the visible endpoint of a chain of interlocking causes — physical, personal, logistical, institutional.</p>
+
+<p>That classroom moment becomes the book’s founding metaphor and its central argument in miniature: <strong>linear thinking explains events by their nearest trigger; systems thinking explains them by the structure that keeps producing them</strong>. McKey describes spending the following decade learning the discipline — a field she found life-changing but wrapped in academic language — and writes this book to deliver it in plain English. Her stated mission is practical, not scholarly: help readers improve their lives and relationships, understand world events, and find better solutions to their problems. The book is deliberately an introductory manual: ten short chapters that move from definitions, through mechanics and leverage, into psychological resistance, a step-by-step method, social and organizational case studies, and finally individual practice.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Book at a glance" aria-label="Book at a glance">
+<thead><tr><th scope="col">Part</th><th scope="col">Chapter</th><th scope="col">Core move</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front</th><td>Introduction</td><td>The dropped-bag anecdote; linear vs systemic explanation; the book’s mission</td></tr>
+<tr><th scope="row">1</th><td>Ch 1 — The Beginning</td><td>Everything around you is a system; you already run systems, mostly by accident</td></tr>
+<tr><th scope="row">1</th><td>Ch 2 — Elements of Systems Thinking</td><td>Elements, interconnections, purpose; five core concepts; the Iceberg Model</td></tr>
+<tr><th scope="row">1</th><td>Ch 3 — How Do Systems Work?</td><td>Impact ranking; stocks and flows; reinforcing vs balancing loops; three delays</td></tr>
+<tr><th scope="row">1</th><td>Ch 4 — Bottlenecks, Leverage, and Feedback Loops</td><td>Theory of Constraints; the find–fix–repeat cycle; Pareto and Meadows’ leverage points</td></tr>
+<tr><th scope="row">1</th><td>Ch 5 — Problems That Make Adoption Harder</td><td>Hidden purposes, invisible causes, fear of mistakes, blame-shifting, jargon</td></tr>
+<tr><th scope="row">1</th><td>Ch 6 — How to Shift to Systems Thinking</td><td>Symptoms vs problems; ten signs of linear thinking; seven deliberate shifts</td></tr>
+<tr><th scope="row">1</th><td>Ch 7 — Solving Everyday and Complex Problems</td><td>A six-step method; Hungarian snowplow crisis; Integrated Pest Management</td></tr>
+<tr><th scope="row">2</th><td>Ch 8 — Social Problems and Systems Thinking</td><td>Stroh’s payoff alignment; homelessness; the incarceration exercise</td></tr>
+<tr><th scope="row">2</th><td>Ch 9 — The Story of the Bins</td><td>Sabre Holdings’ Less-to-Landfill initiative: a full organizational case</td></tr>
+<tr><th scope="row">2</th><td>Ch 10 — Practice as an Individual</td><td>Five personal practices: analysis, time, collaboration, spheres of influence, herd bias</td></tr>
+<tr><th scope="row">2</th><td>Conclusion</td><td>The long learning process; patience as a systems virtue</td></tr>
+</tbody></table></div></div>
+
+<p>Two notes on the source. First, the book’s table of contents lists a brief front-matter item, “Before We Get Started…”, between the Introduction and Chapter 1; in the two-part source supplied for this guide the narrative runs directly from the Introduction into Chapter 1, so no separate content is summarized for it here. Second, the back matter (“One more moment, please”, references, endnotes) is promotional and bibliographic: the author asks for reviews, points readers to her newsletter, and cites her sources — chiefly Stroh, Senge, Meadows, Bertalanffy, Weinberg, Ackoff, Richmond, and Scharmer — through inline endnotes rather than a formal bibliography. This guide follows the book’s original order throughout and adds two authored synthesis sections at the end.</p>
+
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Provenance.</strong> This document is an authored reference guide commissioned from the two-part source of <em>Think in Systems</em>. It explains and interprets the book chapter by chapter; it is not a transcript, and all explanatory prose, tables, and managerial implications are written for this guide. Short signature phrases from the book appear in quotation marks; everything else is paraphrase.</p></div>
+</section>
+
+<!-- ============= 2. Chapter 1 — The Beginning: Life as a System ============= -->
+<section class="doc-section" id="ch1" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="02"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">2.</span> Chapter 1 — The Beginning: Life as a System</h2><button class="sec-anchor" type="button" data-anchor="ch1" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> systems are not exotic objects reserved for engineers — they are the default condition of ordinary life, and you already operate inside dozens of them. The chapter’s reasoning is disarmingly simple: if a system is just inputs transformed through connected parts into outputs, then a recipe, a morning routine, and a job search all qualify. The difference between people who drift and people who improve is not talent but whether their daily systems are <em>deliberate</em>.</p>
+
+<p>McKey first distinguishes <strong>closed systems</strong> from <strong>open systems</strong>. A book sitting on a shelf is effectively closed: no inputs, no outputs, no exchange with its environment. Almost everything around you — organisms, households, markets, cities — is open, continuously exchanging matter, energy, money, or information with its surroundings. Life, she adds, is even messier than a textbook open system because its boundaries are not fixed: you decide where “your system” stops, and that choice shapes what you can see and fix.</p>
+
+<h3>Frameworks and examples</h3>
+
+<ul>
+<li><strong>The scrambled-eggs model.</strong> A recipe is a minimal system: ingredients (inputs) mixed and cooked (process) become breakfast (output). Crucially, you can modify it — the author adds pepper and cheese — and the system produces a different result. Systems are not fate; they are editable designs.</li>
+<li><strong>The Romeo job hunt.</strong> An actor who wants to play Romeo faces a market: many aspirants (high demand for the role), few openings (low supply). The systemic response is not to wish harder but to change the variables you control — train the craft, get in shape, apply to multiple theaters — shifting your odds within the system rather than fighting its existence.</li>
+<li><strong>The checklist morning.</strong> Waking up and listing the ten most important tasks, then working them in order, <em>is</em> a system — a designed one. The contrast is the unstructured day that reacts to whatever shouts loudest. Both are systems; only one was authored by you.</li>
+<li><strong>The planted seed.</strong> Systemizing your life is gradual: when a seed sprouts you see only a fraction of the plant; most of it is still underground. Early effort in building routines looks like nothing is happening — the visible results lag the hidden growth.</li>
+</ul>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Open, closed, and living systems" aria-label="Open, closed, and living systems">
+<thead><tr><th scope="col">Type</th><th scope="col">Exchange with environment</th><th scope="col">Book’s example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Closed</th><td>None while inert</td><td>A book on the shelf</td></tr>
+<tr><th scope="row">Open</th><td>Continuous inputs and outputs</td><td>Organisms, households, markets</td></tr>
+<tr><th scope="row">Life</th><td>Open, with unset boundaries you must choose</td><td>Your routines, career, relationships</td></tr>
+</tbody></table></div></div>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> treat recurring team outcomes as outputs of a designed process; if the output is wrong, edit the recipe (inputs, steps, handoffs) instead of exhorting the cooks.</li>
+<li><strong>Employees:</strong> audit your own “invisible” systems — mornings, inbox, learning time — and convert one reactive routine into a checklist this week.</li>
+<li><strong>Teams:</strong> agree where the team’s boundary sits (what it owns vs what it merely reacts to) before assigning blame for results.</li>
+<li><strong>Organizations:</strong> expect a seed-phase lag when installing new routines; judge early adoption by leading indicators, not instant output.</li>
+</ul>
+
+<p><strong>Connections:</strong> the eggs model supplies the input–process–output skeleton that Chapter 2 formalizes into elements, interconnections, and purpose; the seed analogy previews Chapter 3’s lesson that stocks change slowly, and Chapter 10’s patience practices.</p>
+</section>
+
+<!-- ============= 3. Chapter 2 — Elements of Systems Thinking ============= -->
+<section class="doc-section" id="ch2" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="03"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">3.</span> Chapter 2 — Elements of Systems Thinking</h2><button class="sec-anchor" type="button" data-anchor="ch2" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> to think in systems you need a small, portable vocabulary. The chapter builds it in three moves: the anatomy of a system, the mindset concepts that distinguish systems reasoning, and a mapping tool — the Iceberg Model — that tells you how deep your explanation currently goes. The underlying reasoning is that most everyday explanations stop at the visible surface; a shared vocabulary lets you name what is missing and deliberately look deeper.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Three components of a system" aria-label="Three components of a system">
+<thead><tr><th scope="col">Component</th><th scope="col">What it is</th><th scope="col">Everyday example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Elements</th><td>The visible parts</td><td>Players on a team; ingredients; departments</td></tr>
+<tr><th scope="row">Interconnections</th><td>Relationships, rules, and flows binding the parts</td><td>Passing patterns; recipes; reporting lines</td></tr>
+<tr><th scope="row">Purpose / function</th><td>What the system actually produces</td><td>Wins; meals; shipped results — not the slogan</td></tr>
+</tbody></table></div></div>
+
+<p>The five mindset concepts give the vocabulary its teeth. <strong>Interconnectedness</strong>: nothing in a system stands alone; parts influence each other. <strong>Synthesis</strong>: understand the whole before dissecting parts — the opposite of analysis-only habits. <strong>Feedback loops</strong>: outputs circle back as inputs, so causes and effects trade places over time. <strong>Causality</strong>: in systems, causation runs in loops, not straight lines. <strong>Emergence</strong>: the whole exhibits properties no part possesses — a team’s culture, a market’s price, a city’s traffic pattern. You cannot find emergence by inspecting components in isolation.</p>
+
+<h3>The Iceberg Model</h3>
+
+<p>The chapter’s central framework borrows the iceberg image: events are the visible tip; most of the causal mass sits underwater. McKey presents four levels, each with its own question and its own kind of response. Reacting to events is legitimate — but staying there guarantees recurring surprises.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Iceberg model levels" aria-label="Iceberg model levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Question</th><th scope="col">Example</th><th scope="col">Typical response</th></tr></thead>
+<tbody>
+<tr><th scope="row">Events</th><td>What just happened?</td><td>A missed deadline this week</td><td>React and patch</td></tr>
+<tr><th scope="row">Patterns</th><td>What keeps recurring?</td><td>Deadlines slip every quarter-end</td><td>Anticipate and trend</td></tr>
+<tr><th scope="row">Structure</th><td>What loops and rules generate it?</td><td>Batch handoffs plus late approvals</td><td>Redesign the process</td></tr>
+<tr><th scope="row">Mental models</th><td>What beliefs built the structure?</td><td>“Speed matters more than flow”</td><td>Challenge assumptions</td></tr>
+</tbody></table></div></div>
+
+<p>On mapping, the chapter is deliberately pluralistic: any method that locates the elements and traces their interconnections will do. It names behavior-over-event graphs (the Romeo supply–demand picture from Chapter 1 is one), the iceberg, and simplified loop diagrams, promising deeper application later — a promise Chapter 7 keeps with its six-step method.</p>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> in any post-mortem, force the conversation down the iceberg — from “what happened” to “what pattern, what structure, what belief” — before approving a fix.</li>
+<li><strong>Employees:</strong> when a problem repeats, stop treating each instance as new; name the pattern and sketch the loop that sustains it.</li>
+<li><strong>Teams:</strong> adopt the three-component vocabulary as shared language: “is this an element problem, a connection problem, or a purpose problem?”</li>
+<li><strong>Organizations:</strong> audit stated purpose against observed function; the gap between slogan and output is where redesign pays.</li>
+</ul>
+
+<p><strong>Connections:</strong> the components hierarchy sets up Chapter 3’s ranking of what changes matter most; the iceberg’s structure level <em>is</em> the feedback loops of Chapter 3, and its mental-model level anticipates Chapter 6’s psychology and Chapter 8’s status-quo payoffs.</p>
+</section>
+
+<!-- ============= 4. Chapter 3 — How Do Systems Work? ============= -->
+<section class="doc-section" id="ch3" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="04"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">4.</span> Chapter 3 — How Do Systems Work?</h2><button class="sec-anchor" type="button" data-anchor="ch3" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> systems have mechanics, and the mechanics explain why well-intentioned interventions so often fail. Three ideas carry the chapter: not all changes are equal, stocks change only through flows (and therefore slowly), and feedback loops plus delays generate the puzzling behaviors — runaway growth, stubborn stability, and oscillation — that linear thinking misreads as randomness or bad luck.</p>
+
+<h3>What to change: the impact ranking</h3>
+
+<p>McKey ranks the three components by the leverage of changing them. Swapping <strong>elements</strong> rarely transforms a system — replace every player on a team and it still plays the same way. Changing <strong>interconnections</strong> — the rules, flows, and information paths — visibly alters behavior. Changing the <strong>purpose or function</strong> changes everything, because every part reorganizes around the new goal. The reasoning: elements are the most visible and least consequential layer, which is exactly why organizations over-invest in them (hiring, firing, rebranding) and under-invest in rules and purpose.</p>
+
+<h3>Stocks, flows, and dynamic equilibrium</h3>
+
+<p>The chapter’s stock-and-flow teaching uses a bowl of flour with a hole in the bottom. Flour in the bowl is the <strong>stock</strong>; pouring and leaking are <strong>flows</strong>. If inflow matches outflow, the level holds steady — <strong>dynamic equilibrium</strong>: nothing appears to change, yet everything is moving. Two lessons follow. First, our attention snaps to objects (the bowl) rather than processes (the flow), and within flows we obsess over inflows: pour faster, work more hours, earn more. But covering the hole — spending less, losing less — raises the level just as effectively. Second, stocks cannot jump: covering the hole does not fill the bowl instantly, and you will not save a fortune overnight. Systems feel unresponsive precisely because accumulation takes time.</p>
+
+<p>The savings-account illustration makes compounding concrete: $1,000 at 10% annual interest becomes $1,100, then $1,210 — the interest itself earns interest. That is a <strong>reinforcing feedback loop</strong>, the engine of exponential growth or decay. McKey flags the simplification honestly: no inflation, fees, or withdrawals. The arithmetic is recomputed and exact in this guide’s audit.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Reinforcing vs balancing loops" aria-label="Reinforcing vs balancing loops">
+<thead><tr><th scope="col">Aspect</th><th scope="col">Reinforcing (R)</th><th scope="col">Balancing (B)</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it does</th><td>Amplifies change in the same direction</td><td>Resists change; seeks a level or goal</td></tr>
+<tr><th scope="row">Behavior over time</th><td>Exponential growth or collapse</td><td>Stability, goal-seeking, or oscillation with delay</td></tr>
+<tr><th scope="row">Book examples</th><td>Compound interest; wolves breeding as prey abound</td><td>Thermostat; gut bacteria holding territory; wolf deaths or relocation</td></tr>
+<tr><th scope="row">Management read</th><td>Momentum to ride — or a vicious cycle to interrupt</td><td>The system defending its status quo</td></tr>
+</tbody></table></div></div>
+
+<p>The wolf–prey story shows the two loops coupled: more prey feeds more wolves (reinforcing), while wolf deaths and relocation drain the predator stock (balancing); the interplay produces the familiar population cycles. The thermostat shows pure balancing: measure the gap to target, act to close it.</p>
+
+<h3>Three delays — and why systems oscillate</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Three delays" aria-label="Three delays">
+<thead><tr><th scope="col">Delay</th><th scope="col">Definition</th><th scope="col">Everyday face</th></tr></thead>
+<tbody>
+<tr><th scope="row">Perception</th><td>Time before you notice the change</td><td>Realizing the shower is scalding</td></tr>
+<tr><th scope="row">Response</th><td>Time before you decide and act</td><td>Debating whether to adjust the tap</td></tr>
+<tr><th scope="row">Delivery</th><td>Time before the action takes effect</td><td>Hot water already in the pipe</td></tr>
+</tbody></table></div></div>
+
+<p>Because perception, response, and delivery all lag, corrections arrive late and overshoot; the system <strong>oscillates</strong> around its target. The reasoning is the shower lesson every reader knows: the problem is not the goal or the effort — it is acting again before the last action lands. For managers this reframes “the fix didn’t work”: often it has not arrived yet.</p>
+
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Delay discipline.</strong> Before escalating an intervention, ask: has the previous one been perceived, decided, and delivered? Most over-correction is impatience misdiagnosed as strategy.</p></div>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> change rules and goals before reshuffling people; and after any intervention, wait one delivery-delay before judging it.</li>
+<li><strong>Employees:</strong> attack outflows (leaks of time, money, attention) with the same seriousness as inflows.</li>
+<li><strong>Teams:</strong> label the loops in your recurring problems — what amplifies, what stabilizes — and mark where the delays sit.</li>
+<li><strong>Organizations:</strong> read oscillating KPIs (inventory, hiring, backlog) as delay-plus-gain symptoms, not as staff incompetence.</li>
+</ul>
+
+<p><strong>Connections:</strong> the impact ranking is the seed of Chapter 4’s leverage points; delays explain Chapter 7’s snowplow spiral and Chapter 9’s two-month stall; “stocks take time” becomes the Conclusion’s patience doctrine.</p>
+</section>
+
+<!-- ============= 5. Chapter 4 — Bottlenecks, Leverage, and Feedback Loops ============= -->
+<section class="doc-section" id="ch4" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="05"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">5.</span> Chapter 4 — Bottlenecks, Leverage, and Feedback Loops</h2><button class="sec-anchor" type="button" data-anchor="ch4" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> effort is not fungible. In any constrained system, one constraint is tighter than the rest, and improving anything else buys almost nothing. The chapter imports Eliyahu Goldratt’s <strong>Theory of Constraints</strong> from the factory floor into personal development, then pairs it with Donella Meadows’ leverage points to answer the practical question: where should a small intervention go to produce a large result?</p>
+
+<h3>The bottleneck cycle</h3>
+
+<p>The Theory of Constraints logic: every system has constraints, but one — the <strong>bottleneck</strong> — sets the ceiling on the whole system’s throughput. Working harder upstream or downstream of it produces inventory, frustration, or polish, not output. McKey compresses the method to a loop: <em>find your bottleneck, experiment to remove it, repeat</em>. Removing one constraint promotes the next-tightest one, so improvement is iterative by design, not a one-off project.</p>
+
+<p>The chapter’s personal example is deliberately uncomfortable. A person keeps lashing out at their partner and feeling insecure; they buy anger-management books, meditate, even spend their savings on a seven-day Tony Robbins seminar. A month of post-seminar calm later, the outbursts return — because all of those efforts treated symptoms while the true bottleneck sat elsewhere: an early relationship with their father that taught them men cannot be relied upon. The chapter’s proposed intervention is a direct, forgiving reckoning with that history. Whatever one thinks of the example’s psychology, its systems lesson is precise: <strong>self-improvement aimed at non-bottlenecks is expensive theater</strong>. (This guide notes the example is illustrative; deep trauma work belongs with qualified professionals.)</p>
+
+<h3>Leverage: where small pushes move big things</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Leverage types in the chapter" aria-label="Leverage types in the chapter">
+<thead><tr><th scope="col">Lever</th><th scope="col">Idea</th><th scope="col">Application</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pareto Principle</th><td>A minority of causes drives most results — classically 80/20</td><td>Find the vital few tasks, clients, or habits that carry your outcomes</td></tr>
+<tr><th scope="row">Changing the rules</th><td>Rules (incentives, constraints) shape every actor’s behavior</td><td>Rewrite the incentive, not the pep talk</td></tr>
+<tr><th scope="row">Self-organization</th><td>Let the system restructure itself around reality</td><td>Delegate structure-setting to the people doing the work</td></tr>
+<tr><th scope="row">Information flow</th><td>Who knows what, and when, changes decisions everywhere</td><td>Expose real demand, real costs, real progress to everyone</td></tr>
+</tbody></table></div></div>
+
+<p>Two honesty notes. McKey rhetorically escalates Pareto beyond its canonical form — claiming half of results can come from one percent of effort; the guide treats this as motivational shorthand for “leverage is real and steeply unequal,” with the standard 80/20 statement referenced below. And the three “deepest” levers she selects — rules, self-organization, information flow — are her practical pick from Meadows’ famous twelve-point hierarchy, where goals and paradigms rank deeper still. The selection is sensible for beginners: these three are reachable without renegotiating an organization’s soul.</p>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> before funding any improvement, name the constraint it relaxes; if you cannot, it is decoration. Re-run the find–fix–repeat cycle quarterly.</li>
+<li><strong>Employees:</strong> list your recurring frustrations and ask which single upstream cause would dissolve several at once — that is your personal bottleneck.</li>
+<li><strong>Teams:</strong> protect the bottleneck’s capacity (staff it, buffer it, stop starving it); subordinate other work to its rhythm.</li>
+<li><strong>Organizations:</strong> prefer rule, autonomy, and transparency changes over parameter tweaks; they reprice every decision downstream.</li>
+</ul>
+
+<p><strong>Connections:</strong> the bottleneck cycle is the engine inside Chapter 7’s six-step method and the hero of Chapter 9’s Sabre case, where each fix exposes the next constraint; the leverage table is the bridge from Chapter 3’s mechanics to Chapter 8’s societal redesign.</p>
+</section>
+
+<!-- ============= 6. Chapter 5 — Problems That Make the Adoption of Systems Thinking Harder ============= -->
+<section class="doc-section" id="ch5" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="06"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">6.</span> Chapter 5 — Problems That Make the Adoption of Systems Thinking Harder</h2><button class="sec-anchor" type="button" data-anchor="ch5" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> the obstacle to systems thinking is not intelligence — it is psychology and incentives. The chapter catalogues why a demonstrably useful discipline stays rare: systems hide their real purposes, their key causes are invisible, and the humans inside them are rewarded for looking away. The reasoning is itself systemic: non-adoption is an output of a system, not a personal failing.</p>
+
+<h3>Hidden purposes and invisible causes</h3>
+
+<p>First, not every collection is a system: parts that do not interact toward a function are just a heap. Real systems, meanwhile, often serve <strong>purposes nobody declared</strong>. McKey’s drug-economy example: the stated purpose is a drug-free society, but the subsystems have their own goals — dealers maximize profit, non-users protect themselves — and those goals sabotage the official one. Low-performing schools get the same reading: judge the system by what it reliably produces, not by its mission statement. Second, the causes that matter are frequently <strong>invisible</strong>. The chapter’s dog-training vignette: you have tried everything visible, yet the dog will not sit. The real candidates — never taught as a puppy, a reward system the dog does not value, treats he hates, a second dog modeling disobedience — are historical and structural, not visible in the moment of failure. Some may be owner excuses; you cannot know without experimenting. The bottom line: you cannot manage what you cannot or will not see.</p>
+
+<h3>The human barriers</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Adoption barriers" aria-label="Adoption barriers">
+<thead><tr><th scope="col">Barrier</th><th scope="col">Mechanism</th><th scope="col">Systemic counter</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unwillingness to change</th><td>Society and organizations prefer familiar pain to unfamiliar redesign</td><td>Make the status quo’s costs visible</td></tr>
+<tr><th scope="row">Commission vs omission errors</th><td>Acts that fail are punished; failures to act are invisible</td><td>Audit the cost of doing nothing</td></tr>
+<tr><th scope="row">Managerial blame-shifting</th><td>Doing nothing minimizes personal, attributable mistakes</td><td>Reward diagnosed experiments, not spotless records</td></tr>
+<tr><th scope="row">Academic jargon</th><td>The field sounds like an elite, abstract discipline</td><td>Plain language and everyday examples (this book’s mission)</td></tr>
+<tr><th scope="row">Subsystem sabotage</th><td>Parts optimize their own goals against the whole</td><td>Align payoffs before asking for alignment</td></tr>
+<tr><th scope="row">Invisible root causes</th><td>History and structure hide below the event line</td><td>Experiment to surface them (the dog lesson)</td></tr>
+</tbody></table></div></div>
+
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Omission errors are the silent killers.</strong> McKey’s sharpest management point: the mistake of <em>not</em> acting — the unmade hire, the unredesigned process, the unasked question — is usually the one that quietly ruins organizations, precisely because nobody can be blamed for it. A culture that punishes only commission errors is training its managers to do nothing.</p></div>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> add “cost of inaction” to every decision memo; celebrate well-designed failed experiments so omission stops being the safe harbor.</li>
+<li><strong>Employees:</strong> when stuck, list invisible candidate causes (history, incentives, environment) and test one — do not just retry the visible fix louder.</li>
+<li><strong>Teams:</strong> name each member’s subsystem payoff openly before agreeing on a shared goal; unspoken payoffs are where sabotage breeds.</li>
+<li><strong>Organizations:</strong> translate systems vocabulary into house language; jargon is a tax on adoption.</li>
+</ul>
+
+<p><strong>Connections:</strong> hidden purposes operationalize Chapter 2’s “purpose = observed output”; omission-error psychology sets up Chapter 6’s ten signs; payoff alignment is handed to Chapter 8, where Stroh turns it into a method.</p>
+</section>
+
+<!-- ============= 7. Chapter 6 — How to Shift to Systems Thinking ============= -->
+<section class="doc-section" id="ch6" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="07"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">7.</span> Chapter 6 — How to Shift to Systems Thinking</h2><button class="sec-anchor" type="button" data-anchor="ch6" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> systems thinking is a trainable perceptual shift, not a personality gift. The chapter works both sides of the shift: portraits of thinkers who made it, a diagnostic list of linear habits, and seven deliberate replacements. Its reasoning: you cannot install the new lens until you can catch yourself using the old one.</p>
+
+<p>McKey opens with Einstein, Newton, and Tesla — portrayed as eccentric, nonconformist minds who refused to accept that extraordinary results come from ordinary, straight-line thinking, and who saw the world as a web of relationships rather than a queue of isolated causes. The portraits are motivational rather than historical (this guide flags them as illustration, not scholarship), but the point stands: the shift begins by distrusting the obvious.</p>
+
+<h3>Symptoms versus problems</h3>
+
+<p>The chapter’s cleanest distinction: <strong>solving a symptom is not solving a problem</strong>. Cold medicine silences the cough while the virus runs its course; relationship insecurity treated with seminars returns because its root — in the book’s example, the absence of reliable male figures early in life — was never touched. Symptom relief is sometimes legitimate (nobody should suffer a cough on principle), but it must be labeled as relief, not cure — otherwise it consumes the budget that the cure needed.</p>
+
+<h3>Ten signs of linear thinking</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Ten signs of linear thinking" aria-label="Ten signs of linear thinking">
+<thead><tr><th scope="col">#</th><th scope="col">Sign</th><th scope="col">The tell</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Quick-fix mentality</td><td>Grabbing the fastest relief without asking what it feeds</td></tr>
+<tr><th scope="row">2</th><td>Band-Aid approach</td><td>Stacking patches on a wound that needs surgery</td></tr>
+<tr><th scope="row">3</th><td>Notoriously linear planning</td><td>Straight-line forecasts that ignore feedback and delay</td></tr>
+<tr><th scope="row">4</th><td>Responding immediately</td><td>Reacting to every event before the pattern is visible</td></tr>
+<tr><th scope="row">5</th><td>Apathetic approach</td><td>“Nothing I do matters” — disengagement as a strategy</td></tr>
+<tr><th scope="row">6</th><td>Analysis paralysis</td><td>Dissecting parts forever, never synthesizing the whole</td></tr>
+<tr><th scope="row">7</th><td>Shallow thinking</td><td>Stopping at the first plausible cause</td></tr>
+<tr><th scope="row">8</th><td>“My needs come first!”</td><td>Optimizing yourself against your own system</td></tr>
+<tr><th scope="row">9</th><td>Sweeping problems under the rug</td><td>Meeting everyone’s needs by hiding the conflict</td></tr>
+<tr><th scope="row">10</th><td>Authoritarian management</td><td>Commanding outcomes instead of redesigning conditions</td></tr>
+</tbody></table></div></div>
+
+<h3>Seven deliberate shifts</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Seven shifts" aria-label="Seven shifts">
+<thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blaming the person</th><td>Asking what is influencing them</td></tr>
+<tr><th scope="row">Assuming you know The Answer</th><td>Holding your answer as a hypothesis</td></tr>
+<tr><th scope="row">Fixating on one thing</th><td>Inspecting the surrounding variables</td></tr>
+<tr><th scope="row">Judging the negative behavior</th><td>Detecting the motivation behind it</td></tr>
+<tr><th scope="row">Listening only to words</th><td>Observing how they are said</td></tr>
+<tr><th scope="row">Watching individuals</th><td>Reading the system’s dynamics</td></tr>
+<tr><th scope="row">Running from problems</th><td>Examining why you want to run</td></tr>
+</tbody></table></div></div>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> run the ten-sign list as a private audit of your last three decisions; replace command reflexes with condition-redesign questions.</li>
+<li><strong>Employees:</strong> pick one recurring conflict and apply shift #4 — motivation before judgment — for two weeks.</li>
+<li><strong>Teams:</strong> adopt “hypothesis, not Answer” as a meeting norm; require one alternative cause before any fix is approved.</li>
+<li><strong>Organizations:</strong> treat authoritarian escalation as a design smell: where commands substitute for structure, loops are misaligned.</li>
+</ul>
+
+<p><strong>Connections:</strong> the symptom/problem split is Chapter 4’s bottleneck lesson in psychological dress; signs 1–2 name the “Band-Aid approach” the Conclusion vows to retire; the seven shifts are the interpersonal preview of Chapter 8’s payoff alignment.</p>
+</section>
+
+<!-- ============= 8. Chapter 7 — Solving Everyday and Complex Problems with Systems Thinking ============= -->
+<section class="doc-section" id="ch7" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="08"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">8.</span> Chapter 7 — Solving Everyday and Complex Problems with Systems Thinking</h2><button class="sec-anchor" type="button" data-anchor="ch7" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> the discipline becomes useful when it is procedural. The chapter converts everything so far into a six-step working method, then stress-tests it on two real cases at opposite scales — a national policy failure and an agricultural redesign. The reasoning: a method you can run on paper beats a philosophy you admire.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Six-step problem-solving method" aria-label="Six-step problem-solving method">
+<thead><tr><th scope="col">Step</th><th scope="col">Move</th><th scope="col">What it produces</th></tr></thead>
+<tbody>
+<tr><th scope="row">a</th><td>Present the system visually</td><td>A concept map of parts and connections</td></tr>
+<tr><th scope="row">b</th><td>Graph behavior over time</td><td>The pattern, not the incident</td></tr>
+<tr><th scope="row">c</th><td>Write a clear problem statement</td><td>A named bottleneck, not a mood</td></tr>
+<tr><th scope="row">d</th><td>Identify the structure</td><td>The loops and delays generating the pattern</td></tr>
+<tr><th scope="row">e</th><td>Get mile-deep</td><td>Deep-dive questions until root causes surface</td></tr>
+<tr><th scope="row">f</th><td>Plan the intervention</td><td>A targeted change with expected effects and checkpoints</td></tr>
+</tbody></table></div></div>
+
+<h3>Case 1 — The Hungarian snowplow crisis</h3>
+
+<p>A winter storm exposes that the state cannot clear the roads. The linear story blames the weather and the ministry. The systemic story McKey reconstructs is a set of nested loops: chronic underfunding leaves the environmental-protection machinery unable to prepare (loop R1); citizens, paying high taxes yet feeling unprotected, begin avoiding taxes — which drains the budget further (loop R2, a reinforcing vicious cycle); an unexpected environmental crisis had already consumed reserves. Delays do the rest: the consequences of years of underfunding arrive all at once, on the worst possible morning. And beneath it all, subsystem goals — each ministry protecting its own slice — block the system’s stated goal of keeping citizens safe. The lesson is not “buy more plows”; it is that a reinforcing fiscal-trust loop and misaligned subsystem payoffs will eat any plow budget you add.</p>
+
+<h3>Case 2 — Integrated Pest Management</h3>
+
+<p>Crops were sprayed to kill pests, and for a while it worked. Then the side effects arrived: the pesticides also killed the insects that kept other insect populations in balance, and the pest problem re-emerged harder — a textbook fix-that-fails. Experts responded with <strong>Integrated Pest Management</strong>: instead of eradicating, reintroduce the pest’s natural predators in higher numbers and let a balancing loop do the policing. The approach proved more efficient long-term and gentler on the environment. The reasoning generalizes: <strong>work with the system’s own balancing mechanisms instead of overriding them</strong> — eradication fights the loop; predation recruits it.</p>
+
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Shared lesson.</strong> Both cases are the same archetype at different scales: a symptomatic fix (budget panic, pesticide) relieves pressure now and strengthens the problem later. The six-step method exists to catch that structure <em>before</em> the fix ships.</p></div>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> require steps b–d (pattern, statement, structure) in every proposal above a threshold cost; ban fixes that cannot name their loop.</li>
+<li><strong>Employees:</strong> run the six steps on one personal recurring problem this month — the method scales down intact.</li>
+<li><strong>Teams:</strong> keep a behavior-over-time chart for your top complaint; it converts arguments about incidents into arguments about structure.</li>
+<li><strong>Organizations:</strong> audit “fixes” for predator-killing side effects — what balancing mechanism does each override?</li>
+</ul>
+
+<p><strong>Connections:</strong> step c is Chapter 4’s bottleneck statement; the snowplow loops are Chapter 3’s reinforcing dynamics plus delays at national scale; IPM’s recruited balancing loop prefigures Chapter 9’s composting loop and Chapter 8’s prevention-over-punishment logic.</p>
+</section>
+
+<!-- ============= 9. Chapter 8 — Social Problems and Systems Thinking ============= -->
+<section class="doc-section" id="ch8" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="09"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">9.</span> Chapter 8 — Social Problems and Systems Thinking</h2><button class="sec-anchor" type="button" data-anchor="ch8" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> the reason social problems survive decades of well-funded fixes is that the people inside the system — including the fixers — are paid, in some currency, to keep it as it is. The chapter leans on David Peter Stroh’s <em>Systems Thinking for Social Change</em>: we unintentionally perpetuate the very systems we wish to change, because the status quo delivers real payoffs to real stakeholders. The reasoning flips the moral frame: persistent problems are not evidence of insufficient effort or compassion; they are evidence of unaligned incentives.</p>
+
+<h3>Homelessness: everybody’s rational fix, nobody’s solution</h3>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Homelessness stakeholder payoffs" aria-label="Homelessness stakeholder payoffs">
+<thead><tr><th scope="col">Actor</th><th scope="col">Immediate goal</th><th scope="col">How it holds the problem in place</th></tr></thead>
+<tbody>
+<tr><th scope="row">Politicians / elected officials</th><td>Keep voter support</td><td>Visible sweeps and promises beat slow structural reform</td></tr>
+<tr><th scope="row">Business owners</th><td>Keep homeless people away from storefronts</td><td>Displacement pressure pushes people between jurisdictions</td></tr>
+<tr><th scope="row">Shelter providers</th><td>Fill beds to keep funding</td><td>Occupancy metrics reward managing homelessness, not ending it</td></tr>
+</tbody></table></div></div>
+
+<p>No villain is required. Each actor pursues a legitimate short-term interest, and the sum of those interests is a system whose observed function is the persistence of homelessness. The chapter extends the same lens to poverty and global warming: short-term payoffs to powerful subsystems repeatedly outrank the stated long-term goal.</p>
+
+<h3>Stroh’s four-step alignment</h3>
+
+<ol>
+<li><strong>Accept that the status quo pays.</strong> Name the payoffs honestly before proposing anything.</li>
+<li><strong>Build the case for change against the case for the status quo.</strong> Compare them side by side, costs included.</li>
+<li><strong>Design solutions that serve short- and long-term interests together</strong> — and state the trade-offs openly rather than pretending everyone wins.</li>
+<li><strong>Commit to change by weakening the grip of the status quo</strong>, not just by strengthening the appeal of the reform.</li>
+</ol>
+
+<h3>Exercise: what about the criminals?</h3>
+
+<p>Stroh’s incarceration example: a conviction quota pressures the justice system to lock people up. But convicts are eventually released — a system <strong>delay</strong> — and a prison experience that hardens rather than rehabilitates feeds them back into crime, completing a reinforcing loop. The quota optimizes the visible metric while worsening the hidden one. Stroh’s systemic alternatives: prevent crime upstream by building strong communities, and make rehabilitation deeper and more genuinely caring so the release delay does not detonate years later. The transferable lesson for any manager: <strong>a quota on symptoms is a subsidy for the problem</strong>.</p>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> before any reform, map who is paid (money, status, safety, metrics) by the current dysfunction — then design their bridge into the new order.</li>
+<li><strong>Employees:</strong> when a “nobody wants to fix this” problem persists, look for its quiet payoffs instead of its villains.</li>
+<li><strong>Teams:</strong> state trade-offs explicitly in change proposals; concealed losers become silent saboteurs.</li>
+<li><strong>Organizations / policy:</strong> pair every outcome goal with an upstream prevention investment; watch the release-delay equivalents in your domain.</li>
+</ul>
+
+<p><strong>Connections:</strong> payoff alignment is Chapter 5’s subsystem sabotage turned into method; the incarceration delay is Chapter 3’s delivery delay at societal scale; the next chapter runs the same playbook inside one company.</p>
+</section>
+
+<!-- ============= 10. Chapter 9 — The Story of the Bins ============= -->
+<section class="doc-section" id="ch9" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="10"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="h-num">10.</span> Chapter 9 — The Story of the Bins</h2><button class="sec-anchor" type="button" data-anchor="ch9" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> systems thinking is not just diagnosis — it is an operating discipline that can double a hard metric in eighteen months. The chapter’s centerpiece is the <strong>Less-to-Landfill initiative</strong> at Sabre Holdings, run with Presidio Graduate School and launched on Earth Day, 22 April 2010. Baseline waste diversion was 36%; the leadership proposed an 80% goal. The narrative’s honesty is its value: the first fixes stalled, the loops explained why, and iteration — not exhortation — produced the result.</p>
+
+<h3>Mapping the system</h3>
+
+<p>The team defined four subsystems — campus materials entry; waste sorting and disposal; compost processing; waste hauling — and identified four feedback loops connecting them:</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Sabre’s four feedback loops" aria-label="Sabre’s four feedback loops">
+<thead><tr><th scope="col">Loop</th><th scope="col">What it tracks</th><th scope="col">Why it mattered</th></tr></thead>
+<tbody>
+<tr><th scope="row">Materials loop</th><td>What enters the campus (cups, towels, packaging)</td><td>Upstream choices decide downstream divertability</td></tr>
+<tr><th scope="row">Infrastructure loop</th><td>Bins, signage, pulpers, hauling capacity</td><td>Physical setup enables or defeats intent</td></tr>
+<tr><th scope="row">Waste diversion loop</th><td>Sorting behavior and diversion metrics</td><td>Education and convenience drive the headline number</td></tr>
+<tr><th scope="row">Composting loop</th><td>Compost quality and processing flow</td><td>Contamination or bad inputs jam the whole chain</td></tr>
+</tbody></table></div></div>
+
+<h3>The stall, the diagnosis, the iteration</h3>
+
+<p>Sorting through 15 bags of landfill-bound trash, the team found 13 could have been composted or recycled — an education gap, not a technology gap. They trained and communicated; two months later diversion had not moved. Instead of blaming staff, they read the loops: convenience and infrastructure were the binding constraints. The fixes that followed were structural — small compost and recycle bins at every workstation replacing the desk-side waste bin, standardized bin colors, awareness credits, and training wired into new-hire onboarding. The loops also exposed preparation failures: compostable cups jammed the pulper, and paper towels were too dry for the compost process — upstream materials choices quietly sabotaging downstream goals. Each fix revealed the next constraint: the find–fix–repeat cycle of Chapter 4, live.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Sabre results (as reported in Chapter 9)" aria-label="Sabre results (as reported in Chapter 9)">
+<thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baseline diversion (2010, pre-initiative)</th><td>36%</td></tr>
+<tr><th scope="row">Proposed goal</th><td>80%</td></tr>
+<tr><th scope="row">Achieved diversion</th><td>81%</td></tr>
+<tr><th scope="row">Landfill reduction, end-2011 vs 2010</th><td>44 fewer tons</td></tr>
+</tbody></table></div>
+<p class="table-note">Figures as reported in the chapter. Recomputed derivations: achieved − baseline = 45 percentage points; 13 of 15 audited bags = 86.7% divertable. The 44-ton mass figure is unrelated to the 44-point goal gap (80 − 36).</p></div>
+
+<h3>Five key insights</h3>
+
+<ol>
+<li><strong>People come first</strong> — behavior change, not bin procurement, is the project.</li>
+<li><strong>Work with the culture</strong> — align the initiative with how the organization already motivates itself.</li>
+<li><strong>Feedback loops are assets</strong> — once mapped, they show where to push and what will push back.</li>
+<li><strong>Look above and beyond</strong> — the systemic view caught what ordinary problem-solving missed.</li>
+<li><strong>Systems don’t rest</strong> — new hires, new products, and new vendors keep re-opening the problem; maintenance is part of the design.</li>
+</ol>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> when a metric stalls after training, audit convenience and infrastructure before concluding “people don’t care.”</li>
+<li><strong>Employees:</strong> your workstation’s default bin is a policy; change defaults, not attitudes.</li>
+<li><strong>Teams:</strong> map your own four-loop equivalent (inputs, infrastructure, behavior, processing) for any recurring waste — literal or figurative.</li>
+<li><strong>Organizations:</strong> budget permanent ownership for system maintenance; “systems don’t rest” means the initiative never fully ends.</li>
+</ul>
+
+<p><strong>Connections:</strong> the case is Chapter 7’s six-step method executed end-to-end, Chapter 4’s bottleneck cycle iterated, Chapter 3’s delays respected (the two-month stall), and Chapter 8’s payoff alignment applied inside one culture.</p>
+</section>
+
+<!-- ============= 11. Chapter 10 — Practice Systems Thinking as an Individual ============= -->
+<section class="doc-section" id="ch10" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="11"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="h-num">11.</span> Chapter 10 — Practice Systems Thinking as an Individual</h2><button class="sec-anchor" type="button" data-anchor="ch10" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> the discipline sticks only as a personal practice. The chapter closes the book by converting the lens into five habits an individual can run without authority, budget, or permission — the reasoning being that systems thinking is a perceptual skill, and skills decay without reps.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Five individual practices" aria-label="Five individual practices">
+<thead><tr><th scope="col">Practice</th><th scope="col">What you do</th><th scope="col">Book’s anchor</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three-point analysis</th><td>Scan any situation for delays, reinforcing processes, and unintended consequences</td><td>Exercise: build a case for improving your work life with the three lenses</td></tr>
+<tr><th scope="row">Experience time differently</th><td>Lengthen your observation window; slow down to notice small changes</td><td>Senge’s advice; read news for patterns over time, not incidents</td></tr>
+<tr><th scope="row">Collaborative learning</th><td>Join mastermind groups; shadow a coach or mentor; read the canon</td><td>Senge, Meadows, Bertalanffy, Weinberg, Ackoff</td></tr>
+<tr><th scope="row">Map your spheres of influence</th><td>Concentric circles: you → family/friends → community → city → state → society</td><td>Exercise: place a desired change at the center and trace your influence outward</td></tr>
+<tr><th scope="row">Guard against the herd</th><td>Notice bandwagon/herd bias before adopting a behavior</td><td>Ask what the crowd-following action does to society and to you</td></tr>
+</tbody></table></div></div>
+
+<p>The three-point analysis is the book’s entire mechanics course compressed into a pocket checklist: <em>where are the delays, what is amplifying, what will this fix cause later?</em> The time practice attacks the perception delay from Chapter 3 — patterns are invisible at incident speed, so widen the window and slow the gaze. Collaborative learning attacks the isolation that keeps mental models unchallenged; the reading list is the book’s own lineage. The concentric-circles exercise converts “society’s problems” into a personal influence map with realistic, incremental entry points. And the bandwagon warning names the cognitive bias — adopting beliefs because others hold them — that quietly overrides systemic judgment; deciding your desired outcome <em>before</em> watching the crowd is the counter.</p>
+
+<h3>Implications and applications</h3>
+
+<ul>
+<li><strong>Managers:</strong> institutionalize the three-point scan in one-pagers; sponsor a mastermind or mentoring circle for systemic practice.</li>
+<li><strong>Employees:</strong> run the work-life exercise this week; pick one news story and chart its pattern over a year.</li>
+<li><strong>Teams:</strong> open retrospectives with the three questions; rotate who draws the loop map.</li>
+<li><strong>Organizations:</strong> treat the reading canon as shared curriculum so the vocabulary is common, not tribal.</li>
+</ul>
+
+<p><strong>Connections:</strong> the three-point scan is Chapters 3–4 in miniature; time-widening is the iceberg’s pattern level made habitual; the herd bias is Chapter 6’s mental-model work turned inward; the circles exercise is Chapter 8’s societal ambition scaled to one life.</p>
+</section>
+
+<!-- ============= 12. Conclusion — The Long Learning Process ============= -->
+<section class="doc-section" id="conclusion" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="12"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">12.</span> Conclusion — The Long Learning Process</h2><button class="sec-anchor" type="button" data-anchor="conclusion" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>Central argument:</strong> the payoff of systems thinking is a permanent change in how problems are seen — and it cannot be rushed. McKey’s closing case: instead of linear cause-and-effect, you look at relationships and connections; you watch feedback loops in action, acknowledge delays, and identify unintended consequences before they identify you. That is how the “Band-Aid approach” — solution after solution while the problem survives — finally ends.</p>
+
+<p>The Conclusion’s most important sentence is a warning against the book’s own enthusiasm: systems thinking <strong>should not and cannot be rushed</strong>. Mapping, loop-spotting, and delay-awareness are a long learning process. This is the seed analogy from Chapter 1 returning at full scale: most of the plant is underground for a long time. Readers who expect instant mastery will read the stall as failure — exactly the perception error the discipline exists to correct.</p>
+
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The closing checklist.</strong> See the loops. Respect the delays. Price the unintended consequences. Fix problems, not symptoms. Expect the learning itself to behave like a system — slow stocks, compounding flows.</p></div>
+</section>
+
+<!-- ============= 13. The Overarching Message and Cross-Chapter Connections ============= -->
+<section class="doc-section" id="synthesis" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="13"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">13.</span> The Overarching Message and Cross-Chapter Connections</h2><button class="sec-anchor" type="button" data-anchor="synthesis" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p><strong>The book in one sentence:</strong> stop pushing harder on symptoms and start redesigning the loops, delays, and payoffs that keep producing them — then practice that perception daily, patiently, at every scale from your morning routine to society. Every chapter is one organ of that single argument: Chapters 1–2 install the lens, 3–4 supply the mechanics and the leverage map, 5–6 disarm the psychological resistance, 7 provides the procedure, 8–9 prove it at social and organizational scale, 10 and the Conclusion make it a lifelong practice.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Cross-chapter connections" aria-label="Cross-chapter connections">
+<thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">The thread</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ch 1 eggs &amp; checklist</th><td>Ch 2 components</td><td>Everyday systems formalized into elements, interconnections, purpose</td></tr>
+<tr><th scope="row">Ch 1 seed</th><td>Ch 3 stocks; Conclusion</td><td>Accumulation is slow; visible results lag hidden growth</td></tr>
+<tr><th scope="row">Ch 2 iceberg: structure</th><td>Ch 3 loops &amp; delays</td><td>The underwater mass named mechanically</td></tr>
+<tr><th scope="row">Ch 2 iceberg: mental models</th><td>Ch 6 shifts; Ch 8 payoffs</td><td>Beliefs are the deepest layer of the status quo</td></tr>
+<tr><th scope="row">Ch 3 impact ranking</th><td>Ch 4 leverage</td><td>Rules and purpose beat parameter tweaks</td></tr>
+<tr><th scope="row">Ch 4 bottleneck cycle</th><td>Ch 7 method; Ch 9 Sabre</td><td>Find–fix–repeat as procedure and as lived case</td></tr>
+<tr><th scope="row">Ch 5 omission errors</th><td>Ch 6 ten signs</td><td>The psychology of doing nothing, made diagnosable</td></tr>
+<tr><th scope="row">Ch 3 delivery delay</th><td>Ch 8 incarceration; Ch 9 stall</td><td>Late consequences misread as failure or safety</td></tr>
+</tbody></table></div></div>
+
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Guide author’s critical note.</strong> This is an introductory, motivational manual, not a technical text: the Pareto escalation (50% of results from 1% of effort) is rhetoric, the genius portraits are illustration rather than history, the personal-psychology examples are vivid but not clinical guidance, and quantitative modeling (stock-and-flow simulation, formal causal-loop notation) is only gestured at. Readers who want depth should graduate to Meadows, Senge, Stroh, and Goldratt — all referenced below. The book’s honest strength is accessibility and its two worked cases.</p></div>
+</section>
+
+<!-- ============= 14. Implications and Applications: A Manager’s Playbook ============= -->
+<section class="doc-section" id="playbook" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="14"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="h-num">14.</span> Implications and Applications: A Manager’s Playbook</h2><button class="sec-anchor" type="button" data-anchor="playbook" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p>This authored section consolidates the book’s lessons into role-specific commitments and an adoption sequence. It is interpretation, not quotation — the chapter anchors are given so every item can be traced back.</p>
+
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Role commitments" aria-label="Role commitments">
+<thead><tr><th scope="col">Role</th><th scope="col">Mindset shift</th><th scope="col">Concrete practice</th><th scope="col">Anchor</th></tr></thead>
+<tbody>
+<tr><th scope="row">Managers</th><td>From blaming people to redesigning conditions</td><td>Require pattern + structure + loop in every fix proposal; wait one delivery-delay before judging</td><td>Ch 3, 6, 7</td></tr>
+<tr><th scope="row">Employees</th><td>From reactive drift to authored routines</td><td>One checklist morning system; one three-point scan per recurring problem</td><td>Ch 1, 10</td></tr>
+<tr><th scope="row">Teams</th><td>From incidents to patterns</td><td>A behavior-over-time chart for the top complaint; shared iceberg vocabulary</td><td>Ch 2, 7</td></tr>
+<tr><th scope="row">Organizations</th><td>From symptom quotas to payoff alignment</td><td>Map status-quo payoffs before reform; fund prevention and maintenance permanently</td><td>Ch 5, 8, 9</td></tr>
+</tbody></table></div></div>
+
+<h3>A 90-day adoption sequence (illustrative)</h3>
+
+<ol>
+<li><strong>Days 1–30 — See.</strong> Personal audit with the ten-signs list; pick one recurring problem; draw its map and behavior-over-time graph; write the bottleneck statement. (Ch 6, 7)</li>
+<li><strong>Days 31–60 — Intervene.</strong> Name the loops and delays; design one structural fix at the constraint; state expected effects, checkpoints, and the delivery-delay you will respect. (Ch 3, 4, 7)</li>
+<li><strong>Days 61–90 — Institutionalize.</strong> Review results against the pattern; map payoffs of any resistance; wire the fix into defaults, onboarding, and a maintenance owner; start a practice circle. (Ch 8, 9, 10)</li>
+</ol>
+
+<h3>A six-question decision gate (authored from the book’s method)</h3>
+
+<ol>
+<li>What pattern does this incident belong to?</li>
+<li>What loop and delay generate that pattern?</li>
+<li>What is the actual bottleneck — and is this fix aimed at it?</li>
+<li>Whose short-term payoffs does the status quo protect?</li>
+<li>What will this fix cause later — what predator does it kill?</li>
+<li>When will the effect be delivered, and how will we know?</li>
+</ol>
+</section>
+
+<!-- ============= 15. References and Further Reading ============= -->
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="15"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span><span class="h-num">15.</span> References and Further Reading</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+
+<p>Per the commission, the Dropbox source links are excluded and replaced with stable, independent references. All linked sources below were fetched and confirmed reachable as of 2 January 2027; plain cards name works without a verified stable URL. The book’s own endnotes cite Stroh, Senge, Meadows, Bertalanffy, Weinberg, Ackoff, Richmond, and Scharmer — each represented here by a primary or publisher source.</p>
+
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.goodreads.com/work/editions/61817077-think-in-systems-the-theory-and-practice-of-strategic-planning-problem" target="_blank" rel="noopener noreferrer">Zoe McKey — Think in Systems: The Art of Strategic Planning, Effective Problem Solving, And Lasting Results (2019, Cognitive Development series)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">goodreads.com</span><p>The source book of this guide; editions listing. The two-part source file supplied for this commission is deliberately not linked here.</p></li>
+<li class="ref-card"><a href="https://www.chelseagreen.com/product/thinking-in-systems/" target="_blank" rel="noopener noreferrer">Donella Meadows — Thinking in Systems: A Primer (Chelsea Green, 2008)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">chelseagreen.com</span><p>The standard primer behind stocks, flows, loops, and the impact ranking used in Chapters 2–4.</p></li>
+<li class="ref-card"><a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank" rel="noopener noreferrer">Donella Meadows — Leverage Points: Places to Intervene in a System (1999)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">donellameadows.org</span><p>The twelve-point leverage hierarchy from which Chapter 4 selects rules, self-organization, and information flow.</p></li>
+<li class="ref-card"><a href="https://www.penguinrandomhouse.com/books/163984/the-fifth-discipline-by-peter-m-senge/" target="_blank" rel="noopener noreferrer">Peter Senge — The Fifth Discipline (Currency, rev. 2006)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">penguinrandomhouse.com</span><p>Learning organizations and mental models; Chapter 10’s slow-down advice and reading canon.</p></li>
+<li class="ref-card"><a href="https://systemdynamics.org/product/systems-thinking-for-social-change/" target="_blank" rel="noopener noreferrer">David Peter Stroh — Systems Thinking for Social Change (Chelsea Green, 2015)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">systemdynamics.org</span><p>The backbone of Chapter 8: status-quo payoffs, four-step alignment, the incarceration exercise.</p></li>
+<li class="ref-card"><a href="https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/" target="_blank" rel="noopener noreferrer">Eliyahu M. Goldratt — The Goal: A Process of Ongoing Improvement (North River Press)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">northriverpress.com</span><p>The origin of the Theory of Constraints and the bottleneck cycle in Chapter 4.</p></li>
+<li class="ref-card"><a href="https://www.dorsethouse.com/books/gst.html" target="_blank" rel="noopener noreferrer">Gerald M. Weinberg — An Introduction to General Systems Thinking (Dorset House, silver anniversary ed.)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">dorsethouse.com</span><p>Classic introduction named in the book’s endnotes and Chapter 10 reading list.</p></li>
+<li class="ref-card"><a href="https://archive.org/details/redesigningfutur00russ" target="_blank" rel="noopener noreferrer">Russell L. Ackoff — Redesigning the Future: A Systems Approach to Societal Problems (Wiley, 1974)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">archive.org</span><p>Societal-scale systems design; Chapter 10 reading list and Chapter 8’s ancestry.</p></li>
+<li class="ref-card"><a href="https://archive.org/details/generalsystemthe0000bert" target="_blank" rel="noopener noreferrer">Ludwig von Bertalanffy — General System Theory: Foundations, Development, Applications (Braziller, 1968)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">archive.org</span><p>The foundational text of the field; cited in the book’s endnotes.</p></li>
+<li class="ref-card"><a href="https://www.iseesystems.com/store/books/intro-systems-thinking/" target="_blank" rel="noopener noreferrer">Barry Richmond — An Introduction to Systems Thinking (isee systems, 2004)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iseesystems.com</span><p>Operational thinking and feedback loops; cited in the book’s endnotes.</p></li>
+<li class="ref-card"><a href="https://en.wikipedia.org/wiki/Theory_U" target="_blank" rel="noopener noreferrer">Otto Scharmer — Theory U (overview)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">en.wikipedia.org</span><p>Awareness-based systems change cited among the book’s endnote sources.</p></li>
+<li class="ref-card"><a href="https://thesystemsthinker.com/connecting-systems-thinking-and-action/" target="_blank" rel="noopener noreferrer">The Systems Thinker — Connecting Systems Thinking and Action (the iceberg)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">thesystemsthinker.com</span><p>The four-level iceberg framework used in Chapter 2, with levels of understanding and leverage.</p></li>
+<li class="ref-card"><a href="https://en.wikipedia.org/wiki/Pareto_principle" target="_blank" rel="noopener noreferrer">Pareto principle (80/20 rule) — overview<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">en.wikipedia.org</span><p>The canonical statement of the principle Chapter 4 rhetorically escalates.</p></li>
+<li class="ref-card"><a href="https://en.wikipedia.org/wiki/Bandwagon_effect" target="_blank" rel="noopener noreferrer">Bandwagon effect — overview<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">en.wikipedia.org</span><p>The herd bias Chapter 10 warns against, with mechanism and examples.</p></li>
+<li class="ref-card plain"><span class="ref-title">Sabre Holdings × Presidio Graduate School — “Less-to-Landfill” initiative (2010–2011)</span><p>The Chapter 9 case as recounted in the book: 36% baseline diversion, 80% goal, 81% achieved, 44 fewer landfill tons year-over-year. No stable public case-study URL was verified for this guide; the book itself is the controlling source.</p></li>
+</ol>
+
+<p>Re-verify note: URLs and edition details can change; re-check before formal citation. Bibliographic identities (author, title, publisher, year) are stable for library or ISBN lookup.</p>
+</section>
+
+<div class="closing-panel">
+<h2>Summary</h2>
+<p><em>Think in Systems</em> argues that the failures we blame on people, weather, and bad luck are usually outputs of structure: loops that amplify, delays that mislead, and payoffs that reward the status quo. McKey’s ten chapters move the reader from seeing systems (eggs, checklists, icebergs) through understanding them (stocks, loops, delays, bottlenecks) to changing them (six-step method, payoff alignment, the Sabre case) — and finally to living them as daily, patient practice.</p>
+<p>The book’s lasting instruction is a discipline of humility and iteration: find the bottleneck, experiment, repeat; respect the delay before judging the fix; price the unintended consequence before shipping the solution; and remember that systems — including your own learning — do not rest and cannot be rushed.</p>
+<p class="principle">Change the loops, not just the numbers — and give the change time to arrive.</p>
+</div>
+
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>Reference guide · Think in Systems (Zoe McKey, 2019) · 15 sections · Compiled 2 January 2027 · Tables Viewer v2.1 · Authored per commission, not a conversation transcript</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="assets/script_chat.js"></script>
+</body>
+</html>
