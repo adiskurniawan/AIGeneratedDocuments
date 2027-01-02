@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Checklist YAML Consolidation — Comprehensive Reference Guide (28 sections)</title>
+<meta name="description" content="A comprehensive, chapter-by-chapter reference guide to PROMPT_140_REV: exclusive row ownership, canonical partitions, cell-level reconciliation, identity, provenance, validation, two-phase publication, invariants, and management implications.">
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped additions: code/figure styling absent from shared style_chat.css (mirrors benchmark). Shared assets linked unmodified. */
+.doc-section pre{background:var(--surface-2);border:1px solid var(--cell-line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.55}
+.doc-section code{font-family:var(--font-mono);font-size:.92em;background:var(--chip-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--chip-line)}
+.doc-section pre code{background:transparent;border:0;padding:0;font-size:1em}
+.diagram{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diagram svg{display:block;width:100%;min-width:560px;max-width:720px;height:auto;margin:0 auto}
+.diagram-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.dg-text{fill:var(--ink);font:600 13px var(--font-sans)}
+.dg-small{fill:var(--muted);font:500 11px var(--font-sans)}
+.dg-node{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.5}
+.dg-edge{stroke:var(--muted);stroke-width:1.8;fill:none}
+.dg-arrow{fill:var(--muted)}
+@media print{
+.diagram{break-inside:avoid;border-color:#999;overflow:visible}
+.diagram svg{min-width:0}
+.dg-text,.dg-small{fill:#000}
+.dg-node{fill:#fff;stroke:#999}
+.dg-edge{stroke:#444}
+.dg-arrow{fill:#444}
+}
+</style>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+</defs></svg>
+<span class="anchor-point" id="top"></span>
+<span class="anchor-point" id="daftar-isi"></span>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<header id="stickyMainHeader">
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>28 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Search the document…" autocomplete="off" aria-label="Search the document"><span class="search-count" id="searchCount" hidden></span><button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<button class="theme-btn" id="modeBtn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Table of contents"><ul>
+<li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>What this document is</a></li>
+<li style="--i:1"><a class="toc-link" href="#discipline"><span class="toc-num">2</span>Run discipline</a></li>
+<li style="--i:2"><a class="toc-link" href="#objective"><span class="toc-num">3</span>Objective &amp; scope</a></li>
+<li style="--i:3"><a class="toc-link" href="#inputs"><span class="toc-num">4</span>Inputs &amp; archive</a></li>
+<li style="--i:4"><a class="toc-link" href="#architecture"><span class="toc-num">5</span>Core architecture</a></li>
+<li style="--i:5"><a class="toc-link" href="#inspection"><span class="toc-num">6</span>Source inspection</a></li>
+<li style="--i:6"><a class="toc-link" href="#identity"><span class="toc-num">7</span>Identifying rows</a></li>
+<li style="--i:7"><a class="toc-link" href="#ownership"><span class="toc-num">8</span>Exclusive ownership</a></li>
+<li style="--i:8"><a class="toc-link" href="#cells"><span class="toc-num">9</span>Cell reconciliation</a></li>
+<li style="--i:9"><a class="toc-link" href="#notes"><span class="toc-num">10</span>Notes &amp; evidence</a></li>
+<li style="--i:10"><a class="toc-link" href="#logs"><span class="toc-num">11</span>Logs &amp; provenance</a></li>
+<li style="--i:11"><a class="toc-link" href="#config"><span class="toc-num">12</span>Metadata &amp; anchors</a></li>
+<li style="--i:12"><a class="toc-link" href="#workflow"><span class="toc-num">13</span>The 12-step workflow</a></li>
+<li style="--i:13"><a class="toc-link" href="#exceptions"><span class="toc-num">14</span>Rules &amp; exceptions</a></li>
+<li style="--i:14"><a class="toc-link" href="#validation"><span class="toc-num">15</span>Validation</a></li>
+<li style="--i:15"><a class="toc-link" href="#outputs"><span class="toc-num">16</span>Output files</a></li>
+<li style="--i:16"><a class="toc-link" href="#summary"><span class="toc-num">17</span>Delivery summary</a></li>
+<li style="--i:17"><a class="toc-link" href="#operating"><span class="toc-num">18</span>Operating instruction</a></li>
+<li style="--i:18"><a class="toc-link" href="#formalidentity"><span class="toc-num">19</span>Formal identity</a></li>
+<li style="--i:19"><a class="toc-link" href="#controls"><span class="toc-num">20</span>Control records</a></li>
+<li style="--i:20"><a class="toc-link" href="#statemachine"><span class="toc-num">21</span>State machine</a></li>
+<li style="--i:21"><a class="toc-link" href="#roundtrip"><span class="toc-num">22</span>Round-trip integrity</a></li>
+<li style="--i:22"><a class="toc-link" href="#timestamps"><span class="toc-num">23</span>Timestamps &amp; versions</a></li>
+<li style="--i:23"><a class="toc-link" href="#invariants"><span class="toc-num">24</span>Invariants &amp; AC</a></li>
+<li style="--i:24"><a class="toc-link" href="#priority"><span class="toc-num">25</span>Priority &amp; prohibitions</a></li>
+<li style="--i:25"><a class="toc-link" href="#management"><span class="toc-num">26</span>Management reading</a></li>
+<li style="--i:26"><a class="toc-link" href="#synthesis"><span class="toc-num">27</span>Connections</a></li>
+<li style="--i:27"><a class="toc-link" href="#references"><span class="toc-num">28</span>References</a></li>
+</ul></nav>
+<div class="toc-fade left" aria-hidden="true"></div><div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+
+<section class="hero">
+<div class="hero-watermark" aria-hidden="true">✓</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Payment Checklist Governance · Comprehensive Reference Guide</p>
+<h1>One Owner Per Payment: Understanding PROMPT_140_REV</h1>
+<p class="lead">A chapter-by-chapter reference guide to the payment-checklist YAML consolidation instruction — exclusive row ownership, canonical partitions, cell-level reconciliation, formal identity, provenance, validation, two-phase publication, and the management ideas beneath the rules. Every worked number is computed, not hand-typed.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 2 January 2027</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Scope: 28 sections · 17 references · 6 worked computations</li>
+</ul>
+<div class="hero-actions">
+<button class="btn-primary" id="printBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>References</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Search, theme switching, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+
+<!-- ============= 1. overview ============= -->
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="01"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="h-num">1.</span> What this document is</h2><button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The source explained by this guide is <strong>PROMPT_140_REV — Multi-File Payment Checklist YAML Consolidation and Reconciliation</strong>, a standalone controlling instruction for an AI agent or operator tasked with merging several payment-checklist YAML files into one controlled system. It is not a narrative book and it cites no empirical research; it is an operational governance specification. To honour the commission faithfully, this guide treats its front matter, its sixteen run-discipline rules, and its twenty-two numbered sections as <em>chapters</em>, explained in their original order, and reads each as a management and control argument rather than as software documentation alone.</p>
+<p>The document's central claim is deceptively simple: <strong>every distinct payment row must have exactly one permanent active owner, every source contribution must remain traceable, and the consolidated master must be a derived, duplicate-free snapshot — never a second owner.</strong> Everything else in the document is machinery in service of that claim. The four pillars announced in its subtitle — exclusive row ownership, one active canonical YAML per row partition, timestamped history, and a generated master — are the load-bearing walls. The remaining sections specify how to identify a payment, how to reconcile conflicting evidence cell by cell, how to preserve history, how to validate, and how to publish safely.</p>
+<p>Three commitments define the document's character. First, it is <em>preservation-first</em>: no source file, historical version, note, log, or finding may be deleted or overwritten merely because another file looks newer or more complete. Second, it is <em>evidence-first</em>: a checklist value may change only on documented review provenance, never on filename order, modification time, or last-writer-wins convenience. Third, it is <em>honesty-first</em>: no operation may be reported as performed unless it actually succeeded, and unresolved conflicts must be surfaced rather than silently resolved. These three commitments recur in every chapter and are finally ranked in Section 22.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The four pillars at a glance" aria-label="The four pillars at a glance">
+<thead><tr><th scope="col">Pillar</th><th scope="col">What it guarantees</th><th scope="col">Where it is enforced</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exclusive row ownership</th><td>One payment identity maps to exactly one active PARTITION_ID</td><td>§2.6, §5, §16, §21</td></tr>
+<tr><th scope="row">One active canonical version</th><td>Only the latest valid version of each partition is active; older versions are immutable history</td><td>§2.6B, §5.4, §20.3</td></tr>
+<tr><th scope="row">Timestamped history</th><td>Every change creates a new immutable, timestamped file; nothing is overwritten</td><td>§2.7, §13, §18, §20</td></tr>
+<tr><th scope="row">Generated master</th><td>The master is the union of active partitions, each row once; it is a snapshot, not an owner</td><td>§2.6D, §5.6, §13.2, §21</td></tr>
+</tbody></table></div><p class="table-note">Section references use the source document's own numbering (§1–§22).</p></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Provenance and scope.</strong> This is an authored reference guide (content mode G) explaining a user-supplied technical instruction. The source contains no research findings or psychological studies; where this guide connects its rules to management, psychology, or engineering literature, those connections are the guide's interpretive commentary and are cited separately in §28. The source itself is named in the references without a Dropbox URL, per the commission.</p></div>
+</section>
+
+<!-- ============= 2. discipline ============= -->
+<section class="doc-section" id="discipline" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="02"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">2.</span> Run discipline: sixteen ground rules</h2><button class="sec-anchor" type="button" data-anchor="discipline" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Before any procedure, the document opens with a block of prohibitions and sixteen numbered ground rules labelled <em>RUN DISCIPLINE — READ FIRST</em>. Their argument is that most consolidation failures are not parsing errors but <strong>judgement errors made early</strong>: assuming a file is authoritative because of its name, silently letting the last writer win, or deleting a record because a similar one exists. The rules therefore constrain behaviour before any data is touched.</p>
+<p>The prohibitions are absolute: do not respond with a plan instead of performing the work; do not ask unnecessary terminal questions; do not assume any file is complete, cumulative, current, or authoritative from its filename or modification date; do not use last-writer-wins logic; do not delete a transaction, revision, finding, note, or audit entry because another file holds a similar record; and do not claim an operation succeeded unless it did. The sixteen rules then operationalise these: inspect all files before merging; treat each as partial unless proven cumulative; build owner partitions first; reconcile at row and cell level; never erase a verified value with a blank or stale one; never resolve Y/N by file order or clock; preserve identity, findings, notes, metadata, anchors, and history; do not re-review PDFs unless expressly asked; never edit sources; deliver one timestamped valid master; and label the result partial if inputs are missing.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The sixteen run-discipline rules, grouped" aria-label="The sixteen run-discipline rules, grouped">
+<thead><tr><th scope="col">Group</th><th scope="col">Rules</th><th scope="col">Underlying management idea</th></tr></thead>
+<tbody>
+<tr><th scope="row">Inspect before acting</th><td>1–3: inventory all designated files; treat each as a partial contribution</td><td>Distrust surface signals; establish ground truth</td></tr>
+<tr><th scope="row">Structure before merge</th><td>4–5: build canonical owner partitions, then reconcile rows and cells</td><td>Single source of truth precedes aggregation</td></tr>
+<tr><th scope="row">Protect verified data</th><td>6–8: no blank overwrites; no clock-based Y/N; preserve identity and history</td><td>Loss aversion applied to evidence</td></tr>
+<tr><th scope="row">Stay in scope</th><td>9–10: no PDF re-review unless asked; never edit sources</td><td>Separation of duties; immutable evidence</td></tr>
+<tr><th scope="row">Deliver honestly</th><td>11–16: one valid master; label partials; flag conflicts; one owner per row</td><td>Accountability and truthful reporting</td></tr>
+</tbody></table></div></div>
+<p>Rule 16 is the keystone and is repeated almost verbatim in Sections 5, 15, and 21: <em>enforce one active canonical YAML owner per payment row; a consolidated master is a derived snapshot, not a second owner.</em> The psychological reading is that the document is designed to defeat two well-known failure modes — the temptation to trust the most recent artifact, and the diffusion of responsibility that occurs when many files each hold a fragment of the truth. By assigning a single permanent owner, it removes the ambiguity that lets errors hide.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The master is never an input.</strong> A recurring trap is feeding a previous consolidated master back into the next run as if it were a new review. The rules forbid this explicitly: the master is derived, so re-importing it would double-count rows and review events. Canonical partitions remain the only editable owners.</p></div>
+</section>
+
+<!-- ============= 3. objective ============= -->
+<section class="doc-section" id="objective" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="03"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">3.</span> §1 · Objective and scope</h2><button class="sec-anchor" type="button" data-anchor="objective" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 1 states the objective: consolidate <em>any number</em> of independently prepared or partially updated payment-checklist YAML files into one controlled canonical-partition system and one generated master. Its reasoning is that real review work arrives in fragments — different batches, re-reviews, corrected cells, expanded notes, new rows, duplicate placeholders, and revised vouchers — and a naive merge either loses data or double-counts it. The section enumerates the nine shapes an incoming file may take, then lists the tasks that transform that messy input into a controlled output.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Nine shapes an incoming source may take" aria-label="Nine shapes an incoming source may take">
+<thead><tr><th scope="col">Shape</th><th scope="col">Risk if merged naively</th></tr></thead>
+<tbody>
+<tr><th scope="row">Different subsets of rows reviewed in separate batches</th><td>Treating one partial file as the whole population</td></tr>
+<tr><th scope="row">A common baseline repeated across files</th><td>Counting the same baseline rows many times</td></tr>
+<tr><th scope="row">Rows re-reviewed in more than one file</th><td>Creating a second active copy of one payment</td></tr>
+<tr><th scope="row">Different checklist cells populated in different files</th><td>Losing an assessment that only one file recorded</td></tr>
+<tr><th scope="row">Corrected values from later re-reviews</th><td>Either ignoring the correction or applying it without evidence</td></tr>
+<tr><th scope="row">Different or expanded evidence notes</th><td>Overwriting a detailed note with a short one</td></tr>
+<tr><th scope="row">New rows present in only one partial file</th><td>Dropping rows absent from the chosen baseline</td></tr>
+<tr><th scope="row">Duplicate placeholders, alternate filenames, revised vouchers, or distinct transactions sharing an ID</th><td>Merging distinct payments or splitting one payment</td></tr>
+<tr><th scope="row">Different header logs, metadata, options, aliases, anchors, configuration versions</th><td>Schema drift and lost provenance</td></tr>
+</tbody></table></div></div>
+<p>The task list is a complete pipeline: locate and inventory inputs; parse every accessible file completely; classify each as partial, cumulative, re-review, or mixed; choose the most complete structural baseline <em>without</em> treating it as the only data source; assign every distinct record to exactly one partition; reconcile overlaps without losing supported findings; preserve distinct transactions and voucher revisions; de-duplicate history without losing unique events; preserve schema and configuration; record the run and unresolved conflicts; validate; and save a separate timestamped master. The section closes with three scope boundaries that matter managerially: do not convert the YAML to Excel as the primary working file; do not create unrelated workbooks, reports, ZIPs, or indexes; and do not expand the task into a new document review or financial analysis.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why the baseline is structural, not authoritative.</strong> Section 1 is careful that the most complete file establishes <em>structure and original order</em>, not superior data. A later, evidence-supported correction in a smaller file still wins on its merits. This separation of structural authority from data authority is the seed of the ownership model developed in §5.</p></div>
+</section>
+
+<!-- ============= 4. inputs ============= -->
+<section class="doc-section" id="inputs" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="04"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">4.</span> §2.1–2.5 · Inputs, manifest, and the permanent archive</h2><button class="sec-anchor" type="button" data-anchor="inputs" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The first half of Section 2 governs <em>what counts as an input</em> and <em>where the system lives</em>. Its argument is that consolidation is only as trustworthy as its input discipline: if you substitute a similarly named file, scan unrelated folders, or silently mix storage locations, every downstream guarantee is void. The section therefore requires an input manifest before any editing, a strict source priority, explicit input channels, and a single permanent archive folder.</p>
+<h3>The input manifest (§2.1)</h3>
+<p>For every source file the operator must record the exact filename, location or channel, size, timestamps, whether it opened, whether it parsed as valid YAML, whether it is partial/cumulative/re-review/mixed, its row count, distinct identities, populated-cell count, header-log extent, and schema differences. The manifest is the evidence that the designated set was actually inspected — the document forbids claiming all files were inspected unless they truly were.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Input manifest fields (§2.1)" aria-label="Input manifest fields (§2.1)">
+<thead><tr><th scope="col">Field</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exact filename and source location/channel</th><td>Traceability; prevents substitution by similar name</td></tr>
+<tr><th scope="row">Size and modification/creation timestamp</th><td>Candidate-version locating, not authority</td></tr>
+<tr><th scope="row">Opened? Parsed as valid YAML?</th><td>Honest access reporting</td></tr>
+<tr><th scope="row">Partial / cumulative / re-review / mixed</th><td>Determines merge behaviour</td></tr>
+<tr><th scope="row">Row count and distinct identities</th><td>Completeness and duplicate detection</td></tr>
+<tr><th scope="row">Populated checklist cells (if measurable)</th><td>Cell-level coverage</td></tr>
+<tr><th scope="row">Header review-log extent</th><td>Provenance preservation</td></tr>
+<tr><th scope="row">Schema/configuration differences</th><td>Drift detection</td></tr>
+</tbody></table></div></div>
+<h3>Source priority and channels (§2.2–2.3)</h3>
+<p>Priority is explicit: (1) a user-designated master or authoritative source; (2) failing that, the most complete structurally valid checklist; (3) other files as additional contributions. Crucially, a designated baseline fixes structure and order but does not make its row data superior to a later documented correction. Channels are restricted to what the user actually supplied — Library uploads, a designated Box folder, an archive, or exact download links — and the operator must not infer that a path mentioned in a prompt is accessible, search unrelated storage, or silently combine locations.</p>
+<h3>Completeness and the archive (§2.4–2.5)</h3>
+<p>If more candidates exist than were designated, use only the designated set and record exclusions; if fewer are available, continue with the valid ones, label the output <em>partial</em>, and never assume the missing files contain nothing new. The permanent archive is the Box folder <code>/ChatGPT Library/Journal_Batch_Checklist/</code>, resolved from the Box root, working only on its direct contents. Partial inputs, canonical versions, historical snapshots, and masters all live there, distinguished by explicit YAML header roles rather than by folder placement. Sources are never moved, renamed, deleted, or overwritten.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Access is a fact, not an assumption.</strong> If the archive folder cannot be accessed or created, the operator must report the actual permission blocker and must not silently substitute another folder. This mirrors the guide's own delivery discipline: a path you cannot write to is not an output location.</p></div>
+</section>
+
+<!-- ============= 5. architecture ============= -->
+<section class="doc-section" id="architecture" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="05"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">5.</span> §2.6–2.10 · The core data architecture</h2><button class="sec-anchor" type="button" data-anchor="architecture" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The second half of Section 2 is the conceptual heart of the document: a data architecture that separates <em>ownership</em> from <em>aggregation</em> from <em>history</em>. It defines five file roles, a versioning rule, a naming convention, a one-time migration, an ongoing update loop, and an ownership register. The reasoning is that most duplicate-data disasters come from treating every file as an equally valid source; this architecture instead makes exactly one file the editable owner of each row and everything else either history or a derived view.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The five file roles (§2.6)" aria-label="The five file roles (§2.6)">
+<thead><tr><th scope="col">Role</th><th scope="col">What it is</th><th scope="col">Active owner?</th></tr></thead>
+<tbody>
+<tr><th scope="row">A · Canonical partition</th><td>Permanent home of a defined, non-overlapping set of payment rows; stable PARTITION_ID</td><td>Yes — the only editable owner</td></tr>
+<tr><th scope="row">B · Timestamped version</th><td>Each update creates a new version; only the latest valid one is active; earlier ones are immutable history</td><td>Only the latest valid version</td></tr>
+<tr><th scope="row">C · Incoming review</th><td>A contribution to be routed into existing owners; not a partition merely because it is YAML</td><td>No</td></tr>
+<tr><th scope="row">D · Consolidated master</th><td>Generated union of the latest active partitions; each row once; a snapshot</td><td>No — derived, never re-imported</td></tr>
+<tr><th scope="row">E · Source archive</th><td>Original inputs and prior masters, unchanged; presence does not make them active</td><td>No</td></tr>
+</tbody></table></div></div>
+<figure class="diagram" role="group" aria-label="Ownership architecture: incoming reviews route to owner partitions; the master is a derived union"><svg viewBox="0 0 720 300" role="img" aria-label="Ownership architecture"><defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs><rect class="dg-node" x="20" y="40" width="170" height="46" rx="10"/><text class="dg-text" x="105" y="68" text-anchor="middle">Incoming review C</text><rect class="dg-node" x="20" y="120" width="170" height="46" rx="10"/><text class="dg-text" x="105" y="148" text-anchor="middle">Incoming review D</text><rect class="dg-node" x="290" y="20" width="180" height="46" rx="10"/><text class="dg-text" x="380" y="48" text-anchor="middle">PARTITION_001 (active)</text><rect class="dg-node" x="290" y="90" width="180" height="46" rx="10"/><text class="dg-text" x="380" y="118" text-anchor="middle">PARTITION_002 (active)</text><rect class="dg-node" x="290" y="160" width="180" height="46" rx="10"/><text class="dg-text" x="380" y="188" text-anchor="middle">PARTITION_003 (active)</text><rect class="dg-node" x="540" y="90" width="160" height="46" rx="10"/><text class="dg-text" x="620" y="118" text-anchor="middle">Master (derived)</text><path class="dg-edge" d="M190,60 C240,50 250,45 288,43" marker-end="url(#ar1)"/><path class="dg-edge" d="M190,66 C240,90 250,105 288,112" marker-end="url(#ar1)"/><path class="dg-edge" d="M190,140 C240,150 250,175 288,182" marker-end="url(#ar1)"/><path class="dg-edge" d="M470,43 C510,60 520,90 538,103" marker-end="url(#ar1)"/><path class="dg-edge" d="M470,113 C500,113 510,113 538,113" marker-end="url(#ar1)"/><path class="dg-edge" d="M470,183 C510,165 520,140 538,125" marker-end="url(#ar1)"/><text class="dg-small" x="380" y="240" text-anchor="middle">Each row lives in exactly one partition; the master unions the active versions once.</text><text class="dg-small" x="380" y="262" text-anchor="middle">Older versions and archived inputs stay immutable and are never re-imported.</text></svg></figure><p class="diagram-note">Figure 1. The ownership model. Incoming reviews are routed to existing owners; only active partition versions feed the master.</p>
+<h3>Roles, headers, and naming (§2.7)</h3>
+<p>Each role carries explicit header comment markers — <code>FILE_ROLE</code>, <code>PARTITION_ID</code>, <code>PARTITION_STATUS</code>, created/updated timestamps, <code>ROW_COUNT</code>, <code>ROW_SCOPE</code> for partitions; <code>IMPORT_STATUS</code> for incoming reviews; <code>ARCHIVE_STATUS</code> for archived sources; and <code>CONSOLIDATION_TIMESTAMP</code>, <code>PARTITION_COUNT</code>, <code>MASTER_ROW_COUNT</code> for masters. Timestamps use Asia/Jakarta (UTC+07:00) and the actual runtime time. Filenames follow <code>Journal_Batch_Checklist_202607_PARTITION_001_YYYYMMDD_HHMMSS.yaml</code> and <code>..._MASTER_YYYYMMDD_HHMMSS.yaml</code>; the period is taken from the actual checklist, the output timestamp must be later than its sources, and collisions use the next available second. Incoming files keep their original names.</p>
+<h3>Migration, ongoing operation, and the register (§2.8–2.10)</h3>
+<p>When no canonical set exists, a one-time migration builds the union of distinct rows, reconciles repeats, groups rows by their natural batch or journal boundaries, assigns each row to exactly one partition (a dedicated reconciliation partition if no natural owner is clear), preserves inputs as archived snapshots, and validates that active partitions are pairwise disjoint. The number of partitions need not equal the number of input files. Afterwards, every new review is routed to existing owners; only changed partitions get new versions; the master is rebuilt from the latest active versions and never merged back. Each master embeds a partition manifest (ID, exact filename, Box ID/version, timestamp, row count, hash) and a row ownership register (stable identity, PARTITION_ID, batch/voucher reference, traceable key) — the control that proves each row appears in exactly one active partition.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The architectural insight.</strong> Separating the editable owner (partition) from the read-only union (master) from immutable history (versions and archives) is the same idea behind event sourcing and CQRS: one writable source of truth, derived read models, and an append-only past. The document arrived at it from accounting control rather than software architecture, but the structure is identical (§28).</p></div>
+</section>
+
+<!-- ============= 6. inspection ============= -->
+<section class="doc-section" id="inspection" style="--sec-acc:var(--acc-red)"><header class="sec-head" data-ghost="06"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="h-num">6.</span> §3 · Source inspection and YAML structure</h2><button class="sec-anchor" type="button" data-anchor="inspection" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 3 argues that a merge is only as sound as the inspection beneath it. Its central instruction is to read <em>every file completely</em> — not the first page, first lines, or search snippets — and to parse with a standards-compliant parser, because a successful partial read is not proof that the whole file is valid. The section then specifies how to handle syntax, formatting, and structural differences without destroying information.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Complete inspection checklist (§3.1)" aria-label="Complete inspection checklist (§3.1)">
+<thead><tr><th scope="col">Inspect</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Entire file, all top-level keys</th><td>Hidden sections carry configuration and provenance</td></tr>
+<tr><th scope="row">The rows collection and its structure</th><td>Row count and identity depend on it</td></tr>
+<tr><th scope="row">meta, options, categories, aliases, lists, columns, validation</th><td>Schema must survive the merge</td></tr>
+<tr><th scope="row">Anchors and other configuration</th><td>Shared definitions affect many rows</td></tr>
+<tr><th scope="row">All header comments, review and correction logs</th><td>The audit trail lives in comments</td></tr>
+<tr><th scope="row">Schema variations and parser warnings</th><td>Drift and partial validity must be recorded</td></tr>
+<tr><th scope="row">Exact source filename</th><td>Later traceability</td></tr>
+</tbody></table></div></div>
+<h3>Parser handling and repair (§3.2)</h3>
+<p>A round-trip YAML implementation that preserves comments, key order, anchors, and aliases is preferred, and unsafe object construction or arbitrary code execution is forbidden. Valid-but-unusual formatting is preserved, not reformatted. For genuine syntax errors, the operator identifies the exact parser error, repairs only where the intended structure is unambiguous, makes the smallest possible repair, preserves all recoverable content, logs every repair, and never silently discards malformed sections. If a safe repair is impossible, only the unsafe portion is excluded and the limitation reported — the file is not pretended to be fully incorporated.</p>
+<h3>Structural comparison (§3.3)</h3>
+<p>Across sources the operator compares keys present everywhere versus only in some files, renamed or differently typed fields, checklist key-set differences, value conventions, aliases and anchors, category and document lists, workflow and validation settings, and metadata. The governing caution is that <strong>similar names do not imply identical meaning</strong>: meaning must be established from source structure and established checklist conventions, not assumed. This is the defence against silently merging two fields that happen to share a label but measure different things.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Comments are data.</strong> Standard YAML parsers discard comments, yet the document treats header comments as part of the audit trail (§8). Inspection must therefore capture them before any round-trip that might drop them — a concrete reason the round-trip parser requirement exists.</p></div>
+</section>
+
+<!-- ============= 7. identity ============= -->
+<section class="doc-section" id="identity" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="07"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg></span><span class="h-num">7.</span> §4 · Identifying payment rows</h2><button class="sec-anchor" type="button" data-anchor="identity" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 4 tackles the hardest conceptual problem in the whole document: <em>when are two records the same payment?</em> Its argument is that identity must be established from the row's actual fields and evidence, never from a single shared identifier, because batch IDs and voucher references are routinely shared by genuinely distinct transactions. The section defines what a payment row is, how to normalise for matching without erasing meaning, why a shared batch ID is not enough, and a five-way duplicate classification.</p>
+<p>A payment row has a stable identity, exactly one active PARTITION_ID owner, one active row in that owner's latest version, and any number of historical appearances that are <em>not</em> additional active records. Before merging, the operator searches the ownership register, confirms the row is not already active elsewhere, and routes updates to the existing owner. Identity is kept separate from partition ownership: the partition is the row's home, not part of its financial identity.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Normalisation: allowed vs forbidden (§4.2)" aria-label="Normalisation: allowed vs forbidden (§4.2)">
+<thead><tr><th scope="col">Normalise for matching only</th><th scope="col">Never normalise away</th></tr></thead>
+<tbody>
+<tr><td>Leading/trailing whitespace; repeated spaces</td><td>Currency</td></tr>
+<tr><td>Case where case is not meaningful</td><td>Amount</td></tr>
+<tr><td>Equivalent separators in voucher references</td><td>Voucher revision</td></tr>
+<tr><td>Omitted file extensions when the name is otherwise identical</td><td>Transaction date; payee; supplier</td></tr>
+<tr><td>—</td><td>Project/grant code; payment type; document package</td></tr>
+</tbody></table></div><p class="table-note">Original displayed values are retained in the master unless a correction is explicitly supported.</p></div>
+<h3>Same batch ID ≠ same row (§4.3)</h3>
+<p>Several rows may legitimately share a batch ID or voucher reference: multiple payment legs or journal lines, original and revised vouchers, separate currencies, distinct filenames tied to one reference, duplicate placeholders, or separate payees under a shared schedule. The rule is to treat rows that share an ID but differ in filename, amount, payee, currency, date, or identity as separate candidates, compare evidence and notes, and merge only when the data establishes they are the same record — otherwise retain both and record the relationship or ambiguity.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Duplicate classification (§4.4)" aria-label="Duplicate classification (§4.4)">
+<thead><tr><th scope="col">Class</th><th scope="col">Definition</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">A · Exact duplicate</th><td>Same identity and equivalent details in several files</td><td>Represent once in the active set</td></tr>
+<tr><th scope="row">B · Partial duplicate</th><td>Same row, different cells/notes per file</td><td>Reconcile all supported contributions into the owner</td></tr>
+<tr><th scope="row">C · Re-review version</th><td>Later review re-assessed earlier evidence</td><td>Update the owner row; no second active row</td></tr>
+<tr><th scope="row">D · Distinct transaction</th><td>Shared ID or description but separate payments</td><td>Keep separate; one owner each</td></tr>
+<tr><th scope="row">E · Unresolved identity</th><td>Insufficient evidence to decide</td><td>Preserve both; flag for human review</td></tr>
+</tbody></table></div></div>
+<p>The section closes with a prohibition on <em>destructive deduplication</em>: a row may not be deleted merely because its batch ID, amount, payee, description, or filename resembles another's, because a source calls it a duplicate, or because another file has a more populated version. Consolidation requires sufficiently established identity. The management lesson is that deduplication is a judgement about economic reality, not a string-matching convenience — and the cost of a wrong merge (silently deleting a real payment) is far higher than the cost of keeping a candidate for review.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Formalised later in §16.</strong> Section 4 gives the working rules; Section 16 supplies the authoritative identity hierarchy (four tiers), the deterministic stable-key construction, and the four mandatory match outcomes. Read together they form the document's identity standard.</p></div>
+</section>
+
+<!-- ============= 8. ownership ============= -->
+<section class="doc-section" id="ownership" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="08"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">8.</span> §5 · Exclusive row ownership</h2><button class="sec-anchor" type="button" data-anchor="ownership" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 5 turns the architecture into a hard invariant and the procedures that maintain it. The fundamental invariant: <strong>every distinct payment row has exactly one active canonical owner.</strong> At any moment one identity maps to one PARTITION_ID, the latest valid version of that partition holds the active row, no other active partition holds it, historical and archived appearances are not active copies, and the master holds one merged occurrence sourced from its owner. A duplicate inside an archived source is harmless; a duplicate across two <em>latest active</em> versions is a critical error that must be fixed before delivery.</p>
+<h3>Creation, updates, and active selection (§5.2–5.4)</h3>
+<p>First-time creation builds a row-identity register across sources, finds natural batch boundaries, creates mutually exclusive partitions, coalesces partial and re-review appearances, assigns each row once, and uses a dedicated reconciliation partition for unclear cases. Ongoing updates treat new material as a contribution, find each row's permanent owner, apply supported cell and note updates there, distribute multi-owner sources to their respective owners, assign genuinely new rows once, update the register, and archive the source as immutable evidence. Active selection per partition validates the role marker and ownership, then picks the latest valid version using embedded <code>PARTITION_UPDATED_AT</code> first, filename timestamp as tie-breaker, and Box modified time only as a further tie-breaker; older versions are never combined with the latest, and ambiguous ties must be resolved before building.</p>
+<h3>Non-overlap, master construction, preservation (§5.5–5.7)</h3>
+<p>After selecting active versions, every identity is compared across all active partitions. A row appearing once is valid; a row in two active partitions is reconciled into one owner, with the duplicate removed only from a <em>newly generated</em> version after all distinct values, notes, and history are merged safely, and old versions preserved. If duplicate identities may be different transactions, they are not merged — the conflict is escalated and full non-overlap is not claimed. The master is built only from latest active versions, includes every distinct row exactly once, preserves row order within partitions and a stable partition order, and carries the ownership register and manifest. Transaction fields are preserved; blanks never erase populated values; amounts and currencies are never recalculated during consolidation.</p>
+<h3>Worked example: migrating three partial sources into exclusive owners</h3>
+<p>The following illustrative example (all counts computed programmatically) shows three partial review files reconciled into three batch-based partitions. Checklist keys: <code>inv</code> invoice, <code>po</code> purchase order, <code>appr</code> approval, <code>tax</code> tax document, <code>bank</code> bank proof, <code>recv</code> receipt. A blank means unassessed. Source C is a later re-review with a documented cell-change log.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-900 sticky-col" data-caption="Worked matrix — source contributions (blank = unassessed)" aria-label="Worked matrix — source contributions (blank = unassessed)">
+<thead><tr><th scope="col">Row (voucher / rev)</th><th scope="col">Source</th><th scope="col">inv</th><th scope="col">po</th><th scope="col">appr</th><th scope="col">tax</th><th scope="col">bank</th><th scope="col">recv</th><th scope="col">Owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">P1 · JV-0101 R0</th><td>A (20 Jul)</td><td>Y</td><td>Y</td><td>Y</td><td></td><td>Y</td><td></td><td>PARTITION_001</td></tr>
+<tr><th scope="row">P1 · JV-0101 R0</th><td>C (25 Jul)</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>PARTITION_001</td></tr>
+<tr><th scope="row">P2 · JV-0102 R0</th><td>A (20 Jul)</td><td>Y</td><td>N</td><td>Y</td><td>lt5</td><td></td><td></td><td>PARTITION_001</td></tr>
+<tr><th scope="row">P2 · JV-0102 R0</th><td>C (25 Jul)</td><td>Y</td><td>Y*</td><td>Y</td><td>lt5</td><td>Y</td><td></td><td>PARTITION_001</td></tr>
+<tr><th scope="row">P3 · JV-0142 R1</th><td>B (22 Jul)</td><td>Y</td><td>Y</td><td></td><td>Y</td><td>Y</td><td>N</td><td>PARTITION_002</td></tr>
+<tr><th scope="row">P3 · JV-0142 R1</th><td>C (25 Jul)</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>PARTITION_002</td></tr>
+<tr><th scope="row">P4 · JV-0142 R2</th><td>B (22 Jul)</td><td>Y</td><td></td><td>Y</td><td></td><td></td><td></td><td>PARTITION_002</td></tr>
+<tr><th scope="row">P5 · JV-0150 R0</th><td>C (25 Jul)</td><td>Y</td><td></td><td>N</td><td></td><td>Y</td><td></td><td>PARTITION_003</td></tr>
+</tbody></table></div><p class="table-note">* P2.po: N in A, corrected to Y in C with a logged reason (PO supplied 24 Jul). P3 and P4 share voucher JV-0142 but differ by revision (R1 vs R2) → distinct transactions, both kept.</p></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Worked matrix — reconciled master and validation (computed)" aria-label="Worked matrix — reconciled master and validation (computed)">
+<thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Distinct payment rows</th><td class="num">5</td></tr>
+<tr><th scope="row">Active canonical partitions</th><td class="num">3 (PARTITION_001, 002, 003)</td></tr>
+<tr><th scope="row">Rows per partition</th><td class="num">2 / 2 / 1</td></tr>
+<tr><th scope="row">Checklist cells possible (5 rows × 6 keys)</th><td class="num">30</td></tr>
+<tr><th scope="row">Populated cells in master</th><td class="num">22</td></tr>
+<tr><th scope="row">Blank / unassessed cells</th><td class="num">8</td></tr>
+<tr><th scope="row">Y values</th><td class="num">19</td></tr>
+<tr><th scope="row">N values</th><td class="num">2</td></tr>
+<tr><th scope="row">Special lt5 values</th><td class="num">1</td></tr>
+<tr><th scope="row">Rows appearing in more than one source</th><td class="num">3 (P1, P2, P3)</td></tr>
+<tr><th scope="row">Single-source rows</th><td class="num">2 (P4, P5)</td></tr>
+<tr><th scope="row">Conflicts found / resolved / unresolved</th><td class="num">1 / 1 / 0</td></tr>
+<tr><th scope="row">Pairwise disjoint active partitions</th><td class="num">True</td></tr>
+<tr><th scope="row">Master equals union of active partitions</th><td class="num">True</td></tr>
+<tr><th scope="row">Every row has exactly one owner</th><td class="num">True</td></tr>
+</tbody></table></div><p class="table-note">Illustrative figures. Every count was recomputed in Python; the three ownership invariants of §21 all hold for this example.</p></div>
+<p>The example makes the invariant tangible: P3 and P4 look like duplicates by voucher ID but are kept apart because the revision discriminator differs; P1, P2, P3 each appear twice and are coalesced into one owner row; the single Y/N conflict is resolved only because C logged the correction; and the master is exactly the disjoint union. Had P2.po lacked a documented reason, it would have stayed at the baseline N and been flagged unresolved — never flipped by recency alone.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Coverage matrix (§5.8).</strong> The operator maintains a working matrix of identity, owner, active filename, all contributing sources, new/known/re-reviewed/unresolved status, and the cells each source contributed. This is the evidence behind the exclusivity claim; the durable register and manifest are embedded in the master per §2.10.</p></div>
+</section>
+
+<!-- ============= 9. cells ============= -->
+<section class="doc-section" id="cells" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="09"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">9.</span> §6 · Cell-level checklist reconciliation</h2><button class="sec-anchor" type="button" data-anchor="cells" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 6 is the document's most operationally detailed chapter. Its argument is that a checklist row is not an atomic value but a <em>mapping of individual assessments</em>, and replacing one file's whole <code>checks</code> mapping with another's destroys assessments that only one partial review recorded. Reconciliation must therefore proceed key by key, respecting the source's value conventions and the provenance of each assessment.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Value conventions (§6.2)" aria-label="Value conventions (§6.2)">
+<thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Y</th><td>Required item present and verified in available evidence</td></tr>
+<tr><th scope="row">N</th><td>Requirement applies but item absent after the relevant evidence was inspected</td></tr>
+<tr><th scope="row">Blank / null / omitted</th><td>Unassessed or genuinely not applicable, per the source's documented convention</td></tr>
+<tr><th scope="row">Special (e.g. lt5)</th><td>An established rule such as a below-threshold condition; exact meaning and spelling preserved</td></tr>
+</tbody></table></div><p class="table-note">Conventions are never converted into one another without an explicit, documented reason.</p></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The six merge-precedence cases (§6.3)" aria-label="The six merge-precedence cases (§6.3)">
+<thead><tr><th scope="col">Case</th><th scope="col">Situation</th><th scope="col">Resolution</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Same value in all sources</td><td>Retain it</td></tr>
+<tr><th scope="row">2</th><td>One populated, others blank</td><td>Use the populated value if source valid and provenance credible; blanks do not erase</td></tr>
+<tr><th scope="row">3</th><td>Populated vs explicit documented correction</td><td>Use the correction only when the later log/note establishes the reason and source is valid</td></tr>
+<tr><th scope="row">4</th><td>Conflict between Y and N</td><td>Compare provenance (timestamp, re-review status, cell-change log, evidence note, visual vs text-only, supersession, access limits); a better-supported later re-review may win; else keep baseline and flag unresolved</td></tr>
+<tr><th scope="row">5</th><td>Different special values</td><td>Compare documented meanings; never equate a special value to Y/N/blank unless the convention says so</td></tr>
+<tr><th scope="row">6</th><td>Key in one file but not another</td><td>Retain established keys; a missing key in a partial source is not grounds to delete it</td></tr>
+</tbody></table></div></div>
+<h3>Recency is not enough; no inferred re-review (§6.4–6.5)</h3>
+<p>The section explicitly forbids resolving conflicts by filename timestamp, Box modified date, upload date, OS timestamp, or lexicographical order. File timestamps help <em>locate</em> candidate versions but cannot establish that a cell was reassessed. Likewise a later note, new copy, or changed metadata is not proof that every cell was re-reviewed: only cells expressly assessed or demonstrably changed by the later review supersede earlier ones; unchanged cells keep their best-supported assessment. This is the document's defence against the commonest silent corruption — assuming a newer file re-checked everything.</p>
+<h3>Worked conflict: P2.po (N → Y)</h3>
+<p>In the §8 matrix, P2.po is N in source A (20 Jul) and Y in source C (25 Jul). Case 4 applies. The operator compares provenance: C is an explicit re-review, carries a cell-change log, and its evidence note states the purchase order was supplied on 24 Jul and verified on 25 Jul. Because the later assessment is clearly documented and better-supported, it supersedes the earlier N — the master records Y and the ledger records the reason. Had C merely been a newer copy with no log or note, the baseline N would have been retained and the conflict flagged. The decision turns on evidence, not on the clock.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Cell-change ledger fields (§6.6)" aria-label="Cell-change ledger fields (§6.6)">
+<thead><tr><th scope="col">Field</th><th scope="col">Recorded for every conflict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Payment row identity; checklist key</th><td>Which cell</td></tr>
+<tr><th scope="row">Value in each relevant source; source filename</th><td>The competing evidence</td></tr>
+<tr><th scope="row">Review timestamp (if available); blank/Y/N/special</th><td>Provenance and type</td></tr>
+<tr><th scope="row">Chosen master value (if resolved); reason</th><td>The decision and its basis</td></tr>
+<tr><th scope="row">Human follow-up required?</th><td>Escalation flag</td></tr>
+</tbody></table></div></div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>State versus history.</strong> The current checks mapping is the selected present state; the ledger and review logs are the sequence of events that produced it. Section 17.5 formalises this separation. Confusing the two — overwriting history with the latest state — is exactly what the ledger prevents.</p></div>
+</section>
+
+<!-- ============= 10. notes ============= -->
+<section class="doc-section" id="notes" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="10"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span class="h-num">10.</span> §7 · Notes, descriptions, and evidence history</h2><button class="sec-anchor" type="button" data-anchor="notes" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 7 protects the narrative evidence that accompanies each payment. Its argument is that the <code>note</code> field often holds detailed calculations, observations, exceptions, and prior results, and that casually overwriting it destroys the reasoning an auditor needs. The section therefore treats notes as additive history rather than replaceable text.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Note preservation rules (§7.1–7.2)" aria-label="Note preservation rules (§7.1–7.2)">
+<thead><tr><th scope="col">Do</th><th scope="col">Do not</th></tr></thead>
+<tbody>
+<tr><td>Preserve all materially distinct evidence notes</td><td>Truncate a long note to reduce file size</td></tr>
+<tr><td>Retain later observations and earlier unresolved findings</td><td>Replace a detailed note with a short generic one</td></tr>
+<tr><td>Combine distinct notes chronologically with source/date labels</td><td>Remove a note because another file has a newer one</td></tr>
+<tr><td>Remove only safely identified exact duplicate passages</td><td>Collapse separate review events into one</td></tr>
+<tr><td>Preserve the original type (string stays string; list/mapping stays structured)</td><td>Present contradictory notes as one confirmed fact</td></tr>
+</tbody></table></div></div>
+<h3>Descriptions and file values (§7.3)</h3>
+<p>Different descriptions are not concatenated. The operator compares factual content and provenance, keeps the designated baseline description unless a documented correction exists, uses a clearly supported later correction only when unambiguous, and retains the competing description in the conflict record when unresolved. The original <code>file</code> field is not changed merely to standardise a filename; filename variants are recorded in the input manifest while the established master identity is used.</p>
+<h3>Historical findings remain visible (§7.4)</h3>
+<p>A later review may resolve an earlier discrepancy, but the earlier finding stays in the audit history. The operator records the resolution without deleting the historical concern and clearly distinguishes four layers: the original observation, the later re-review result, the consolidation decision, and any outstanding human action. The management principle is that <em>resolution is not erasure</em> — an audit trail must show both the problem and its fix, because the pattern of problems is itself evidence about the control environment.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why additive notes matter.</strong> Additive, attributed notes are the human-readable counterpart of the machine review-event history in §17.5. Together they let a reviewer reconstruct not just what is true now, but how the organisation came to believe it — the essence of accountable record-keeping.</p></div>
+</section>
+
+<!-- ============= 11. logs ============= -->
+<section class="doc-section" id="logs" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="11"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">11.</span> §8 · Header comments, run logs, and provenance</h2><button class="sec-anchor" type="button" data-anchor="logs" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 8 elevates YAML header comments from ignored formatting to first-class audit evidence. Its argument is that many checklist files carry scan logs, re-review logs, filename ranges, counts of reviewed PDFs and changed cells, unmatched or unreadable files, discrepancy summaries, and cell-level corrections <em>above</em> the structured YAML — and that a parser which drops comments silently destroys the audit trail. The section requires preserving and consolidating these logs.</p>
+<h3>Preserve and consolidate (§8.1–8.2)</h3>
+<p>All header comments are preserved. Logs from every valid source are collected: every materially unique review or re-review log is retained; only demonstrably repeated exact copies are removed; original factual wording and source attribution are kept; logs are ordered chronologically when timestamps are explicit and comparable, and preserved as-is when absent or ambiguous. The operator must not invent dates, times, zones, batch numbers, filenames, or counts, must not rewrite a partial review as complete, and must not merge separate review events merely because they concern the same rows.</p>
+<h3>Cell correction logs and the consolidation log (§8.3–8.4)</h3>
+<p>A repeated cell correction is de-duplicated only when payment identity, checklist key, old and new values, and the evidence/review event all demonstrably match; two independent reviewers reaching the same result keep both events. A new consolidation log entry is appended to the header recording the run's full provenance and computed counts.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Consolidation log contents (§8.4)" aria-label="Consolidation log contents (§8.4)">
+<thead><tr><th scope="col">Category</th><th scope="col">Recorded items</th></tr></thead>
+<tbody>
+<tr><th scope="row">Run identity</th><td>Date/time with timezone; exact source filenames inspected; expected vs actual file count</td></tr>
+<tr><th scope="row">Parse outcomes</th><td>Valid files parsed; invalid/unreadable/missing/partially incorporated counts</td></tr>
+<tr><th scope="row">Row accounting</th><td>Rows per source; total distinct master rows; exact duplicates coalesced; partial/re-review rows reconciled; new unique rows</td></tr>
+<tr><th scope="row">Cell accounting</th><td>Checklist cells merged; conflicts resolved; conflicts unresolved</td></tr>
+<tr><th scope="row">Preservation</th><td>Notes and audit logs preserved or de-duplicated; schema/config differences; syntax repairs</td></tr>
+<tr><th scope="row">Validation</th><td>Validation performed and any limitations</td></tr>
+</tbody></table></div><p class="table-note">Counts are reported only if actually computed — never estimated.</p></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Provenance is the product.</strong> The document's deepest management claim is that the consolidated data is only half the deliverable; the other half is a trustworthy account of how it was produced. A master without its logs and lineage is, in audit terms, unsupported — regardless of how clean its rows look.</p></div>
+</section>
+
+<!-- ============= 12. config ============= -->
+<section class="doc-section" id="config" style="--sec-acc:var(--acc-red)"><header class="sec-head" data-ghost="12"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">12.</span> §9 · Metadata, configuration, aliases, and anchors</h2><button class="sec-anchor" type="button" data-anchor="config" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 9 guards the schema and configuration that give checklist values their meaning. Its argument is that merging data while silently altering the schema, categories, validation rules, or shared anchors changes what the data <em>means</em> — a subtler corruption than losing a row. The section therefore preserves the master schema and treats configuration conflicts as decisions to be documented, not defaults to be overwritten.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Schema sections to preserve (§9.1)" aria-label="Schema sections to preserve (§9.1)">
+<thead><tr><th scope="col">Section</th><th scope="col">Role</th></tr></thead>
+<tbody>
+<tr><th scope="row">meta</th><td>Title, creator, source workbook, conversion tool/version, dates, run ID</td></tr>
+<tr><th scope="row">options / categories / lists</th><td>Checklist behaviour, document requirements, allowed values</td></tr>
+<tr><th scope="row">aliases / anchors</th><td>Shared definitions reused across rows</td></tr>
+<tr><th scope="row">columns / styles / validation / workflow</th><td>Presentation and rule enforcement</td></tr>
+<tr><th scope="row">rows</th><td>The payment records themselves</td></tr>
+<tr><th scope="row">formulas / named templates / custom sections</th><td>Any other established configuration</td></tr>
+</tbody></table></div><p class="table-note">No new top-level sections are invented unless the source schema or user instruction requires them.</p></div>
+<h3>Metadata and configuration conflicts (§9.2–9.3)</h3>
+<p>Metadata uses the designated baseline unless a clearly documented reason updates it; unrelated values are never combined into malformed strings; material differences are logged. Configuration preserves the valid baseline, retains compatible additional keys found only in another source, never removes a key or category because a partial source lacks it, never silently replaces a stricter validation rule with a weaker one, and never selects a configuration version merely because its file is newer. Differences that could change the interpretation of checklist values are flagged for human review rather than silently standardised.</p>
+<h3>Anchors, aliases, and schema drift (§9.4–9.5)</h3>
+<p>YAML anchors and aliases are preserved. A shared anchor is never edited to fix one row; if a row needs a record-specific change, its alias is resolved into an explicit mapping while the shared anchor stays unchanged, and other rows using it are verified to retain their values. Every remaining alias must point to a valid anchor and the saved YAML must parse. The section lists forbidden drift: renaming keys, changing lists to strings or vice versa, numeric amounts to text, nulls to arbitrary text, removing custom fields, alternative key spellings, removing comments/anchors/aliases without technical reason, or flattening nested mappings without need.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The shared-anchor trap.</strong> Editing a shared anchor to correct one payment silently rewrites every other row that aliases it — a one-cell fix becoming a hundred-cell corruption. Resolving the single row's alias into an explicit mapping is the surgical alternative the document mandates.</p></div>
+</section>
+
+<!-- ============= 13. workflow ============= -->
+<section class="doc-section" id="workflow" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="13"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">13.</span> §10 · The twelve-step consolidation workflow</h2><button class="sec-anchor" type="button" data-anchor="workflow" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 10 assembles the preceding rules into an ordered procedure. Its argument is that order matters: ownership must be established before routing, routing before reconciliation, reconciliation before writing versions, versions before the master, and validation before reporting. Executing steps out of order — for example building a master before partitions are validated — is precisely how an incomplete or duplicate-bearing snapshot gets published.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="The twelve steps (§10)" aria-label="The twelve steps (§10)">
+<thead><tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Key guard</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Locate the permanent archive; list direct contents with IDs, names, sizes, versions, timestamps, hashes</td><td>No unrelated or recursive scanning</td></tr>
+<tr><th scope="row">2</th><td>Classify every YAML by role from headers/content/logs/schema</td><td>Never infer role from filename alone</td></tr>
+<tr><th scope="row">3</th><td>Select the active canonical version per PARTITION_ID</td><td>One latest valid version; older = history</td></tr>
+<tr><th scope="row">4</th><td>First-time migration if no canonical set exists</td><td>Non-overlapping partitions; sources unchanged</td></tr>
+<tr><th scope="row">5</th><td>Identify incoming review files not yet incorporated</td><td>Compare IDs/versions/hashes; no re-import of unchanged sources</td></tr>
+<tr><th scope="row">6</th><td>Route incoming rows to their owners</td><td>New rows assigned once; ambiguous rows flagged, not duplicated</td></tr>
+<tr><th scope="row">7</th><td>Reconcile row data and cells (§§4–9)</td><td>No whole-row/whole-mapping replacement; preserve findings</td></tr>
+<tr><th scope="row">8</th><td>Write new versions only for changed partitions</td><td>Read back and validate each; no overwrite</td></tr>
+<tr><th scope="row">9</th><td>Rebuild the ownership register</td><td>Each row in exactly one active partition</td></tr>
+<tr><th scope="row">10</th><td>Build the master from latest active versions</td><td>Prior master never a row source</td></tr>
+<tr><th scope="row">11</th><td>Validate (§12), reopen every generated file and the master</td><td>Pairwise non-overlap; one row per identity</td></tr>
+<tr><th scope="row">12</th><td>Report master link, updated partitions, counts, conflicts, validation</td><td>State migration vs incremental update</td></tr>
+</tbody></table></div></div>
+<p>The workflow is deliberately cyclic-safe: step 5's content comparison prevents re-importing an already-incorporated source, and step 8's changed-only versioning prevents noise. The reporting step requires stating clearly whether the run was an initial migration or an ongoing incremental update — a distinction that changes how the counts should be read. Managerially, the twelve steps are a standard operating procedure with built-in checkpoints, the kind of control activity COSO frames as segregation of duties and independent verification (§28).</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Two paths through the same steps.</strong> A first run takes step 4 (migration); subsequent runs skip it and take steps 5–6 (incoming routing). Both converge on steps 8–12. Recognising which path applies is the first judgement the operator makes after classification.</p></div>
+</section>
+
+<!-- ============= 14. exceptions ============= -->
+<section class="doc-section" id="exceptions" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="14"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">14.</span> §11 · Reconciliation rules and exceptions</h2><button class="sec-anchor" type="button" data-anchor="exceptions" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 11 is a catalogue of the edge cases that break naive merges, each with a prescribed response. Its argument is that exceptions are not rare curiosities but the normal texture of partial, multi-reviewer data, and that the safe default in every ambiguous case is <em>preserve and flag</em> rather than guess or delete.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Ten exception rules (§11)" aria-label="Ten exception rules (§11)">
+<thead><tr><th scope="col">Case</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">11.1 Missing row in one source</th><td>Absence does not mean deleted/cancelled/unreviewed; never delete a master row for it</td></tr>
+<tr><th scope="row">11.2 Blank cell in one source</th><td>Blank does not invalidate a populated assessment; blank is not N nor proof of non-applicability</td></tr>
+<tr><th scope="row">11.3 Conflicting Y and N</th><td>Use best documented provenance; if neither superior, keep baseline and report unresolved</td></tr>
+<tr><th scope="row">11.4 Same voucher ID, different amounts</th><td>Do not auto-merge; check filename, payee, currency, purpose, date, context, revisions; preserve both if separate; never recalculate amounts</td></tr>
+<tr><th scope="row">11.5 Same row, different descriptions</th><td>Prefer a documented correction only with clear provenance; else keep baseline and record the conflict</td></tr>
+<tr><th scope="row">11.6 Different review notes</th><td>Combine distinct notes with source/date attribution; never collapse separate events</td></tr>
+<tr><th scope="row">11.7 Conflicting schemas</th><td>Use baseline where possible; retain compatible fields; preserve unmappable content in a conflict note and disclose</td></tr>
+<tr><th scope="row">11.8 Cumulative snapshot</th><td>Do not count a copied review as new; compare content and log history to avoid duplicate events</td></tr>
+<tr><th scope="row">11.9 Partial batch</th><td>Add all unique rows even if no other file contains them</td></tr>
+<tr><th scope="row">11.10 Unresolved records</th><td>Retain rather than delete; never merge two uncertain identities; list them with the blocking fields</td></tr>
+</tbody></table></div></div>
+<p>Read together, the ten rules express a consistent decision theory: the asymmetry of error costs. Deleting a real payment or merging two distinct ones is irreversible and hides loss; keeping a candidate for review is reversible and visible. The document therefore biases every ambiguous case toward preservation and explicit escalation. This is loss aversion encoded as policy — and it is also sound internal control, because an unresolved item that is documented can be audited and closed, while one that is silently resolved cannot.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The two never-merge cases.</strong> 11.4 (same voucher, different amounts) and 11.10 (unresolved identities) are the sharpest traps: they look like duplicates but may be separate economic events. Both forbid merging without established identity and forbid recalculating financial amounts during consolidation.</p></div>
+</section>
+
+<!-- ============= 15. validation ============= -->
+<section class="doc-section" id="validation" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="15"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">15.</span> §12 · Validation before delivery</h2><button class="sec-anchor" type="button" data-anchor="validation" title="Copy section link" aria-label="Copy link to section 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 12 is the quality gate. Its argument is that a consolidation is not complete when the file is written but when the written file has been reopened, parsed, and checked against every source and every invariant. The section organises checks into groups — file/syntax, row completeness, checklist, notes/logs, configuration, exclusive ownership, and before/after comparison — and requires that any failure be corrected and re-tested, or honestly disclosed as a limitation.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Validation groups (§12)" aria-label="Validation groups (§12)">
+<thead><tr><th scope="col">Group</th><th scope="col">Representative checks</th></tr></thead>
+<tbody>
+<tr><th scope="row">12.1 File &amp; syntax</th><td>Exists in archive; non-empty .yaml; timestamp later than sources; FILE_ROLE and CONSOLIDATION_TIMESTAMP/PRIOR_MASTER present; cumulative SOURCE_MANIFEST complete; reopened from Box; readback equals validated output; parses; aliases resolve</td></tr>
+<tr><th scope="row">12.2 Row completeness</th><td>Count source rows and distinct master identities; every source row represented; no undocumented omission; duplicates coalesced only on established identity; distinct transactions/revisions not merged; new partial rows added; order preserved</td></tr>
+<tr><th scope="row">12.3 Checklist</th><td>Keys follow schema; special values preserved; populated values not lost to blanks; every conflict resolved with support or listed unresolved; no Y/N resolved by order/time; no invented evidence; no amount/currency changed</td></tr>
+<tr><th scope="row">12.4 Notes &amp; logs</th><td>Distinct notes preserved; no unique event silently removed; exact duplicate logs removed only when proven copies; logs coherent; consolidation counts accurate; unresolved conflicts documented</td></tr>
+<tr><th scope="row">12.5 Configuration</th><td>Metadata/config present and valid; categories/aliases/lists/options/custom keys intact; schema differences disclosed; no shared-anchor side effects; types and nesting retained</td></tr>
+<tr><th scope="row">12.6 Ownership &amp; active version</th><td>One PARTITION_ID per file; one active version each; history excluded; each identity one owner; no cross-partition duplicate; each master row once and traceable; row counts match; incorporated sources in provenance; manifest lists exact versions; master is derived, not an owner</td></tr>
+<tr><th scope="row">12.7 Before/after</th><td>Compare with baseline and every source; every new row and merged cell traceable; no source modified; conflicts reflected; delivered file is the validated master</td></tr>
+</tbody></table></div></div>
+<div class="callout note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>A numbering quirk in the source (generator observation).</strong> The source's numbered checks run 1–14 (§12.1), 15–23 (§12.2), 24–30 (§12.3), 31–36 (§12.4), 37–41 (§12.5), then §12.6 is an unnumbered bullet list, and §12.7 restarts at 36–42. The numbers 36–41 therefore appear twice with different content. This guide reproduces the checks by group rather than by their colliding numbers; the duplication is a drafting artefact in the source, not a logical contradiction, and does not affect the checks themselves.</p></div>
+<p>The ownership group (§12.6) is the document's signature contribution to validation: it is not enough that the master parses and looks complete; the operator must prove that active partitions are pairwise disjoint by confirmed identity, that every row traces to exactly one active partition, and that the master is a derived snapshot rather than a competing owner. If any check fails and cannot be safely resolved, the operator must not claim full validation. The managerial reading is that validation is an independent verification step — the second pair of eyes that turns a produced artifact into a trusted one.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Readback is mandatory.</strong> When Box is the destination, every generated file must be read back from Box and compared with the validated local output, then parsed again. A file that exists locally but was never confirmed in storage is not delivered — the same honesty rule the guide applies to its own output.</p></div>
+</section>
+
+<!-- ============= 16. outputs ============= -->
+<section class="doc-section" id="outputs" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="16"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg></span><span class="h-num">16.</span> §13 · Output files and Box verification</h2><button class="sec-anchor" type="button" data-anchor="outputs" title="Copy section link" aria-label="Copy link to section 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 13 specifies exactly what a run produces and how each output is verified. Its argument is that the output set must be minimal, immutable, and confirmed in storage: a new timestamped version for each <em>changed</em> partition, one new timestamped master, no copy of an unchanged partition, and no overwritten or deleted history. Links are not provided until the exact files exist and have been validated.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The output set (§13)" aria-label="The output set (§13)">
+<thead><tr><th scope="col">Output</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">Changed canonical partitions</th><td>One new timestamped version each: Journal_Batch_Checklist_202607_PARTITION_001_YYYYMMDD_HHMMSS.yaml; actual period and stable ID; Asia/Jakarta; no overwrite; no competing same-timestamp versions</td></tr>
+<tr><th scope="row">Unchanged partitions</th><td>No new version created</td></tr>
+<tr><th scope="row">Consolidated master</th><td>Journal_Batch_Checklist_202607_MASTER_YYYYMMDD_HHMMSS.yaml in the same archive; timestamp later than every partition used; FILE_ROLE: CONSOLIDATED_MASTER; derived, never a row source next run</td></tr>
+<tr><th scope="row">Historical files</th><td>All prior versions, archived inputs, and prior masters preserved unchanged</td></tr>
+</tbody></table></div></div>
+<h3>Master content (§13.3)</h3>
+<p>Every master contains the full union of distinct rows from the latest active partitions (each once), the complete preserved logs and notes, a manifest of every active PARTITION_ID and the exact canonical file used, a row ownership register, source lineage of incorporated incoming reviews, computed PARTITION_COUNT and MASTER_ROW_COUNT, a consolidation timestamp and run log, and PRIOR_MASTER identifying the previous snapshot. Historical snapshots are never listed as active sources, and the prior master is never a second copy of the rows.</p>
+<h3>Box output and verification (§13.4–13.5)</h3>
+<p>Using the connected Box tools, the operator creates the new versions and master in the archive, never uploading to the wrong folder, overwriting, renaming, deleting, or moving existing files, and never claiming success without a confirmed file ID and readback. After each file: list the folder and verify exact name, Box file ID, size, timestamp, and parent; read the file back; compare with the validated local output; parse again; confirm role marker, partition identity or manifest, row count, and timestamp. If Box upload is unavailable or denied, the actual blocker is reported and only a verified local output is provided — never claimed to be in Box.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Existence plus readback equals delivery.</strong> The document's delivery standard is two-step: the file must exist with a confirmed provider ID, and its readback must equal the validated bytes. Either alone is insufficient. This is the storage analogue of the guide's own delivered-bytes gate.</p></div>
+</section>
+
+<!-- ============= 17. summary ============= -->
+<section class="doc-section" id="summary" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="17"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span class="h-num">17.</span> §14 · The delivery summary</h2><button class="sec-anchor" type="button" data-anchor="summary" title="Copy section link" aria-label="Copy link to section 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 14 defines the report that accompanies the files. Its argument is that a consolidation is accountable only if its results are stated precisely and honestly — with actual computed counts, explicit unresolved items, and clear confirmation of the ownership invariants. The section lists twenty-one required elements; they fall into five groups.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Delivery summary elements (§14), grouped" aria-label="Delivery summary elements (§14), grouped">
+<thead><tr><th scope="col">Group</th><th scope="col">Required elements</th></tr></thead>
+<tbody>
+<tr><th scope="row">Deliverables &amp; context</th><td>Master filename and verified Box link; archive path; migration vs ongoing update</td></tr>
+<tr><th scope="row">Source accounting</th><td>Incoming files inspected/parsed/incorporated/excluded-as-duplicate/unresolved; number of canonical PARTITION_IDs; exact filenames and links of new partition versions; active versions used</td></tr>
+<tr><th scope="row">Row &amp; cell accounting</th><td>Total distinct master rows; rows reconciled from multiple sources; genuinely new rows; cells merged/populated/corrected; conflicts resolved and unresolved</td></tr>
+<tr><th scope="row">Exceptions</th><td>Duplicate identities or revisions deliberately retained; unresolved owner assignments or possible cross-partition duplicates</td></tr>
+<tr><th scope="row">Invariant confirmations</th><td>Every row mapped to one PARTITION_ID; active partitions pairwise disjoint; only latest valid versions included; history and old masters preserved and not re-imported; sources unmodified; master read back from Box, compared, and parsed; validation limitations and pending human decisions</td></tr>
+</tbody></table></div></div>
+<p>The section's closing instructions are the honesty backbone: use actual computed counts, never estimate or invent; do not describe an incomplete migration as complete; and if no safe ownership assignment exists for some rows, say so explicitly and do not claim the exclusivity invariant passed. The delivery summary is therefore not a victory lap but a disclosure document — its value lies as much in what it admits as in what it confirms.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Counts as controls.</strong> Requiring computed counts turns the summary into a reconcilable control: a reader can re-derive row totals from the manifest and register. But §26 notes the risk — when counts become targets, they can be gamed; the document mitigates this by tying every count to traceable evidence rather than to a performance goal.</p></div>
+</section>
+
+<!-- ============= 18. operating ============= -->
+<section class="doc-section" id="operating" style="--sec-acc:var(--acc-red)"><header class="sec-head" data-ghost="18"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">18.</span> §15 · Final operating instruction</h2><button class="sec-anchor" type="button" data-anchor="operating" title="Copy section link" aria-label="Copy link to section 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 15 restates the whole document as sixteen imperative operating instructions — a compact charter the agent can hold in mind while executing. Its argument is redundancy by design: the critical invariants are repeated here, in §5, in §21, and in §22, because a single statement buried in a long specification is easy to violate under time pressure. The repetition is a control against forgetting.</p>
+<ol>
+<li>Follow this prompt as the controlling instruction for the current run.</li>
+<li>Use /ChatGPT Library/Journal_Batch_Checklist/ as the permanent archive.</li>
+<li>Enforce exclusive row ownership: one active canonical partition per distinct row.</li>
+<li>For initial migration, reconcile overlapping inputs into non-overlapping partitions; preserve inputs unchanged.</li>
+<li>For subsequent runs, use only the latest valid canonical version per PARTITION_ID as the active source.</li>
+<li>Treat new/re-review YAMLs as incoming contributions; route updates to existing owners; never create a second active copy.</li>
+<li>Create a new timestamped version only for each partition that actually changes.</li>
+<li>Preserve historical versions, archived inputs, prior masters, logs, notes, and provenance.</li>
+<li>Reconcile records and cells individually using documented evidence and history, not file order or last-writer-wins.</li>
+<li>Assign genuinely new rows to one appropriate partition only.</li>
+<li>Build the master from the latest valid version of every active partition, each distinct row once.</li>
+<li>Include the active partition manifest and row ownership register in the master.</li>
+<li>Save new versions and master directly into the archive with timestamped filenames.</li>
+<li>Never overwrite, delete, move, or rename source files or historical snapshots.</li>
+<li>Reopen and validate all generated files; read the master back from Box and confirm content, counts, role markers, and ownership invariants.</li>
+<li>Deliver the verified master link, updated partition links, and the required summary.</li>
+</ol>
+<p>The required outcome is stated in one sentence: a controlled payment-checklist system in which every payment row has one permanent active YAML owner, historical versions remain traceable, and the consolidated master is a duplicate-free snapshot of the latest canonical partitions. Managerially, this charter is the 'tone at the top' of the operation — the small set of non-negotiables that every detailed rule serves.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Read §15 with §22.</strong> Section 15 says what to do; Section 22 says what wins when rules appear to conflict. Together they give the operator both a procedure and a decision hierarchy, which is what makes the specification executable under ambiguity.</p></div>
+</section>
+
+<!-- ============= 19. formalidentity ============= -->
+<section class="doc-section" id="formalidentity" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="19"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg></span><span class="h-num">19.</span> §16 · Formal payment identity and matching standard</h2><button class="sec-anchor" type="button" data-anchor="formalidentity" title="Copy section link" aria-label="Copy link to section 19"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 16 is the revision addendum that makes identity rigorous. It is authoritative wherever earlier sections refer generally to an identity hierarchy, and it supplements — never weakens — the preservation and no-destructive-merge rules. Its argument is that a payment identity is a real-world economic record, not a row position, filename, batch label, or partition, and that matching must follow a deterministic hierarchy with explicit outcomes.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Five distinct identity concepts (§16.1)" aria-label="Five distinct identity concepts (§16.1)">
+<thead><tr><th scope="col">Concept</th><th scope="col">Meaning</th><th scope="col">Must not be confused with</th></tr></thead>
+<tbody>
+<tr><th scope="row">Business identity</th><td>The real payment or payment-leg identity from fields and evidence</td><td>Row position or filename</td></tr>
+<tr><th scope="row">STABLE_ROW_KEY</th><td>Deterministic technical key assigned to a confirmed business identity</td><td>The business identity itself</td></tr>
+<tr><th scope="row">PARTITION_ID</th><td>The permanent canonical owner of the row</td><td>An input to payment identity</td></tr>
+<tr><th scope="row">REVIEW_EVENT_ID</th><td>Identity of a particular review/re-review event</td><td>The row or its current state</td></tr>
+<tr><th scope="row">SOURCE_FILE_IDENTITY</th><td>Immutable identity of a source file or version</td><td>The review it reports</td></tr>
+</tbody></table></div></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="The four-tier identity hierarchy (§16.2)" aria-label="The four-tier identity hierarchy (§16.2)">
+<thead><tr><th scope="col">Tier</th><th scope="col">Basis</th><th scope="col">Authority</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Explicit stable transaction ID</th><td>A verified unique transaction/payment identifier, cross-checked against amount, currency, payee, context</td><td>Strongest when the schema provides it</td></tr>
+<tr><th scope="row">2 · Voucher/document + discriminators</th><td>Voucher reference plus file, revision, payee, date, amount/currency, purpose, batch/journal, payment leg</td><td>Voucher alone is insufficient for multi-leg/multi-revision vouchers</td></tr>
+<tr><th scope="row">3 · Composite source identity</th><td>Strongest available combination of transaction-specific fields; record exact basis and normalized components</td><td>A candidate key, not proof; confirm against notes/provenance</td></tr>
+<tr><th scope="row">4 · Candidate-only similarity</th><td>Filename/description similarity, matching amounts, shared payees/batches, near dates</td><td>Identifies candidates only; never authorises a merge alone</td></tr>
+</tbody></table></div></div>
+<p>If the available fields cannot establish sameness, the relationship is classified IDENTITY_UNRESOLVED or POSSIBLE_MATCH_REQUIRES_REVIEW, both candidates are preserved, and no shared stable key is silently assigned. The hierarchy is a disciplined escalation from strongest to weakest evidence, with a hard stop before similarity alone can merge financial records.</p>
+<h3>Stable-key construction (§16.3) — worked example</h3>
+<p>For a confirmed identity, a deterministic STABLE_ROW_KEY is built from a canonical identity tuple: normalize only harmless formatting, preserve meaningful discriminators, serialize with explicit field names, explicit null/absent markers, stable encoding, and a documented identity-basis version, then compute SHA-256. Mutable values (checklist values, notes, review/file timestamps, partition assignment) are excluded. Below is an actual computation for payment P3 of the §8 matrix.</p>
+<pre><code>{"amount":"12500000","currency":"IDR","date":"2026-07-18","file":"Juli_2026_Batch_03.pdf","identity_basis_version":"1","payee":"CV Mitra Sejahtera","payment_leg":"1","voucher_ref":"JV-2026-07-0142","voucher_revision":"R1"}</code></pre>
+<p>SHA-256 of the UTF-8 bytes of that exact serialization (computed, not hand-typed):</p>
+<pre><code>d15bec4074cfdb996af799fd2fda7a50fe7822d276900d43e6331268b69a4f9b</code></pre>
+<p>The digest is an index key, not a substitute for business validation; the readable discriminators and identity basis are stored alongside it. The key must not be regenerated differently each run; if the basis changes, the previous key is retained as an alias and the migration documented. Note that P4 (revision R2) would serialize with <code>voucher_revision: R2</code> and therefore produce a <em>different</em> digest — which is precisely why the two voucher revisions are distinct rows rather than duplicates.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Four mandatory match outcomes (§16.4)" aria-label="Four mandatory match outcomes (§16.4)">
+<thead><tr><th scope="col">Outcome</th><th scope="col">Meaning</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">MATCH_CONFIRMED</th><td>Evidence supports one identity</td><td>Consolidate appearances into one owner row</td></tr>
+<tr><th scope="row">DISTINCT_TRANSACTION</th><td>Evidence supports separate payments</td><td>Keep separate rows; one owner each</td></tr>
+<tr><th scope="row">IDENTITY_UNRESOLVED</th><td>Insufficient evidence</td><td>Preserve both; flag for human resolution</td></tr>
+<tr><th scope="row">POSSIBLE_MATCH_REQUIRES_REVIEW</th><td>Indicators exist but a discriminator conflicts/is missing</td><td>Do not merge pending review</td></tr>
+</tbody></table></div><p class="table-note">A confidence score may prioritise manual review, but no numeric score alone authorises a financial-record merge.</p></div>
+<h3>Ownership resolution (§16.5)</h3>
+<p>For MATCH_CONFIRMED records the registered owner is retained unless a documented ownership correction is required; a correction records old and new PARTITION_ID, the affected key and readable identifiers, the reason, evidence, approving decision, and timestamp, generates new versions of both affected partitions, validates the row exists in exactly one active partition afterwards, and preserves all previous versions. A master may not claim full ownership validation while an unresolved identity could create a duplicate or omission; it may be published only as explicitly PARTIAL / OWNERSHIP_VALIDATION_INCOMPLETE with the exception disclosed.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why hashing is not identity.</strong> SHA-256 guarantees that the same canonical tuple always yields the same key and that any change is detectable (NIST FIPS 180-4, §28). It cannot decide whether two tuples describe the same payment — that remains a business judgement. The document keeps the cryptographic key and the human identity validation strictly separate.</p></div>
+</section>
+
+<!-- ============= 20. controls ============= -->
+<section class="doc-section" id="controls" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="20"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span><span class="h-num">20.</span> §17 · Machine-readable control records</h2><button class="sec-anchor" type="button" data-anchor="controls" title="Copy section link" aria-label="Copy link to section 20"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 17 solves a practical tension: the system needs rich control metadata (ownership, manifests, lineage, review history), but the payment checklist's schema must remain compatible with the source application. Its argument is that control data must never alter the meaning of existing checklist fields; it belongs in header comments carrying compact valid JSON, or in a linked sidecar manifest when the schema has no safe place — never as new keys inside the payment rows.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="The four control records (§17)" aria-label="The four control records (§17)">
+<thead><tr><th scope="col">Record</th><th scope="col">Key contents</th></tr></thead>
+<tbody>
+<tr><th scope="row">17.2 Ownership register (per row)</th><td>STABLE_ROW_KEY; identity_basis_version; identity_status; PARTITION_ID; readable discriminators (voucher, file, batch, payee, date, amount, currency, leg); first-seen and all contributing source identities; active partition filename/version; prior owner and correction reference</td></tr>
+<tr><th scope="row">17.3 Partition manifest (per active partition)</th><td>PARTITION_ID; exact filename; FILE_ROLE/PARTITION_STATUS; created/updated timestamps; row count; SHA-256 of exact bytes; Box file/version ID; local path; validation status/timestamp; lineage. Exactly one active version per ID; history listed as HISTORICAL, never active</td></tr>
+<tr><th scope="row">17.4 Source manifest (per source)</th><td>SOURCE_FILE_IDENTITY (provider ID+version, else location+name+size+SHA-256); role; size and hash of original bytes; provider IDs; review timestamp only if supported; import state and run ID; rows examined/matched/added/unresolved/excluded; affected PARTITION_IDs</td></tr>
+<tr><th scope="row">17.5 Review-event history (per event)</th><td>REVIEW_EVENT_ID; STABLE_ROW_KEY; key/field assessed; observed and prior value; reviewer/source; actual timestamp/zone; evidence note; outcome (retained/superseded/unresolved/informational); source identity</td></tr>
+</tbody></table></div></div>
+<h3>State versus history, and role precedence (§17.5–17.6)</h3>
+<p>The current <code>checks</code> mapping is the selected present state; review history is the sequence of assessments that produced it, and the two must not be conflated. Existing comment/note history structures are preserved; a new nested schema is not forced into application data; a sidecar ledger is used only when necessary and linked from the master. An explicit valid FILE_ROLE marker takes precedence over filename patterns, timestamps, folder, and modification time; a marker that conflicts with content is classified ROLE_CONFLICT and blocked from the active set until resolved. Legacy files without markers are classified from content, headers, provenance, and user designation, with the inference recorded — and a prior master is never inferred to be an incoming review merely because it is newer.</p>
+<pre><code>OWNERSHIP_RECORD = {
+  "stable_row_key": "sha256:&lt;digest&gt;",
+  "identity_basis_version": "1",
+  "identity_status": "MATCH_CONFIRMED",
+  "partition_id": "PARTITION_001",
+  "transaction": { "voucher_ref": "...", "file": "...", "batch": "...",
+                    "payee": "...", "date": "...", "amount": "...", "currency": "..." },
+  "source_ids": ["&lt;source identity&gt;"],
+  "active_partition_file": "&lt;exact filename&gt;"
+}</code></pre>
+<p class="table-note">Illustrative logical schema from §17.2 — field names are examples; unavailable values are omitted, never fabricated, and original source value types are preserved (amounts are not stringified in the payment YAML to fit the example).</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Metadata about the data, not in the data.</strong> Keeping control records in comments or sidecars is the document's way of adding governance without schema drift. It is the same discipline as separating an audit log from the transaction table it describes.</p></div>
+</section>
+
+<!-- ============= 21. statemachine ============= -->
+<section class="doc-section" id="statemachine" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="21"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="h-num">21.</span> §18 · Ingestion state machine and run transaction</h2><button class="sec-anchor" type="button" data-anchor="statemachine" title="Copy section link" aria-label="Copy link to section 21"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 18 gives the operation formal lifecycle semantics. Its argument is that 'incorporated' and 'committed' must mean something precise and verifiable, because the most dangerous failure mode is reporting success for work that was only staged. The section defines seven source states, thirteen run states, a two-phase publication protocol, failure recovery, and concurrency/idempotency rules.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Seven source ingestion states (§18.1)" aria-label="Seven source ingestion states (§18.1)">
+<thead><tr><th scope="col">State</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">DISCOVERED</th><td>In the explicitly designated input scope</td></tr>
+<tr><th scope="row">SNAPSHOTTED</th><td>Immutable original bytes/provider version identified and hashed</td></tr>
+<tr><th scope="row">VALIDATED</th><td>Opened, parsed, structurally inspected, classified</td></tr>
+<tr><th scope="row">RECONCILED</th><td>Resolvable rows/cells routed to owners; unresolved recorded</td></tr>
+<tr><th scope="row">INCORPORATED</th><td>Affected canonical versions created and validated; lineage records incorporation</td></tr>
+<tr><th scope="row">ARCHIVED</th><td>Preserved immutably with final import status</td></tr>
+<tr><th scope="row">QUARANTINED</th><td>Invalid, role-conflicted, unsafe, or unresolved; unchanged, not discarded</td></tr>
+</tbody></table></div><p class="table-note">A source is not INCORPORATED merely because it was read or included in a working merge; the affected canonical versions must be written and validated first.</p></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Thirteen run states (§18.2)" aria-label="Thirteen run states (§18.2)">
+<thead><tr><th scope="col">Phase</th><th scope="col">States</th></tr></thead>
+<tbody>
+<tr><th scope="row">Setup</th><td>RUN_CREATED → INPUTS_INVENTORIED → INPUTS_SNAPSHOTTED → INPUTS_VALIDATED</td></tr>
+<tr><th scope="row">Reconcile</th><td>RECONCILIATION_PREPARED</td></tr>
+<tr><th scope="row">Stage &amp; validate partitions</th><td>PARTITION_OUTPUTS_STAGED → PARTITION_OUTPUTS_VALIDATED → OWNERSHIP_VALIDATED</td></tr>
+<tr><th scope="row">Stage &amp; validate master</th><td>MASTER_STAGED → MASTER_VALIDATED</td></tr>
+<tr><th scope="row">Publish &amp; commit</th><td>OUTPUTS_PUBLISHED → READBACK_VERIFIED → RUN_COMMITTED</td></tr>
+</tbody></table></div><p class="table-note">A run that fails before RUN_COMMITTED is reported FAILED or PARTIAL; staged or unverified files are never represented as committed outputs.</p></div>
+<figure class="diagram" role="group" aria-label="Two-phase publication: prepare and validate everything, then publish partitions before the master, then commit"><svg viewBox="0 0 720 250" role="img" aria-label="Two-phase publication"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs><rect class="dg-node" x="20" y="40" width="150" height="46" rx="10"/><text class="dg-text" x="95" y="68" text-anchor="middle">A · Prepare</text><rect class="dg-node" x="200" y="40" width="170" height="46" rx="10"/><text class="dg-text" x="285" y="68" text-anchor="middle">Stage + validate</text><rect class="dg-node" x="400" y="40" width="150" height="46" rx="10"/><text class="dg-text" x="475" y="68" text-anchor="middle">B · Publish parts</text><rect class="dg-node" x="580" y="40" width="120" height="46" rx="10"/><text class="dg-text" x="640" y="68" text-anchor="middle">Publish master</text><rect class="dg-node" x="400" y="150" width="150" height="46" rx="10"/><text class="dg-text" x="475" y="178" text-anchor="middle">Readback verify</text><rect class="dg-node" x="580" y="150" width="120" height="46" rx="10"/><text class="dg-text" x="640" y="178" text-anchor="middle">RUN_COMMITTED</text><path class="dg-edge" d="M170,63 L198,63" marker-end="url(#ar2)"/><path class="dg-edge" d="M370,63 L398,63" marker-end="url(#ar2)"/><path class="dg-edge" d="M550,63 L578,63" marker-end="url(#ar2)"/><path class="dg-edge" d="M640,86 C640,120 560,150 552,165" marker-end="url(#ar2)"/><path class="dg-edge" d="M550,173 L578,173" marker-end="url(#ar2)"/><text class="dg-small" x="360" y="225" text-anchor="middle">The master is published only after every partition it references is verified; commit is the final boundary.</text></svg></figure><p class="diagram-note">Figure 2. Two-phase publication (§18.3). Phase A prepares and validates in staging; Phase B publishes immutable partitions, then the master, then readback and commit.</p>
+<h3>Two-phase publication, recovery, concurrency (§18.3–18.5)</h3>
+<p>Phase A inventories and snapshots inputs, acquires a run lock, confirms the active manifest is unchanged, reconciles in a working area, stages candidate partition versions, validates them and the ownership register, and builds and validates a staged master. Phase B publishes immutable partitions under unique final names, reads each back, publishes the master only after all referenced partitions are verified, reads the master back, confirms the manifest points to one validated version per ID, marks sources INCORPORATED, records RUN_COMMITTED, and releases the lock. If the provider cannot publish atomically, immutable versioned files plus a final commit manifest serve as the commit boundary. On failure, all originals and prior committed versions are preserved, staged outputs are marked uncommitted (only temporary staging artifacts removed after confirming they are unreferenced), the failed step and recovery are recorded, the manifest is re-read before retry, and a source is never marked incorporated if any required partition update did not commit. Concurrency is guarded by a lock or compare-and-swap manifest version; absent a guard, changes are detected immediately before publication and the run aborts and re-reconciles. Re-running identical inputs must be idempotent — no duplicate rows, events, provenance, or needless versions.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>This is two-phase commit, applied to files.</strong> The prepare/validate/publish/readback/commit protocol is the file-system analogue of database two-phase commit (PostgreSQL PREPARE TRANSACTION, §28): nothing is durable until every participant is ready, and a failure leaves the last committed state intact. Idempotency mirrors the HTTP notion that repeating an operation has the same effect as doing it once (MDN, §28).</p></div>
+</section>
+
+<!-- ============= 22. roundtrip ============= -->
+<section class="doc-section" id="roundtrip" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="22"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">22.</span> §19 · YAML round-trip and data integrity</h2><button class="sec-anchor" type="button" data-anchor="roundtrip" title="Copy section link" aria-label="Copy link to section 22"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 19 addresses the physical fidelity of the YAML itself. Its argument is that a load/save cycle can silently destroy meaning even when the data looks unchanged — dropping comments, reordering keys, converting types, or normalising strings — so the parser/serializer choice and value preservation are correctness requirements, not cosmetic ones.</p>
+<h3>Parser, types, unknown fields (§19.1–19.3)</h3>
+<p>A round-trip implementation preserving comments, ordering, quoting, scalar styles, anchors, aliases, and custom tags is required (ruamel.yaml in round-trip mode is the named example); a basic safe_load/safe_dump cycle is insufficient where it discards required structure. YAML tags or constructors that can execute code are never run; unsupported custom tags lead to preservation unchanged, quarantine, or a non-executing strategy, with the limitation disclosed. The section insists on preserving distinctions that naive parsers collapse:</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Type distinctions that must survive (§19.2)" aria-label="Type distinctions that must survive (§19.2)">
+<thead><tr><th scope="col">Distinct values</th><th scope="col">Must not be conflated</th></tr></thead>
+<tbody>
+<tr><th scope="row">Missing key</th><td>Explicit null</td></tr>
+<tr><th scope="row">Explicit null</th><td>Empty string</td></tr>
+<tr><th scope="row">Empty string</th><td>Empty list / empty mapping</td></tr>
+<tr><th scope="row">Boolean false</th><td>Numeric zero</td></tr>
+<tr><th scope="row">String 'false' / '2026-07-18' / '123'</th><td>Boolean / date / number</td></tr>
+<tr><th scope="row">Original displayed string</th><td>A whitespace-normalised copy</td></tr>
+</tbody></table></div><p class="table-note">Normalisation applies only to identity-comparison copies, never to the original displayed value; lists stay lists, amounts stay numeric, mappings stay mappings.</p></div>
+<p>Unknown/custom row fields and top-level configuration are preserved, not whitelisted away; configuration is compared semantically and incompatible settings reported; an unknown field that cannot be safely merged is preserved in a traceable conflict record while the established owner value stays unchanged pending resolution.</p>
+<h3>Malformed input and integrity fingerprints (§19.4–19.5)</h3>
+<p>Rows are never silently dropped because a matching field is missing; the raw source reference is kept and the row placed in an unresolved-identity queue. A fallback line parser is not equivalent to a full YAML parser for nested mappings, multiline strings, aliases, or complex values. On parse failure the exact original bytes are preserved with the parser error and location recorded; the malformed source is not rewritten to make it parse. SHA-256 hashes are computed over exact original source bytes before processing and over every generated output after serialization, recording algorithm, digest, byte size, and timestamp. Hashes establish byte identity, not semantic correctness — which is validated separately.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Two kinds of correctness.</strong> A matching hash proves the bytes are identical; it says nothing about whether the merge was right. The document therefore pairs cryptographic fingerprints with semantic validation (§12, §21). Confusing the two is a classic integrity mistake.</p></div>
+</section>
+
+<!-- ============= 23. timestamps ============= -->
+<section class="doc-section" id="timestamps" style="--sec-acc:var(--acc-emerald)"><header class="sec-head" data-ghost="23"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="h-num">23.</span> §20 · Timestamp and version rules</h2><button class="sec-anchor" type="button" data-anchor="timestamps" title="Copy section link" aria-label="Copy link to section 23"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 20 disciplines time. Its argument is that 'newer' is ambiguous unless you say <em>which</em> clock you mean, and that conflating review time with upload or modification time is a root cause of wrong version selection and invented provenance. The section requires timezone-aware ISO 8601 timestamps in Asia/Jakarta (UTC+07:00), keeps six time concepts separate, and defines a strict version-ordering ladder.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Six distinct time concepts (§20.2)" aria-label="Six distinct time concepts (§20.2)">
+<thead><tr><th scope="col">Timestamp</th><th scope="col">What it records</th></tr></thead>
+<tbody>
+<tr><th scope="row">SOURCE_REVIEW_TIMESTAMP</th><td>When the review actually occurred (if known)</td></tr>
+<tr><th scope="row">SOURCE_FILE_CREATED_AT</th><td>When the source file was created (if known)</td></tr>
+<tr><th scope="row">SOURCE_FILE_MODIFIED_AT</th><td>Filesystem/provider modification time</td></tr>
+<tr><th scope="row">SOURCE_UPLOADED_AT</th><td>When uploaded to the provider (if known)</td></tr>
+<tr><th scope="row">PARTITION_UPDATED_AT</th><td>When the canonical partition version was generated</td></tr>
+<tr><th scope="row">CONSOLIDATION_TIMESTAMP</th><td>When the master snapshot was generated</td></tr>
+</tbody></table></div><p class="table-note">Upload/modification time is never substituted for review time; a review timestamp is not inferred from a filename unless the convention is documented and independently supported.</p></div>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Version-ordering ladder (§20.3)" aria-label="Version-ordering ladder (§20.3)">
+<thead><tr><th scope="col">Priority</th><th scope="col">Criterion</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Valid embedded PARTITION_UPDATED_AT</td></tr>
+<tr><td class="idx">2</td><td>Documented monotonic partition version number / commit sequence (if present)</td></tr>
+<tr><td class="idx">3</td><td>Filename timestamp (tie-breaker)</td></tr>
+<tr><td class="idx">4</td><td>Provider modification timestamp (final tie-breaker)</td></tr>
+</tbody></table></div><p class="table-note">If candidates remain tied, metadata conflicts, or content/role is ambiguous, stop and resolve the active version; never combine competing versions.</p></div>
+<h3>Worked example: selecting the active version of PARTITION_002</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Three candidate versions (computed selection)" aria-label="Three candidate versions (computed selection)">
+<thead><tr><th scope="col">Version</th><th scope="col">PARTITION_UPDATED_AT</th><th scope="col">Filename stamp</th><th scope="col">Box modified</th></tr></thead>
+<tbody>
+<tr><th scope="row">v1</th><td>2026-07-22T10:00:00+07:00</td><td>20260722_100000</td><td>2026-07-22T10:05:00+07:00</td></tr>
+<tr><th scope="row">v2</th><td>2026-07-25T16:30:00+07:00</td><td>20260725_163000</td><td>2026-07-25T16:31:00+07:00</td></tr>
+<tr><th scope="row">v3</th><td>2026-07-25T16:30:00+07:00</td><td>20260725_170000</td><td>2026-07-25T17:05:00+07:00</td></tr>
+</tbody></table></div><p class="table-note">All timestamps illustrative, in Asia/Jakarta (UTC+07:00).</p></div>
+<p>Applying the ladder: criterion 1 (embedded PARTITION_UPDATED_AT) eliminates v1 (22 Jul) but leaves v2 and v3 tied at 25 Jul 16:30. Criterion 2 (monotonic version number) is absent. Criterion 3 (filename timestamp) breaks the tie: 170000 &gt; 163000, so <strong>v3 is active</strong>. Criterion 4 (Box modified time) is never reached. The selection is deterministic and does not require stopping, because the tie is resolved by a documented tie-breaker rather than left ambiguous. Separately, the timezone conversion is exact: 2026-07-25T16:30:00+07:00 equals 2026-07-25T09:30:00Z (UTC), computed by subtracting the seven-hour offset.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Why the ladder order matters.</strong> Putting embedded review/partition time first and provider time last prevents a re-upload or a touched file from masquerading as a newer review. The filename is only a tie-breaker, never the primary signal — directly implementing §6.4's rule that recency alone cannot supersede an assessment.</p></div>
+</section>
+
+<!-- ============= 24. invariants ============= -->
+<section class="doc-section" id="invariants" style="--sec-acc:var(--acc-red)"><header class="sec-head" data-ghost="24"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="h-num">24.</span> §21 · Formal invariants and acceptance criteria</h2><button class="sec-anchor" type="button" data-anchor="invariants" title="Copy section link" aria-label="Copy link to section 24"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Section 21 converts the whole specification into testable mathematics and a checklist of twenty-five acceptance criteria. Its argument is that 'looks right' is not acceptance; a run is fully acceptable only when every applicable criterion passes or is explicitly identified as a user-approved non-blocking limitation, and critical identity, ownership, source-preservation, or data-loss failures block any full-success claim.</p>
+<h3>The mathematical invariants (§21.1)</h3>
+<p>Let \(P\) be the set of active PARTITION_IDs, \(R(p)\) the set of confirmed STABLE_ROW_KEY values in the latest valid active version of partition \(p\), and \(R(M)\) the set of confirmed row keys in the master. For every confirmed payment row \(r\):</p>
+\[ \bigl|\{\,p \in P : r \in R(p)\,\}\bigr| = 1 \qquad R(p) \cap R(q) = \varnothing \;\; (p \neq q) \qquad R(M) = \bigcup_{p \in P} R(p) \]
+<p>In words: exactly one active owner per row; active partitions pairwise disjoint; the master is exactly the union of the active partitions; every confirmed key occurs exactly once in the master; and every master row and selected checklist value traces to at least one source or a documented resolution. Unresolved identity candidates are tracked separately and never counted as confirmed unique payments; if they could affect completeness or duplicate detection, ownership validation is reported incomplete.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Invariants verified on the §8 worked matrix (computed)" aria-label="Invariants verified on the §8 worked matrix (computed)">
+<thead><tr><th scope="col">Invariant</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exactly one active owner per row</th><td>True (5/5 rows)</td></tr>
+<tr><th scope="row">Pairwise disjoint active partitions</th><td>True (001∩002 = 001∩003 = 002∩003 = ∅)</td></tr>
+<tr><th scope="row">Master equals union of active partitions</th><td>True (|R(M)| = 5 = 2+2+1)</td></tr>
+<tr><th scope="row">Each confirmed key once in master</th><td>True</td></tr>
+<tr><th scope="row">Provenance for every row/cell</th><td>True (each traces to A, B, or C; the one correction is documented)</td></tr>
+</tbody></table></div></div>
+<h3>The twenty-five acceptance criteria (§21.2)</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Acceptance criteria AC-01 – AC-25" aria-label="Acceptance criteria AC-01 – AC-25">
+<thead><tr><th scope="col">AC</th><th scope="col">Criterion</th></tr></thead>
+<tbody>
+<tr><th scope="row">AC-01</th><td>Original source files remain byte-for-byte unchanged</td></tr>
+<tr><th scope="row">AC-02</th><td>Every designated source inventoried with explicit status</td></tr>
+<tr><th scope="row">AC-03</th><td>Every processed source has an original-byte hash or documented reason none is available</td></tr>
+<tr><th scope="row">AC-04</th><td>Every source classified by explicit FILE_ROLE or documented legacy inference</td></tr>
+<tr><th scope="row">AC-05</th><td>Prior masters and historical versions never treated as additional incoming row sources</td></tr>
+<tr><th scope="row">AC-06</th><td>All rows retained, reconciled, or explicitly quarantined; none silently dropped</td></tr>
+<tr><th scope="row">AC-07</th><td>Filename-only or batch-only deduplication prohibited</td></tr>
+<tr><th scope="row">AC-08</th><td>Every confirmed row has a deterministic stable identity basis and exactly one active owner</td></tr>
+<tr><th scope="row">AC-09</th><td>Uncertain identity matches preserved and escalated, not merged</td></tr>
+<tr><th scope="row">AC-10</th><td>Checklist mappings reconciled key by key; blanks do not erase populated assessments</td></tr>
+<tr><th scope="row">AC-11</th><td>Conflicting Y/N require documented evidence-based resolution or remain unresolved</td></tr>
+<tr><th scope="row">AC-12</th><td>Distinct review events, notes, and historical findings preserved</td></tr>
+<tr><th scope="row">AC-13</th><td>Current checklist state distinguishable from review-event history</td></tr>
+<tr><th scope="row">AC-14</th><td>Schema sections, custom fields, types, comments, anchors, aliases preserved where supported; limitations disclosed</td></tr>
+<tr><th scope="row">AC-15</th><td>Every active partition has one stable PARTITION_ID and one selected latest valid version</td></tr>
+<tr><th scope="row">AC-16</th><td>Active partitions pairwise disjoint by confirmed stable row identity</td></tr>
+<tr><th scope="row">AC-17</th><td>Master is exactly the union of active partitions, each confirmed row once</td></tr>
+<tr><th scope="row">AC-18</th><td>Master includes exact partition manifest, ownership register, source lineage, and PRIOR_MASTER where applicable</td></tr>
+<tr><th scope="row">AC-19</th><td>New versions and masters immutable and timestamped; unchanged partitions not needlessly versioned</td></tr>
+<tr><th scope="row">AC-20</th><td>Publication follows prepare/validate/publish/readback/commit</td></tr>
+<tr><th scope="row">AC-21</th><td>Generated files parsed and semantically validated after write and after provider readback</td></tr>
+<tr><th scope="row">AC-22</th><td>A failed/interrupted run leaves the last committed state intact and reports staged outputs accurately</td></tr>
+<tr><th scope="row">AC-23</th><td>Re-running identical inputs is idempotent; no duplicate rows or review events</td></tr>
+<tr><th scope="row">AC-24</th><td>All counts, hashes, timestamps, filenames, IDs, links in the report computed or verified, never invented</td></tr>
+<tr><th scope="row">AC-25</th><td>No full-success claim if a critical identity, ownership, provenance, source-preservation, or readback check failed</td></tr>
+</tbody></table></div><p class="table-note">The criteria are grouped in the source under preservation, identity, reconciliation, schema, ownership, publication, and honesty; the table reproduces all twenty-five in order.</p></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The blocking criteria.</strong> AC-01 (sources unchanged), AC-08/AC-16 (one owner, disjoint), AC-09 (no uncertain merge), AC-24/AC-25 (honest reporting) are the non-negotiables. A run can be useful and still fail acceptance if any of these is violated — usefulness is not the same as correctness.</p></div>
+</section>
+
+<!-- ============= 25. priority ============= -->
+<section class="doc-section" id="priority" style="--sec-acc:var(--acc-blue)"><header class="sec-head" data-ghost="25"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="h-num">25.</span> §22 · Final execution priority and prohibitions</h2><button class="sec-anchor" type="button" data-anchor="priority" title="Copy section link" aria-label="Copy link to section 25"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The final section is a conflict-resolution hierarchy. Its argument is that any long specification will contain apparent tensions, and an operator needs a ranked rule for deciding which value wins. The hierarchy places preservation and correctness above convenience, and it lists prohibitions that hold even when they would simplify processing.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="The execution priority ladder (§22)" aria-label="The execution priority ladder (§22)">
+<thead><tr><th scope="col">Rank</th><th scope="col">Priority</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Preserve source data and prevent irreversible loss</td></tr>
+<tr><td class="idx">2</td><td>Do not merge uncertain payment identities or discard distinct transactions</td></tr>
+<tr><td class="idx">3</td><td>Enforce one active canonical owner for every confirmed payment row</td></tr>
+<tr><td class="idx">4</td><td>Preserve evidence, review history, notes, schema, and provenance</td></tr>
+<tr><td class="idx">5</td><td>Publish only fully validated immutable partition versions and a master derived from them</td></tr>
+<tr><td class="idx">6</td><td>Follow naming, formatting, and convenience preferences</td></tr>
+</tbody></table></div></div>
+<p>The prohibitions are absolute regardless of convenience: deleting or overwriting originals, historical versions, or prior masters; deduplicating solely by filename, batch, voucher ID, amount, payee, or description; selecting checklist values solely by file order or timestamps; silently dropping malformed rows, unknown fields, custom configuration, comments, anchors, aliases, or review logs; publishing a master before its referenced partitions are validated and readable; and claiming exclusive ownership, completeness, or successful Box delivery without the corresponding checks. The required outcome restates the charter: every confirmed payment row has one permanent active YAML owner, every source contribution is traceable, historical versions are immutable, and the master is an independently validated snapshot of the latest valid canonical partitions.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>The whole document in one ranking.</strong> If you remember only one thing, remember the order: loss prevention, then identity caution, then single ownership, then evidence preservation, then validated publication, then convenience. Every detailed rule is an instance of this ranking.</p></div>
+</section>
+
+<!-- ============= 26. management ============= -->
+<section class="doc-section" id="management" style="--sec-acc:var(--acc-cyan)"><header class="sec-head" data-ghost="26"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">26.</span> A management and human-factors reading</h2><button class="sec-anchor" type="button" data-anchor="management" title="Copy section link" aria-label="Copy link to section 26"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>This section is the guide's interpretive commentary, not a claim made by the source. PROMPT_140_REV cites no psychological studies or management research; it is an engineering-control specification. Yet it embodies a coherent theory of how organisations lose and protect truth, and reading it through management and human-factors lenses reveals why its rules take the shape they do. The connections below are authored analysis; the external ideas they reference are cited in §28 and were verified reachable.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="Management and psychological concepts embodied by the document" aria-label="Management and psychological concepts embodied by the document">
+<thead><tr><th scope="col">Concept</th><th scope="col">Where it appears</th><th scope="col">The reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Single source of truth</th><td>§2.6, §5, §21</td><td>One editable owner per row removes the ambiguity that lets conflicting copies coexist; the master is a read model, not a second truth</td></tr>
+<tr><th scope="row">Accountability vs diffusion of responsibility</th><td>§2.10, §5.8, §17.2</td><td>A named owner and an ownership register make responsibility explicit; when 'everyone owns the data', no one does</td></tr>
+<tr><th scope="row">Loss aversion / preservation bias</th><td>§6–§8, §11, §22</td><td>The cost of deleting a real payment dwarfs the cost of keeping a candidate; policy therefore biases toward preservation and visible escalation</td></tr>
+<tr><th scope="row">Distrust of recency and authority heuristics</th><td>§6.4–6.5, §20</td><td>'Newer must be better' and 'the master file must be right' are cognitive shortcuts the rules explicitly forbid as decision bases</td></tr>
+<tr><th scope="row">Automation bias and honest reporting</th><td>Front matter, §14, §21, AC-24/25</td><td>No operation is reported as done unless it succeeded; computed counts replace estimated ones, countering the tendency to trust the tool's output uncritically</td></tr>
+<tr><th scope="row">Separation of state and history</th><td>§7.4, §17.5</td><td>Current truth and the events that produced it are kept distinct, so resolution never erases the audit trail</td></tr>
+<tr><th scope="row">Forcing functions / error-proofing (poka-yoke)</th><td>§9.4, §18, §19</td><td>Shared anchors cannot be edited for one row; two-phase commit and round-trip parsing make wrong actions structurally hard</td></tr>
+<tr><th scope="row">Metric caution (Goodhart's law)</th><td>§14, §21</td><td>Counts are controls tied to evidence, not performance targets; Strathern's 'audit explosion' warns that measures pursued as ends distort the activity they measure</td></tr>
+</tbody></table></div></div>
+<h3>Implications by role</h3>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="What the document asks of each role" aria-label="What the document asks of each role">
+<thead><tr><th scope="col">Role</th><th scope="col">Implication</th><th scope="col">Practical lesson</th></tr></thead>
+<tbody>
+<tr><th scope="row">Managers</th><td>Own the control environment, not just the output</td><td>Resource the inspection, validation, and readback steps; treat unresolved flags as decisions to make, not noise to suppress</td></tr>
+<tr><th scope="row">Employees / reviewers</th><td>Produce attributable, evidence-backed assessments</td><td>Log the reason and date for every change; a correction without provenance cannot supersede an earlier finding</td></tr>
+<tr><th scope="row">Teams</th><td>Respect exclusive ownership and route updates</td><td>Never keep a private 'master' that competes with the canonical partitions; send corrections to the owner</td></tr>
+<tr><th scope="row">Organisations</th><td>Institutionalise immutable history and honest gates</td><td>Adopt prepare/validate/publish/commit and computed-count reporting as standard operating procedure; align with internal-control frameworks</td></tr>
+</tbody></table></div></div>
+<p>Two cautions keep this reading honest. First, the document is not a research summary: it offers no empirical findings, and this guide invents none. Its 'findings' are design commitments justified by failure modes, not by cited experiments. Second, the control mindset has a shadow: as Strathern observed of academic audit, procedures can multiply until they jeopardise the activity they monitor. The document mitigates this by keeping controls proportionate — version only what changed, de-duplicate only proven copies, and escalate rather than over-process. The Deming idea that a system must be understood as a whole, and Norman's idea that errors are usually design failures rather than personal failures, both resonate with the document's insistence that structure (ownership, state machines, invariants) — not blame — is what produces reliable records.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Lineage of the patterns.</strong> The engineering patterns have documented primary sources: event sourcing and CQRS (Fowler), two-phase commit (PostgreSQL), idempotency (MDN), content hashing (NIST FIPS 180-4), and internal control (COSO). The management reading connects the document to that literature without attributing any of it to the source itself.</p></div>
+</section>
+
+<!-- ============= 27. synthesis ============= -->
+<section class="doc-section" id="synthesis" style="--sec-acc:var(--acc-plum)"><header class="sec-head" data-ghost="27"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="h-num">27.</span> Connections and the overarching message</h2><button class="sec-anchor" type="button" data-anchor="synthesis" title="Copy section link" aria-label="Copy link to section 27"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Read in order, the document is a single argument that builds from philosophy to mathematics. The front matter and run discipline establish the values; Sections 1–2 define the objective and the architecture; Sections 3–9 supply the inspection, identity, ownership, cell, note, log, and schema rules; Sections 10–15 assemble the workflow, exceptions, validation, outputs, summary, and charter; Sections 16–22 harden identity, control records, lifecycle, fidelity, time, invariants, and priority. Each layer depends on the ones before it.</p>
+<div class="table-shell"><div class="table-container"><table class="doc-table tw-760 sticky-col" data-caption="How the chapters connect" aria-label="How the chapters connect">
+<thead><tr><th scope="col">Chapter(s)</th><th scope="col">Builds on</th><th scope="col">Feeds</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front matter, Run discipline</th><td>—</td><td>Every section's preservation/evidence/honesty rules</td></tr>
+<tr><th scope="row">§1 Objective</th><td>Run discipline</td><td>§2 architecture, §10 workflow</td></tr>
+<tr><th scope="row">§2 Inputs &amp; architecture</th><td>§1</td><td>§5 ownership, §13 outputs, §17 controls</td></tr>
+<tr><th scope="row">§3 Inspection</th><td>§2.1 manifest</td><td>§4 identity, §9 schema, §19 round-trip</td></tr>
+<tr><th scope="row">§4 Identifying rows</th><td>§3</td><td>§5 ownership, §16 formal identity</td></tr>
+<tr><th scope="row">§5 Exclusive ownership</th><td>§2.6, §4</td><td>§12.6 validation, §21 invariants</td></tr>
+<tr><th scope="row">§6 Cells, §7 Notes, §8 Logs</th><td>§3–§5</td><td>§12 validation, §17.5 history</td></tr>
+<tr><th scope="row">§9 Metadata &amp; anchors</th><td>§3.3</td><td>§19 round-trip, §12.5 config validation</td></tr>
+<tr><th scope="row">§10 Workflow</th><td>§§2–9</td><td>§13 outputs, §18 state machine</td></tr>
+<tr><th scope="row">§11 Exceptions</th><td>§4, §6</td><td>§12 validation, §22 priority</td></tr>
+<tr><th scope="row">§12 Validation</th><td>§§5–11</td><td>§13 outputs, §21 acceptance</td></tr>
+<tr><th scope="row">§13–§15 Outputs, summary, charter</th><td>§10, §12</td><td>§18 publication, §21 acceptance</td></tr>
+<tr><th scope="row">§16 Formal identity</th><td>§4</td><td>§5 ownership, §17.2 register, §21 invariants</td></tr>
+<tr><th scope="row">§17 Control records</th><td>§2.10, §16</td><td>§12.6 validation, §18 lineage</td></tr>
+<tr><th scope="row">§18 State machine</th><td>§10, §13</td><td>§21 AC-20/22/23</td></tr>
+<tr><th scope="row">§19 Round-trip, §20 Timestamps</th><td>§3.2, §9</td><td>§12.1/§12.5 validation, §5.4 selection</td></tr>
+<tr><th scope="row">§21 Invariants</th><td>§5, §16, §17</td><td>§22 priority, acceptance gate</td></tr>
+<tr><th scope="row">§22 Priority</th><td>All</td><td>Conflict resolution for the whole system</td></tr>
+</tbody></table></div></div>
+<h3>The overarching message</h3>
+<p>The document's overarching message is that <strong>trustworthy consolidated data is a control system, not a merge operation</strong>. Three commitments recur in every chapter and finally rank in §22: preserve before you change, decide on evidence rather than recency, and report only what you verified. The single-owner invariant is the structural expression of these commitments — it makes truth locatable, history immutable, and aggregation safe. The mathematical invariants of §21 are the same commitments made testable, and the two-phase protocol of §18 is the same commitments made operational.</p>
+<p>For a manager, the transferable lesson is that the hardest part of combining records is not the combining but the <em>governance</em>: deciding who owns each record, what counts as evidence, what must never be lost, and what may be claimed. For an employee, it is that an assessment without provenance is not knowledge. For a team, it is that a shared truth requires routing corrections to a single owner rather than multiplying copies. For an organisation, it is that immutable history and honest gates are what turn a pile of files into an auditable system. The document ends where it began: every confirmed payment row has one permanent active owner, every contribution is traceable, history is immutable, and the master is a validated snapshot — and nothing is claimed that was not checked.</p>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>The one-sentence thesis.</strong> Structure drives reliability: give every record one owner, preserve every contribution, decide on evidence, validate before you publish, and report only what is true — then the consolidated whole can be trusted.</p></div>
+</section>
+
+<!-- ============= 28. references ============= -->
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-amber)"><header class="sec-head" data-ghost="28"><h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span><span class="h-num">28.</span> References</h2><button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 28"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>The source explained by this guide is a user-supplied controlling instruction; per the commission it is named below without a Dropbox URL. The remaining references are the primary and authoritative sources for the engineering, standards, and management ideas used in the guide's interpretive commentary (§26–§27). All linked sources were verified reachable as of 2 January 2027. Plain cards name controlling documents or classics with no stable URL or, for the source itself, whose link the commission asked to omit.</p>
+<ul class="ref-list">
+<li class="ref-card plain"><span class="ref-title">PROMPT_140_REV — Multi-File Payment Checklist YAML Consolidation and Reconciliation (user-supplied controlling instruction)</span><p>The primary source explained by this guide: front matter, sixteen run-discipline rules, and twenty-two numbered sections. Named without a URL per the commission; the guide quotes and paraphrases its rules with section references throughout.</p></li>
+<li class="ref-card"><a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer">YAML Ain’t Markup Language — Specification revision 1.2.2 (2021)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">yaml.org</span><p>The YAML 1.2 data language: node kinds, anchors and aliases, and schemas — the syntax §3, §9, and §19 preserve.</p></li>
+<li class="ref-card"><a href="https://yaml.dev/doc/ruamel.yaml/overview/" target="_blank" rel="noopener noreferrer">ruamel.yaml — Overview (round-trip loader/dumper)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">yaml.dev</span><p>The named round-trip implementation that preserves comments, key order, anchors, aliases, and flow style (§19.1).</p></li>
+<li class="ref-card"><a href="https://pyyaml.org/wiki/PyYAMLDocumentation" target="_blank" rel="noopener noreferrer">PyYAML Documentation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pyyaml.org</span><p>The base Python YAML parser/emitter from which ruamel.yaml derives; safe loading context for §3.2 and §19.</p></li>
+<li class="ref-card"><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener noreferrer">NIST FIPS 180-4 — Secure Hash Standard (SHS)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">csrc.nist.gov</span><p>Defines SHA-256, used for stable row keys (§16.3) and integrity fingerprints (§19.5).</p></li>
+<li class="ref-card"><a href="https://www.iso.org/iso-8601-date-and-time-format.html" target="_blank" rel="noopener noreferrer">ISO 8601 — Date and time format<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iso.org</span><p>The international date/time representation underlying §20’s timezone-aware timestamps.</p></li>
+<li class="ref-card"><a href="https://www.rfc-editor.org/info/rfc3339/" target="_blank" rel="noopener noreferrer">RFC 3339 — Date and Time on the Internet: Timestamps<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">rfc-editor.org</span><p>The ISO 8601 profile used for Internet timestamps; the +07:00 offset form in §20.</p></li>
+<li class="ref-card"><a href="https://developer.box.com/reference/file-versions-resources" target="_blank" rel="noopener noreferrer">Box API — File versions resources<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">developer.box.com</span><p>Provider file IDs and versions referenced by the partition and source manifests (§2.10, §13.4, §17).</p></li>
+<li class="ref-card"><a href="https://martinfowler.com/eaaDev/EventSourcing.html" target="_blank" rel="noopener noreferrer">Martin Fowler — Event Sourcing (2005)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">martinfowler.com</span><p>Capture every change as an event; the lineage of separating current state from review-event history (§7.4, §17.5).</p></li>
+<li class="ref-card"><a href="https://martinfowler.com/bliki/CQRS.html" target="_blank" rel="noopener noreferrer">Martin Fowler — CQRS (2011)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">martinfowler.com</span><p>Separate update and read models; the conceptual analogue of editable partitions versus a derived master (§2.6).</p></li>
+<li class="ref-card"><a href="https://www.postgresql.org/docs/current/sql-prepare-transaction.html" target="_blank" rel="noopener noreferrer">PostgreSQL — PREPARE TRANSACTION (two-phase commit)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">postgresql.org</span><p>Prepare/commit semantics underlying the two-phase publication protocol (§18.3).</p></li>
+<li class="ref-card"><a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" target="_blank" rel="noopener noreferrer">MDN Web Docs — Idempotent<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">developer.mozilla.org</span><p>Repeating an operation has the same effect as doing it once; the idempotency requirement of §18.5 and AC-23.</p></li>
+<li class="ref-card"><a href="https://www.coso.org/guidance-on-ic" target="_blank" rel="noopener noreferrer">COSO — Internal Control guidance (Integrated Framework)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">coso.org</span><p>Control environment, control activities, and monitoring; the management framing of §26, including the three-lines model.</p></li>
+<li class="ref-card"><a href="https://www.cambridge.org/core/journals/european-review/article/improving-ratings-audit-in-the-british-university-system/FC2EE640C0C44E3DB87C29FB666E9AAB" target="_blank" rel="noopener noreferrer">Marilyn Strathern — ‘Improving ratings’: audit in the British University system (European Review, 1997)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">cambridge.org</span><p>The ‘audit explosion’ and the caution that audit procedures can jeopardise the activity they monitor (§26).</p></li>
+<li class="ref-card plain"><span class="ref-title">Charles Goodhart — Problems of Monetary Management (1975)</span><p>Goodhart’s law: an observed statistical regularity tends to collapse once pressure is placed on it for control — the metric caution referenced in §26.</p></li>
+<li class="ref-card plain"><span class="ref-title">Donald A. Norman — The Design of Everyday Things (1988; rev. 2013)</span><p>Human error as design failure; forcing functions and constraints — the error-proofing reading of §9.4, §18, and §19 in §26.</p></li>
+<li class="ref-card plain"><span class="ref-title">W. Edwards Deming — The System of Profound Knowledge</span><p>Appreciation of a system, variation, knowledge, and psychology — the whole-system reading invoked in §26.</p></li>
+</ul>
+<p class="table-note">Linked references verified reachable as of 2 January 2027. The source document is intentionally listed without a Dropbox link, as the commission required; readers locate it through the user-supplied input channel.</p>
+</section>
+
+<div class="closing-panel">
+<h2>Summary</h2>
+<p>PROMPT_140_REV is a control system disguised as a merge procedure. Its single invariant — one permanent active owner per payment row — is what makes consolidated data trustworthy: history stays immutable, every contribution stays traceable, and the master is a derived snapshot rather than a competing truth. Around that invariant the document builds an identity standard, cell-by-cell reconciliation, additive evidence and logs, schema preservation, a twelve-step workflow, a two-phase publication protocol, and twenty-five acceptance criteria.</p>
+<p>Preserve before you change. Decide on evidence, not recency. Route every correction to its owner. Validate and read back before you publish. Report only what you computed and verified. The chapters differ in machinery but agree in purpose: structure, not blame, is what produces reliable records.</p>
+<p class="principle">One owner, immutable history, evidence over recency, and a validated snapshot — then the whole can be trusted.</p>
+</div>
+
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</main>
+
+<footer>Reference guide · Payment Checklist YAML Consolidation · 28 sections · Compiled 2 January 2027 · Tables Viewer v2.1 · Authored content, not a conversation transcript</footer>
+
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="assets/script_chat.js" defer></script>
+</body>
+</html>
